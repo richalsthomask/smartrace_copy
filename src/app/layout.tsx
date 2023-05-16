@@ -6,7 +6,6 @@ import * as _ from "lodash";
 import { Inter } from "next/font/google";
 import { usePathname } from "next/navigation";
 import { DEFAULT_EN_TITLE } from "../lib/constants";
-
 const inter = Inter({ subsets: ["latin"] });
 
 export default function RootLayout({
