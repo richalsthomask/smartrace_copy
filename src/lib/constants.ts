@@ -1,2 +1,17 @@
 export const DEFAULT_EN_TITLE = "Dashboard";
-export const DEFAULT_AR_TITLE = "Dashboard";
+export const DEFAULT_AR_TITLE = "Dashboard AR";
+
+export const colors = {
+  NOTYOCHEESE: "#FAC02C",
+  BLACKSWAN: "#322401",
+  RIVERVALLEY: "#95A4B7",
+  CHEFSHAT: "#F3F3F7",
+  PENCILPOINT: "#575C61",
+  MERCURY: "#EBEBEB",
+  BLACK: "#000000",
+  WHITE: "#FFFFFF",
+  SILVERSNIPPET: "#8F8F8F",
+  GREYOFDARKNESS: "#A2A1A4",
+  ROCKYCREEK: "#414D51",
+  BAISEWHITE: "#ECEEF1",
+};
