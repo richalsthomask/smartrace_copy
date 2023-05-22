@@ -1,14 +1,13 @@
 import Image from "next/image";
 import { RightBlock, SiderStyled } from "./style";
 import React, { Fragment } from "react";
-import { colors } from "@/lib/constants";
 import { ThemeProvider } from "styled-components";
 import Icons from "../Icons";
-import { Locale } from "../../../i18n-config";
 import { Breadcrumb, Layout, Menu, theme } from "antd";
 import SearchBox from "./SearchBox";
 import NotificationIcon from "../NotificationIcon";
 import ProfileSection from "../ProfileSection";
+import { colors } from "../../lib/constants";
 
 const { Header, Content, Footer, Sider } = Layout;
 

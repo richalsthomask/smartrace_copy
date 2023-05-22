@@ -7,8 +7,8 @@ import {
 } from "./style";
 import { Avatar, Dropdown, Menu, MenuProps, Space } from "antd";
 import Icons from "../Icons";
-import useLoggedInUserDetails from "@/hooks/useLoggedInUserDetails";
 import { usePathname, useRouter } from "next/navigation";
+import useLoggedInUserDetails from "../../hooks/useLoggedInUserDetails";
 
 function ProfileSection() {
   const pathname = usePathname();

@@ -1,7 +1,7 @@
 import { Input } from "antd";
 import React from "react";
 import { HeaderSearchBoxStyled } from "./style";
-import { colors } from "@/lib/constants";
+import { colors } from "../../lib/constants";
 
 function HeaderSearchBox({ ...props }) {
   return (

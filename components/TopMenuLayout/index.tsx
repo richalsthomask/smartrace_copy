@@ -1,5 +1,5 @@
 import React from "react";
-import { colors } from "@/lib/constants";
+import { colors } from "../../lib/constants";
 import { ThemeProvider } from "styled-components";
 import { Layout, Menu } from "antd";
 import Image from "next/image";

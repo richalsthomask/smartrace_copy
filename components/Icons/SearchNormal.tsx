@@ -1,4 +1,4 @@
-import { colors } from "@/lib/constants";
+import { colors } from "../../lib/constants";
 import Icon, {
   CustomIconComponentProps,
 } from "@ant-design/icons/lib/components/Icon";

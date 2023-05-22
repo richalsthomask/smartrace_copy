@@ -1,7 +1,7 @@
-import { colors } from "@/lib/constants";
 import Icon, {
   CustomIconComponentProps,
 } from "@ant-design/icons/lib/components/Icon";
+import { colors } from "../../lib/constants";
 
 const BuildingSvg = () => (
   <svg
