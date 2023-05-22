@@ -1,17 +1,19 @@
-import Image from "next/image";
-import { RightBlock, SiderStyled } from "./style";
-import React, { Fragment } from "react";
-import { ThemeProvider } from "styled-components";
+import React from "react";
 import Icons from "../Icons";
-import { Breadcrumb, Layout, Menu, theme } from "antd";
+import Image from "next/image";
 import SearchBox from "./SearchBox";
-import NotificationIcon from "../NotificationIcon";
-import ProfileSection from "../ProfileSection";
+import { Layout, Menu } from "antd";
 import { colors } from "../../lib/constants";
+import ProfileSection from "../ProfileSection";
+import { ThemeProvider } from "styled-components";
+import { RightBlock, SiderStyled } from "./style";
+import NotificationIcon from "../NotificationIcon";
+import { useTranslation } from "react-i18next";
 
 const { Header, Content, Footer, Sider } = Layout;
 
 function SideMenuLayout({ children }: { children: React.ReactNode }) {
+  const { t } = useTranslation();
   return (
     <ThemeProvider theme={{ colors: colors }}>
       <SideMenu />
@@ -32,6 +34,9 @@ function SideMenuLayout({ children }: { children: React.ReactNode }) {
           </RightBlock>
         </Header>
         <Content style={{ margin: "0 16px" }}>{children}</Content>
+        <Footer style={{ textAlign: "center" }}>
+          {t("common:copyright_text")}
+        </Footer>
       </Layout>
     </ThemeProvider>
   );

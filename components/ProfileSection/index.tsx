@@ -1,17 +1,16 @@
 import React from "react";
+import Icons from "../Icons";
+import { useRouter } from "next/router";
+import { Avatar, Dropdown, Menu, MenuProps, Space } from "antd";
+import useLoggedInUserDetails from "../../hooks/useLoggedInUserDetails";
 import {
   NameSectionStyled,
   NameStyled,
   ProfileSectionStyled,
   SubNameStyled,
 } from "./style";
-import { Avatar, Dropdown, Menu, MenuProps, Space } from "antd";
-import Icons from "../Icons";
-import { usePathname, useRouter } from "next/navigation";
-import useLoggedInUserDetails from "../../hooks/useLoggedInUserDetails";
 
 function ProfileSection() {
-  const pathname = usePathname();
   const router = useRouter();
 
   const { menuLayout } = useLoggedInUserDetails();
@@ -26,7 +25,7 @@ function ProfileSection() {
             } else {
               localStorage.setItem("smart_race_web_menu_layout", "side_menu");
             }
-            router.refresh();
+            router.reload();
           }}
           style={{
             fontFamily: "Inter",

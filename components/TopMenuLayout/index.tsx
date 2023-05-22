@@ -1,15 +1,17 @@
 import React from "react";
-import { colors } from "../../lib/constants";
-import { ThemeProvider } from "styled-components";
-import { Layout, Menu } from "antd";
 import Image from "next/image";
-import { TopMenuStyled } from "./style";
-import { RightBlock } from "../SideMenuLayout/style";
-import NotificationIcon from "../NotificationIcon";
+import { Layout, Menu } from "antd";
+import { colors } from "../../lib/constants";
+import { useTranslation } from "react-i18next";
 import ProfileSection from "../ProfileSection";
+import { ThemeProvider } from "styled-components";
+import NotificationIcon from "../NotificationIcon";
+import { RightBlock, TopMenuStyled } from "./style";
+
 const { Header, Content, Footer } = Layout;
 
 function TopMenuLayout({ children }: { children: React.ReactNode }) {
+  const { t } = useTranslation();
   return (
     <ThemeProvider theme={{ colors: colors }}>
       <Layout className="layout">
@@ -36,6 +38,10 @@ function TopMenuLayout({ children }: { children: React.ReactNode }) {
             <ProfileSection />
           </RightBlock>
         </Header>
+        <Content style={{ margin: "0 16px" }}>{children}</Content>
+        <Footer style={{ textAlign: "center" }}>
+          {t("common:copyright_text")}
+        </Footer>
       </Layout>
     </ThemeProvider>
   );
@@ -49,7 +55,6 @@ const TopMenu = () => (
       theme="light"
       mode="horizontal"
       defaultSelectedKeys={["1"]}
-      className="custom-topbar-menu"
       items={[
         {
           key: 1,

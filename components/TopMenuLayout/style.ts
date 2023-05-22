@@ -5,7 +5,7 @@ export const TopMenuStyled = styled.div`
     border: none !important;
   }
   .ant-menu-overflow-item {
-    color: ${(props) => props.theme.colors.GREYOFDARKNESS};
+    color: ${(props) => props.theme.colors.GREYOFDARKNESS} !important;
   }
   .ant-menu-item-selected {
     border-radius: 4px !important;
@@ -16,4 +16,9 @@ export const TopMenuStyled = styled.div`
   .ant-menu-overflow-item::after {
     border: none !important;
   }
+`;
+
+export const RightBlock = styled.div`
+  margin-left: auto;
+  display: flex;
 `;

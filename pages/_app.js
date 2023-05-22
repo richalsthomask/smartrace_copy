@@ -1,7 +1,9 @@
-import '../styles/globals.css'
+import "../styles/globals.css";
+import App from "../components/App";
+import { appWithTranslation } from "next-i18next";
 
 function MyApp({ Component, pageProps }) {
-  return <Component {...pageProps} />
+  return <App component={<Component {...pageProps} />} />;
 }
 
-export default MyApp
+export default appWithTranslation(MyApp);
