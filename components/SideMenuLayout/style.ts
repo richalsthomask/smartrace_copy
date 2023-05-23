@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 
 export const SiderStyled = styled.div`
   .ant-layout-sider {
@@ -35,6 +35,13 @@ export const SiderStyled = styled.div`
 `;
 
 export const RightBlock = styled.div`
-  margin-left: auto;
   display: flex;
+  ${(props) =>
+    props.theme.dir === "rtl"
+      ? css`
+          margin-right: auto;
+        `
+      : css`
+          margin-left: auto;
+        `}
 `;

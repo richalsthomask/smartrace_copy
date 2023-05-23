@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 
 export const TopMenuStyled = styled.div`
   .ant-menu-horizontal {
@@ -19,6 +19,13 @@ export const TopMenuStyled = styled.div`
 `;
 
 export const RightBlock = styled.div`
-  margin-left: auto;
   display: flex;
+  ${(props) =>
+    props.theme.dir === "rtl"
+      ? css`
+          margin-right: auto;
+        `
+      : css`
+          margin-left: auto;
+        `}
 `;

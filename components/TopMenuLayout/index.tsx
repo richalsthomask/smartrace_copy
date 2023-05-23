@@ -1,8 +1,9 @@
 import React from "react";
 import Image from "next/image";
 import { Layout, Menu } from "antd";
+import { useRouter } from "next/router";
 import { colors } from "../../lib/constants";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "next-i18next";
 import ProfileSection from "../ProfileSection";
 import { ThemeProvider } from "styled-components";
 import NotificationIcon from "../NotificationIcon";
@@ -11,9 +12,13 @@ import { RightBlock, TopMenuStyled } from "./style";
 const { Header, Content, Footer } = Layout;
 
 function TopMenuLayout({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
   const { t } = useTranslation();
+
   return (
-    <ThemeProvider theme={{ colors: colors }}>
+    <ThemeProvider
+      theme={{ colors: colors, dir: router.locale === "ar" ? "rtl" : "ltr" }}
+    >
       <Layout className="layout">
         <Header
           style={{

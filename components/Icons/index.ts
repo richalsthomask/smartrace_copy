@@ -7,6 +7,8 @@ import SearchNormalIcon from "./SearchNormal";
 import NotificationBingIcon from "./NotificationBing";
 import SideMenuIcon from "./SideMenu";
 import TopMenuIcon from "./TopMenu";
+import EnglishIcon from "./English";
+import ArabicIcon from "./Arabic";
 
 const Icons = {
   Element: ElementIcon,
@@ -18,6 +20,8 @@ const Icons = {
   NotificationBing: NotificationBingIcon,
   SideMenu: SideMenuIcon,
   TopMenu: TopMenuIcon,
+  English: EnglishIcon,
+  Arabic: ArabicIcon,
 };
 
 export default Icons;

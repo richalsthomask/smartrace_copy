@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 
 export const ProfileSectionStyled = styled.div`
   position: relative;
@@ -21,8 +21,16 @@ export const NameSectionStyled = styled.div`
   display: flex;
   flex-direction: column;
   line-height: 1.5;
-  text-align: left;
-  margin-left: 10px;
+  ${(props) =>
+    props.theme.dir === "rtl"
+      ? css`
+          text-align: right;
+          margin-right: 10px;
+        `
+      : css`
+          margin-left: 10px;
+          text-align: left;
+        `}
 `;
 export const NameStyled = styled.div`
   font-size: 15px;
