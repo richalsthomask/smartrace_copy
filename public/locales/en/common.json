@@ -3,5 +3,9 @@
   "copyright_text": "DCRC ©2023 Created by Soulxes",
 
   "__comment_profile_dropdown": "Profile",
-  "profile_dropdown_menu_label_layout_change": "Change Layout"
+  "profile_dropdown_menu_label_layout_change": "Change Layout",
+
+  "__comment_dashboard_page": "Dashboard Page",
+  "dashboard_content_header_title": "Dashboard",
+  "dashboard_content_header_sub_title": "Check the report that you have today"
 }

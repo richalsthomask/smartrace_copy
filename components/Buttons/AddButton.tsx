@@ -1,0 +1,31 @@
+import React from "react";
+import Icons from "../Icons";
+import { Button } from "antd";
+import { colors } from "../../lib/constants";
+
+function AddButton({ children, ...props }: { children: React.ReactNode }) {
+  return (
+    <Button
+      {...props}
+      icon={<Icons.AddCircle />}
+      style={{
+        width: "auto",
+        height: "44px",
+        padding: "12px, 18px, 12px, 18px",
+        borderRadius: "7px",
+        color: colors.BLACKSWAN,
+        display: "flex",
+        alignItems: "center",
+        fontSize: "14px",
+        fontWeight: 500,
+        background: colors.NOTYOCHEESE,
+        border: "none",
+        boxShadow: "none",
+      }}
+    >
+      {children}
+    </Button>
+  );
+}
+
+export default AddButton;
