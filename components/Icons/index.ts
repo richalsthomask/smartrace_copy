@@ -9,19 +9,25 @@ import SideMenuIcon from "./SideMenu";
 import TopMenuIcon from "./TopMenu";
 import EnglishIcon from "./English";
 import ArabicIcon from "./Arabic";
+import AddCircleIcon from "./AddCircle";
+import ImportIcon from "./Import";
+import EditIcon from "./Edit";
 
 const Icons = {
-  Element: ElementIcon,
-  Building: BuildingIcon,
-  TagUser: TagUserIcon,
-  SignPost: SignPostIcon,
+  Edit: EditIcon,
   Flag: FalgIcon,
+  Arabic: ArabicIcon,
+  Import: ImportIcon,
+  TopMenu: TopMenuIcon,
+  Element: ElementIcon,
+  English: EnglishIcon,
+  TagUser: TagUserIcon,
+  Building: BuildingIcon,
+  SignPost: SignPostIcon,
+  SideMenu: SideMenuIcon,
+  AddCircle: AddCircleIcon,
   SearchNormal: SearchNormalIcon,
   NotificationBing: NotificationBingIcon,
-  SideMenu: SideMenuIcon,
-  TopMenu: TopMenuIcon,
-  English: EnglishIcon,
-  Arabic: ArabicIcon,
 };
 
 export default Icons;

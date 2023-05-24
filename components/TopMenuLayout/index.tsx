@@ -43,7 +43,9 @@ function TopMenuLayout({ children }: { children: React.ReactNode }) {
             <ProfileSection />
           </RightBlock>
         </Header>
-        <Content style={{ margin: "0 16px" }}>{children}</Content>
+        <Content style={{ margin: "40px", border: "1px solid red" }}>
+          {children}
+        </Content>
         <Footer style={{ textAlign: "center" }}>
           {t("common:copyright_text")}
         </Footer>

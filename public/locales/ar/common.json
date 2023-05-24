@@ -3,5 +3,9 @@
   "copyright_text": "DCRC © 2023 تم الإنشاء بواسطة Soulxes",
 
   "__comment_profile_dropdown": "Profile",
-  "profile_dropdown_menu_label_layout_change": "غير الواجهة او التصميم"
+  "profile_dropdown_menu_label_layout_change": "غير الواجهة او التصميم",
+
+  "__comment_dashboard_page": "Dashboard Page",
+  "dashboard_content_header_title": "لوحة القيادة",
+  "dashboard_content_header_sub_title": "تحقق من التقرير الذي لديك اليوم"
 }
