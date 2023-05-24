@@ -53,6 +53,13 @@ Thumbs.db
 next-env.d.ts
 
 
+# next.js
+/.next/
+/.vscode/
+.next/
+.vscode/
+/out/
+
 # Compiled Java class files
 *.class
 
@@ -93,3 +100,9 @@ Thumbs.db
 *.flv
 *.mov
 *.wmv
+
+# local env files
+.env*.local
+
+# vercel
+.vercel

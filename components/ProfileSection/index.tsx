@@ -1,0 +1,120 @@
+import React from "react";
+import Icons from "../Icons";
+import Link from "next/link";
+import { useRouter } from "next/router";
+import { useTranslation } from "next-i18next";
+import { Avatar, Dropdown, Menu, MenuProps, Space } from "antd";
+import useLoggedInUserDetails from "../../hooks/useLoggedInUserDetails";
+import {
+  NameSectionStyled,
+  NameStyled,
+  ProfileSectionStyled,
+  SubNameStyled,
+} from "./style";
+
+function ProfileSection() {
+  const router = useRouter();
+  const { t } = useTranslation();
+
+  const language = router?.locale;
+  const { locales, locale: activeLocale } = router;
+
+  const { menuLayout } = useLoggedInUserDetails();
+
+  const otherLocales = locales?.filter(
+    (locale) => locale !== activeLocale && locale !== "default"
+  );
+
+  const items: MenuProps["items"] = [
+    {
+      key: 1,
+      label: (
+        <Menu.Item
+          onClick={() => {
+            if (menuLayout === "side_menu") {
+              localStorage.setItem("smart_race_web_menu_layout", "top_menu");
+            } else {
+              localStorage.setItem("smart_race_web_menu_layout", "side_menu");
+            }
+            router.reload();
+          }}
+          style={{
+            fontFamily: "Inter",
+          }}
+        >
+          <Space>
+            {menuLayout === "side_menu" ? (
+              <Icons.TopMenu />
+            ) : (
+              <Icons.SideMenu />
+            )}
+            {t("common:profile_dropdown_menu_label_layout_change")}
+          </Space>
+        </Menu.Item>
+      ),
+    },
+    {
+      key: 2,
+      label: otherLocales?.map((locale) => {
+        const { pathname, query, asPath } = router;
+        return (
+          <span key={"locale-" + locale}>
+            <Link
+              href={{ pathname, query }}
+              as={asPath}
+              locale={locale}
+              legacyBehavior
+            >
+              <a>
+                <Menu.Item
+                  style={{
+                    fontFamily: "Inter",
+                  }}
+                >
+                  {locale === "en" ? (
+                    <Space>
+                      <Icons.English />
+                      English
+                    </Space>
+                  ) : locale === "ar" ? (
+                    <Space>
+                      <Icons.Arabic />
+                      عربي
+                    </Space>
+                  ) : null}
+                </Menu.Item>
+              </a>
+            </Link>
+          </span>
+        );
+      }),
+    },
+    {
+      key: 3,
+      label: (
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://www.luohanacademy.com"
+        >
+          3rd menu item (disabled)
+        </a>
+      ),
+      disabled: true,
+    },
+  ];
+
+  return (
+    <ProfileSectionStyled>
+      <Dropdown menu={{ items }} placement="bottomRight">
+        <Avatar shape="square" src={"https://i.stack.imgur.com/l60Hf.png"} />
+      </Dropdown>
+      <NameSectionStyled>
+        <NameStyled>Shanof Moidutty</NameStyled>
+        <SubNameStyled>Demo Account</SubNameStyled>
+      </NameSectionStyled>
+    </ProfileSectionStyled>
+  );
+}
+
+export default ProfileSection;
