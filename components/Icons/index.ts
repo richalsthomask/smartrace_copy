@@ -12,6 +12,8 @@ import ArabicIcon from "./Arabic";
 import AddCircleIcon from "./AddCircle";
 import ImportIcon from "./Import";
 import EditIcon from "./Edit";
+import ChevronRightIcon from "./ChevronRight";
+import TriangleDownIcon from "./TriangleDown";
 
 const Icons = {
   Edit: EditIcon,
@@ -28,6 +30,8 @@ const Icons = {
   AddCircle: AddCircleIcon,
   SearchNormal: SearchNormalIcon,
   NotificationBing: NotificationBingIcon,
+  ChevronRight: ChevronRightIcon,
+  TriangleDown: TriangleDownIcon,
 };
 
 export default Icons;
