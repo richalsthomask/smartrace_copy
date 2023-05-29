@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@hookform/resolvers": "^3.1.0",
     "@types/styled-components": "^5.1.26",
     "antd": "^5.5.0",
     "axios": "^1.4.0",
@@ -18,9 +19,11 @@
     "next-i18next": "^13.2.2",
     "react": "18.2.0",
     "react-dom": "18.2.0",
+    "react-hook-form": "^7.44.2",
     "react-i18next": "^12.3.1",
     "react-query": "^3.39.3",
-    "styled-components": "^5.3.10"
+    "styled-components": "^5.3.10",
+    "yup": "^1.2.0"
   },
   "devDependencies": {
     "@types/lodash": "^4.14.194",

@@ -1,27 +1,31 @@
 import React from "react";
-import Icons from "../Icons";
 import { Button } from "antd";
 import { colors } from "../../lib/constants";
 
 function CustomButton({
   children,
   filled = true,
-  ...props
+  fullWidth = false,
+  loading,
 }: {
   children: React.ReactNode;
-  filled: Boolean;
+  filled?: boolean;
+  fullWidth?: boolean;
+  loading?: boolean;
 }) {
   return filled ? (
     <Button
-      {...props}
+      // {...props}
+      loading={loading}
       style={{
-        width: "auto",
+        width: fullWidth ? "100%" : "auto",
         height: "44px",
         padding: "8px, 14px, 8px, 14px",
         borderRadius: "8px",
         color: colors.BLACKSWAN,
         display: "flex",
         alignItems: "center",
+        justifyContent: "center",
         fontSize: "14px",
         fontWeight: 500,
         background: colors.NOTYOCHEESE,
@@ -33,15 +37,17 @@ function CustomButton({
     </Button>
   ) : (
     <Button
-      {...props}
+      // {...props}
+      loading={loading}
       style={{
-        width: "auto",
+        width: fullWidth ? "100%" : "auto",
         height: "44px",
         padding: "8px, 14px, 8px, 14px",
         borderRadius: "8px",
         color: colors.NIGHTSKY,
         display: "flex",
         alignItems: "center",
+        justifyContent: "center",
         fontSize: "14px",
         fontWeight: 500,
         background: colors.WHITE,

@@ -14,8 +14,8 @@ function MyApp({ Component, pageProps }) {
             staleTime: 300000, // 5 minutes
             cacheTime: 400000, // default cacheTime is 5 minutes; doesn't make sense for staleTime to exceed cacheTime
             refetchOnMount: true,
-            refetchOnWindowFocus: true,
             refetchOnReconnect: true,
+            refetchOnWindowFocus: true,
           },
         },
       })

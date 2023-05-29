@@ -5,7 +5,8 @@ import { ConfigProvider } from "antd";
 import { useRouter } from "next/router";
 import en_US from "antd/lib/locale/en_US";
 import ar_EG from "antd/lib/locale/ar_EG";
-import { DEFAULT_EN_TITLE } from "../../lib/constants";
+import { ThemeProvider } from "styled-components";
+import { DEFAULT_EN_TITLE, colors } from "../../lib/constants";
 
 function App({ component }: { component: React.ReactNode }) {
   const router = useRouter();
@@ -16,15 +17,19 @@ function App({ component }: { component: React.ReactNode }) {
     : DEFAULT_EN_TITLE;
 
   return (
-    <ConfigProvider
-      locale={router.locale === "en" ? en_US : ar_EG}
-      direction={router.locale === "en" ? "ltr" : "rtl"}
+    <ThemeProvider
+      theme={{ colors: colors, dir: router.locale === "ar" ? "rtl" : "ltr" }}
     >
-      <Head>
-        <title>{title + " | Dubai Camel Racing Club"}</title>
-      </Head>
-      {component}
-    </ConfigProvider>
+      <ConfigProvider
+        locale={router.locale === "en" ? en_US : ar_EG}
+        direction={router.locale === "en" ? "ltr" : "rtl"}
+      >
+        <Head>
+          <title>{title + " | Dubai Camel Racing Club"}</title>
+        </Head>
+        {component}
+      </ConfigProvider>
+    </ThemeProvider>
   );
 }
 

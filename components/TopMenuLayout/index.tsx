@@ -1,11 +1,9 @@
-import React from "react";
 import Image from "next/image";
 import { Layout, Menu } from "antd";
+import React, { Fragment } from "react";
 import { useRouter } from "next/router";
-import { colors } from "../../lib/constants";
 import { useTranslation } from "next-i18next";
 import ProfileSection from "../ProfileSection";
-import { ThemeProvider } from "styled-components";
 import NotificationIcon from "../NotificationIcon";
 import { RightBlock, TopMenuStyled } from "./style";
 
@@ -16,9 +14,7 @@ function TopMenuLayout({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation();
 
   return (
-    <ThemeProvider
-      theme={{ colors: colors, dir: router.locale === "ar" ? "rtl" : "ltr" }}
-    >
+    <Fragment>
       <Layout className="layout">
         <Header
           style={{
@@ -48,7 +44,7 @@ function TopMenuLayout({ children }: { children: React.ReactNode }) {
           {t("common:copyright_text")}
         </Footer>
       </Layout>
-    </ThemeProvider>
+    </Fragment>
   );
 }
 
