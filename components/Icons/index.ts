@@ -1,22 +1,26 @@
+import SMSIcon from "./SMS";
 import FalgIcon from "./Flag";
+import EditIcon from "./Edit";
+import LockIcon from "./Lock";
+import ImportIcon from "./Import";
+import ArabicIcon from "./Arabic";
 import TagUserIcon from "./TagUser";
 import ElementIcon from "./Element";
-import BuildingIcon from "./Building";
-import SignPostIcon from "./SignPost";
-import SearchNormalIcon from "./SearchNormal";
-import NotificationBingIcon from "./NotificationBing";
-import SideMenuIcon from "./SideMenu";
 import TopMenuIcon from "./TopMenu";
 import EnglishIcon from "./English";
-import ArabicIcon from "./Arabic";
+import SignPostIcon from "./SignPost";
+import BuildingIcon from "./Building";
+import SideMenuIcon from "./SideMenu";
 import AddCircleIcon from "./AddCircle";
-import ImportIcon from "./Import";
-import EditIcon from "./Edit";
+import SearchNormalIcon from "./SearchNormal";
 import ChevronRightIcon from "./ChevronRight";
 import TriangleDownIcon from "./TriangleDown";
+import NotificationBingIcon from "./NotificationBing";
 
 const Icons = {
+  SMS: SMSIcon,
   Edit: EditIcon,
+  Lock: LockIcon,
   Flag: FalgIcon,
   Arabic: ArabicIcon,
   Import: ImportIcon,
@@ -29,9 +33,9 @@ const Icons = {
   SideMenu: SideMenuIcon,
   AddCircle: AddCircleIcon,
   SearchNormal: SearchNormalIcon,
-  NotificationBing: NotificationBingIcon,
   ChevronRight: ChevronRightIcon,
   TriangleDown: TriangleDownIcon,
+  NotificationBing: NotificationBingIcon,
 };
 
 export default Icons;

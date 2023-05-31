@@ -1,0 +1,7 @@
+{
+  "__comment_login": "Login",
+  "password_required": "Password required",
+  "email_required": "Email address required",
+  "email_valid": "Enter a valid email address",
+  "password_min": "Password should be minimum 6 length"
+}

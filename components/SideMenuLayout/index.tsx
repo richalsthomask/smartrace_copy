@@ -1,25 +1,19 @@
-import React from "react";
+import React, { Fragment } from "react";
 import Icons from "../Icons";
 import Image from "next/image";
 import SearchBox from "./SearchBox";
 import { Layout, Menu } from "antd";
-import { useRouter } from "next/router";
-import { colors } from "../../lib/constants";
 import { useTranslation } from "next-i18next";
 import ProfileSection from "../ProfileSection";
-import { ThemeProvider } from "styled-components";
 import { RightBlock, SiderStyled } from "./style";
 import NotificationIcon from "../NotificationIcon";
 
 const { Header, Content, Footer, Sider } = Layout;
 
 function SideMenuLayout({ children }: { children: React.ReactNode }) {
-  const router = useRouter();
   const { t } = useTranslation();
   return (
-    <ThemeProvider
-      theme={{ colors: colors, dir: router.locale === "ar" ? "rtl" : "ltr" }}
-    >
+    <Fragment>
       <SideMenu />
       <Layout>
         <Header
@@ -42,7 +36,7 @@ function SideMenuLayout({ children }: { children: React.ReactNode }) {
           {t("common:copyright_text")}
         </Footer>
       </Layout>
-    </ThemeProvider>
+    </Fragment>
   );
 }
 

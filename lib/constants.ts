@@ -5,6 +5,7 @@ export const colors = {
   RED: "#FF0000",
   WHITE: "#FFFFFF",
   BLACK: "#000000",
+  GLADEYE: "#798CA4",
   MERCURY: "#EBEBEB",
   NIGHTSKY: "#292D32",
   CHEFSHAT: "#F3F3F7",
@@ -31,5 +32,4 @@ export const colors = {
   ASTRONOMICONGREY: "#6E7C87",
   MIDNIGHTMELANCHOLIA: "#012169",
   MIDNIGHTPINESDIMMED10: "#1018280D",
-  GLADEYE: "#798CA4",
 };

@@ -10,6 +10,10 @@ const nextConfig = {
   compiler: {
     styledComponents: true,
   },
+  images: {
+    disableStaticImages: false,
+    domains: ["www.dubaicrc.ae", "localhost"],
+  },
 };
 
 module.exports = nextConfig;
