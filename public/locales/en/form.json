@@ -1,4 +1,9 @@
 {
   "__comment_login": "Login",
-  "login_btn_submit": "Login"
+  "login_btn_submit": "Login",
+  "login_label_email": "Email",
+  "login_label_password": "Password",
+  "login_placeholder_email": "Enter email address",
+  "login_placeholder_password": "Enter password",
+  "login_btn_forgot_password": "Forgot Password"
 }

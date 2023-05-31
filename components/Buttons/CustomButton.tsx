@@ -7,7 +7,9 @@ function CustomButton({
   filled = true,
   fullWidth = false,
   loading,
+  ...props
 }: {
+  [x: string]: any;
   children: React.ReactNode;
   filled?: boolean;
   fullWidth?: boolean;
@@ -15,7 +17,7 @@ function CustomButton({
 }) {
   return filled ? (
     <Button
-      // {...props}
+      {...props}
       loading={loading}
       style={{
         width: fullWidth ? "100%" : "auto",
@@ -37,7 +39,7 @@ function CustomButton({
     </Button>
   ) : (
     <Button
-      // {...props}
+      {...props}
       loading={loading}
       style={{
         width: fullWidth ? "100%" : "auto",

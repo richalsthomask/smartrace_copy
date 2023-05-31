@@ -1,9 +1,11 @@
 import CustomInput from "./CustomInput";
+import CustomPasswordInput from "./CustomPasswordInput";
 import CustomSelect from "./CustomSelect";
 
 const Inputs = {
   Input: CustomInput,
   Select: CustomSelect,
+  Password: CustomPasswordInput,
 };
 
 export default Inputs;

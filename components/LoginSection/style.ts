@@ -38,3 +38,7 @@ export const FormContainer = styled.div`
   padding: 70px 30px;
   background: ${(props) => props.theme.colors.MIDNIGHTPINESDIMMED10};
 `;
+
+export const ForgotPasswordContainer = styled.div`
+  margin: 20px 0;
+`;
