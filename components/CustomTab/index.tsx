@@ -1,6 +1,6 @@
 import React from "react";
 import { Tabs } from "antd";
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 import { colors } from "../../lib/constants";
 
 const TabStyled = styled.div`
@@ -10,6 +10,9 @@ const TabStyled = styled.div`
       font-size: 16px;
       font-weight: 500;
     }
+  }
+  .ant-tabs-rtl {
+    margin: 0 20px;
   }
   .ant-tabs-tab-active {
     .ant-tabs-tab-btn {

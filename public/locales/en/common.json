@@ -7,5 +7,11 @@
 
   "__comment_dashboard_page": "Dashboard Page",
   "dashboard_content_header_title": "Dashboard",
-  "dashboard_content_header_sub_title": "Check the report that you have today"
+  "dashboard_content_header_sub_title": "Check the report that you have today",
+  "dashboard_services_tab_title_chipping_service": "Chipping Service",
+  "dashboard_services_tab_title_transfer_service": "Transfer Service",
+  "dashboard_services_tab_card_label_pending_payment": "Pendig Payment",
+  "dashboard_services_tab_card_label_paid_payment": "Paid Payment",
+  "dashboard_services_tab_card_label_rejected_payment": "Rejected Payment",
+  "dashboard_services_tab_card_label_pending_approval": "Pending Approval"
 }

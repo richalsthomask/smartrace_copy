@@ -12,12 +12,19 @@ import SignPostIcon from "./SignPost";
 import BuildingIcon from "./Building";
 import SideMenuIcon from "./SideMenu";
 import AddCircleIcon from "./AddCircle";
+import MoneyTimeIcon from "./MoneyTime";
+import MoneyTickIcon from "./MoneyTick";
+import CardRemoveIcon from "./CardRemove";
 import SearchNormalIcon from "./SearchNormal";
 import ChevronRightIcon from "./ChevronRight";
 import TriangleDownIcon from "./TriangleDown";
+import ClipboardTickIcon from "./ClipboardTick";
 import NotificationBingIcon from "./NotificationBing";
+import CPUIcon, { CPUActiveIcon } from "./CPU";
+import ArrowSwapActiveIcon, { ArrowSwapIcon } from "./ArrowSwap";
 
 const Icons = {
+  CPU: CPUIcon,
   SMS: SMSIcon,
   Edit: EditIcon,
   Lock: LockIcon,
@@ -31,10 +38,17 @@ const Icons = {
   Building: BuildingIcon,
   SignPost: SignPostIcon,
   SideMenu: SideMenuIcon,
+  ArrowSwap: ArrowSwapIcon,
+  MoneyTime: MoneyTimeIcon,
+  MoneyTick: MoneyTickIcon,
   AddCircle: AddCircleIcon,
+  CPUActive: CPUActiveIcon,
+  CardRemove: CardRemoveIcon,
   SearchNormal: SearchNormalIcon,
   ChevronRight: ChevronRightIcon,
   TriangleDown: TriangleDownIcon,
+  ClipboardTick: ClipboardTickIcon,
+  ArrowSwapActive: ArrowSwapActiveIcon,
   NotificationBing: NotificationBingIcon,
 };
 
