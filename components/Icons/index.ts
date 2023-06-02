@@ -18,10 +18,12 @@ import CardRemoveIcon from "./CardRemove";
 import SearchNormalIcon from "./SearchNormal";
 import ChevronRightIcon from "./ChevronRight";
 import TriangleDownIcon from "./TriangleDown";
+import CPUIcon, { CPUActiveIcon } from "./CPU";
 import ClipboardTickIcon from "./ClipboardTick";
 import NotificationBingIcon from "./NotificationBing";
-import CPUIcon, { CPUActiveIcon } from "./CPU";
 import ArrowSwapActiveIcon, { ArrowSwapIcon } from "./ArrowSwap";
+import ProfileCircleIcon from "./ProfileCircle";
+import CalendarIcon from "./Calendar";
 
 const Icons = {
   CPU: CPUIcon,
@@ -50,6 +52,8 @@ const Icons = {
   ClipboardTick: ClipboardTickIcon,
   ArrowSwapActive: ArrowSwapActiveIcon,
   NotificationBing: NotificationBingIcon,
+  ProfileCircle: ProfileCircleIcon,
+  Calendar: CalendarIcon,
 };
 
 export default Icons;

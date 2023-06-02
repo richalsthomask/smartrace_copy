@@ -9,7 +9,13 @@ const CardStyled = styled.div`
   }
 `;
 
-function CustomCard({ children, ...props }: { children: React.ReactNode }) {
+function CustomCard({
+  children,
+  ...props
+}: {
+  [x: string]: any;
+  children: React.ReactNode;
+}) {
   return (
     <CardStyled>
       <Card

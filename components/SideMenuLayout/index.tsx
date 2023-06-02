@@ -49,7 +49,6 @@ const SideMenu = () => {
         collapsible
         theme="light"
         breakpoint="xl"
-        collapsed={false}
         collapsedWidth="80"
         onCollapse={(value) => {}}
       >

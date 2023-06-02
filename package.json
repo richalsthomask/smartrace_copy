@@ -1,5 +1,5 @@
 {
-  "name": "smart_ravce_next_12",
+  "name": "smart_race_web",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -22,6 +22,7 @@
     "react-dom": "18.2.0",
     "react-i18next": "^12.3.1",
     "react-query": "^3.39.3",
+    "recharts": "^2.6.2",
     "styled-components": "^5.3.10",
     "yup": "^1.2.0"
   },
