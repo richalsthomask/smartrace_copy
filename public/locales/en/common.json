@@ -13,5 +13,9 @@
   "dashboard_services_tab_card_label_pending_payment": "Pendig Payment",
   "dashboard_services_tab_card_label_paid_payment": "Paid Payment",
   "dashboard_services_tab_card_label_rejected_payment": "Rejected Payment",
-  "dashboard_services_tab_card_label_pending_approval": "Pending Approval"
+  "dashboard_services_tab_card_label_pending_approval": "Pending Approval",
+  "dashboard_camel_cancellations_title": "Camel Cancellations",
+  "dashboard_appointment_tab_title_pending": "Pendig",
+  "dashboard_appointment_tab_title_completed": "Completed",
+  "dashboard_appointment_title": "Appointment"
 }

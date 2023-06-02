@@ -1,6 +1,8 @@
 import styled, { css } from "styled-components";
 
-export const Wrapper = styled.div``;
+export const Wrapper = styled.div`
+  margin-bottom: 24px;
+`;
 
 export const ContentWrapper = styled.div`
   display: grid;
