@@ -1,6 +1,6 @@
 import { Space } from "antd";
-import Tooltip from "../components/CustomTooltip";
 import Icons from "../components/Icons";
+import Tooltip from "../components/CustomTooltip";
 import { TableBlackText, TableGreyText } from "../components/Titles";
 
 export const cardRenewalRequestsColumns = (t: any) => [

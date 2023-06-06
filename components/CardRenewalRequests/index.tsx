@@ -1,11 +1,11 @@
 import { Wrapper } from "./style";
+import { TabTitle } from "../Titles";
 import React, { useState } from "react";
+import ContentTable from "./ContentTable";
+import Tab from "../../components/CustomTab";
 import Card from "../../components/CustomCard";
 import { useTranslation } from "react-i18next";
 import CardTitle from "../CustomCard/CardTitle";
-import Tab from "../../components/CustomTab";
-import { TabTitle } from "../Titles";
-import ContentTable from "./ContentTable";
 
 function CardRenewalRequests() {
   const { t } = useTranslation();

@@ -1,10 +1,10 @@
 import React from "react";
-import { ContentSearchBoxWrapper, ContentWrapper } from "./style";
+import Icons from "../Icons";
+import Inputs from "../Inputs";
 import Table from "../../components/CustomTable";
 import { useTranslation } from "react-i18next";
-import Inputs from "../Inputs";
-import Icons from "../Icons";
 import { cardRenewalRequestsColumns } from "../../lib/columns";
+import { ContentSearchBoxWrapper, ContentWrapper } from "./style";
 
 function ContentTable() {
   const { t } = useTranslation();
