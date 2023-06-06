@@ -103,8 +103,12 @@ function Graph() {
           bottom: 5,
         }}
       >
-        <CartesianGrid strokeDasharray="1 3" />
-        <XAxis dataKey="name" axisLine={false} />
+        {/* <CartesianGrid strokeDasharray="1 3" /> */}
+        <XAxis
+          dataKey="name"
+          axisLine={false}
+          padding={{ left: 30, right: 30 }}
+        />
         <YAxis yAxisId="left" hide />
         <YAxis yAxisId="left" hide />
         <Tooltip

@@ -6,7 +6,6 @@ import Tab from "../../components/CustomTab";
 import Card from "../../components/CustomCard";
 import { useTranslation } from "react-i18next";
 import CardTitle from "../CustomCard/CardTitle";
-import { TabLabel } from "../DashboardServicesTab/style";
 
 function AppointmentTab() {
   const { t } = useTranslation();
@@ -34,22 +33,18 @@ function AppointmentTab() {
             {
               key: 1,
               label: (
-                <TabLabel>
-                  <TabTitle active={activeTabKey == 1}>
-                    {t("common:dashboard_appointment_tab_title_pending")}
-                  </TabTitle>
-                </TabLabel>
+                <TabTitle active={activeTabKey == 1}>
+                  {t("common:dashboard_appointment_tab_title_pending")}
+                </TabTitle>
               ),
               children: <ContentList />,
             },
             {
               key: 2,
               label: (
-                <TabLabel>
-                  <TabTitle active={activeTabKey == 2}>
-                    {t("common:dashboard_appointment_tab_title_completed")}
-                  </TabTitle>
-                </TabLabel>
+                <TabTitle active={activeTabKey == 2}>
+                  {t("common:dashboard_appointment_tab_title_completed")}
+                </TabTitle>
               ),
               children: <ContentList />,
             },

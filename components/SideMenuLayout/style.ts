@@ -1,27 +1,59 @@
 import styled, { css } from "styled-components";
 
-export const SiderStyled = styled.div`
+export const SiderStyled = styled.div<SiderStyledProps>`
   .ant-layout-sider {
-    max-width: 280px !important;
-    min-width: 280px !important;
-    width: 280px !important;
+    ${(props) =>
+      props.collapsed
+        ? css`
+            max-width: 80px !important;
+            min-width: 80px !important;
+            width: 80px !important;
+          `
+        : css`
+            max-width: 280px !important;
+            min-width: 280px !important;
+            width: 280px !important;
+          `}
     height: 100%;
   }
+
   .custom-sidebar-menu {
-    width: 280px !important;
+    ${(props) =>
+      props.collapsed
+        ? css`
+            width: 80px !important;
+          `
+        : css`
+            width: 280px !important;
+          `}
   }
   .custom-sidebar-menu .ant-menu-item {
-    width: 248px;
+    ${(props) =>
+      props.collapsed
+        ? css`
+            width: 70px;
+            margin: 4px 4px;
+          `
+        : css`
+            width: 248px;
+            margin: 4px 16px;
+          `}
     height: 42px !important;
     border-radius: 6px;
-    margin: 4px 16px;
   }
   .custom-sidebar-menu .ant-menu-item-selected {
     background: ${(props) => props.theme.colors.NOTYOCHEESE};
     color: ${(props) => props.theme.colors.BLACKSWAN};
   }
   .ant-layout-sider-trigger {
-    width: 280px !important;
+    ${(props) =>
+      props.collapsed
+        ? css`
+            width: 80px !important;
+          `
+        : css`
+            width: 280px !important;
+          `}
   }
 
   //logo
@@ -45,3 +77,7 @@ export const RightBlock = styled.div`
           margin-left: auto;
         `}
 `;
+
+interface SiderStyledProps {
+  readonly collapsed: boolean;
+}

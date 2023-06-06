@@ -29,6 +29,20 @@ export const TabTitle = styled.h2<TabTitleProps>`
         `}
 `;
 
+export const TableBlackText = styled.p`
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: ${(props) => props.theme.colors.BLACK};
+`;
+
+export const TableGreyText = styled.p`
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: ${(props) => props.theme.colors.MILLIONGREY};
+`;
+
 interface TabTitleProps {
   readonly active: boolean;
 }
