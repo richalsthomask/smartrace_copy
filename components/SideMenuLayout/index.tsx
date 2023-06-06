@@ -1,4 +1,4 @@
-import React, { Fragment } from "react";
+import React, { Fragment, useState } from "react";
 import Icons from "../Icons";
 import Image from "next/image";
 import SearchBox from "./SearchBox";
@@ -12,6 +12,7 @@ const { Header, Content, Footer, Sider } = Layout;
 
 function SideMenuLayout({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation();
+
   return (
     <Fragment>
       <SideMenu />
@@ -43,14 +44,20 @@ function SideMenuLayout({ children }: { children: React.ReactNode }) {
 export default SideMenuLayout;
 
 const SideMenu = () => {
+  const [isMenuCollapsed, setisMenuCollapsed] = useState<boolean>(false);
+
   return (
-    <SiderStyled>
+    <SiderStyled collapsed={isMenuCollapsed}>
       <Sider
         collapsible
         theme="light"
         breakpoint="xl"
         collapsedWidth="80"
-        onCollapse={(value) => {}}
+        onCollapse={(collapsed) => {
+          console.log("collapsed", collapsed);
+          if (collapsed) setisMenuCollapsed(true);
+          else setisMenuCollapsed(false);
+        }}
       >
         <div className="logo-vertical">
           <Image

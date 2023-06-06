@@ -37,4 +37,7 @@ export const CustomTableStyled = styled.div`
   .ant-table-wrapper .ant-table-thead > tr > th::before {
     display: none !important;
   }
+  .ant-table-measure-row {
+    display: none;
+  }
 `;

@@ -1,4 +1,9 @@
 {
+  "__comment_reusable_texts": "Reusable Texts",
+  "table_tooltip_edit": "Edit",
+  "table_tooltip_delete": "Delete",
+  "table_tooltip_more": "More",
+
   "__comment_footer": "Footer",
   "copyright_text": "DCRC ©2023 Created by Soulxes",
 
@@ -17,5 +22,14 @@
   "dashboard_camel_cancellations_title": "Camel Cancellations",
   "dashboard_appointment_tab_title_pending": "Pendig",
   "dashboard_appointment_tab_title_completed": "Completed",
-  "dashboard_appointment_title": "Appointment"
+  "dashboard_appointment_title": "Appointment",
+  "dashboard_card_renewal_requests_title": "Card Renewal Requests",
+  "dashboard_card_renewal_requests_tab_title_pending": "Pending",
+  "dashboard_card_renewal_requests_tab_title_completed": "Completed",
+  "dashboard_card_renewal_requests_table_column_date": "DATE",
+  "dashboard_card_renewal_requests_table_column_owner_name": "OWNER NAME",
+  "dashboard_card_renewal_requests_table_column_camel_name": "CAMEL NAME",
+  "dashboard_card_renewal_requests_table_column_chipping_number": "CHIPPING NUMBER",
+  "dashboard_card_renewal_requests_table_column_action": "ACTION",
+  "dashboard_card_renewal_requests_placeholder_content_search": "Search any appointment"
 }

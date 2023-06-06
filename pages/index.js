@@ -6,6 +6,7 @@ import DashboardServicesTab from "../components/DashboardServicesTab";
 import CamelCancellationsGraph from "../components/CamelCancellationsGraph";
 import AppointmentTab from "../components/AppointmentTab";
 import { Col, Row } from "antd";
+import CardRenewalRequests from "../components/CardRenewalRequests";
 
 export default function Home() {
   const { t } = useTranslation();
@@ -25,6 +26,7 @@ export default function Home() {
           <AppointmentTab />
         </Col>
       </Row>
+      <CardRenewalRequests />
     </MainLayout>
   );
 }

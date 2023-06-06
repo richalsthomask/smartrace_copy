@@ -24,19 +24,26 @@ import NotificationBingIcon from "./NotificationBing";
 import ArrowSwapActiveIcon, { ArrowSwapIcon } from "./ArrowSwap";
 import ProfileCircleIcon from "./ProfileCircle";
 import CalendarIcon from "./Calendar";
+import EditTwoIcon from "./EditTwo";
+import TrashIcon from "./Trash";
+import MoreIcon from "./More";
 
 const Icons = {
   CPU: CPUIcon,
   SMS: SMSIcon,
+  More: MoreIcon,
   Edit: EditIcon,
   Lock: LockIcon,
   Flag: FalgIcon,
+  Trash: TrashIcon,
   Arabic: ArabicIcon,
   Import: ImportIcon,
+  EditTwo: EditTwoIcon,
   TopMenu: TopMenuIcon,
   Element: ElementIcon,
   English: EnglishIcon,
   TagUser: TagUserIcon,
+  Calendar: CalendarIcon,
   Building: BuildingIcon,
   SignPost: SignPostIcon,
   SideMenu: SideMenuIcon,
@@ -49,11 +56,10 @@ const Icons = {
   SearchNormal: SearchNormalIcon,
   ChevronRight: ChevronRightIcon,
   TriangleDown: TriangleDownIcon,
+  ProfileCircle: ProfileCircleIcon,
   ClipboardTick: ClipboardTickIcon,
   ArrowSwapActive: ArrowSwapActiveIcon,
   NotificationBing: NotificationBingIcon,
-  ProfileCircle: ProfileCircleIcon,
-  Calendar: CalendarIcon,
 };
 
 export default Icons;

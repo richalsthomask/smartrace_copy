@@ -1,0 +1,76 @@
+import React from "react";
+import { ContentSearchBoxWrapper, ContentWrapper } from "./style";
+import Table from "../../components/CustomTable";
+import { useTranslation } from "react-i18next";
+import Inputs from "../Inputs";
+import Icons from "../Icons";
+import { cardRenewalRequestsColumns } from "../../lib/columns";
+
+function ContentTable() {
+  const { t } = useTranslation();
+
+  return (
+    <ContentWrapper>
+      <ContentSearchBoxWrapper>
+        <Inputs.Input
+          placeholder={t(
+            "common:dashboard_card_renewal_requests_placeholder_content_search"
+          )}
+          prefix={<Icons.SearchNormal />}
+        />
+      </ContentSearchBoxWrapper>
+      <Table
+        columns={cardRenewalRequestsColumns(t)}
+        dataSource={[
+          {
+            date: "05-06-2023",
+            owner_name: "Owner name will be here",
+            camel_name: "Camel name will be here",
+            chipping_number: "120978EG",
+          },
+          {
+            date: "05-06-2023",
+            owner_name: "Owner name will be here",
+            camel_name: "Camel name will be here",
+            chipping_number: "120978EG",
+          },
+          {
+            date: "05-06-2023",
+            owner_name: "Owner name will be here",
+            camel_name: "Camel name will be here",
+            chipping_number: "120978EG",
+          },
+          {
+            date: "05-06-2023",
+            owner_name: "Owner name will be here",
+            camel_name: "Camel name will be here",
+            chipping_number: "120978EG",
+          },
+          {
+            date: "05-06-2023",
+            owner_name: "Owner name will be here",
+            camel_name: "Camel name will be here",
+            chipping_number: "120978EG",
+          },
+          {
+            date: "05-06-2023",
+            owner_name: "Owner name will be here",
+            camel_name: "Camel name will be here",
+            chipping_number: "120978EG",
+          },
+          {
+            date: "05-06-2023",
+            owner_name: "Owner name will be here",
+            camel_name: "Camel name will be here",
+            chipping_number: "120978EG",
+          },
+        ]}
+        rowKey={(row: { id: any }) => row.id}
+        pagination={false}
+        scroll={{ x: 400 }}
+      />
+    </ContentWrapper>
+  );
+}
+
+export default ContentTable;
