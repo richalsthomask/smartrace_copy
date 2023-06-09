@@ -31,5 +31,18 @@
   "dashboard_card_renewal_requests_table_column_camel_name": "CAMEL NAME",
   "dashboard_card_renewal_requests_table_column_chipping_number": "CHIPPING NUMBER",
   "dashboard_card_renewal_requests_table_column_action": "ACTION",
-  "dashboard_card_renewal_requests_placeholder_content_search": "Search any appointment"
+  "dashboard_card_renewal_requests_placeholder_content_search": "Search any appointment",
+
+  "__comment_manage_users_page": "Manage Users",
+  "manage_users_content_header_title": "Administrator",
+  "bread_crumb_title_administrator": "Administrator",
+  "bread_crumb_title_manage_users": "Manage Users",
+
+  "__comment_camel_master_page": "Camel Master",
+  "camel_management_content_header_title": "Camel Management",
+  "bread_crumb_title_camel_management": "Camel Management",
+  "bread_crumb_title_search_camels": "Search Camels",
+
+  "__comment_age_check_page": "Age Check",
+  "bread_crumb_title_age_check": "Age Check"
 }

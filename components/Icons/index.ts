@@ -27,6 +27,9 @@ import CalendarIcon from "./Calendar";
 import EditTwoIcon from "./EditTwo";
 import TrashIcon from "./Trash";
 import MoreIcon from "./More";
+import ClipboardTextIcon from "./ClipboardText";
+import NoteIcon from "./Note";
+import GalleryIcon from "./Gallery";
 
 const Icons = {
   CPU: CPUIcon,
@@ -60,6 +63,9 @@ const Icons = {
   ClipboardTick: ClipboardTickIcon,
   ArrowSwapActive: ArrowSwapActiveIcon,
   NotificationBing: NotificationBingIcon,
+  ClipboardText: ClipboardTextIcon,
+  Note: NoteIcon,
+  Gallery: GalleryIcon,
 };
 
 export default Icons;

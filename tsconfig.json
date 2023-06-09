@@ -29,7 +29,7 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     "middleware.js",
-    "pages/index.js",
+    "pages/Dashboard/index.js",
     "pages/_app.js",
     "components/FormField/index.js"
   ],

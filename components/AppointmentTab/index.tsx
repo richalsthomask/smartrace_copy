@@ -12,7 +12,6 @@ function AppointmentTab() {
 
   const [activeTabKey, setActiveTabKey] = useState<number>(1);
   const onChange = (key: number) => {
-    console.log(key);
     setActiveTabKey(key);
   };
 

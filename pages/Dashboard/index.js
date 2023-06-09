@@ -1,12 +1,12 @@
 import { useTranslation } from "react-i18next";
-import MainLayout from "../components/MainLayout";
-import ContentHeader from "../components/ContentHeader";
+import MainLayout from "../../components/MainLayout";
+import ContentHeader from "../../components/ContentHeader";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
-import DashboardServicesTab from "../components/DashboardServicesTab";
-import CamelCancellationsGraph from "../components/CamelCancellationsGraph";
-import AppointmentTab from "../components/AppointmentTab";
+import DashboardServicesTab from "../../components/DashboardServicesTab";
+import CamelCancellationsGraph from "../../components/CamelCancellationsGraph";
+import AppointmentTab from "../../components/AppointmentTab";
 import { Col, Row } from "antd";
-import CardRenewalRequests from "../components/CardRenewalRequests";
+import CardRenewalRequests from "../../components/CardRenewalRequests";
 
 export default function Home() {
   const { t } = useTranslation();

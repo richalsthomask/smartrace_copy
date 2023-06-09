@@ -6,6 +6,9 @@ import { useTranslation } from "next-i18next";
 import ProfileSection from "../ProfileSection";
 import NotificationIcon from "../NotificationIcon";
 import { RightBlock, TopMenuStyled } from "./style";
+import useMenu from "../../hooks/useMenu";
+import { getOpenKeys } from "../../lib/utils";
+import { Url } from "next/dist/shared/lib/router/router";
 
 const { Header, Content, Footer } = Layout;
 
@@ -50,35 +53,29 @@ function TopMenuLayout({ children }: { children: React.ReactNode }) {
 
 export default TopMenuLayout;
 
-const TopMenu = () => (
-  <TopMenuStyled>
-    <Menu
-      theme="light"
-      mode="horizontal"
-      defaultSelectedKeys={["1"]}
-      items={[
-        {
-          key: 1,
+const TopMenu = () => {
+  const router = useRouter();
 
-          label: "Dashboard",
-        },
-        {
-          key: 2,
-          label: "Administrator",
-        },
-        {
-          key: 3,
-          label: "Camels",
-        },
-        {
-          key: 4,
-          label: "Participants",
-        },
-        {
-          key: 5,
-          label: "Races Management",
-        },
-      ]}
-    />
-  </TopMenuStyled>
-);
+  const { menus } = useMenu();
+
+  console.log("menus", menus, "\nrouter", router);
+
+  const handleMenuClick = (e: { key: Url }) => {
+    router.push(e.key);
+  };
+
+  return (
+    <TopMenuStyled>
+      <Menu
+        theme="light"
+        mode="horizontal"
+        defaultSelectedKeys={["Dashboard"]}
+        selectedKeys={[router.pathname]}
+        className="custom-sidebar-menu"
+        items={menus}
+        onClick={handleMenuClick}
+        defaultOpenKeys={getOpenKeys(router.pathname)}
+      />
+    </TopMenuStyled>
+  );
+};

@@ -1,0 +1,86 @@
+import axios from "axios";
+import Router from "next/router";
+import { toast } from "react-toastify";
+
+let accessToken: string | null = null;
+
+const axiosInstance = axios.create({
+  baseURL: `${process.env.NEXT_PUBLIC_API_URL}`,
+  headers: {
+    "Content-Type": "application/json",
+  },
+});
+
+let isAlreadyToastShown = false;
+
+axiosInstance.interceptors.request.use(
+  (request) => {
+    if (!navigator.onLine) {
+      toast.warning("No active connection. Please check your internet.", {
+        position: "top-right",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+      });
+    }
+    if (typeof window !== "undefined") {
+      accessToken = window.localStorage.getItem(
+        "smart_race_admin_access_token"
+      );
+      // accessToken = "35346dgfgdfgdrt64567rtgyyh";
+    }
+    if (accessToken) {
+      request.headers.Authorization = `Bearer ${accessToken}`;
+    }
+    console.log("request", request);
+    return request;
+  },
+  (error) => Promise.reject(error)
+);
+
+axiosInstance.interceptors.response?.use(
+  (response) => {
+    return response;
+  },
+  async (error) => {
+    const originalRequest = error.config;
+    if (error?.response?.status === 401 && error?.response?.data) {
+      if (
+        error?.response?.data?.message === "api.unauthorized" &&
+        !isAlreadyToastShown
+      ) {
+        isAlreadyToastShown = true;
+        setTimeout(() => {
+          if (typeof window !== "undefined") {
+            localStorage.removeItem("runrun_vendor_access_token");
+            localStorage.removeItem("runrun_vendor_user");
+            localStorage.removeItem("runrun_vendor_fcm_token");
+            // window.location = "/sign-in";
+          }
+        }, 5000);
+        toast.error("Authentication Failed! Redirecting to sign in page.", {
+          position: "top-right",
+          autoClose: 5000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+        });
+      }
+      return Promise.reject(error?.response?.data);
+    }
+    if (error?.response?.status === 422 && error?.response?.data) {
+      return Promise.reject(error?.response?.data);
+    }
+    if (error?.response?.status === 500) {
+      //   window.location = "/500";
+    }
+    return Promise.reject(error);
+  }
+);
+
+export default axiosInstance;
