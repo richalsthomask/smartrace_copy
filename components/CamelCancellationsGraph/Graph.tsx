@@ -62,7 +62,7 @@ function Graph() {
       amt: 2100,
     },
   ];
-  console.log("data", data);
+
   const CustomTooltip = ({
     active,
     payload,
@@ -72,7 +72,6 @@ function Graph() {
     payload: any;
     label: string;
   }) => {
-    console.log("payload", payload);
     if (active && payload && payload.length) {
       return (
         <CustomTooltipContainer>

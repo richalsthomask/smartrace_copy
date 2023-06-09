@@ -1,6 +1,7 @@
 import styled, { css } from "styled-components";
 
 export const TopMenuStyled = styled.div`
+  max-width: 85% !important;
   .ant-menu-horizontal {
     border: none !important;
   }
@@ -13,6 +14,11 @@ export const TopMenuStyled = styled.div`
     color: ${(props) => props.theme.colors.ROCKYCREEK} !important;
     background: ${(props) => props.theme.colors.BAISEWHITE} !important;
   }
+  .ant-menu-submenu-selected > .ant-menu-submenu-title {
+    /* background: ${(props) => props.theme.colors.NOTYOCHEESE}; */
+    color: ${(props) => props.theme.colors.NOTYOCHEESE} !important;
+  }
+
   .ant-menu-overflow-item::after {
     border: none !important;
   }

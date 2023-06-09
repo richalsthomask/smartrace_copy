@@ -1,5 +1,8 @@
 import * as _ from "lodash";
+import useMenu from "../hooks/useMenu";
+import { useRouter } from "next/router";
 
+//remove the zero after decimal points
 export const removeZeroAfterDecimal = (value: string) => {
   try {
     let floatValue = parseFloat(value).toFixed(2);
@@ -9,4 +12,28 @@ export const removeZeroAfterDecimal = (value: string) => {
   } catch (_) {
     return value;
   }
+};
+
+// Find the parent key of the selected menu item (if it has a parent)
+export const getParentKey = (key: any) => {
+  const { menus } = useMenu();
+  let parentKey = "";
+  menus.forEach((item: { children: any[]; key: string }) => {
+    if (item.children) {
+      const childKeys = item.children.map((child) => child.key);
+      if (childKeys.includes(key)) {
+        parentKey = item.key;
+      }
+    }
+  });
+  return parentKey;
+};
+
+// Generate the array of open keys for the submenu
+export const getOpenKeys = (key: any) => {
+  const parentKey = getParentKey(key);
+  if (parentKey) {
+    return [parentKey];
+  }
+  return [];
 };

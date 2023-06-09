@@ -2,6 +2,6 @@
   "__comment_login": "Login",
   "login_password_required": "Password required",
   "login_email_valid": "Email address should be correct",
-  "login_email_required": "Email address required",
+  "login_username_required": "Username required",
   "login_password_min": "Password shoudl be minimum 6 characters"
 }

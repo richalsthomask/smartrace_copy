@@ -1,12 +1,15 @@
-import React, { Fragment, useState } from "react";
-import Icons from "../Icons";
 import Image from "next/image";
 import SearchBox from "./SearchBox";
 import { Layout, Menu } from "antd";
+import { useRouter } from "next/router";
+import useMenu from "../../hooks/useMenu";
+import { getOpenKeys } from "../../lib/utils";
 import { useTranslation } from "next-i18next";
 import ProfileSection from "../ProfileSection";
 import { RightBlock, SiderStyled } from "./style";
+import React, { Fragment, useState } from "react";
 import NotificationIcon from "../NotificationIcon";
+import { Url } from "next/dist/shared/lib/router/router";
 
 const { Header, Content, Footer, Sider } = Layout;
 
@@ -44,7 +47,17 @@ function SideMenuLayout({ children }: { children: React.ReactNode }) {
 export default SideMenuLayout;
 
 const SideMenu = () => {
+  const router = useRouter();
+
   const [isMenuCollapsed, setisMenuCollapsed] = useState<boolean>(false);
+
+  const { menus } = useMenu();
+
+  console.log("menus", menus, "\nrouter", router);
+
+  const handleMenuClick = (e: { key: Url }) => {
+    router.push(e.key);
+  };
 
   return (
     <SiderStyled collapsed={isMenuCollapsed}>
@@ -54,7 +67,6 @@ const SideMenu = () => {
         breakpoint="xl"
         collapsedWidth="80"
         onCollapse={(collapsed) => {
-          console.log("collapsed", collapsed);
           if (collapsed) setisMenuCollapsed(true);
           else setisMenuCollapsed(false);
         }}
@@ -70,35 +82,12 @@ const SideMenu = () => {
         <Menu
           theme="light"
           mode="inline"
-          defaultSelectedKeys={["1"]}
+          defaultSelectedKeys={["Dashboard"]}
+          selectedKeys={[router.pathname]}
           className="custom-sidebar-menu"
-          items={[
-            {
-              key: 1,
-              icon: <Icons.Element />,
-              label: "Dashboard",
-            },
-            {
-              key: 2,
-              icon: <Icons.Building />,
-              label: "Administrator",
-            },
-            {
-              key: 3,
-              icon: <Icons.SignPost />,
-              label: "Camels",
-            },
-            {
-              key: 4,
-              icon: <Icons.TagUser />,
-              label: "Participants",
-            },
-            {
-              key: 5,
-              icon: <Icons.Flag />,
-              label: "Races Management",
-            },
-          ]}
+          items={menus}
+          onClick={handleMenuClick}
+          defaultOpenKeys={getOpenKeys(router.pathname)}
         />
       </Sider>
     </SiderStyled>

@@ -16,7 +16,10 @@ export const SiderStyled = styled.div<SiderStyledProps>`
           `}
     height: 100%;
   }
-
+  .ant-menu-item,
+  .ant-menu-submenu-title {
+    padding: 12px !important;
+  }
   .custom-sidebar-menu {
     ${(props) =>
       props.collapsed
@@ -27,7 +30,8 @@ export const SiderStyled = styled.div<SiderStyledProps>`
             width: 280px !important;
           `}
   }
-  .custom-sidebar-menu .ant-menu-item {
+  .custom-sidebar-menu .ant-menu-item,
+  .ant-menu-submenu-title {
     ${(props) =>
       props.collapsed
         ? css`
@@ -41,9 +45,14 @@ export const SiderStyled = styled.div<SiderStyledProps>`
     height: 42px !important;
     border-radius: 6px;
   }
+
   .custom-sidebar-menu .ant-menu-item-selected {
     background: ${(props) => props.theme.colors.NOTYOCHEESE};
     color: ${(props) => props.theme.colors.BLACKSWAN};
+  }
+  .custom-sidebar-menu .ant-menu-submenu-selected > .ant-menu-submenu-title {
+    /* background: ${(props) => props.theme.colors.NOTYOCHEESE}; */
+    color: ${(props) => props.theme.colors.NOTYOCHEESE} !important;
   }
   .ant-layout-sider-trigger {
     ${(props) =>

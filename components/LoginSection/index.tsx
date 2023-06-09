@@ -16,9 +16,13 @@ import {
   LoginSectionStyled,
   RightBlock,
 } from "./style";
+import axiosInstance from "../../apis";
+import { useRouter } from "next/router";
 
 function LoginSection() {
+  const router = useRouter();
   const { t } = useTranslation();
+
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
@@ -30,10 +34,43 @@ function LoginSection() {
       .min(6, () => t("validation:login_password_min"))
       .required(() => t("validation:login_password_required")),
     // .max(14, t("validation:login_password_max_char"))
-    email: Yup.string()
-      .email(() => t("validation:login_email_valid"))
-      .required(() => t("validation:login_email_required")),
+    userName: Yup.string()
+      // .email(() => t("validation:login_email_valid"))
+      .required(() => t("validation:login_username_required")),
   });
+
+  const submitLogin = async (data: any, { setErrors, setSubmitting }: any) => {
+    try {
+      const response = await axiosInstance.get("Admin/authenticateUser", {
+        params: data,
+      });
+      console.log("response", response);
+      if (
+        response?.status === 200
+        //  &&
+        // response?.data?.code === 200 &&
+        // response?.data?.data
+      ) {
+        if (typeof window !== "undefined") {
+          const userRoles = response?.data?.UserRoles;
+          // Save data to sessionStorage
+          sessionStorage.setItem(
+            "smart_race_admin_roles",
+            JSON.stringify(userRoles)
+          );
+          router.replace("/");
+        }
+      }
+    } catch (error: any) {
+      console.log("erro", error);
+      if (error?.code === 401) {
+      }
+      if (error?.code === 422) {
+        setErrors(error?.data);
+      }
+    }
+    setSubmitting(false);
+  };
 
   return isReady ? (
     <LoginSectionStyled>
@@ -48,21 +85,22 @@ function LoginSection() {
       <RightBlock>
         <FormContainer>
           <Formik
-            initialValues={{ email: "", password: "" }}
+            initialValues={{ userName: "", password: "" }}
             validationSchema={loginSchema}
             onSubmit={(data, { setErrors, setSubmitting }) => {
               console.log("data", data);
+              submitLogin(data, { setErrors, setSubmitting });
             }}
           >
-            {({ isSubmitting, submitForm }) => (
+            {({ isSubmitting, errors, submitForm }) => (
               <Form layout="vertical" autoComplete="off">
                 <Row gutter={24}>
                   <Col span={24}>
                     <FormField
                       component={Inputs.Input}
-                      name="email"
-                      label={t("form:login_label_email")}
-                      placeholder={t("form:login_placeholder_email")}
+                      name="userName"
+                      label={t("form:login_label_username")}
+                      placeholder={t("form:login_placeholder_username")}
                       children={undefined}
                       submitButton={undefined}
                       prefix={<Icons.SMS />}
