@@ -58,7 +58,7 @@ function LoginSection() {
             "smart_race_admin_roles",
             JSON.stringify(userRoles)
           );
-          router.replace("/");
+          router.replace("/Dashboard");
         }
       }
     } catch (error: any) {
