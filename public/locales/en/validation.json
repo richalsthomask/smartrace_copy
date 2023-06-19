@@ -3,5 +3,11 @@
   "login_password_required": "Password required",
   "login_email_valid": "Email address should be correct",
   "login_username_required": "Username required",
-  "login_password_min": "Password shoudl be minimum 6 characters"
+  "login_password_min": "Password shoudl be minimum 6 characters",
+
+  "__comment_smart_race_configuration": "Smart Race Configuration",
+  "smart_race_configuration_photo_repo_required": "Photo finish file repository required",
+  "smart_race_configuration_reg_email_cc_required": "Smartrace Registration Email CC required",
+  "smart_race_configuration_reg_email_cc_valid_email": "Smartrace Registration Email CC Should be valid",
+  "smart_race_configuration_news_image_repo_required": "News Image Repository Rrequired"
 }
