@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import MainLayout from "../../../components/MainLayout";
 import ContentHeader from "../../../components/ContentHeader";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import ManageUsersContent from "../../../components/Admin/ManageUsers";
 
 function ManageUsers() {
   const { t } = useTranslation();
@@ -20,6 +21,7 @@ function ManageUsers() {
           },
         ]}
       />
+      <ManageUsersContent />
     </MainLayout>
   );
 }

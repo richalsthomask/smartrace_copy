@@ -3,7 +3,13 @@ import Icons from "../Icons";
 import { Button } from "antd";
 import { colors } from "../../lib/constants";
 
-function DownloadButton({ children, ...props }: { children: React.ReactNode }) {
+function DownloadButton({
+  children,
+  ...props
+}: {
+  children: React.ReactNode;
+  [x: string]: any;
+}) {
   return (
     <Button
       {...props}

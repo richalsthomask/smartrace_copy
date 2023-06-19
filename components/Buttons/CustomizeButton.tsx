@@ -8,6 +8,7 @@ function CustomizeButton({
   ...props
 }: {
   children: React.ReactNode;
+  [x: string]: any;
 }) {
   return (
     <Button

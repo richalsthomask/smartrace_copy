@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 
 export const CustomTableStyled = styled.div`
   thead > tr > th {
@@ -39,5 +39,34 @@ export const CustomTableStyled = styled.div`
   }
   .ant-table-measure-row {
     display: none;
+  }
+  .ant-pagination {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .ant-pagination-item {
+    display: none;
+  }
+  .ant-pagination-prev,
+  .ant-pagination-next {
+    padding: 8px 14px 8px 14px;
+    border: 1px solid ${(props) => props.theme.colors.SATINWHITE};
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    box-shadow: 0px 1px 2px 0px
+      ${(props) => props.theme.colors.MIDNIGHTPINESDIMMED10};
+  }
+  .ant-pagination-total-text {
+    ${(props) =>
+      props.theme.dir === "rtl"
+        ? css`
+            margin-left: auto;
+          `
+        : css`
+            margin-right: auto;
+          `}
   }
 `;
