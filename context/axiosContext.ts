@@ -4,12 +4,7 @@
 import React from "react";
 import Axios from "axios";
 import { useRouter } from "next/router";
-// import { isPast, parse } from "date-fns";
 import { createContext } from "react";
-// import useRefreshToken from "../hooks/useRefreshToken";
-// import { baseURL } from "../react-query/constants";
-// import { queryKeys } from "../react-query/keys";
-// import { logoutUser } from "../utils";
 
 // export const AxiosContext = createContext();
 
