@@ -6,7 +6,9 @@ import Image from "next/image";
 import { Formik } from "formik";
 import Buttons from "../Buttons";
 import FormField from "../FormField";
-import { Col, Form, Row } from "antd";
+import axiosInstance from "../../apis";
+import { useRouter } from "next/router";
+import { Alert, Col, Form, Row } from "antd";
 import { useTranslation } from "react-i18next";
 import React, { useEffect, useState } from "react";
 import {
@@ -16,14 +18,13 @@ import {
   LoginSectionStyled,
   RightBlock,
 } from "./style";
-import axiosInstance from "../../apis";
-import { useRouter } from "next/router";
 
 function LoginSection() {
   const router = useRouter();
   const { t } = useTranslation();
 
   const [isReady, setIsReady] = useState(false);
+  const [showUserNotExistError, setShowUserNotExistError] = useState(false);
 
   useEffect(() => {
     setIsReady(true);
@@ -40,31 +41,44 @@ function LoginSection() {
   });
 
   const submitLogin = async (data: any, { setErrors, setSubmitting }: any) => {
+    setShowUserNotExistError(false);
     try {
       const response = await axiosInstance.get("Admin/authenticateUser", {
         params: data,
       });
-      console.log("response", response);
       if (
-        response?.status === 200
-        //  &&
-        // response?.data?.code === 200 &&
-        // response?.data?.data
+        response?.status === 200 &&
+        response?.data?.isVersionOK &&
+        !response?.data?.isInMaintenence &&
+        response?.data?.data &&
+        response?.data?.data?.UserStatus === "Active"
       ) {
         if (typeof window !== "undefined") {
-          const userRoles = response?.data?.UserRoles;
+          const token = response?.data?.data?.Token;
+          const userRoles = response?.data?.data?.UserRoles;
+          const userDetails = response?.data?.data?.UserDetails;
           // Save data to sessionStorage
+          sessionStorage.setItem("smart_race_admin_access_token", token);
           sessionStorage.setItem(
             "smart_race_admin_roles",
             JSON.stringify(userRoles)
           );
+          sessionStorage.setItem(
+            "smart_race_admin_details",
+            JSON.stringify(userDetails)
+          );
           router.replace("/Dashboard");
         }
+      } else if (
+        response?.status === 200 &&
+        !response?.data?.success &&
+        response?.data?.isVersionOK &&
+        !response?.data?.isInMaintenence &&
+        response?.data?.data?.UserStatus === "User Not Exist"
+      ) {
+        setShowUserNotExistError(true);
       }
     } catch (error: any) {
-      console.log("erro", error);
-      if (error?.code === 401) {
-      }
       if (error?.code === 422) {
         setErrors(error?.data);
       }
@@ -84,11 +98,19 @@ function LoginSection() {
       </LeftBlock>
       <RightBlock>
         <FormContainer>
+          {showUserNotExistError ? (
+            <Alert
+              message={t(`common:user_not_exist_error`)}
+              type="error"
+              showIcon
+              closable
+              style={{ width: "100%", marginBottom: "10px" }}
+            />
+          ) : null}
           <Formik
             initialValues={{ userName: "", password: "" }}
             validationSchema={loginSchema}
             onSubmit={(data, { setErrors, setSubmitting }) => {
-              console.log("data", data);
               submitLogin(data, { setErrors, setSubmitting });
             }}
           >

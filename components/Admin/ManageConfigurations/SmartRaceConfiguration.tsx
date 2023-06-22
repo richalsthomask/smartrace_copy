@@ -56,9 +56,7 @@ function SmartRaceConfiguration() {
             send_message_for_cheque_payment: 0,
           }}
           validationSchema={smartRaceConfigurationSchema}
-          onSubmit={(data, { setErrors, setSubmitting }) => {
-            console.log("data", data);
-          }}
+          onSubmit={(data, { setErrors, setSubmitting }) => {}}
         >
           {({ isSubmitting, errors, submitForm, values, setFieldValue }) => (
             <Form layout="vertical" autoComplete="off">

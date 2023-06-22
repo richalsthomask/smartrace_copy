@@ -1,7 +1,12 @@
 import { Space } from "antd";
 import Icons from "../components/Icons";
 import Tooltip from "../components/CustomTooltip";
-import { TableBlackText, TableGreyText } from "../components/Titles";
+import Checkbox from "../components/CustomTable/TableCheckbox";
+import {
+  TableBlackText,
+  TableGreyText,
+  TableYellowText,
+} from "../components/Titles";
 
 export const cardRenewalRequestsColumns = (t: any) => [
   {
@@ -158,6 +163,152 @@ export const manageMobileUsersColumns = (t: any) => [
     title: t("common:manage_mobile_users_table_column_phone_number"),
     dataIndex: "phone_number",
     key: "phone_number",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+];
+
+export const searchCamelsColumns = (t: any, locale: any) => [
+  {
+    title: t("common:search_camels_table_column_id"),
+    dataIndex: "Id",
+    key: "Id",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>{text}</TableYellowText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_camel_name"),
+    dataIndex: "camel_name",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar" ? record?.CamelNameA : record?.CamelNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_microchip_number"),
+    dataIndex: "microchip_number",
+    key: "microchip_number",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>{record?.MicrochipNumber}</TableGreyText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_gender"),
+    dataIndex: "GenderName",
+    key: "GenderName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_category"),
+    dataIndex: "CamelCategoryName",
+    key: "CamelCategoryName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_age"),
+    dataIndex: "AgeName",
+    key: "AgeName",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>{text}</TableGreyText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_participant_number"),
+    dataIndex: "ParticipantId",
+    key: "ParticipantId",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>{text || "-"}</TableYellowText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_participant"),
+    dataIndex: "participant",
+    key: "participant",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar" ? record?.ParticipantA : record?.ParticipantE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_trainer_number"),
+    dataIndex: "TrainerId",
+    key: "TrainerId",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>{text || "-"}</TableYellowText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_trainer"),
+    dataIndex: "trainer",
+    key: "trainer",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.TrainerNameA || "-"
+          : record?.TrainerNameE || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_type"),
+    dataIndex: "type",
+    key: "type",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_is_active"),
+    dataIndex: "is_active",
+    key: "is_active",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.IsActive} />
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_camel_banned"),
+    dataIndex: "camel_banned",
+    key: "camel_banned",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.IsCamelBanned} />
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_owner_banned"),
+    dataIndex: "owner_banned",
+    key: "owner_banned",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.IsOwnerBanned} />
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_trainer_banned"),
+    dataIndex: "trainer_banned",
+    key: "trainer_banned",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.IsTrainerBanned} />
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_source"),
+    dataIndex: "Source",
+    key: "Source",
     render: (text: any, record: any, index: any) => (
       <TableBlackText>{text}</TableBlackText>
     ),

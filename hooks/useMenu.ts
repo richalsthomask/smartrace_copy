@@ -7,7 +7,6 @@ const useMenu = () => {
   const router = useRouter();
   const Icon = Icons;
 
-  console.log("Icons", Icon);
   let roles: any | null = null;
   let actualMenuData: any = [];
 
@@ -35,7 +34,6 @@ const useMenu = () => {
         // check if the menu url is not null
         if (obj.Role.MenuURL) {
           // check if the key already exists in the result
-          console.log("obj", obj);
           if (result[key]) {
             // push the current object to the existing key's array
             result[key].push(obj);
@@ -50,15 +48,16 @@ const useMenu = () => {
     );
 
     // log the grouped data
-    console.log(groupedData);
 
     let i = 1;
     _.forEach(groupedData, (value, index) => {
-      console.log("value", value, "\nindex", index);
       if (value?.length == 1) {
         actualMenuData.push({
           // key: i.toString(),
-          label: value[0].Role.MenuTextE,
+          label:
+            router.locale === "ar"
+              ? value[0].Role.MenuTextA
+              : value[0].Role.MenuTextE,
           key: "/" + value[0].Role.MenuURL,
           icon:
             value[0].Role.RoleCategory === "Dashboard"
@@ -75,7 +74,10 @@ const useMenu = () => {
       } else {
         actualMenuData.push({
           key: "sub-" + i.toString(),
-          label: value[0].Role.MenuTextE,
+          label:
+            router.locale === "ar"
+              ? value[0].Role.MenuTextA
+              : value[0].Role.MenuTextE,
           icon:
             value[0].Role.RoleCategory === "Administrator"
               ? React.createElement(Icon.Building)
@@ -94,7 +96,10 @@ const useMenu = () => {
               : null,
           children: _.map(value, (item, index) => ({
             // key: (i + index).toString(),
-            label: item.Role.MenuTextE,
+            label:
+              router.locale === "ar"
+                ? item.Role.MenuTextA
+                : item.Role.MenuTextE,
             key: "/" + item.Role.MenuURL,
           })),
         });
@@ -103,7 +108,6 @@ const useMenu = () => {
     });
   }
 
-  console.log("actualMenuData", actualMenuData);
   return { menus: actualMenuData };
 };
 

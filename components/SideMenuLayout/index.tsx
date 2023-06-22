@@ -53,8 +53,6 @@ const SideMenu = () => {
 
   const { menus } = useMenu();
 
-  console.log("menus", menus, "\nrouter", router);
-
   const handleMenuClick = (e: { key: Url }) => {
     router.push(e.key);
   };

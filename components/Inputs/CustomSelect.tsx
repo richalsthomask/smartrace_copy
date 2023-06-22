@@ -3,8 +3,9 @@ import Icons from "../Icons";
 import { Select } from "antd";
 import styled from "styled-components";
 import { colors } from "../../lib/constants";
-
+import { LoadingOutlined } from "@ant-design/icons";
 const SelectStyled = styled.div`
+  width: 100%;
   .ant-select-selector {
     height: 44px !important;
     /* border: none !important; */
@@ -30,7 +31,17 @@ function CustomSelect({ ...props }) {
     <SelectStyled>
       <Select
         {...props}
-        suffixIcon={<Icons.TriangleDown />}
+        suffixIcon={
+          props.loading ? (
+            <LoadingOutlined
+              style={{ fontSize: "16px", color: colors.BLACKSWAN }}
+            />
+          ) : props.isSearchable ? (
+            <Icons.SearchNormal onClick={props.onSearchClick} />
+          ) : (
+            <Icons.TriangleDown />
+          )
+        }
         style={{
           width: "100%",
           height: "44px",

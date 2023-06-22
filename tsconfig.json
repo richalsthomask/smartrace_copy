@@ -31,7 +31,8 @@
     "middleware.js",
     "pages/Dashboard/index.js",
     "pages/_app.js",
-    "components/FormField/index.js"
+    "components/FormField/index.js",
+    "store/slices/index.js"
   ],
   "exclude": ["node_modules"]
 }

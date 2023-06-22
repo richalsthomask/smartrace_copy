@@ -34,6 +34,15 @@ export const TableBlackText = styled.p`
   font-size: 14px;
   font-weight: 400;
   color: ${(props) => props.theme.colors.BLACK};
+  white-space: nowrap;
+`;
+
+export const TableYellowText = styled.p`
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: ${(props) => props.theme.colors.NOTYOCHEESE};
+  white-space: nowrap;
 `;
 
 export const TableGreyText = styled.p`
@@ -41,6 +50,7 @@ export const TableGreyText = styled.p`
   font-size: 14px;
   font-weight: 400;
   color: ${(props) => props.theme.colors.MILLIONGREY};
+  white-space: nowrap;
 `;
 
 interface TabTitleProps {
