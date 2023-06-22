@@ -1,34 +1,25 @@
 import React from "react";
 import "../styles/globals.css";
 import App from "../components/App";
+import rootReducer from "../store/slices";
 import { appWithTranslation } from "next-i18next";
-import { Hydrate, QueryClient, QueryClientProvider } from "react-query";
+import { configureStore } from "@reduxjs/toolkit";
+import { Provider } from "react-redux";
+import RouteGuard from "../components/RouteGuard";
 
 function MyApp({ Component, pageProps }) {
-  const [queryClient] = React.useState(
-    () =>
-      new QueryClient({
-        defaultOptions: {
-          queries: {
-            // onError: queryErrorHandler,
-            staleTime: 300000, // 5 minutes
-            cacheTime: 400000, // default cacheTime is 5 minutes; doesn't make sense for staleTime to exceed cacheTime
-            refetchOnMount: true,
-            refetchOnReconnect: true,
-            refetchOnWindowFocus: true,
-          },
-        },
-      })
-  );
+  const store = configureStore({
+    reducer: rootReducer,
+  });
 
   return (
     <App
       component={
-        <QueryClientProvider client={queryClient}>
-          <Hydrate state={pageProps.dehydratedState}>
+        <Provider store={store}>
+          <RouteGuard>
             <Component {...pageProps} />
-          </Hydrate>
-        </QueryClientProvider>
+          </RouteGuard>
+        </Provider>
       }
     />
   );

@@ -46,9 +46,7 @@ function MobileConfiguration() {
             send_auto_lab_report: 0,
           }}
           validationSchema={mobileConfigurationSchema}
-          onSubmit={(data, { setErrors, setSubmitting }) => {
-            console.log("data", data);
-          }}
+          onSubmit={(data, { setErrors, setSubmitting }) => {}}
         >
           {({ isSubmitting, errors, submitForm, values, setFieldValue }) => (
             <Form layout="vertical" autoComplete="off">

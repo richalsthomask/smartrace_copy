@@ -7,6 +7,8 @@ import en_US from "antd/lib/locale/en_US";
 import ar_EG from "antd/lib/locale/ar_EG";
 import { ThemeProvider } from "styled-components";
 import { DEFAULT_EN_TITLE, colors } from "../../lib/constants";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 function App({ component }: { component: React.ReactNode }) {
   const router = useRouter();
@@ -24,6 +26,7 @@ function App({ component }: { component: React.ReactNode }) {
         locale={router.locale === "en" ? en_US : ar_EG}
         direction={router.locale === "en" ? "ltr" : "rtl"}
       >
+        <ToastContainer />
         <Head>
           <title>{title + " | Dubai Camel Racing Club"}</title>
         </Head>

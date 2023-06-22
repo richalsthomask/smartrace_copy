@@ -16,6 +16,7 @@ export const CustomTableStyled = styled.div`
       text-transform: uppercase;
       font-size: 12px;
       font-weight: 600;
+      white-space: nowrap;
     }
   }
   .ant-table-wrapper

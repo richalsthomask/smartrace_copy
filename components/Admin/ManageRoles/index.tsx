@@ -11,7 +11,6 @@ function ManageRoles() {
   const [currentPage, setCurrentPage] = useState(1);
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
-    console.log("pagination", pagination, filters, sorter);
     setCurrentPage(pagination.current);
   };
 

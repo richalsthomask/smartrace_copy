@@ -1,8 +1,19 @@
-import React from "react";
+import React, { useEffect } from "react";
+import { useRouter } from "next/router";
 import LoginSection from "../../components/LoginSection";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 
 function LoginPage() {
+  const router = useRouter();
+
+  useEffect(() => {
+    if (router?.isReady) {
+      if (router?.query?.returnUrl === "/") {
+        router.replace("login");
+      }
+    }
+  }, [router]);
+
   return <LoginSection />;
 }
 

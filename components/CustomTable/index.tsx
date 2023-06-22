@@ -24,10 +24,8 @@ function CustomTable({ ...props }) {
     return originalElement;
   };
 
-  console.log("props.dataSource.length", props.dataSource.length);
-
   // Calculate the total number of pages
-  const totalPages = Math.ceil(props.dataSource.length / ITEMS_PER_PAGE);
+  const totalPages = Math.ceil(props?.dataSource?.length / ITEMS_PER_PAGE);
 
   // Get the current page number (assuming the page index starts from 1)
   let currentPage = 1; // Set the default value

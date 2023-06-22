@@ -2,6 +2,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import MainLayout from "../../../components/MainLayout";
 import ContentHeader from "../../../components/ContentHeader";
+import SearchCamelContent from "../../../components/Camel/SearchCamel";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 
 function CamelMaster() {
@@ -20,6 +21,7 @@ function CamelMaster() {
           },
         ]}
       />
+      <SearchCamelContent />
     </MainLayout>
   );
 }
