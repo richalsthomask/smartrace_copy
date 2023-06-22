@@ -1,9 +1,10 @@
 import React from "react";
 import Icons from "../Icons";
-import { Select } from "antd";
+import { Button, Select } from "antd";
 import styled from "styled-components";
 import { colors } from "../../lib/constants";
 import { LoadingOutlined } from "@ant-design/icons";
+
 const SelectStyled = styled.div`
   width: 100%;
   .ant-select-selector {
@@ -27,6 +28,12 @@ const SelectStyled = styled.div`
 `;
 
 function CustomSelect({ ...props }) {
+  const handleSearchClick = () => {
+    if (props.onSearchClick) {
+      props.onSearchClick();
+    }
+  };
+
   return (
     <SelectStyled>
       <Select
@@ -37,7 +44,9 @@ function CustomSelect({ ...props }) {
               style={{ fontSize: "16px", color: colors.BLACKSWAN }}
             />
           ) : props.isSearchable ? (
-            <Icons.SearchNormal onClick={props.onSearchClick} />
+            <Button ghost onClick={handleSearchClick} style={{ padding: 0 }}>
+              <Icons.SearchNormal />
+            </Button>
           ) : (
             <Icons.TriangleDown />
           )

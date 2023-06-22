@@ -37,12 +37,14 @@ const Icons = {
   More: MoreIcon,
   Edit: EditIcon,
   Lock: LockIcon,
+  Note: NoteIcon,
   Flag: FalgIcon,
   Trash: TrashIcon,
   Arabic: ArabicIcon,
   Import: ImportIcon,
   EditTwo: EditTwoIcon,
   TopMenu: TopMenuIcon,
+  Gallery: GalleryIcon,
   Element: ElementIcon,
   English: EnglishIcon,
   TagUser: TagUserIcon,
@@ -64,8 +66,6 @@ const Icons = {
   ArrowSwapActive: ArrowSwapActiveIcon,
   NotificationBing: NotificationBingIcon,
   ClipboardText: ClipboardTextIcon,
-  Note: NoteIcon,
-  Gallery: GalleryIcon,
 };
 
 export default Icons;
