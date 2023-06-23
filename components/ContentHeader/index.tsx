@@ -1,5 +1,5 @@
 import React, { Fragment } from "react";
-import { ContentHeaderStyled, TitleSection } from "./style";
+import { ButtonSection, ContentHeaderStyled, TitleSection } from "./style";
 import { SubTitle, Title } from "../Titles";
 import { Breadcrumb } from "antd";
 import Icons from "../Icons";
@@ -10,11 +10,13 @@ function ContentHeader({
   subTitle,
   breadCrumb,
   breadCrumbs,
+  buttonSectionChildren,
 }: {
   title: string;
   subTitle: string;
   breadCrumb: boolean;
   breadCrumbs: [];
+  buttonSectionChildren: React.ReactNode;
 }) {
   return (
     <ContentHeaderStyled>
@@ -32,6 +34,7 @@ function ContentHeader({
           <SubTitle>{subTitle}</SubTitle>
         )}
       </TitleSection>
+      <ButtonSection>{buttonSectionChildren}</ButtonSection>
     </ContentHeaderStyled>
   );
 }

@@ -8,6 +8,7 @@
   "button_text_cancel": "Cancel",
   "button_text_next": "Next",
   "button_text_search": "Search",
+  "btn_text_new_camel": "New Camel",
   "pagination_next": "Next",
   "pagination_previous": "Previous",
   "pagination_page_count": "Page {{current}} of {{total}}",

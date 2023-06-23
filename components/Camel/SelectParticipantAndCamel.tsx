@@ -161,9 +161,9 @@ function SelectParticipantAndCamel() {
                       value={item?.ParticipantId}
                     >
                       {item?.CountryOfRegistrationCode +
-                        " | " +
+                        " - " +
                         item?.ParticipantNumber +
-                        " | " +
+                        " - " +
                         item?.ParticipantName}
                     </SelectOption.Option>
                   ))}

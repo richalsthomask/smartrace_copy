@@ -19,12 +19,12 @@ function ProfileSection() {
   const language = router?.locale;
   const { locales, locale: activeLocale } = router;
 
-  const { menuLayout } = useLoggedInUserDetails();
+  const { menuLayout, adminDetails } = useLoggedInUserDetails();
 
   const otherLocales = locales?.filter(
     (locale) => locale !== activeLocale && locale !== "default"
   );
-
+  console.log("adminDetails", adminDetails);
   const items: MenuProps["items"] = [
     {
       key: 1,
@@ -110,8 +110,12 @@ function ProfileSection() {
         <Avatar shape="square" src={"https://i.stack.imgur.com/l60Hf.png"} />
       </Dropdown>
       <NameSectionStyled>
-        <NameStyled>Shanof Moidutty</NameStyled>
-        <SubNameStyled>Demo Account</SubNameStyled>
+        <NameStyled>
+          {adminDetails?.FirstName + " " + adminDetails?.LastName}
+        </NameStyled>
+        <SubNameStyled>
+          {adminDetails?.Email || adminDetails?.Phone || adminDetails?.UserName}
+        </SubNameStyled>
       </NameSectionStyled>
     </ProfileSectionStyled>
   );

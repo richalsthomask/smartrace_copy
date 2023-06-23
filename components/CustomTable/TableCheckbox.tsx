@@ -7,6 +7,7 @@ const StyledCheckbox = styled(Checkbox)`
     /* Default styles for not checked */
     background-color: ${(props) => props.theme.colors.WHITE};
     border: 1px solid ${(props) => props.theme.colors.NOTYOCHEESE};
+    box-shadow: 0px 1px 3px 0px #00000033 inset;
   }
 
   &.custom-checkbox .ant-checkbox:hover .ant-checkbox-inner {

@@ -4,6 +4,7 @@ import { Button, Select } from "antd";
 import styled from "styled-components";
 import { colors } from "../../lib/constants";
 import { LoadingOutlined } from "@ant-design/icons";
+import Buttons from "../Buttons";
 
 const SelectStyled = styled.div`
   width: 100%;
@@ -44,9 +45,9 @@ function CustomSelect({ ...props }) {
               style={{ fontSize: "16px", color: colors.BLACKSWAN }}
             />
           ) : props.isSearchable ? (
-            <Button ghost onClick={handleSearchClick} style={{ padding: 0 }}>
+            <Buttons.Ghost onClick={handleSearchClick} style={{ padding: 0 }}>
               <Icons.SearchNormal />
-            </Button>
+            </Buttons.Ghost>
           ) : (
             <Icons.TriangleDown />
           )
