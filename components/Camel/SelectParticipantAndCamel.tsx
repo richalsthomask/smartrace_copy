@@ -124,8 +124,10 @@ function SelectParticipantAndCamel() {
         onSubmit={(data) => {
           dispatch(
             getCamels({
-              participantNumber: data?.participantNumber || "",
+              participantNumber: _.split(data?.participantNumber)[1] || "",
               microchipNumber: data?.microchipNumber || "",
+              beginIndex: 0,
+              endIndex: 9,
             }) as any
           );
         }}
@@ -137,6 +139,7 @@ function SelectParticipantAndCamel() {
                 <FormField
                   showSearch
                   isSearchable
+                  onSelect={submitForm}
                   name="participantNumber"
                   validateStatus={false}
                   submitButton={undefined}
@@ -158,7 +161,11 @@ function SelectParticipantAndCamel() {
                       key={`participant-list-item-${
                         item?.ParticipantId + "-" + index
                       }`}
-                      value={item?.ParticipantId}
+                      value={
+                        item?.CountryOfRegistrationCode +
+                        "-" +
+                        item?.ParticipantNumber
+                      }
                     >
                       {item?.CountryOfRegistrationCode +
                         " - " +
@@ -173,6 +180,7 @@ function SelectParticipantAndCamel() {
                 <FormField
                   showSearch
                   isSearchable
+                  onSelect={submitForm}
                   name="microchipNumber"
                   validateStatus={false}
                   submitButton={undefined}
@@ -203,11 +211,11 @@ function SelectParticipantAndCamel() {
                   ))}
                 </FormField>
               </Col>
-              <Col xs={24} sm={24} md={24} lg={24} xl={8} xxl={8}>
+              {/* <Col xs={24} sm={24} md={24} lg={24} xl={8} xxl={8}>
                 <Buttons.Button onClick={submitForm}>
                   {t("common:button_text_search")}
                 </Buttons.Button>
-              </Col>
+              </Col> */}
             </Row>
           </Form>
         )}
