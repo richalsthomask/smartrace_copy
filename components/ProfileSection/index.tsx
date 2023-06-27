@@ -24,7 +24,7 @@ function ProfileSection() {
   const otherLocales = locales?.filter(
     (locale) => locale !== activeLocale && locale !== "default"
   );
-  console.log("adminDetails", adminDetails);
+
   const items: MenuProps["items"] = [
     {
       key: 1,

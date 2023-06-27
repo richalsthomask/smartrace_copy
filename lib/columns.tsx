@@ -7,6 +7,7 @@ import {
   TableGreyText,
   TableYellowText,
 } from "../components/Titles";
+import moment from "moment";
 
 export const cardRenewalRequestsColumns = (t: any) => [
   {
@@ -169,7 +170,7 @@ export const manageMobileUsersColumns = (t: any) => [
   },
 ];
 
-export const searchCamelsColumns = (t: any, locale: any) => [
+export let searchCamelsColumns = (t: any, locale: any) => [
   {
     title: t("common:search_camels_table_column_id"),
     dataIndex: "Id",
@@ -181,7 +182,7 @@ export const searchCamelsColumns = (t: any, locale: any) => [
   },
   {
     title: t("common:search_camels_table_column_camel_name"),
-    dataIndex: "camel_name",
+    dataIndex: locale === "ar" ? "CamelNameA" : "CamelNameE",
     key: "camel_name",
     render: (text: any, record: any, index: any) => (
       <TableBlackText>
@@ -191,7 +192,7 @@ export const searchCamelsColumns = (t: any, locale: any) => [
   },
   {
     title: t("common:search_camels_table_column_microchip_number"),
-    dataIndex: "microchip_number",
+    dataIndex: "MicrochipNumber",
     key: "microchip_number",
     render: (text: any, record: any, index: any) => (
       <TableGreyText>{record?.MicrochipNumber}</TableGreyText>
@@ -232,7 +233,7 @@ export const searchCamelsColumns = (t: any, locale: any) => [
   },
   {
     title: t("common:search_camels_table_column_participant"),
-    dataIndex: "participant",
+    dataIndex: locale === "ar" ? "ParticipantA" : "ParticipantE",
     key: "participant",
     render: (text: any, record: any, index: any) => (
       <TableBlackText>
@@ -251,7 +252,7 @@ export const searchCamelsColumns = (t: any, locale: any) => [
   },
   {
     title: t("common:search_camels_table_column_trainer"),
-    dataIndex: "trainer",
+    dataIndex: locale === "ar" ? "TrainerNameA" : "TrainerNameE",
     key: "trainer",
     render: (text: any, record: any, index: any) => (
       <TableBlackText>
@@ -263,15 +264,15 @@ export const searchCamelsColumns = (t: any, locale: any) => [
   },
   {
     title: t("common:search_camels_table_column_type"),
-    dataIndex: "type",
-    key: "type",
+    dataIndex: "CamelStatusName",
+    key: "CamelStatusName",
     render: (text: any, record: any, index: any) => (
       <TableBlackText>{text}</TableBlackText>
     ),
   },
   {
     title: t("common:search_camels_table_column_is_active"),
-    dataIndex: "is_active",
+    dataIndex: "IsActive",
     key: "is_active",
     align: "center",
     render: (text: any, record: any, index: any) => (
@@ -280,7 +281,7 @@ export const searchCamelsColumns = (t: any, locale: any) => [
   },
   {
     title: t("common:search_camels_table_column_camel_banned"),
-    dataIndex: "camel_banned",
+    dataIndex: "IsCamelBanned",
     key: "camel_banned",
     align: "center",
     render: (text: any, record: any, index: any) => (
@@ -289,7 +290,7 @@ export const searchCamelsColumns = (t: any, locale: any) => [
   },
   {
     title: t("common:search_camels_table_column_owner_banned"),
-    dataIndex: "owner_banned",
+    dataIndex: "IsOwnerBanned",
     key: "owner_banned",
     align: "center",
     render: (text: any, record: any, index: any) => (
@@ -298,7 +299,7 @@ export const searchCamelsColumns = (t: any, locale: any) => [
   },
   {
     title: t("common:search_camels_table_column_trainer_banned"),
-    dataIndex: "trainer_banned",
+    dataIndex: "IsTrainerBanned",
     key: "trainer_banned",
     align: "center",
     render: (text: any, record: any, index: any) => (
@@ -311,6 +312,89 @@ export const searchCamelsColumns = (t: any, locale: any) => [
     key: "Source",
     render: (text: any, record: any, index: any) => (
       <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+];
+
+export let searchCamelsAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:search_camels_table_column_breeder"),
+    dataIndex: "Breeder",
+    key: "Breeder",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_breeder_mobile_no"),
+    dataIndex: "BreederMobileNo",
+    key: "BreederMobileNo",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_checking_date"),
+    dataIndex: "CheckingDate",
+    key: "CheckingDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD-MM-YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_created_by"),
+    dataIndex: "CreatedBy",
+    key: "CreatedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_created_date"),
+    dataIndex: "CreatedDate",
+    key: "CreatedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD-MM-YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_by"),
+    dataIndex: "ModifiedBy",
+    key: "ModifiedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_date"),
+    dataIndex: "ModifiedDate",
+    key: "ModifiedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD-MM-YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_reg_status"),
+    dataIndex: "RegistartionStatusName",
+    key: "RegistartionStatusName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_registration_date"),
+    dataIndex: "RegistrationDate",
+    key: "RegistrationDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD-MM-YYYY") || " - "}
+      </TableBlackText>
     ),
   },
 ];

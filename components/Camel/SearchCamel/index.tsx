@@ -1,3 +1,5 @@
+import moment from "moment";
+import NotFound from "../../NotFound";
 import { useRouter } from "next/router";
 import { useSelector } from "react-redux";
 import ExtraContent from "./ExtraContent";
@@ -7,20 +9,42 @@ import React, { Fragment, useState } from "react";
 import Card from "../../../components/CustomCard";
 import CardTitle from "../../CustomCard/CardTitle";
 import Table from "../../../components/CustomTable";
-import { searchCamelsColumns } from "../../../lib/columns";
+import { exportTableToExcel } from "../../../lib/exportUtils";
 import SelectParticipantAndCamel from "../SelectParticipantAndCamel";
-import NotFound from "../../NotFound";
+import {
+  searchCamelsAdditionalColumns,
+  searchCamelsColumns,
+} from "../../../lib/columns";
 
 function SearchCamel() {
   const router = useRouter();
   const { t } = useTranslation();
 
   const [currentPage, setCurrentPage] = useState(1);
+  const [columns, setColumns] = useState(
+    searchCamelsColumns(t, router?.locale)
+  );
 
   const { camels, fetchingStatus } = useSelector((state: any) => state.camel);
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);
+  };
+
+  const handleExportClick = () => {
+    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    const filteredData = camels.map((item: { [x: string]: any }) =>
+      columns.reduce((acc: any, column: any) => {
+        const dataIndex = column.dataIndex;
+        acc[dataIndex] = item[dataIndex];
+        return acc;
+      }, {})
+    );
+    exportTableToExcel(
+      filteredData,
+      `Camel-Management-Search-Camels-${date}`,
+      `Search-Camels-${date}`
+    );
   };
 
   return (
@@ -33,7 +57,14 @@ function SearchCamel() {
             subTitle={`${t("common:search_camels_card_sub_title")}`}
           />
         }
-        extra={<ExtraContent />}
+        extra={
+          <ExtraContent
+            columns={columns}
+            setColumns={setColumns}
+            handleExportClick={handleExportClick}
+            additionalColumns={searchCamelsAdditionalColumns(t, router?.locale)}
+          />
+        }
       >
         {fetchingStatus === "loading" ? (
           <TableLoader />
@@ -46,7 +77,7 @@ function SearchCamel() {
             currentPage={currentPage}
             onChange={handleTableChange}
             rowKey={(row: { Id: any }) => row.Id}
-            columns={searchCamelsColumns(t, router?.locale)}
+            columns={columns}
           />
         )}
       </Card>
