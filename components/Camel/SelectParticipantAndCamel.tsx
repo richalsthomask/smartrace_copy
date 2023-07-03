@@ -81,14 +81,14 @@ function SelectParticipantAndCamel() {
       await dispatch(
         getParticipantSearchList({
           searchText: searchText,
-          beginIndex: camelsList?.length, // Update with appropriate values
-          endIndex: camelsList?.length + ENDINDEX, // Update with appropriate values
+          beginIndex: participantsList?.length, // Update with appropriate values
+          endIndex: participantsList?.length + ENDINDEX, // Update with appropriate values
         }) as any
       );
     }
   };
 
-  const hndleParticipantCamelSearch = async (value: string) => {
+  const handleParticipantSearch = async (value: string) => {
     setTimeout(async () => {
       await dispatch(
         getParticipantSearchList({
@@ -122,14 +122,13 @@ function SelectParticipantAndCamel() {
           microchipNumber: null,
         }}
         onSubmit={(data) => {
-          dispatch(
-            getCamels({
-              participantNumber: _.split(data?.participantNumber)[1] || "",
-              microchipNumber: data?.microchipNumber || "",
-              beginIndex: 0,
-              endIndex: 9,
-            }) as any
-          );
+          const payload = {
+            participantNumber: _.split(data?.participantNumber, "-")[1] || "",
+            microchipNumber: data?.microchipNumber || "",
+            beginIndex: 0,
+            endIndex: 12,
+          };
+          dispatch(getCamels(payload) as any);
         }}
       >
         {({ submitForm, resetForm, setFieldValue, values }) => (
@@ -145,7 +144,7 @@ function SelectParticipantAndCamel() {
                   submitButton={undefined}
                   component={Inputs.Select}
                   optionFilterProp="children"
-                  onSearch={hndleParticipantCamelSearch}
+                  onSearch={handleParticipantSearch}
                   onPopupScroll={handleParticipantPopupScroll}
                   onSearchClick={handleParticipantSearchClick}
                   loading={participantListStatus === "loading"}

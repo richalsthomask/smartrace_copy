@@ -1,4 +1,10 @@
 {
+  "__comment_reusable_texts": "Reusable Texts",
+  "switch_checked_active": "Active",
+  "switch_unchecked_inactive": "Inactive",
+  "switch_checked_yes": "Yes",
+  "switch_unchecked_no": "No",
+
   "__comment_login": "Login",
   "login_btn_submit": "Login",
   "login_label_email": "Email",
@@ -41,5 +47,31 @@
   "mobile_configuration_placeholder_mobile_reg_freeze_days": "Enter Mobile Registration Freeze Days",
   "mobile_configuration_label_max_mobile_user_account": "Maximum Mobile User Account",
   "mobile_configuration_placeholder_max_mobile_user_account": "Enter Maximum Mobile User Account",
-  "mobile_configuration_label_send_auto_lab_report": "Send Automatic Lab Report"
+  "mobile_configuration_label_send_auto_lab_report": "Send Automatic Lab Report",
+
+  "__comment_search_camel": "Search Camel",
+  "search_camel_label_CamelNameE": "Camel Name (E)",
+  "search_camel_placeholder_CamelNameE": "Enter Camel Name (E)",
+  "search_camel_label_CamelNameA": "Camel Name (A)",
+  "search_camel_placeholder_CamelNameA": "Enter Camel Name (A)",
+  "search_camel_label_ParticipantNumber": "Participant",
+  "search_camel_placeholder_ParticipantNumber": "Select Participant",
+  "search_camel_label_TrainerNumber": "Trainer",
+  "search_camel_placeholder_TrainerNumber": "Select Trainer",
+  "search_camel_label_MicrochipNumber": "MicrochipNumber",
+  "search_camel_placeholder_MicrochipNumber": "Enter MicrochipNumber",
+  "search_camel_label_CategoryId": "Camel Category",
+  "search_camel_placeholder_CategoryId": "Select Camel Category",
+  "search_camel_label_CamelAgeId": "Age",
+  "search_camel_placeholder_CamelAgeId": "Select Age",
+  "search_camel_label_Gender": "Gender",
+  "search_camel_placeholder_Gender": "Select Gender",
+  "search_camel_label_RegistrationDate": "Registration Date",
+  "search_camel_placeholder_RegistrationDate": "Select Registration Date",
+  "search_camel_label_CamelStatus": "Type",
+  "search_camel_placeholder_CamelStatus": "Select Type",
+  "search_camel_label_Status": "Status",
+  "search_camel_label_CamelBanned": "Camel Banned",
+  "search_camel_label_OwnerBanned": "Owner Banned",
+  "search_camel_label_TrainerBanned": "Trainer Banned"
 }

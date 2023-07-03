@@ -1,13 +1,14 @@
-import React from "react";
 import { useTranslation } from "react-i18next";
+import React, { createContext, useState } from "react";
+import Buttons from "../../../components/Buttons";
 import MainLayout from "../../../components/MainLayout";
 import ContentHeader from "../../../components/ContentHeader";
 import SearchCamelContent from "../../../components/Camel/SearchCamel";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
-import Buttons from "../../../components/Buttons";
 
 function CamelMaster() {
   const { t } = useTranslation();
+
   return (
     <MainLayout>
       <ContentHeader
@@ -35,7 +36,11 @@ export default CamelMaster;
 export async function getStaticProps({ locale }) {
   return {
     props: {
-      ...(await serverSideTranslations(locale, ["common"])),
+      ...(await serverSideTranslations(locale, [
+        "common",
+        "form",
+        "validation",
+      ])),
       // Will be passed to the page component as props
     },
   };

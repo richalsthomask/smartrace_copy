@@ -1,31 +1,59 @@
 import moment from "moment";
 import NotFound from "../../NotFound";
 import { useRouter } from "next/router";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import ExtraContent from "./ExtraContent";
 import { TableLoader } from "../../Loaders";
 import { useTranslation } from "react-i18next";
-import React, { Fragment, useState } from "react";
 import Card from "../../../components/CustomCard";
 import CardTitle from "../../CustomCard/CardTitle";
 import Table from "../../../components/CustomTable";
 import { exportTableToExcel } from "../../../lib/exportUtils";
+import React, { Fragment, useContext, useState } from "react";
 import SelectParticipantAndCamel from "../SelectParticipantAndCamel";
 import {
   searchCamelsAdditionalColumns,
   searchCamelsColumns,
 } from "../../../lib/columns";
+import SearchCamelFormModal from "./SearchCamelFormModal";
+import {
+  formModalToggler,
+  getCamelAgeList,
+  getCamelCategory,
+  getCamelGender,
+  getCamelStatus,
+} from "../../../store/slices/commonSlice";
+import { getCamelDetailById } from "../../../store/slices/camelSlice";
 
 function SearchCamel() {
   const router = useRouter();
   const { t } = useTranslation();
+  const dispatch = useDispatch();
 
   const [currentPage, setCurrentPage] = useState(1);
+
+  const handleCamelIdClick = (camelId: any) => {
+    console.log("camel id", camelId);
+    dispatch(
+      getCamelDetailById({
+        camelId: camelId,
+      }) as any
+    );
+    dispatch(getCamelAgeList({}) as any);
+    dispatch(getCamelCategory({}) as any);
+    dispatch(getCamelStatus({}) as any);
+    dispatch(getCamelGender({}) as any);
+    dispatch(formModalToggler());
+    console.log("231134");
+  };
+
   const [columns, setColumns] = useState(
-    searchCamelsColumns(t, router?.locale)
+    searchCamelsColumns(t, router?.locale, handleCamelIdClick)
   );
 
-  const { camels, fetchingStatus } = useSelector((state: any) => state.camel);
+  const { camels, fetchingStatus, TotalRecord } = useSelector(
+    (state: any) => state.camel
+  );
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);
@@ -74,12 +102,14 @@ function SearchCamel() {
           <Table
             dataSource={camels}
             scroll={{ x: 1000 }}
+            totalRecord={TotalRecord}
             currentPage={currentPage}
             onChange={handleTableChange}
             rowKey={(row: { Id: any }) => row.Id}
             columns={columns}
           />
         )}
+        <SearchCamelFormModal />
       </Card>
     </Fragment>
   );

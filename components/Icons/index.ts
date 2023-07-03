@@ -30,6 +30,7 @@ import MoreIcon from "./More";
 import ClipboardTextIcon from "./ClipboardText";
 import NoteIcon from "./Note";
 import GalleryIcon from "./Gallery";
+import CloseCircleIcon from "./CloseCircle";
 
 const Icons = {
   CPU: CPUIcon,
@@ -66,6 +67,7 @@ const Icons = {
   ArrowSwapActive: ArrowSwapActiveIcon,
   NotificationBing: NotificationBingIcon,
   ClipboardText: ClipboardTextIcon,
+  CloseCircle: CloseCircleIcon,
 };
 
 export default Icons;
