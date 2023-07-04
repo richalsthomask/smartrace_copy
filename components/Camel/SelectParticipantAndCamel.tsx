@@ -1,21 +1,25 @@
 import _ from "lodash";
 import Inputs from "../Inputs";
-import { Col, Form, Row, Select as SelectOption } from "antd";
+import { Formik } from "formik";
 import Buttons from "../Buttons";
+import FormField from "../FormField";
 import styled from "styled-components";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ENDINDEX } from "../../lib/constants";
 import { useDispatch, useSelector } from "react-redux";
+import { Col, Form, Row, Select as SelectOption } from "antd";
+import { getCamels, setFilters } from "../../store/slices/camelSlice";
 import {
   getCamelSearchList,
   getParticipantSearchList,
 } from "../../store/slices/commonSlice";
-import { Formik } from "formik";
-import FormField from "../FormField";
-import { ENDINDEX } from "../../lib/constants";
-import { getCamels } from "../../store/slices/camelSlice";
+import {
+  getSelfTrainList,
+  setFilters as setSelfTrainFilters,
+} from "../../store/slices/selfTrainingSlice";
 
-function SelectParticipantAndCamel() {
+function SelectParticipantAndCamel({ type }: { type: string }) {
   const dispatch = useDispatch();
   const { t } = useTranslation();
 
@@ -126,9 +130,32 @@ function SelectParticipantAndCamel() {
             participantNumber: _.split(data?.participantNumber, "-")[1] || "",
             microchipNumber: data?.microchipNumber || "",
             beginIndex: 0,
-            endIndex: 12,
+            endIndex: 9,
           };
-          dispatch(getCamels(payload) as any);
+          if (type === "camels") {
+            dispatch(getCamels(payload) as any);
+            dispatch(
+              setFilters({
+                participantNumber:
+                  _.split(data?.participantNumber, "-")[1] || "",
+                microchipNumber: data?.microchipNumber || "",
+              })
+            );
+          } else if (type === "selfTrains") {
+            const payload = {
+              participantId: _.split(data?.participantNumber, "-")[1] || "",
+              microchipNumber: data?.microchipNumber || "",
+              beginIndex: 0,
+              endIndex: 9,
+            };
+            dispatch(getSelfTrainList(payload) as any);
+            dispatch(
+              setSelfTrainFilters({
+                participantId: _.split(data?.participantNumber, "-")[1] || "",
+                microchipNumber: data?.microchipNumber || "",
+              })
+            );
+          }
         }}
       >
         {({ submitForm, resetForm, setFieldValue, values }) => (

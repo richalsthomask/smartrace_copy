@@ -1,7 +1,8 @@
 import { Layout } from "antd";
-import React, { useEffect, useState } from "react";
-import SideMenuLayout from "../SideMenuLayout";
 import TopMenuLayout from "../TopMenuLayout";
+import SideMenuLayout from "../SideMenuLayout";
+import React, { useEffect, useState } from "react";
+import CustomPopNotification from "../CustomPopupNotification";
 import useLoggedInUserDetails from "../../hooks/useLoggedInUserDetails";
 
 function MainLayout({ children }: { children: React.ReactNode }) {
@@ -18,7 +19,12 @@ function MainLayout({ children }: { children: React.ReactNode }) {
     );
   }, []);
 
-  return <Layout style={{ minHeight: "100vh" }}>{renderMenuLayout}</Layout>;
+  return (
+    <Layout style={{ minHeight: "100vh" }}>
+      <CustomPopNotification />
+      {renderMenuLayout}
+    </Layout>
+  );
 }
 
 export default MainLayout;

@@ -103,8 +103,8 @@ const commonSlice = createSlice({
   name: "common",
   initialState,
   reducers: {
-    formModalToggler: (state) => {
-      state.formModalVisible = !state.formModalVisible;
+    formModalToggler: (state, action) => {
+      state.formModalVisible = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -167,7 +167,6 @@ const commonSlice = createSlice({
         getCamelAgeList.fulfilled,
         (state, action: PayloadAction<any, any, any>) => {
           state.camelAgeListStatus = "succeeded";
-          console.log("action age list", action);
           if (action.payload.data) {
             state.camelAgeList = action.payload.data;
           }
@@ -185,7 +184,6 @@ const commonSlice = createSlice({
         getCamelCategory.fulfilled,
         (state, action: PayloadAction<any, any, any>) => {
           state.camelCategoryListStatus = "succeeded";
-          console.log("action category list", action);
           if (action.payload.data) {
             state.camelCategoryList = action.payload.data;
           }
@@ -203,7 +201,6 @@ const commonSlice = createSlice({
         getCamelGender.fulfilled,
         (state, action: PayloadAction<any, any, any>) => {
           state.camelGenderListStatus = "succeeded";
-          console.log("action age list", action);
           if (action.payload.data) {
             state.camelGenderList = action.payload.data;
           }
@@ -221,7 +218,6 @@ const commonSlice = createSlice({
         getCamelStatus.fulfilled,
         (state, action: PayloadAction<any, any, any>) => {
           state.camelStatusListStatus = "succeeded";
-          console.log("action age list", action);
           if (action.payload.data) {
             state.camelStatusList = action.payload.data;
           }

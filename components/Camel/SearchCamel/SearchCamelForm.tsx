@@ -17,6 +17,7 @@ import {
   getParticipantSearchList,
 } from "../../../store/slices/commonSlice";
 import _ from "lodash";
+import { resetCamel } from "../../../store/slices/camelSlice";
 
 function SearchCamelForm() {
   const { t } = useTranslation();
@@ -45,10 +46,6 @@ function SearchCamelForm() {
       t("validation:smart_race_configuration_CamelNameE_required")
     ),
   });
-
-  console.log("camelAgeListStatus", camelAgeList);
-  console.log("camelGenderList", camelGenderList);
-  console.log("camelCategoryList", camelCategoryList);
 
   const handleParticipantPopupScroll = async (
     e: React.UIEvent<HTMLDivElement>
@@ -101,7 +98,6 @@ function SearchCamelForm() {
       participant = _.find(participantsList, {
         ParticipantId: participantId,
       });
-      console.log("participant", participant);
     } else {
       const trainertId = camel?.TrainerId;
       participant = _.find(participantsList, {
@@ -138,7 +134,6 @@ function SearchCamelForm() {
       enableReinitialize={camel}
       validationSchema={searchCamelSchema}
       onSubmit={(data, { setErrors, setSubmitting }) => {
-        console.log("data", data);
         const payload = {
           ...data,
           RegistrationDate: moment(data?.RegistrationDate).format("DD/MM/YYYY"),
@@ -425,7 +420,10 @@ function SearchCamelForm() {
               <Space>
                 <Buttons.Button
                   filled={false}
-                  onClick={() => dispatch(formModalToggler())}
+                  onClick={() => {
+                    dispatch(formModalToggler(false));
+                    dispatch(resetCamel());
+                  }}
                 >
                   {t("common:button_text_cancel")}
                 </Buttons.Button>

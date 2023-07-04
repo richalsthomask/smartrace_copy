@@ -408,3 +408,152 @@ export let searchCamelsAdditionalColumns = (t: any, locale: any) => [
     ),
   },
 ];
+
+export let selfTrainingCamlesColumns = (t: any, locale: any) => [
+  {
+    title: t("common:self_training__table_column_camel_name"),
+    dataIndex: locale === "ar" ? "CamelNameA" : "CamelNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar" ? record?.CamelNameA : record?.CamelNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_microchip_number"),
+    dataIndex: "MicroChipNo",
+    key: "MicroChipNo",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>{text}</TableGreyText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_ParticipantNumber"),
+    dataIndex: "ParticipantId",
+    key: "ParticipantId",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>{text}</TableYellowText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_ParticipantName"),
+    dataIndex: locale === "ar" ? "ParticipantNameA" : "ParticipantNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar" ? record?.ParticipantNameA : record?.ParticipantNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_ApplicantName"),
+    dataIndex: "ApplicantName",
+    key: "ApplicantName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:sself_training__table_table_column_age"),
+    dataIndex: "CamelAge",
+    key: "CamelAge",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>{text || "-"}</TableGreyText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_table_Season"),
+    dataIndex: "Season",
+    key: "Season",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_table_StatusName"),
+    dataIndex: "StatusName",
+    key: "StatusName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_Lock"),
+    dataIndex: "Lock",
+    key: "trainer_banned",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.Lock} />
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_source"),
+    dataIndex: "Source",
+    key: "Source",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_created_date"),
+    dataIndex: "CreatedDate",
+    key: "CreatedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD-MM-YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_created_by"),
+    dataIndex: "CreatedBy",
+    key: "CreatedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+];
+
+export let selfTrainingCamlesAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:self_training__table_column_ContactNumber"),
+    dataIndex: "ApplicantContact",
+    key: "ApplicantContact",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_LockDate"),
+    dataIndex: "LockDate",
+    key: "LockDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:self_training__table_column_modified_by"),
+    dataIndex: "ModifiedBy",
+    key: "ModifiedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_modified_date"),
+    dataIndex: "ModifiedDate",
+    key: "ModifiedDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : null,
+  },
+];

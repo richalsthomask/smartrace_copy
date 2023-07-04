@@ -52,3 +52,10 @@ export const FormLoader = () => (
     </Col>
   </Row>
 );
+
+export const CamelDetailsLoader = () => (
+  <>
+    <Skeleton active />
+    <Skeleton active />
+  </>
+);

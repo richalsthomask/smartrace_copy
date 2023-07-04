@@ -4,6 +4,7 @@ import SearchCamelForm from "./SearchCamelForm";
 import Modal from "../../../components/CustomModal";
 import { useDispatch, useSelector } from "react-redux";
 import { formModalToggler } from "../../../store/slices/commonSlice";
+import { resetCamel } from "../../../store/slices/camelSlice";
 
 function SearchCamelFormModal() {
   const { t } = useTranslation();
@@ -19,7 +20,10 @@ function SearchCamelFormModal() {
       }
       footer={false}
       visible={formModalVisible}
-      onCancel={() => dispatch(formModalToggler())}
+      onCancel={() => {
+        dispatch(formModalToggler(false));
+        dispatch(resetCamel());
+      }}
       width={800}
       destroyOnClose
       maskClosable={false}
