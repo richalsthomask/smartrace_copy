@@ -19,3 +19,5 @@ export const InputStyled = styled.div`
     border-color: ${(props) => props.theme.colors.RIVERVALLEY} !important;
   }
 `;
+
+export const DatePickerStyled = styled.div``;

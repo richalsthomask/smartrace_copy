@@ -9,6 +9,7 @@
   "button_text_next": "Next",
   "button_text_search": "Search",
   "btn_text_new_camel": "New Camel",
+  "button_text_save": "Save",
   "pagination_next": "Next",
   "pagination_previous": "Previous",
   "pagination_page_count": "Page {{current}} of {{total}}",
@@ -120,6 +121,8 @@
   "search_camels_table_column_reg_status": "Registration Status",
   "search_camels_table_column_registration_date": "Registration Date",
   "no_camels_found": "No Camels Found",
+  "search_camels_modal_title_camel_details": "Camel Details",
+  "search_camels_modal_title_add_camel": "Add Camel",
 
   "__comment_age_check_page": "Age Check",
   "bread_crumb_title_age_check": "Age Check"

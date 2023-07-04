@@ -8,6 +8,7 @@ import {
   TableYellowText,
 } from "../components/Titles";
 import moment from "moment";
+import Buttons from "../components/Buttons";
 
 export const cardRenewalRequestsColumns = (t: any) => [
   {
@@ -170,14 +171,23 @@ export const manageMobileUsersColumns = (t: any) => [
   },
 ];
 
-export let searchCamelsColumns = (t: any, locale: any) => [
+export let searchCamelsColumns = (
+  t: any,
+  locale: any,
+  handleCamelIdClick: any
+) => [
   {
     title: t("common:search_camels_table_column_id"),
     dataIndex: "Id",
     key: "Id",
     align: "center",
     render: (text: any, record: any, index: any) => (
-      <TableYellowText>{text}</TableYellowText>
+      <Buttons.Ghost
+        onClick={() => handleCamelIdClick(record.Id)}
+        style={{ padding: 0 }}
+      >
+        <TableYellowText>{text}</TableYellowText>
+      </Buttons.Ghost>
     ),
   },
   {
