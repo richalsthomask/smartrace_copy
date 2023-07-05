@@ -73,5 +73,11 @@
   "search_camel_label_Status": "Status",
   "search_camel_label_CamelBanned": "Camel Banned",
   "search_camel_label_OwnerBanned": "Owner Banned",
-  "search_camel_label_TrainerBanned": "Trainer Banned"
+  "search_camel_label_TrainerBanned": "Trainer Banned",
+
+  "__comment_self_training": "Self Training",
+  "self_training_label_ApplicantName": "Applicant Name",
+  "self_training_placeholder_ApplicantName": "Enter Applicant Name",
+  "self_training_label_ApplicantContact": "Applicant Contact",
+  "self_training_placeholder_ApplicantContact": "Enter Applicant Number"
 }

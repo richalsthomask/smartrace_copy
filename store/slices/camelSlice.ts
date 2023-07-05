@@ -9,6 +9,7 @@ export interface CamelState {
   camelFetchingStatus: string;
   message: string | null;
   TotalRecord: number;
+  filters: any;
 }
 
 const initialState: CamelState = {
@@ -18,6 +19,7 @@ const initialState: CamelState = {
   fetchingStatus: "idle",
   camelFetchingStatus: "idle",
   message: null,
+  filters: {},
 };
 
 export const getCamels = createAsyncThunk(
@@ -55,6 +57,9 @@ const camelSlice = createSlice({
     resetCamel: (state) => {
       state.camel = null;
     },
+    setFilters: (state, action) => {
+      state.filters = action?.payload;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -66,7 +71,8 @@ const camelSlice = createSlice({
         state.fetchingStatus = "succeeded";
         if (action.payload) {
           state.camels = action.payload.data.Camels || [];
-          state.TotalRecord = action.payload.data.TotalRecord || [];
+          state.TotalRecord = action.payload.data.Camels.length || 10;
+          state.camels.length = action.payload.data.TotalRecord;
           state.message = action.payload.message;
         }
       })
@@ -81,7 +87,6 @@ const camelSlice = createSlice({
         getCamelDetailById.fulfilled,
         (state, action: PayloadAction<any>) => {
           state.camelFetchingStatus = "succeeded";
-          console.log("action camel", action);
           if (action.payload) {
             state.camel = action.payload.data.CamelDetails || null;
             state.message = action.payload.message;
@@ -95,4 +100,4 @@ const camelSlice = createSlice({
 });
 
 export default camelSlice.reducer;
-export const { resetCamel } = camelSlice.actions;
+export const { resetCamel, setFilters } = camelSlice.actions;

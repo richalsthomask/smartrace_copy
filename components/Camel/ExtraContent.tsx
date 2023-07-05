@@ -1,9 +1,9 @@
 import _ from "lodash";
-import Buttons from "../../Buttons";
+import Buttons from "../Buttons";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Col, Drawer, Row, Space } from "antd";
-import Checkbox from "../../CustomTable/TableCheckbox";
+import Checkbox from "../CustomTable/TableCheckbox";
 
 function ExtraContent({
   handleExportClick,

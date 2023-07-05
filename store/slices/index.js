@@ -1,10 +1,14 @@
 import { combineReducers, Reducer } from "@reduxjs/toolkit";
-import commonReducer from "./commonSlice";
 import camelReducer from "./camelSlice";
+import commonReducer from "./commonSlice";
+import selfTrainingReducer from "./selfTrainingSlice";
+import toastNotificationReducer from "./toastNotificationSlice";
 
 const rootReducer = combineReducers({
-  common: commonReducer,
   camel: camelReducer,
+  common: commonReducer,
+  selfTraining: selfTrainingReducer,
+  toastNotification: toastNotificationReducer,
 });
 
 export default rootReducer;
