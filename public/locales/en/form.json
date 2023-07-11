@@ -79,5 +79,23 @@
   "self_training_label_ApplicantName": "Applicant Name",
   "self_training_placeholder_ApplicantName": "Enter Applicant Name",
   "self_training_label_ApplicantContact": "Applicant Contact",
-  "self_training_placeholder_ApplicantContact": "Enter Applicant Number"
+  "self_training_placeholder_ApplicantContact": "Enter Applicant Number",
+
+  "__comment_qualification": "Qualification",
+  "qualification_label_EventId": "Event",
+  "qualification_placeholder_EventId": "Select Event",
+  "qualification_update_status_label_periodFrom": "Period From",
+  "qualification_update_status_placeholder_periodFrom": "Select Period From",
+  "qualification_update_status_label_periodTo": "Period To",
+  "qualification_update_status_placeholder_periodTo": "Select Period To",
+
+  "__comment_banned_camel": "Banned Camel",
+  "banned_camel_label_PeriodFrom": "Period From",
+  "banned_camel_placeholder_PeriodFrom": "Select Period From",
+  "banned_camel_label_PeriodTo": "Period To",
+  "banned_camel_placeholder_PeriodTo": "Select Period To",
+  "banned_camel_label_BanReason": "Ban Reason",
+  "banned_camel_placeholder_BanReason": "Select Ban Reason",
+  "banned_camel_label_BanReasonDescription": "Ban Description",
+  "banned_camel_placeholder_BanReasonDescription": "Enter Ban Description"
 }

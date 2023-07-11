@@ -15,8 +15,11 @@ export interface CommonState {
   camelStatusListStatus: string;
   camelListStatus: string;
   participantListStatus: string;
+  banTransactionReasonList: any[];
+  banTransactionReasonListStatus: string;
   message: string | null;
   formModalVisible: boolean;
+  formModalTwoVisible: boolean;
 }
 
 const initialState: CommonState = {
@@ -32,8 +35,11 @@ const initialState: CommonState = {
   camelGenderListStatus: "idle",
   camelStatusList: [],
   camelStatusListStatus: "idle",
+  banTransactionReasonList: [],
+  banTransactionReasonListStatus: "idle",
   message: null,
   formModalVisible: false,
+  formModalTwoVisible: false,
 };
 
 export const getCamelSearchList = createAsyncThunk(
@@ -99,12 +105,26 @@ export const getCamelStatus = createAsyncThunk(
   }
 );
 
+export const getBanTransactionReason = createAsyncThunk(
+  "common/getBanTransactionReason",
+  async (params: any) => {
+    const response = await axiosInstance.get("Common/getBanTransactionReason", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
 const commonSlice = createSlice({
   name: "common",
   initialState,
   reducers: {
     formModalToggler: (state, action) => {
       state.formModalVisible = action.payload;
+    },
+    formModalTwoToggler: (state, action) => {
+      console.log("action", action);
+      state.formModalTwoVisible = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -226,9 +246,26 @@ const commonSlice = createSlice({
       )
       .addCase(getCamelStatus.rejected, (state) => {
         state.camelStatusListStatus = "failed";
+      })
+      .addCase(getBanTransactionReason.pending, (state) => {
+        state.banTransactionReasonListStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getBanTransactionReason.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.banTransactionReasonListStatus = "succeeded";
+          if (action.payload.data) {
+            state.banTransactionReasonList = action.payload.data;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getBanTransactionReason.rejected, (state) => {
+        state.banTransactionReasonListStatus = "failed";
       });
   },
 });
 
 export default commonSlice.reducer;
-export const { formModalToggler } = commonSlice.actions;
+export const { formModalToggler, formModalTwoToggler } = commonSlice.actions;

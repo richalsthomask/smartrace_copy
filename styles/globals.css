@@ -16,6 +16,27 @@ a {
   box-sizing: border-box;
 }
 
+.custom-popconfirm-custom-style .ant-popover-inner-content {
+  margin: 5px;
+  padding: 5px;
+}
+.custom-popconfirm-custom-style .ant-popconfirm-inner-content {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: center;
+}
+.custom-popconfirm-custom-style .ant-popconfirm-message-title {
+  margin-bottom: auto;
+}
+.custom-popconfirm-custom-style .ant-popconfirm-description {
+  margin-inline-start: 0;
+  margin-bottom: 15px;
+}
+.custom-popconfirm-custom-style .ant-popconfirm-buttons {
+  margin-left: auto;
+}
+
 @media (prefers-color-scheme: dark) {
   html {
     color-scheme: dark;

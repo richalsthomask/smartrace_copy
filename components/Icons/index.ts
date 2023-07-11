@@ -31,6 +31,7 @@ import ClipboardTextIcon from "./ClipboardText";
 import NoteIcon from "./Note";
 import GalleryIcon from "./Gallery";
 import CloseCircleIcon from "./CloseCircle";
+import ExclamationIcon, { ExclamationSmallIcon } from "./Exclamation";
 
 const Icons = {
   CPU: CPUIcon,
@@ -68,6 +69,8 @@ const Icons = {
   NotificationBing: NotificationBingIcon,
   ClipboardText: ClipboardTextIcon,
   CloseCircle: CloseCircleIcon,
+  Exclamation: ExclamationIcon,
+  ExclamationSmall: ExclamationSmallIcon,
 };
 
 export default Icons;

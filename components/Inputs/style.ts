@@ -20,4 +20,8 @@ export const InputStyled = styled.div`
   }
 `;
 
-export const DatePickerStyled = styled.div``;
+export const DatePickerStyled = styled.div`
+  .ant-picker:not(.ant-picker-disabled).ant-picker-status-error {
+    border-color: ${(props) => props.theme.colors.RED} !important;
+  }
+`;

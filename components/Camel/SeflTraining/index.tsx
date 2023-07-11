@@ -11,9 +11,11 @@ import Table from "../../../components/CustomTable";
 import SelectParticipantAndCamel from "../SelectParticipantAndCamel";
 import SelfTrainingFormModal from "./SelfTrainingFormModal";
 import {
-  selfTrainingCamlesAdditionalColumns,
-  selfTrainingCamlesColumns,
+  selfTrainingCamelsAdditionalColumns,
+  selfTrainingCamelsColumns,
 } from "../../../lib/columns";
+import moment from "moment";
+import { exportTableToExcel } from "../../../lib/exportUtils";
 
 function SelfTraining() {
   const router = useRouter();
@@ -22,7 +24,7 @@ function SelfTraining() {
 
   const [currentPage, setCurrentPage] = useState(1);
   const [columns, setColumns] = useState(
-    selfTrainingCamlesColumns(t, router?.locale)
+    selfTrainingCamelsColumns(t, router?.locale)
   );
 
   const {
@@ -34,6 +36,22 @@ function SelfTraining() {
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);
+  };
+
+  const handleExportClick = () => {
+    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    const filteredData = selfTrainCamels.map((item: { [x: string]: any }) =>
+      columns.reduce((acc: any, column: any) => {
+        const dataIndex = column.dataIndex;
+        acc[dataIndex] = item[dataIndex];
+        return acc;
+      }, {})
+    );
+    exportTableToExcel(
+      filteredData,
+      `Camel-Management-Self-Trained-Camels-${date}`,
+      `Self-Trained-Camels-${date}`
+    );
   };
 
   return (
@@ -50,11 +68,14 @@ function SelfTraining() {
           <ExtraContent
             columns={columns}
             setColumns={setColumns}
-            handleExportClick={() => {}}
-            additionalColumns={selfTrainingCamlesAdditionalColumns(
+            handleExportClick={handleExportClick}
+            additionalColumns={selfTrainingCamelsAdditionalColumns(
               t,
               router?.locale
             )}
+            handleBulkDelete={undefined}
+            additionalButtons={false}
+            updateStatusClick={undefined}
           />
         }
       >
