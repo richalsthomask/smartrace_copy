@@ -18,6 +18,18 @@ import {
   getSelfTrainList,
   setFilters as setSelfTrainFilters,
 } from "../../store/slices/selfTrainingSlice";
+import {
+  getQualifiedCamelList,
+  setFilters as setQualificationFilters,
+} from "../../store/slices/qualificationSlice";
+import {
+  getBannedCamels,
+  setFilters as setBannedCamelFilters,
+} from "../../store/slices/bannedCamelSlice";
+import {
+  getLocalCamels,
+  setFilters as setLocalCamelFilters,
+} from "../../store/slices/localCamelSlice";
 
 function SelectParticipantAndCamel({ type }: { type: string }) {
   const dispatch = useDispatch();
@@ -151,6 +163,48 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
             dispatch(getSelfTrainList(payload) as any);
             dispatch(
               setSelfTrainFilters({
+                participantId: _.split(data?.participantNumber, "-")[1] || "",
+                microchipNumber: data?.microchipNumber || "",
+              })
+            );
+          } else if (type === "qualification") {
+            const payload = {
+              participantId: _.split(data?.participantNumber, "-")[1] || "",
+              microchipNumber: data?.microchipNumber || "",
+              beginIndex: 0,
+              endIndex: 9,
+            };
+            dispatch(getQualifiedCamelList(payload) as any);
+            dispatch(
+              setQualificationFilters({
+                participantId: _.split(data?.participantNumber, "-")[1] || "",
+                microchipNumber: data?.microchipNumber || "",
+              })
+            );
+          } else if (type === "bannedcamel") {
+            const payload = {
+              participantId: _.split(data?.participantNumber, "-")[1] || "",
+              microchipNumber: data?.microchipNumber || "",
+              beginIndex: 0,
+              endIndex: 9,
+            };
+            dispatch(getBannedCamels(payload) as any);
+            dispatch(
+              setBannedCamelFilters({
+                participantId: _.split(data?.participantNumber, "-")[1] || "",
+                microchipNumber: data?.microchipNumber || "",
+              })
+            );
+          } else if (type === "localcamel") {
+            const payload = {
+              participantId: _.split(data?.participantNumber, "-")[1] || "",
+              microchipNumber: data?.microchipNumber || "",
+              beginIndex: 0,
+              endIndex: 9,
+            };
+            dispatch(getLocalCamels(payload) as any);
+            dispatch(
+              setLocalCamelFilters({
                 participantId: _.split(data?.participantNumber, "-")[1] || "",
                 microchipNumber: data?.microchipNumber || "",
               })

@@ -9,6 +9,7 @@ import {
 } from "../components/Titles";
 import moment from "moment";
 import Buttons from "../components/Buttons";
+import Popconfirm from "../components/CustomPopconfirm";
 
 export const cardRenewalRequestsColumns = (t: any) => [
   {
@@ -409,7 +410,7 @@ export let searchCamelsAdditionalColumns = (t: any, locale: any) => [
   },
 ];
 
-export let selfTrainingCamlesColumns = (t: any, locale: any) => [
+export let selfTrainingCamelsColumns = (t: any, locale: any) => [
   {
     title: t("common:self_training__table_column_camel_name"),
     dataIndex: locale === "ar" ? "CamelNameA" : "CamelNameE",
@@ -515,7 +516,7 @@ export let selfTrainingCamlesColumns = (t: any, locale: any) => [
   },
 ];
 
-export let selfTrainingCamlesAdditionalColumns = (t: any, locale: any) => [
+export let selfTrainingCamelsAdditionalColumns = (t: any, locale: any) => [
   {
     title: t("common:self_training__table_column_ContactNumber"),
     dataIndex: "ApplicantContact",
@@ -554,6 +555,428 @@ export let selfTrainingCamlesAdditionalColumns = (t: any, locale: any) => [
         <TableBlackText>
           {moment(text).format("DD-MM-YYYY") || " - "}
         </TableBlackText>
-      ) : null,
+      ) : (
+        "-"
+      ),
+  },
+];
+
+export let qualificationCamelsColumns = (
+  t: any,
+  locale: any,
+  deleteQualificationById: any
+) => [
+  {
+    title: t("common:self_training__table_column_camel_name"),
+    dataIndex: locale === "ar" ? "CamelNameA" : "CamelNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar" ? record?.CamelNameA : record?.CamelNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_microchip_number"),
+    dataIndex: "MicroChipNo",
+    key: "MicroChipNo",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>{text}</TableGreyText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_ParticipantNumber"),
+    dataIndex: "ParticipantId",
+    key: "ParticipantId",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>{text}</TableYellowText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_ParticipantName"),
+    dataIndex: locale === "ar" ? "ParticipantNameA" : "ParticipantNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar" ? record?.ParticipantNameA : record?.ParticipantNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:sself_training__table_table_column_age"),
+    dataIndex: "CamelAgeName",
+    key: "CamelAgeName",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>{text || "-"}</TableGreyText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_table_Season"),
+    dataIndex: "Season",
+    key: "Season",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_table_StatusName"),
+    dataIndex: "StatusName",
+    key: "StatusName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_source"),
+    dataIndex: "Source",
+    key: "Source",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_created_date"),
+    dataIndex: "CreatedDate",
+    key: "CreatedDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: "",
+    dataIndex: "DeleteQualification",
+    key: "Action",
+    render: (text: any, record: any, index: any) => (
+      <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+        <Popconfirm
+          placement="bottom"
+          title={t("common:popup_confirm_alert_text")}
+          description={t("common:qualification_single_delete_confirm_text")}
+          onConfirm={() => deleteQualificationById(record?.Id)}
+          okText={t("common:popup_confirm_ok_text")}
+          cancelText={t("common:popup_confirm_cancel_text")}
+          loading={false}
+        >
+          <Icons.Trash />
+        </Popconfirm>
+      </Tooltip>
+    ),
+  },
+];
+
+export let qualificationCamelsAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:self_training__table_column_created_by"),
+    dataIndex: "CreatedBy",
+    key: "CreatedBy",
+    render: (text: any, record: any, index: any) =>
+      text ? <TableBlackText>{text || " - "}</TableBlackText> : "-",
+  },
+  {
+    title: t("common:self_training__table_column_modified_by"),
+    dataIndex: "ModifiedBy",
+    key: "ModifiedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_modified_date"),
+    dataIndex: "ModifiedDate",
+    key: "ModifiedDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+];
+
+export let bannedCamelsColumns = (
+  t: any,
+  locale: any,
+  handleBannedCamelIdClick: any
+) => [
+  {
+    title: t("common:banned_camels_table_column_id"),
+    dataIndex: "Id",
+    key: "Id",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Buttons.Ghost
+        onClick={() => handleBannedCamelIdClick(record.Id)}
+        style={{ padding: 0 }}
+      >
+        <TableYellowText>{text}</TableYellowText>
+      </Buttons.Ghost>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_camel_name"),
+    dataIndex: locale === "ar" ? "CamelNameA" : "CamelNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar" ? record?.CamelNameA : record?.CamelNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_microchip_number"),
+    dataIndex: "MicrochipNumber",
+    key: "MicrochipNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>{text}</TableGreyText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_age"),
+    dataIndex: "AgeName",
+    key: "AgeName",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>{text}</TableGreyText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_gender"),
+    dataIndex: "GenderName",
+    key: "GenderName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:banned_camels_table_column_PeriodFrom"),
+    dataIndex: "PeriodFrom",
+    key: "PeriodFrom",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:banned_camels_table_column_PeriodTo"),
+    dataIndex: "PeriodTo",
+    key: "PeriodTo",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:banned_camels_table_column_BanReasonName"),
+    dataIndex: "BanReasonName",
+    key: "BanReasonName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:banned_camels_table_column_BanReasonDescription"),
+    dataIndex: "BanReasonDescription",
+    key: "BanReasonDescription",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:banned_camels_table_column_camel_banned"),
+    dataIndex: "IsCamelBanned",
+    key: "camel_banned",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.IsCamelBanned} />
+    ),
+  },
+  {
+    title: t("common:banned_camels_table_column_camel_deleted"),
+    dataIndex: "IsDeleted",
+    key: "camel_banned",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.IsDeleted} />
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_created_date"),
+    dataIndex: "CreatedDate",
+    key: "CreatedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD-MM-YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_source"),
+    dataIndex: "Source",
+    key: "Source",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:banned_camels_table_column_camel_active"),
+    dataIndex: "IsActive",
+    key: "camel_banned",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.IsActive} />
+    ),
+  },
+];
+
+export let bannedCamelsAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:search_camels_table_column_created_by"),
+    dataIndex: "CreatedBy",
+    key: "CreatedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_by"),
+    dataIndex: "ModifiedBy",
+    key: "ModifiedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_date"),
+    dataIndex: "ModifiedDate",
+    key: "ModifiedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD-MM-YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+];
+
+export let localCamelsColumns = (
+  t: any,
+  locale: any,
+  deleteLocalCamelById: any
+) => [
+  {
+    title: t("common:self_training__table_column_camel_name"),
+    dataIndex: locale === "ar" ? "CamelNameA" : "CamelNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar" ? record?.CamelNameA : record?.CamelNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_microchip_number"),
+    dataIndex: "MicroChipNo",
+    key: "MicroChipNo",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>{text}</TableGreyText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_ParticipantNumber"),
+    dataIndex: "ParticipantId",
+    key: "ParticipantId",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>{text}</TableYellowText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_ParticipantName"),
+    dataIndex: locale === "ar" ? "ParticipantNameA" : "ParticipantNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar" ? record?.ParticipantNameA : record?.ParticipantNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_table_StatusName"),
+    dataIndex: "StatusName",
+    key: "StatusName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_created_date"),
+    dataIndex: "CreatedDate",
+    key: "CreatedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD-MM-YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: "",
+    dataIndex: "DeleteQualification",
+    key: "Action",
+    render: (text: any, record: any, index: any) => (
+      <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+        <Popconfirm
+          placement="bottom"
+          title={t("common:popup_confirm_alert_text")}
+          description={t("common:local_camel_single_delete_confirm_text")}
+          onConfirm={() => deleteLocalCamelById(record?.Id)}
+          okText={t("common:popup_confirm_ok_text")}
+          cancelText={t("common:popup_confirm_cancel_text")}
+          loading={false}
+        >
+          <Icons.Trash />
+        </Popconfirm>
+      </Tooltip>
+    ),
+  },
+];
+
+export let localCamelsAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:search_camels_table_column_created_by"),
+    dataIndex: "CreatedBy",
+    key: "CreatedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_by"),
+    dataIndex: "ModifiedBy",
+    key: "ModifiedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_date"),
+    dataIndex: "ModifiedDate",
+    key: "ModifiedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD-MM-YYYY") || " - "}
+      </TableBlackText>
+    ),
   },
 ];

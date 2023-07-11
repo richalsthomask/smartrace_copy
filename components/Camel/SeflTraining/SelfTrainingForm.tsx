@@ -14,7 +14,7 @@ import {
   formModalToggler,
   getCamelSearchList,
 } from "../../../store/slices/commonSlice";
-import { CamelDetails, DetailItem, Value, Label } from "./style";
+import { CamelDetails, DetailItem, Value, Label } from "../style";
 import { useRouter } from "next/router";
 import { CamelDetailsLoader } from "../../Loaders";
 import Buttons from "../../Buttons";

@@ -104,6 +104,9 @@ function SearchCamel() {
             setColumns={setColumns}
             handleExportClick={handleExportClick}
             additionalColumns={searchCamelsAdditionalColumns(t, router?.locale)}
+            handleBulkDelete={undefined}
+            additionalButtons={false}
+            updateStatusClick={undefined}
           />
         }
       >

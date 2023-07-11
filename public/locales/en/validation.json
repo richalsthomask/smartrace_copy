@@ -9,5 +9,9 @@
   "smart_race_configuration_photo_repo_required": "Photo finish file repository required",
   "smart_race_configuration_reg_email_cc_required": "Smartrace Registration Email CC required",
   "smart_race_configuration_reg_email_cc_valid_email": "Smartrace Registration Email CC Should be valid",
-  "smart_race_configuration_news_image_repo_required": "News Image Repository Rrequired"
+  "smart_race_configuration_news_image_repo_required": "News Image Repository Rrequired",
+
+  "__comment_qualification": "Qualification",
+  "qualification_update_status_periodFrom_required": "Period From Required",
+  "qualification_update_status_periodTo_required": "Period To Required"
 }

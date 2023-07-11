@@ -9,7 +9,7 @@ const axiosInstance = axios.create({
   headers: {
     "Content-Type": "application/json",
     version: "1.0",
-    language: "en-GB",
+    culture: "en-GB",
   },
 });
 

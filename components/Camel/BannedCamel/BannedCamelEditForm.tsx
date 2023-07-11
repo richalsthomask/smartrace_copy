@@ -1,0 +1,258 @@
+import * as Yup from "yup";
+import moment from "moment";
+import { Formik } from "formik";
+import Inputs from "../../Inputs";
+import Buttons from "../../Buttons";
+import { useRouter } from "next/router";
+import React, { Fragment } from "react";
+import FormField from "../../FormField";
+import { useTranslation } from "react-i18next";
+import { CamelDetailsLoader } from "../../Loaders";
+import { useDispatch, useSelector } from "react-redux";
+import { CamelDetails, DetailItem, Label, Value } from "../style";
+import { formModalTwoToggler } from "../../../store/slices/commonSlice";
+import { Col, Form, Row, Space, Select as SelectOption, Divider } from "antd";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
+import {
+  resetCamel,
+  updateBanTransaction,
+} from "../../../store/slices/bannedCamelSlice";
+
+function BannedCamelEditForm() {
+  const { locale } = useRouter();
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
+
+  const { bannedCamel, bannedCamelFetchingStatus } = useSelector(
+    (state: any) => state.bannedCamel
+  );
+  const { banTransactionReasonListStatus, banTransactionReasonList } =
+    useSelector((state: any) => state.common);
+
+  const bannedCamelSchema = Yup.object().shape({
+    periodFrom: Yup.string().required(() =>
+      t("validation:banned_camel_periodFrom_required")
+    ),
+    periodTo: Yup.string()
+      .required(() => t("validation:banned_camel_periodTo_required"))
+      .test(
+        "is-after-periodFrom",
+        () => t("validation:banned_camel_periodTo_after_periodFrom"),
+        function (value) {
+          const { periodFrom } = this.parent;
+          return moment(value).isAfter(moment(periodFrom));
+        }
+      ),
+  });
+
+  const updateData = async (
+    data: any,
+    setErrors: (arg0: any) => void,
+    resetForm: () => void,
+    setSubmitting: (arg0: boolean) => void
+  ) => {
+    const resultAction = await dispatch(updateBanTransaction(data) as any);
+    setSubmitting(false);
+    if (updateBanTransaction.fulfilled.match(resultAction)) {
+      resetForm();
+      dispatch(
+        createNotification({
+          message: t(
+            "common:self_training_new_self_train_created_successfully"
+          ),
+          type: "success",
+        })
+      );
+      dispatch(formModalTwoToggler(false));
+      dispatch(resetCamel());
+    } else {
+      setErrors(resultAction?.payload);
+    }
+  };
+
+  return (
+    <Fragment>
+      {bannedCamelFetchingStatus === "loading" ? (
+        <CamelDetails>
+          <CamelDetailsLoader />
+        </CamelDetails>
+      ) : bannedCamel ? (
+        <CamelDetails>
+          <DetailItem>
+            <Label>
+              {t("common:banned_camel_details_label_MicrochipNumber")}
+            </Label>
+            <Value>{bannedCamel?.MicrochipNumber || "-"}</Value>
+          </DetailItem>
+          <DetailItem>
+            <Label>
+              {t("common:self_training_camel_details_label_CamelName")}
+            </Label>
+            <Value>
+              {locale === "ar"
+                ? bannedCamel?.CamelNameA || "-"
+                : bannedCamel?.CamelNameE || "-"}
+            </Value>
+          </DetailItem>
+          <DetailItem>
+            <Label>{t("common:self_training_camel_details_label_Age")}</Label>
+            <Value>{bannedCamel?.AgeName || "-"}</Value>
+          </DetailItem>
+          <DetailItem>
+            <Label>{t("common:banned_camel_details_label_GenderName")}</Label>
+            <Value>{bannedCamel?.GenderName || "-"}</Value>
+          </DetailItem>
+          <DetailItem>
+            <Label>
+              {t("common:self_training_camel_details_label_Category")}
+            </Label>
+            <Value>{bannedCamel?.CamelCategoryName || "-"}</Value>
+          </DetailItem>
+          <DetailItem>
+            <Label>
+              {t("common:self_training_camel_details_label_ParticipantNumber")}
+            </Label>
+            <Value>{bannedCamel?.ParticipantNumber || "-"}</Value>
+          </DetailItem>
+          <DetailItem>
+            <Label>
+              {t("common:self_training_camel_details_label_ParticipantName")}
+            </Label>
+            <Value>
+              {locale === "ar"
+                ? bannedCamel?.ParticipantA || "-"
+                : bannedCamel?.ParticipantE || "-"}
+            </Value>
+          </DetailItem>
+          <DetailItem>
+            <Label>
+              {t("common:self_training_camel_details_label_TrainerNumber")}
+            </Label>
+            <Value>{bannedCamel?.TrainerNumber || "-"}</Value>
+          </DetailItem>
+          <DetailItem>
+            <Label>
+              {t("common:self_training_camel_details_label_TrainerName")}
+            </Label>
+            <Value>
+              {locale === "ar"
+                ? bannedCamel?.TrainerNameA || "-"
+                : bannedCamel?.TrainerNameA || "-"}
+            </Value>
+          </DetailItem>
+        </CamelDetails>
+      ) : null}
+      {bannedCamel ? (
+        <Formik
+          initialValues={{
+            PeriodFrom: bannedCamel ? moment(bannedCamel?.PeriodFrom) : "",
+            PeriodTo: bannedCamel ? moment(bannedCamel?.PeriodTo) : "",
+            BanReasonDescription: bannedCamel
+              ? bannedCamel?.BanReasonDescription
+              : "",
+            BanReason: bannedCamel ? bannedCamel?.BanReason : null,
+          }}
+          validationSchema={bannedCamelSchema}
+          enableReinitialize={bannedCamel}
+          onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
+            const payload = {
+              ...data,
+              CamelId: bannedCamel?.CamelId,
+              Id: bannedCamel?.Id,
+              PeriodFrom: moment(data?.PeriodFrom).format("DD/MM/YYYY"),
+              PeriodTo: moment(data?.PeriodTo).format("DD/MM/YYYY"),
+            };
+            updateData(payload, setErrors, resetForm, setSubmitting);
+          }}
+        >
+          {({ submitForm, resetForm, setFieldValue, values, isSubmitting }) => (
+            <Form layout="vertical" autoComplete="off">
+              <Row gutter={[16, 8]}>
+                <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
+                  <FormField
+                    format="DD/MM/YYYY"
+                    name="PeriodFrom"
+                    component={Inputs.Datepicker}
+                    label={t("form:banned_camel_label_PeriodFrom")}
+                    placeholder={t("form:banned_camel_placeholder_PeriodFrom")}
+                    children={undefined}
+                    submitButton={undefined}
+                  />
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
+                  <FormField
+                    format="DD/MM/YYYY"
+                    name="PeriodTo"
+                    component={Inputs.Datepicker}
+                    label={t("form:banned_camel_label_PeriodTo")}
+                    placeholder={t("form:banned_camel_placeholder_PeriodTo")}
+                    children={undefined}
+                    submitButton={undefined}
+                  />
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
+                  <FormField
+                    showSearch
+                    name="BanReason"
+                    validateStatus={false}
+                    submitButton={undefined}
+                    component={Inputs.Select}
+                    optionFilterProp="children"
+                    allowClear
+                    loading={banTransactionReasonListStatus === "loading"}
+                    label={t("form:banned_camel_label_BanReason")}
+                    placeholder={t("form:banned_camel_placeholder_BanReason")}
+                  >
+                    {banTransactionReasonList?.map((item: any, index: any) => (
+                      <SelectOption.Option
+                        key={`camel-gender-list-item-${
+                          item?.id + "-" + item?.name + index
+                        }`}
+                        value={item?.id}
+                      >
+                        {item?.name}
+                      </SelectOption.Option>
+                    ))}
+                  </FormField>
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
+                  <FormField
+                    component={Inputs.TextArea}
+                    name="BanReasonDescription"
+                    label={t("form:banned_camel_label_BanReasonDescription")}
+                    placeholder={t(
+                      "form:banned_camel_placeholder_BanReasonDescription"
+                    )}
+                    children={undefined}
+                    submitButton={undefined}
+                  />
+                </Col>
+              </Row>
+              <Divider />
+              <Row justify="end">
+                <Col>
+                  <Space>
+                    <Buttons.Button
+                      filled={false}
+                      onClick={() => {
+                        dispatch(formModalTwoToggler(false));
+                        dispatch(resetCamel());
+                      }}
+                    >
+                      {t("common:button_text_cancel")}
+                    </Buttons.Button>
+                    <Buttons.Button onClick={submitForm} loading={isSubmitting}>
+                      {t("common:button_text_save")}
+                    </Buttons.Button>
+                  </Space>
+                </Col>
+              </Row>
+            </Form>
+          )}
+        </Formik>
+      ) : null}
+    </Fragment>
+  );
+}
+
+export default BannedCamelEditForm;
