@@ -1,27 +1,31 @@
 import _ from "lodash";
+import Buttons from "../../Buttons";
 import NotFound from "../../NotFound";
 import { useRouter } from "next/router";
 import ExtraContent from "../ExtraContent";
 import { TableLoader } from "../../Loaders";
 import { useTranslation } from "react-i18next";
 import Card from "../../../components/CustomCard";
-import React, { Fragment, useState } from "react";
 import CardTitle from "../../CustomCard/CardTitle";
 import Table from "../../../components/CustomTable";
 import { useDispatch, useSelector } from "react-redux";
+import { ITEMS_PER_PAGE } from "../../../lib/constants";
+import UpdateStatusFormModal from "./UpdateStatusFormModal";
+import React, { Fragment, useEffect, useState } from "react";
 import QualificationFormModal from "./QualificationFormModal";
+import Popconfirm from "../../../components/CustomPopconfirm";
 import SelectParticipantAndCamel from "../SelectParticipantAndCamel";
+import { formModalTwoToggler } from "../../../store/slices/commonSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
-import {
-  bulkDeleteQualification,
-  deleteQualification,
-} from "../../../store/slices/qualificationSlice";
 import {
   qualificationCamelsAdditionalColumns,
   qualificationCamelsColumns,
 } from "../../../lib/columns";
-import { formModalTwoToggler } from "../../../store/slices/commonSlice";
-import UpdateStatusFormModal from "./UpdateStatusFormModal";
+import {
+  bulkDeleteQualification,
+  deleteQualification,
+  getQualifiedCamelList,
+} from "../../../store/slices/qualificationSlice";
 
 function Qualification() {
   const router = useRouter();
@@ -50,9 +54,28 @@ function Qualification() {
   const {
     qualificationCamels,
     fetchingStatus,
-    TotalRecord,
+    TotalRecords,
     filters: qualificationFilters,
   } = useSelector((state: any) => state.qualification);
+
+  useEffect(() => {
+    fetchData();
+  }, [currentPage]);
+
+  const fetchData = () => {
+    // Calculate the beginIndex and endIndex based on the current page and pageSize
+    const beginIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+    const endIndex = currentPage * ITEMS_PER_PAGE - 1;
+    // Make your API call here with the beginIndex and endIndex
+    // Pass any additional parameters required by your API
+    dispatch(
+      getQualifiedCamelList({
+        ...qualificationFilters,
+        beginIndex: beginIndex,
+        endIndex: endIndex,
+      }) as any
+    );
+  };
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);
@@ -91,6 +114,14 @@ function Qualification() {
     dispatch(formModalTwoToggler(true));
   };
 
+  const paginationConfig = {
+    current: currentPage,
+    pageSize: ITEMS_PER_PAGE,
+    total: TotalRecords,
+    onChange: handleTableChange,
+    showSizeChanger: false,
+  };
+
   return (
     <Fragment>
       <SelectParticipantAndCamel type="qualification" />
@@ -110,9 +141,27 @@ function Qualification() {
               t,
               router?.locale
             )}
-            handleBulkDelete={bulkDelete}
-            additionalButtons={true}
-            updateStatusClick={updateStatusClick}
+            additionalButtons={
+              <Fragment>
+                <Popconfirm
+                  placement="bottom"
+                  description={t(
+                    "common:qualification_bulk_deleted_confirm_text"
+                  )}
+                  onConfirm={bulkDelete}
+                  okText={t("common:popup_confirm_ok_text")}
+                  cancelText={t("common:popup_confirm_cancel_text")}
+                  loading={false}
+                >
+                  <Buttons.Button filled={false}>
+                    {t("common:btn_text_bulk_delete")}
+                  </Buttons.Button>
+                </Popconfirm>
+                <Buttons.Button filled={false} onClick={updateStatusClick}>
+                  {t("common:btn_text_update_status")}
+                </Buttons.Button>
+              </Fragment>
+            }
           />
         }
       >
@@ -129,6 +178,7 @@ function Qualification() {
             onChange={handleTableChange}
             rowKey={(row: { Id: any }) => row.Id}
             rowSelection={rowSelection}
+            pagination={paginationConfig}
           />
         )}
       </Card>

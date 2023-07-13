@@ -8,14 +8,14 @@ export interface BannedCamelState {
   localCamels: any[];
   fetchingStatus: string;
   message: string | null;
-  TotalRecord: number;
+  TotalRecords: number;
   filters: any;
   error: string | null;
 }
 
 const initialState: BannedCamelState = {
   localCamels: [],
-  TotalRecord: 1,
+  TotalRecords: 1,
   fetchingStatus: "idle",
   message: null,
   filters: {},
@@ -118,8 +118,7 @@ const localCamelSlice = createSlice({
           state.fetchingStatus = "succeeded";
           if (action.payload) {
             state.localCamels = action.payload.data.LocalCamels || [];
-            state.TotalRecord = action.payload.data.LocalCamels.length || 10;
-            state.localCamels.length = action.payload.data.TotalRecord;
+            state.TotalRecords = action.payload.data.TotalRecord || 10;
             state.message = action.payload.message;
           }
         }

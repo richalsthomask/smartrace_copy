@@ -10,7 +10,7 @@ export interface QualificationState {
   error: string | null;
   fetchingStatus: string;
   qualificationCamels: any[];
-  TotalRecord: number;
+  TotalRecords: number;
 }
 
 const initialState: QualificationState = {
@@ -19,7 +19,7 @@ const initialState: QualificationState = {
   error: null,
   fetchingStatus: "idle",
   qualificationCamels: [],
-  TotalRecord: 1,
+  TotalRecords: 1,
 };
 
 export const getQualifiedCamelList = createAsyncThunk(
@@ -170,9 +170,7 @@ const qualificationSlice = createSlice({
           if (action.payload) {
             state.qualificationCamels =
               action.payload.data.QualifiedCamels || [];
-            state.TotalRecord =
-              action.payload.data.QualifiedCamels.length || 10;
-            state.qualificationCamels.length = action.payload.data.TotalRecord;
+            state.TotalRecords = action.payload.data.TotalRecord;
             state.message = action.payload.message;
           }
         }

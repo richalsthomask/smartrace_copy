@@ -4,15 +4,15 @@ import { useRouter } from "next/router";
 import ExtraContent from "../ExtraContent";
 import { TableLoader } from "../../Loaders";
 import { useTranslation } from "react-i18next";
-import { ENDINDEX } from "../../../lib/constants";
 import Card from "../../../components/CustomCard";
 import CardTitle from "../../CustomCard/CardTitle";
 import Table from "../../../components/CustomTable";
 import { useDispatch, useSelector } from "react-redux";
+import { ITEMS_PER_PAGE } from "../../../lib/constants";
 import SearchCamelFormModal from "./SearchCamelFormModal";
 import { exportTableToExcel } from "../../../lib/exportUtils";
-import React, { Fragment, useContext, useState } from "react";
 import SelectParticipantAndCamel from "../SelectParticipantAndCamel";
+import React, { Fragment, useContext, useEffect, useState } from "react";
 import {
   getCamelDetailById,
   getCamels,
@@ -56,20 +56,31 @@ function SearchCamel() {
   const {
     camels,
     fetchingStatus,
-    TotalRecord,
+    TotalRecords,
     filters: camelFilters,
   } = useSelector((state: any) => state.camel);
 
-  const handleTableChange = (pagination: any, filters: any, sorter: any) => {
-    setCurrentPage(pagination.current);
-    console.log("pagination.current", pagination.current);
+  useEffect(() => {
+    fetchData();
+  }, [currentPage]);
+
+  const fetchData = () => {
+    // Calculate the beginIndex and endIndex based on the current page and pageSize
+    const beginIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+    const endIndex = currentPage * ITEMS_PER_PAGE - 1;
+    // Make your API call here with the beginIndex and endIndex
+    // Pass any additional parameters required by your API
     dispatch(
       getCamels({
         ...camelFilters,
-        beginIndex: (pagination.current - 1) * TotalRecord,
-        endIndex: (pagination.current - 1) * TotalRecord + ENDINDEX,
+        beginIndex: beginIndex,
+        endIndex: endIndex,
       }) as any
     );
+  };
+
+  const handleTableChange = (pagination: any, filters: any, sorter: any) => {
+    setCurrentPage(pagination.current);
   };
 
   const handleExportClick = () => {
@@ -88,6 +99,14 @@ function SearchCamel() {
     );
   };
 
+  const paginationConfig = {
+    current: currentPage,
+    pageSize: ITEMS_PER_PAGE,
+    total: TotalRecords,
+    onChange: handleTableChange,
+    showSizeChanger: false,
+  };
+
   return (
     <Fragment>
       <SelectParticipantAndCamel type="camels" />
@@ -104,9 +123,7 @@ function SearchCamel() {
             setColumns={setColumns}
             handleExportClick={handleExportClick}
             additionalColumns={searchCamelsAdditionalColumns(t, router?.locale)}
-            handleBulkDelete={undefined}
             additionalButtons={false}
-            updateStatusClick={undefined}
           />
         }
       >
@@ -122,6 +139,7 @@ function SearchCamel() {
             currentPage={currentPage}
             onChange={handleTableChange}
             rowKey={(row: { Id: any }) => row.Id}
+            pagination={paginationConfig}
           />
         )}
         <SearchCamelFormModal />

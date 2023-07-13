@@ -8,13 +8,13 @@ export interface CamelState {
   fetchingStatus: string;
   camelFetchingStatus: string;
   message: string | null;
-  TotalRecord: number;
+  TotalRecords: number;
   filters: any;
 }
 
 const initialState: CamelState = {
   camels: [],
-  TotalRecord: 1,
+  TotalRecords: 1,
   camel: null,
   fetchingStatus: "idle",
   camelFetchingStatus: "idle",
@@ -71,8 +71,7 @@ const camelSlice = createSlice({
         state.fetchingStatus = "succeeded";
         if (action.payload) {
           state.camels = action.payload.data.Camels || [];
-          state.TotalRecord = action.payload.data.Camels.length || 10;
-          state.camels.length = action.payload.data.TotalRecord;
+          state.TotalRecords = action.payload.data.TotalRecord;
           state.message = action.payload.message;
         }
       })

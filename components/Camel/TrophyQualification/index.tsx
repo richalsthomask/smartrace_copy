@@ -1,0 +1,190 @@
+import _ from "lodash";
+import Buttons from "../../Buttons";
+import NotFound from "../../NotFound";
+import FilterForm from "./FilterForm";
+import { useRouter } from "next/router";
+import ExtraContent from "../ExtraContent";
+import { TableLoader } from "../../Loaders";
+import { useTranslation } from "react-i18next";
+import Card from "../../../components/CustomCard";
+import CardTitle from "../../CustomCard/CardTitle";
+import Table from "../../../components/CustomTable";
+import { useDispatch, useSelector } from "react-redux";
+import { ITEMS_PER_PAGE } from "../../../lib/constants";
+import React, { Fragment, useEffect, useState } from "react";
+import Popconfirm from "../../../components/CustomPopconfirm";
+import { getCamelAgeList } from "../../../store/slices/commonSlice";
+import TrophyQualificationFormModal from "./TrophyQualificationFormModal";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
+import {
+  trophyQualificationAdditionalColumns,
+  trophyQualificationColumns,
+} from "../../../lib/columns";
+import {
+  bulkDeleteTrophyQualification,
+  deleteTrophyQualification,
+  getTrophyQualifiedCamelList,
+} from "../../../store/slices/trophyQualificationSlice";
+
+function TrophyQualification() {
+  const router = useRouter();
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(getCamelAgeList({}) as any);
+  }, [dispatch]);
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
+
+  const deleteTrophyQualificationById = async (id: any) => {
+    const resultAction = await dispatch(
+      deleteTrophyQualification({ Id: id }) as any
+    );
+    if (deleteTrophyQualification.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message: t("common:trophy_qualification_singl_deleted_successfully"),
+          type: "success",
+        })
+      );
+    }
+  };
+
+  const [columns, setColumns] = useState(
+    trophyQualificationColumns(t, router?.locale, deleteTrophyQualificationById)
+  );
+
+  const {
+    trophyQualifiedCamels,
+    fetchingStatus,
+    TotalRecords,
+    filters: trophyQualifiedCamelFilters,
+  } = useSelector((state: any) => state.trophyQualification);
+
+  useEffect(() => {
+    fetchData();
+  }, [currentPage]);
+
+  const fetchData = () => {
+    // Calculate the beginIndex and endIndex based on the current page and pageSize
+    const beginIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+    const endIndex = currentPage * ITEMS_PER_PAGE - 1;
+    // Make your API call here with the beginIndex and endIndex
+    // Pass any additional parameters required by your API
+    dispatch(
+      getTrophyQualifiedCamelList({
+        ...trophyQualifiedCamelFilters,
+        beginIndex: beginIndex,
+        endIndex: endIndex,
+      }) as any
+    );
+  };
+
+  const handleTableChange = (pagination: any, filters: any, sorter: any) => {
+    setCurrentPage(pagination.current);
+  };
+  console.log("trophyQualifiedCamels", trophyQualifiedCamels);
+
+  const onSelectChange = (newSelectedRowKeys: React.Key[]) => {
+    console.log("selectedRowKeys changed: ", newSelectedRowKeys);
+    setSelectedRowKeys(newSelectedRowKeys);
+  };
+
+  const rowSelection = {
+    selectedRowKeys,
+    onChange: onSelectChange,
+  };
+
+  const bulkDelete = async () => {
+    console.log("bulkDeleteIds inside fun", selectedRowKeys);
+    const data = {
+      BulkIds: _.join(selectedRowKeys, ";"),
+    };
+    console.log("data budl de", data);
+    // return;
+    const resultAction = await dispatch(
+      bulkDeleteTrophyQualification(data) as any
+    );
+    if (bulkDeleteTrophyQualification.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message: t("common:trophy_qualification_bulk_deleted_successfully"),
+          type: "success",
+        })
+      );
+    }
+  };
+
+  const paginationConfig = {
+    current: currentPage,
+    pageSize: ITEMS_PER_PAGE,
+    total: TotalRecords,
+    onChange: handleTableChange,
+    showSizeChanger: false,
+  };
+
+  return (
+    <Fragment>
+      <FilterForm />
+      <Card
+        title={
+          <CardTitle
+            title={t("common:trophy_qualification_card_title")}
+            subTitle={`${t("common:trophy_qualification_card_sub_title")}`}
+          />
+        }
+        extra={
+          <ExtraContent
+            columns={columns}
+            setColumns={setColumns}
+            handleExportClick={() => {}}
+            additionalColumns={trophyQualificationAdditionalColumns(
+              t,
+              router?.locale
+            )}
+            additionalButtons={
+              <Fragment>
+                <Popconfirm
+                  placement="bottom"
+                  description={t(
+                    "common:trophy_qualification_bulk_delete_confirm_text"
+                  )}
+                  onConfirm={bulkDelete}
+                  okText={t("common:popup_confirm_ok_text")}
+                  cancelText={t("common:popup_confirm_cancel_text")}
+                  loading={false}
+                >
+                  <Buttons.Button filled={false}>
+                    {t("common:btn_text_bulk_delete")}
+                  </Buttons.Button>
+                </Popconfirm>
+              </Fragment>
+            }
+          />
+        }
+      >
+        {fetchingStatus === "loading" ? (
+          <TableLoader />
+        ) : trophyQualifiedCamels?.length < 1 ? (
+          <NotFound description={t("common:no_camels_found")} />
+        ) : (
+          <Table
+            columns={columns}
+            dataSource={trophyQualifiedCamels}
+            scroll={{ x: 1000 }}
+            currentPage={currentPage}
+            onChange={handleTableChange}
+            rowKey={(row: { IdLong: any }) => row.IdLong}
+            rowSelection={rowSelection}
+            pagination={paginationConfig}
+          />
+        )}
+      </Card>
+      <TrophyQualificationFormModal />
+    </Fragment>
+  );
+}
+
+export default TrophyQualification;

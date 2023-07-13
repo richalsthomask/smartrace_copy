@@ -97,5 +97,19 @@
   "banned_camel_label_BanReason": "Ban Reason",
   "banned_camel_placeholder_BanReason": "Select Ban Reason",
   "banned_camel_label_BanReasonDescription": "Ban Description",
-  "banned_camel_placeholder_BanReasonDescription": "Enter Ban Description"
+  "banned_camel_placeholder_BanReasonDescription": "Enter Ban Description",
+
+  "__comment_trophy_qualification": "Trophy Qualification",
+  "trophy_qualification__label_raceDateFrom": "Race Date From:",
+  "trophy_qualification__placeholder_raceDateFrom": "Select Race Date From",
+  "trophy_qualification__label_raceDateTo": "Race Date To:",
+  "trophy_qualification__placeholder_raceDateTo": "Select Race Date To",
+  "trophy_qualification_label_ageId": "Age:",
+  "trophy_qualification_placeholder_ageId": "Select Age",
+  "trophy_qualification_label_Race": "Race",
+  "trophy_qualification_placeholder_Race": "Select Race",
+  "trophy_qualification_label_Round": "Round",
+  "trophy_qualification_placeholder_Round": "Select Round",
+  "trophy_qualification_label_camel": "Camel",
+  "trophy_qualification_placeholder_camel": "Select Camel"
 }

@@ -9,14 +9,14 @@ export interface BannedCamelState {
   fetchingStatus: string;
   bannedCamelFetchingStatus: string;
   message: string | null;
-  TotalRecord: number;
+  TotalRecords: number;
   filters: any;
   error: string | null;
 }
 
 const initialState: BannedCamelState = {
   bannedCamels: [],
-  TotalRecord: 1,
+  TotalRecords: 1,
   bannedCamel: null,
   fetchingStatus: "idle",
   bannedCamelFetchingStatus: "idle",
@@ -136,8 +136,7 @@ const bannedCamelSlice = createSlice({
           state.fetchingStatus = "succeeded";
           if (action.payload) {
             state.bannedCamels = action.payload.data.BannedCamels || [];
-            state.TotalRecord = action.payload.data.BannedCamels.length || 10;
-            state.bannedCamels.length = action.payload.data.TotalRecord;
+            state.TotalRecords = action.payload.data.TotalRecord || 10;
             state.message = action.payload.message;
           }
         }

@@ -1,10 +1,10 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import QualificationForm from "./QualificationForm";
 import Modal from "../../../components/CustomModal";
-import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
-import { formModalToggler } from "../../../store/slices/commonSlice";
 import { resetCamel } from "../../../store/slices/camelSlice";
+import { formModalToggler } from "../../../store/slices/commonSlice";
 
 function QualificationFormModal() {
   const { t } = useTranslation();

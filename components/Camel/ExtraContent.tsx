@@ -4,24 +4,19 @@ import React, { Fragment, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Col, Drawer, Row, Space } from "antd";
 import Checkbox from "../CustomTable/TableCheckbox";
-import Popconfirm from "../../components/CustomPopconfirm";
 
 function ExtraContent({
   handleExportClick,
   additionalColumns,
   setColumns,
   columns,
-  handleBulkDelete,
-  updateStatusClick,
-  additionalButtons = false,
+  additionalButtons,
 }: {
   handleExportClick: any;
   additionalColumns: any;
   setColumns: any;
   columns: any;
-  handleBulkDelete: any;
-  updateStatusClick: any;
-  additionalButtons: boolean;
+  additionalButtons: React.ReactNode;
 }) {
   const { t } = useTranslation();
 
@@ -62,25 +57,7 @@ function ExtraContent({
 
   return (
     <Space>
-      {additionalButtons ? (
-        <Fragment>
-          <Popconfirm
-            placement="bottom"
-            description={t("common:qualification_bulk_deleted_confirm_text")}
-            onConfirm={handleBulkDelete}
-            okText={t("common:popup_confirm_ok_text")}
-            cancelText={t("common:popup_confirm_cancel_text")}
-            loading={false}
-          >
-            <Buttons.Button filled={false}>
-              {t("common:btn_text_bulk_delete")}
-            </Buttons.Button>
-          </Popconfirm>
-          <Buttons.Button filled={false} onClick={updateStatusClick}>
-            {t("common:btn_text_update_status")}
-          </Buttons.Button>
-        </Fragment>
-      ) : null}
+      {additionalButtons ? additionalButtons : null}
       <Buttons.Customize onClick={() => setDrawerVisible(true)}>
         {t("common:button_text_customize_columns")}
       </Buttons.Customize>

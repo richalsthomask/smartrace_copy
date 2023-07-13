@@ -3,19 +3,23 @@ import { useRouter } from "next/router";
 import ExtraContent from "../ExtraContent";
 import { TableLoader } from "../../Loaders";
 import { useTranslation } from "react-i18next";
-import React, { Fragment, useState } from "react";
 import Card from "../../../components/CustomCard";
 import CardTitle from "../../CustomCard/CardTitle";
 import Table from "../../../components/CustomTable";
 import { useDispatch, useSelector } from "react-redux";
+import { ITEMS_PER_PAGE } from "../../../lib/constants";
+import LocalCamelFormModal from "./LocalCamelFormModal";
+import React, { Fragment, useEffect, useState } from "react";
 import SelectParticipantAndCamel from "../SelectParticipantAndCamel";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import {
   localCamelsAdditionalColumns,
   localCamelsColumns,
 } from "../../../lib/columns";
-import { deleteLocalCamels } from "../../../store/slices/localCamelSlice";
-import { createNotification } from "../../../store/slices/toastNotificationSlice";
-import LocalCamelFormModal from "./LocalCamelFormModal";
+import {
+  deleteLocalCamels,
+  getLocalCamels,
+} from "../../../store/slices/localCamelSlice";
 
 function LocalCamel() {
   const router = useRouter();
@@ -43,12 +47,39 @@ function LocalCamel() {
   const {
     localCamels,
     fetchingStatus,
-    TotalRecord,
-    filters: bannedCamelFilters,
+    TotalRecords,
+    filters: localCamelFilters,
   } = useSelector((state: any) => state.localCamel);
+
+  useEffect(() => {
+    fetchData();
+  }, [currentPage]);
+
+  const fetchData = () => {
+    // Calculate the beginIndex and endIndex based on the current page and pageSize
+    const beginIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+    const endIndex = currentPage * ITEMS_PER_PAGE - 1;
+    // Make your API call here with the beginIndex and endIndex
+    // Pass any additional parameters required by your API
+    dispatch(
+      getLocalCamels({
+        ...localCamelFilters,
+        beginIndex: beginIndex,
+        endIndex: endIndex,
+      }) as any
+    );
+  };
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);
+  };
+
+  const paginationConfig = {
+    current: currentPage,
+    pageSize: ITEMS_PER_PAGE,
+    total: TotalRecords,
+    onChange: handleTableChange,
+    showSizeChanger: false,
   };
 
   return (
@@ -67,9 +98,7 @@ function LocalCamel() {
             setColumns={setColumns}
             handleExportClick={() => {}}
             additionalColumns={localCamelsAdditionalColumns(t, router?.locale)}
-            handleBulkDelete={undefined}
             additionalButtons={false}
-            updateStatusClick={undefined}
           />
         }
       >
@@ -85,6 +114,7 @@ function LocalCamel() {
             currentPage={currentPage}
             onChange={handleTableChange}
             rowKey={(row: { Id: any }) => row.Id}
+            pagination={paginationConfig}
           />
         )}
       </Card>
