@@ -1,26 +1,26 @@
 import { Formik } from "formik";
+import Inputs from "../../Inputs";
+import Buttons from "../../Buttons";
 import { useRouter } from "next/router";
-import React, { Fragment, useState } from "react";
+import FormField from "../../FormField";
 import { useTranslation } from "react-i18next";
+import { ENDINDEX } from "../../../lib/constants";
+import React, { Fragment, useState } from "react";
+import { CamelDetailsLoader } from "../../Loaders";
 import { useDispatch, useSelector } from "react-redux";
+import { CamelDetails, DetailItem, Label, Value } from "../style";
+import { getEventsListForRace } from "../../../store/slices/eventsSlice";
+import { Col, Divider, Form, Row, Select as SelectOption, Space } from "antd";
+import { createNewQualification } from "../../../store/slices/qualificationSlice";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import {
   getCamelDetailById,
   resetCamel,
 } from "../../../store/slices/camelSlice";
-import { Col, Divider, Form, Row, Select as SelectOption, Space } from "antd";
-import FormField from "../../FormField";
-import Inputs from "../../Inputs";
 import {
   formModalToggler,
   getCamelSearchList,
 } from "../../../store/slices/commonSlice";
-import { ENDINDEX } from "../../../lib/constants";
-import { CamelDetails, DetailItem, Label, Value } from "../style";
-import { CamelDetailsLoader } from "../../Loaders";
-import { getEventsListForRace } from "../../../store/slices/eventsSlice";
-import Buttons from "../../Buttons";
-import { createNewQualification } from "../../../store/slices/qualificationSlice";
-import { createNotification } from "../../../store/slices/toastNotificationSlice";
 
 function QualificationForm() {
   const { locale } = useRouter();

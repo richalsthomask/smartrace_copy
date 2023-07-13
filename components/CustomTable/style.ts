@@ -45,11 +45,17 @@ export const CustomTableStyled = styled.div`
     padding-left: 24px;
     padding-right: 24px;
   }
-  .ant-pagination-item {
-    display: none;
+  .ant-pagination-item-active {
+    border: 1px solid ${(props) => props.theme.colors.NOTYOCHEESE} !important;
+    a {
+      color: ${(props) => props.theme.colors.NOTYOCHEESE};
+    }
   }
   .ant-pagination-prev,
-  .ant-pagination-next {
+  .ant-pagination-next,
+  .ant-pagination-item {
+    padding: 8px 14px 8px 14px;
+    border: 1px solid ${(props) => props.theme.colors.SATINWHITE};
     padding: 8px 14px 8px 14px;
     border: 1px solid ${(props) => props.theme.colors.SATINWHITE};
     border-radius: 8px;

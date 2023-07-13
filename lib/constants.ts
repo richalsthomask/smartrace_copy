@@ -1,5 +1,5 @@
-export const ITEMS_PER_PAGE = 10;
 export const ENDINDEX = 9;
+export const ITEMS_PER_PAGE = 10;
 export const DEFAULT_EN_TITLE = "Dashboard";
 export const DEFAULT_AR_TITLE = "Dashboard AR";
 

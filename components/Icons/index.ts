@@ -2,7 +2,7 @@ import SMSIcon from "./SMS";
 import FalgIcon from "./Flag";
 import EditIcon from "./Edit";
 import LockIcon from "./Lock";
-import ImportIcon from "./Import";
+import ImportIcon, { ImportDarkIcon } from "./Import";
 import ArabicIcon from "./Arabic";
 import TagUserIcon from "./TagUser";
 import ElementIcon from "./Element";
@@ -32,6 +32,7 @@ import NoteIcon from "./Note";
 import GalleryIcon from "./Gallery";
 import CloseCircleIcon from "./CloseCircle";
 import ExclamationIcon, { ExclamationSmallIcon } from "./Exclamation";
+import AddGridIcon from "./AddGrid";
 
 const Icons = {
   CPU: CPUIcon,
@@ -58,7 +59,9 @@ const Icons = {
   MoneyTime: MoneyTimeIcon,
   MoneyTick: MoneyTickIcon,
   AddCircle: AddCircleIcon,
+  AddGrid: AddGridIcon,
   CPUActive: CPUActiveIcon,
+  ImportDark: ImportDarkIcon,
   CardRemove: CardRemoveIcon,
   SearchNormal: SearchNormalIcon,
   ChevronRight: ChevronRightIcon,

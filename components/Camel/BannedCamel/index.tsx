@@ -4,18 +4,22 @@ import ExtraContent from "../ExtraContent";
 import { TableLoader } from "../../Loaders";
 import { useTranslation } from "react-i18next";
 import Card from "../../../components/CustomCard";
-import React, { Fragment, useState } from "react";
 import CardTitle from "../../CustomCard/CardTitle";
 import Table from "../../../components/CustomTable";
 import { useDispatch, useSelector } from "react-redux";
+import { ITEMS_PER_PAGE } from "../../../lib/constants";
 import BannedCamelFormModal from "./BannedCamelFormModal";
+import React, { Fragment, useEffect, useState } from "react";
 import BannedCamelEditFormModal from "./BannedCamelEditFormModal";
 import SelectParticipantAndCamel from "../SelectParticipantAndCamel";
-import { getBanTransactionById } from "../../../store/slices/bannedCamelSlice";
 import {
   bannedCamelsAdditionalColumns,
   bannedCamelsColumns,
 } from "../../../lib/columns";
+import {
+  getBanTransactionById,
+  getBannedCamels,
+} from "../../../store/slices/bannedCamelSlice";
 import {
   formModalTwoToggler,
   getBanTransactionReason,
@@ -44,12 +48,39 @@ function BannedCamel() {
   const {
     bannedCamels,
     fetchingStatus,
-    TotalRecord,
+    TotalRecords,
     filters: bannedCamelFilters,
   } = useSelector((state: any) => state.bannedCamel);
 
+  useEffect(() => {
+    fetchData();
+  }, [currentPage]);
+
+  const fetchData = () => {
+    // Calculate the beginIndex and endIndex based on the current page and pageSize
+    const beginIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+    const endIndex = currentPage * ITEMS_PER_PAGE - 1;
+    // Make your API call here with the beginIndex and endIndex
+    // Pass any additional parameters required by your API
+    dispatch(
+      getBannedCamels({
+        ...bannedCamelFilters,
+        beginIndex: beginIndex,
+        endIndex: endIndex,
+      }) as any
+    );
+  };
+
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);
+  };
+
+  const paginationConfig = {
+    current: currentPage,
+    pageSize: ITEMS_PER_PAGE,
+    total: TotalRecords,
+    onChange: handleTableChange,
+    showSizeChanger: false,
   };
 
   return (
@@ -68,9 +99,7 @@ function BannedCamel() {
             setColumns={setColumns}
             handleExportClick={() => {}}
             additionalColumns={bannedCamelsAdditionalColumns(t, router?.locale)}
-            handleBulkDelete={undefined}
             additionalButtons={false}
-            updateStatusClick={undefined}
           />
         }
       >
@@ -86,6 +115,7 @@ function BannedCamel() {
             currentPage={currentPage}
             onChange={handleTableChange}
             rowKey={(row: { Id: any }) => row.Id}
+            pagination={paginationConfig}
           />
         )}
       </Card>

@@ -980,3 +980,197 @@ export let localCamelsAdditionalColumns = (t: any, locale: any) => [
     ),
   },
 ];
+
+export let trophyQualificationColumns = (
+  t: any,
+  locale: any,
+  deleteTrophyQualificationById: any
+) => [
+  {
+    title: t("common:trophy_qualification_table_column_camelId"),
+    dataIndex: "Id",
+    key: "Id",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>{record?.Camel?.Id}</TableYellowText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_camel_name"),
+    dataIndex: locale === "ar" ? "CamelNameA" : "CamelNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.Camel?.CamelNameA
+          : record?.Camel?.CamelNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_microchip_number"),
+    dataIndex: "MicrochipNumber",
+    key: "MicrochipNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>{text}</TableGreyText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_category"),
+    dataIndex: "CamelCategoryName",
+    key: "CamelCategoryName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_age"),
+    dataIndex: "AgeName",
+    key: "AgeName",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>{text}</TableGreyText>
+    ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Event"),
+    dataIndex: "Event",
+    key: "Event",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.Events?.EventsNameA
+          : record?.Events?.EventsNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Race"),
+    dataIndex: "Race",
+    key: "Race",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar" ? record?.Race?.RaceNameA : record?.Race?.RaceNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Track"),
+    dataIndex: "Track",
+    key: "Track",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar" ? record?.Race?.TrackNameA : record?.Race?.TrackNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_RaceDate"),
+    dataIndex: "RaceDate",
+    key: "RaceDate",
+    render: (text: any, record: any, index: any) =>
+      record?.Race?.RaceExecutiondate ? (
+        <TableBlackText>
+          {moment(record?.Race?.RaceExecutiondate).format("DD-MM-YYYY") ||
+            " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Round"),
+    dataIndex: "RaceDate",
+    key: "RaceDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.Round?.RoundNameA
+          : record?.Round?.RoundNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Status"),
+    dataIndex: "RaceDate",
+    key: "RaceDate",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.Camel?.IsActive} />
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_created_date"),
+    dataIndex: "CreatedDate",
+    key: "CreatedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD-MM-YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Docs"),
+    dataIndex: "Documents",
+    key: "Action",
+    render: (text: any, record: any, index: any) => (
+      <Space>
+        <Tooltip placement="top" title={t("common:table_tooltip_add_new")}>
+          <Icons.AddGrid />
+        </Tooltip>
+        <Tooltip placement="top" title={t("common:table_tooltip_explore")}>
+          <Icons.ImportDark />
+        </Tooltip>
+      </Space>
+    ),
+  },
+  {
+    title: "",
+    dataIndex: "DeleteQualification",
+    key: "Action",
+    render: (text: any, record: any, index: any) => (
+      <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+        <Popconfirm
+          placement="bottom"
+          title={t("common:popup_confirm_alert_text")}
+          description={t(
+            "common:trophy_qualification_single_delete_confirm_text"
+          )}
+          onConfirm={() => deleteTrophyQualificationById(record?.IdLong)}
+          okText={t("common:popup_confirm_ok_text")}
+          cancelText={t("common:popup_confirm_cancel_text")}
+          loading={false}
+        >
+          <Icons.Trash />
+        </Popconfirm>
+      </Tooltip>
+    ),
+  },
+];
+
+export let trophyQualificationAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:search_camels_table_column_created_by"),
+    dataIndex: "CreatedBy",
+    key: "CreatedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_by"),
+    dataIndex: "ModifiedBy",
+    key: "ModifiedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_date"),
+    dataIndex: "ModifiedDate",
+    key: "ModifiedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD-MM-YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+];

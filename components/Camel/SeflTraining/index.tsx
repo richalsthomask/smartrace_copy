@@ -1,21 +1,23 @@
+import moment from "moment";
 import NotFound from "../../NotFound";
 import { useRouter } from "next/router";
-import { useDispatch, useSelector } from "react-redux";
 import ExtraContent from "../ExtraContent";
 import { TableLoader } from "../../Loaders";
 import { useTranslation } from "react-i18next";
-import React, { Fragment, useState } from "react";
 import Card from "../../../components/CustomCard";
 import CardTitle from "../../CustomCard/CardTitle";
 import Table from "../../../components/CustomTable";
-import SelectParticipantAndCamel from "../SelectParticipantAndCamel";
+import { useDispatch, useSelector } from "react-redux";
+import { ITEMS_PER_PAGE } from "../../../lib/constants";
 import SelfTrainingFormModal from "./SelfTrainingFormModal";
+import React, { Fragment, useEffect, useState } from "react";
+import { exportTableToExcel } from "../../../lib/exportUtils";
+import SelectParticipantAndCamel from "../SelectParticipantAndCamel";
+import { getSelfTrainList } from "../../../store/slices/selfTrainingSlice";
 import {
   selfTrainingCamelsAdditionalColumns,
   selfTrainingCamelsColumns,
 } from "../../../lib/columns";
-import moment from "moment";
-import { exportTableToExcel } from "../../../lib/exportUtils";
 
 function SelfTraining() {
   const router = useRouter();
@@ -30,9 +32,28 @@ function SelfTraining() {
   const {
     selfTrainCamels,
     fetchingStatus,
-    TotalRecord,
+    TotalRecords,
     filters: selfTrainFilters,
   } = useSelector((state: any) => state.selfTraining);
+
+  useEffect(() => {
+    fetchData();
+  }, [currentPage]);
+
+  const fetchData = () => {
+    // Calculate the beginIndex and endIndex based on the current page and pageSize
+    const beginIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+    const endIndex = currentPage * ITEMS_PER_PAGE - 1;
+    // Make your API call here with the beginIndex and endIndex
+    // Pass any additional parameters required by your API
+    dispatch(
+      getSelfTrainList({
+        ...selfTrainFilters,
+        beginIndex: beginIndex,
+        endIndex: endIndex,
+      }) as any
+    );
+  };
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);
@@ -54,6 +75,14 @@ function SelfTraining() {
     );
   };
 
+  const paginationConfig = {
+    current: currentPage,
+    pageSize: ITEMS_PER_PAGE,
+    total: TotalRecords,
+    onChange: handleTableChange,
+    showSizeChanger: false,
+  };
+
   return (
     <Fragment>
       <SelectParticipantAndCamel type="selfTrains" />
@@ -73,9 +102,7 @@ function SelfTraining() {
               t,
               router?.locale
             )}
-            handleBulkDelete={undefined}
             additionalButtons={false}
-            updateStatusClick={undefined}
           />
         }
       >
@@ -91,6 +118,7 @@ function SelfTraining() {
             currentPage={currentPage}
             onChange={handleTableChange}
             rowKey={(row: { Id: any }) => row.Id}
+            pagination={paginationConfig}
           />
         )}
         <SelfTrainingFormModal />

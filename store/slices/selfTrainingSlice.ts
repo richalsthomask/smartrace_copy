@@ -9,7 +9,7 @@ export interface SelfTrainingState {
   error: string | null;
   fetchingStatus: string;
   selfTrainCamels: any[];
-  TotalRecord: number;
+  TotalRecords: number;
 }
 
 const initialState: SelfTrainingState = {
@@ -18,7 +18,7 @@ const initialState: SelfTrainingState = {
   error: null,
   fetchingStatus: "idle",
   selfTrainCamels: [],
-  TotalRecord: 1,
+  TotalRecords: 1,
 };
 
 export const getSelfTrainList = createAsyncThunk(
@@ -76,9 +76,7 @@ const selfTrainingSlice = createSlice({
           state.fetchingStatus = "succeeded";
           if (action.payload) {
             state.selfTrainCamels = action.payload.data.SelfTrainCamels || [];
-            state.TotalRecord =
-              action.payload.data.SelfTrainCamels.length || 10;
-            state.selfTrainCamels.length = action.payload.data.TotalRecord;
+            state.TotalRecords = action.payload.data.TotalRecord;
             state.message = action.payload.message;
           }
         }
