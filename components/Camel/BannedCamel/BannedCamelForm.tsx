@@ -42,17 +42,17 @@ function BannedCamelForm() {
   );
 
   const bannedCamelSchema = Yup.object().shape({
-    periodFrom: Yup.string().required(() =>
-      t("validation:banned_camel_periodFrom_required")
+    PeriodFrom: Yup.string().required(() =>
+      t("validation:banned_camel_PeriodFrom_required")
     ),
-    periodTo: Yup.string()
-      .required(() => t("validation:banned_camel_periodTo_required"))
+    PeriodTo: Yup.string()
+      .required(() => t("validation:banned_camel_PeriodTo_required"))
       .test(
-        "is-after-periodFrom",
-        () => t("validation:banned_camel_periodTo_after_periodFrom"),
+        "is-after-PeriodFrom",
+        () => t("validation:banned_camel_PeriodTo_after_PeriodFrom"),
         function (value) {
-          const { periodFrom } = this.parent;
-          return moment(value).isAfter(moment(periodFrom));
+          const { PeriodFrom } = this.parent;
+          return moment(value).isAfter(moment(PeriodFrom));
         }
       ),
   });
@@ -267,11 +267,17 @@ function BannedCamelForm() {
               PeriodFrom: moment(data?.PeriodFrom).format("DD/MM/YYYY"),
               PeriodTo: moment(data?.PeriodTo).format("DD/MM/YYYY"),
             };
-
             saveData(payload, setErrors, resetForm, setSubmitting);
           }}
         >
-          {({ submitForm, resetForm, setFieldValue, values, isSubmitting }) => (
+          {({
+            submitForm,
+            resetForm,
+            setFieldValue,
+            values,
+            errors,
+            isSubmitting,
+          }) => (
             <Form layout="vertical" autoComplete="off">
               <Row gutter={[16, 8]}>
                 <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>

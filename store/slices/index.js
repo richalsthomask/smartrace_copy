@@ -3,6 +3,7 @@ import commonReducer from "./commonSlice";
 import eventsReducer from "./eventsSlice";
 import localCamelReducer from "./localCamelSlice";
 import { combineReducers } from "@reduxjs/toolkit";
+import participantReducer from "./participantSlice";
 import bannedCamelReducer from "./bannedCamelSlice";
 import selfTrainingReducer from "./selfTrainingSlice";
 import qualificationReducer from "./qualificationSlice";
@@ -14,6 +15,7 @@ const rootReducer = combineReducers({
   common: commonReducer,
   events: eventsReducer,
   localCamel: localCamelReducer,
+  participant: participantReducer,
   bannedCamel: bannedCamelReducer,
   selfTraining: selfTrainingReducer,
   qualification: qualificationReducer,

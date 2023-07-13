@@ -26,6 +26,8 @@ import {
   deleteQualification,
   getQualifiedCamelList,
 } from "../../../store/slices/qualificationSlice";
+import moment from "moment";
+import { exportTableToExcel } from "../../../lib/exportUtils";
 
 function Qualification() {
   const router = useRouter();
@@ -110,6 +112,22 @@ function Qualification() {
     }
   };
 
+  const handleExportClick = () => {
+    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    const filteredData = qualificationCamels.map((item: { [x: string]: any }) =>
+      columns.reduce((acc: any, column: any) => {
+        const dataIndex = column.dataIndex;
+        acc[dataIndex] = item[dataIndex];
+        return acc;
+      }, {})
+    );
+    exportTableToExcel(
+      filteredData,
+      `Camel-Management-Camels-Qualification-${date}`,
+      `Camels-Qualification-${date}`
+    );
+  };
+
   const updateStatusClick = () => {
     dispatch(formModalTwoToggler(true));
   };
@@ -136,7 +154,7 @@ function Qualification() {
           <ExtraContent
             columns={columns}
             setColumns={setColumns}
-            handleExportClick={() => {}}
+            handleExportClick={handleExportClick}
             additionalColumns={qualificationCamelsAdditionalColumns(
               t,
               router?.locale

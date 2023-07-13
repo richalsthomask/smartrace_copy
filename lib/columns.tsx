@@ -1174,3 +1174,175 @@ export let trophyQualificationAdditionalColumns = (t: any, locale: any) => [
     ),
   },
 ];
+
+export let participantsColumns = (t: any, locale: any) => [
+  {
+    title: t("common:participant_table_column_ParticipantNumber"),
+    dataIndex: "ParticipantNumber",
+    key: "ParticipantNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>{text}</TableYellowText>
+    ),
+  },
+  {
+    title: t("common:participant_table_column_ParticipantTypeName"),
+    dataIndex: "ParticipantTypeName",
+    key: "ParticipantTypeName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:participant_table_column_ParticipantName"),
+    dataIndex: locale === "ar" ? "ParticipantNameA" : "ParticipantNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar" ? record?.ParticipantNameA : record?.ParticipantNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:participant_table_column_RegistrationDate"),
+    dataIndex: "RegistrationDate",
+    key: "RegistrationDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : null,
+  },
+  {
+    title: t("common:participant_table_column_CountryOfregistrationName"),
+    dataIndex: "CountryOfregistrationName",
+    key: "CountryOfregistrationName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:participant_table_column_ExpiryDate"),
+    dataIndex: "ExpiryDate",
+    key: "ExpiryDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : null,
+  },
+  {
+    title: t("common:participant_table_column_DOB"),
+    dataIndex: "DOB",
+    key: "DOB",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : null,
+  },
+  {
+    title: t("common:participant_table_column_NationalityName"),
+    dataIndex: "NationalityName",
+    key: "NationalityName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:participant_table_column_IdNumber"),
+    dataIndex: "IdNumber",
+    key: "IdNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:participant_table_column_IdIssuedCountryName"),
+    dataIndex: "IdIssuedCountryName",
+    key: "IdIssuedCountryName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:participant_table_column_Source"),
+    dataIndex: "Source",
+    key: "Source",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+];
+
+export let participantsAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:search_camels_table_column_created_by"),
+    dataIndex: "CreatedBy",
+    key: "CreatedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_created_date"),
+    dataIndex: "CreatedDate",
+    key: "CreatedDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:participant_table_column_Email"),
+    dataIndex: "Email",
+    key: "Email",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:participant_table_column_MobileNumber"),
+    dataIndex: "MobileNumber",
+    key: "MobileNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_by"),
+    dataIndex: "ModifiedBy",
+    key: "ModifiedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_date"),
+    dataIndex: "ModifiedDate",
+    key: "ModifiedDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:participant_table_column_Id"),
+    dataIndex: "Id",
+    key: "Id",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>{text || "-"}</TableYellowText>
+    ),
+  },
+];

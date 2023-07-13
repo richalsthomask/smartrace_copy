@@ -16,6 +16,11 @@
   "qualification_update_status_periodTo_required": "Period To Required",
   "qualification_update_status_raceDateTo_after_raceDateFrom": "Race Date To must be after Race Date From",
 
+  "__comment_banned_camel": "Banned Camel",
+  "banned_camel_PeriodFrom_required": "Period From Required",
+  "banned_camel_PeriodTo_required": "Period To Required",
+  "banned_camel_PeriodTo_after_PeriodFrom": "Period To must be after Period From",
+
   "__comment_trophy_qualification": "Trophy Qualification",
   "trophy_qualification_EventId_required": "Event Required",
   "trophy_qualification_RaceId_required": "Race Required",

@@ -20,6 +20,8 @@ import {
   deleteLocalCamels,
   getLocalCamels,
 } from "../../../store/slices/localCamelSlice";
+import moment from "moment";
+import { exportTableToExcel } from "../../../lib/exportUtils";
 
 function LocalCamel() {
   const router = useRouter();
@@ -70,6 +72,22 @@ function LocalCamel() {
     );
   };
 
+  const handleExportClick = () => {
+    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    const filteredData = localCamels.map((item: { [x: string]: any }) =>
+      columns.reduce((acc: any, column: any) => {
+        const dataIndex = column.dataIndex;
+        acc[dataIndex] = item[dataIndex];
+        return acc;
+      }, {})
+    );
+    exportTableToExcel(
+      filteredData,
+      `Camel-Management-Local-Camels-${date}`,
+      `Local-Camels-${date}`
+    );
+  };
+
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);
   };
@@ -96,7 +114,7 @@ function LocalCamel() {
           <ExtraContent
             columns={columns}
             setColumns={setColumns}
-            handleExportClick={() => {}}
+            handleExportClick={handleExportClick}
             additionalColumns={localCamelsAdditionalColumns(t, router?.locale)}
             additionalButtons={false}
           />

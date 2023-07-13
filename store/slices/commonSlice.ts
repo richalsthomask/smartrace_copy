@@ -17,6 +17,14 @@ export interface CommonState {
   participantListStatus: string;
   banTransactionReasonList: any[];
   banTransactionReasonListStatus: string;
+  countryList: any[];
+  countryListStatus: string;
+  participantTypeList: any[];
+  participantTypeListStatus: string;
+  locationTypeList: any[];
+  locationTypeListStatus: string;
+  participantStatusList: any[];
+  participantStatusListStatus: string;
   message: string | null;
   formModalVisible: boolean;
   formModalTwoVisible: boolean;
@@ -37,6 +45,14 @@ const initialState: CommonState = {
   camelStatusListStatus: "idle",
   banTransactionReasonList: [],
   banTransactionReasonListStatus: "idle",
+  countryList: [],
+  countryListStatus: "idle",
+  participantTypeList: [],
+  participantTypeListStatus: "idle",
+  locationTypeList: [],
+  locationTypeListStatus: "idle",
+  participantStatusList: [],
+  participantStatusListStatus: "idle",
   message: null,
   formModalVisible: false,
   formModalTwoVisible: false,
@@ -109,6 +125,46 @@ export const getBanTransactionReason = createAsyncThunk(
   "common/getBanTransactionReason",
   async (params: any) => {
     const response = await axiosInstance.get("Common/getBanTransactionReason", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
+export const getCountryList = createAsyncThunk(
+  "common/getCountryList",
+  async (params: any) => {
+    const response = await axiosInstance.get("Common/getCountryList", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
+export const getParticipantType = createAsyncThunk(
+  "common/getParticipantType",
+  async (params: any) => {
+    const response = await axiosInstance.get("Common/getParticipantType", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
+export const getLocaionType = createAsyncThunk(
+  "common/getLocaionType",
+  async (params: any) => {
+    const response = await axiosInstance.get("Common/getLocaionType", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
+export const getParticipantStatus = createAsyncThunk(
+  "common/getParticipantStatus",
+  async (params: any) => {
+    const response = await axiosInstance.get("Common/getParticipantStatus", {
       params,
     });
     return response?.data;
@@ -263,6 +319,74 @@ const commonSlice = createSlice({
       )
       .addCase(getBanTransactionReason.rejected, (state) => {
         state.banTransactionReasonListStatus = "failed";
+      })
+      .addCase(getCountryList.pending, (state) => {
+        state.countryListStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getCountryList.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.countryListStatus = "succeeded";
+          if (action.payload.data) {
+            state.countryList = action.payload.data;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getCountryList.rejected, (state) => {
+        state.countryListStatus = "failed";
+      })
+      .addCase(getParticipantType.pending, (state) => {
+        state.participantTypeListStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getParticipantType.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.participantTypeListStatus = "succeeded";
+          if (action.payload.data) {
+            state.participantTypeList = action.payload.data;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getParticipantType.rejected, (state) => {
+        state.participantTypeListStatus = "failed";
+      })
+      .addCase(getLocaionType.pending, (state) => {
+        state.locationTypeListStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getLocaionType.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.locationTypeListStatus = "succeeded";
+          if (action.payload.data) {
+            state.locationTypeList = action.payload.data;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getLocaionType.rejected, (state) => {
+        state.locationTypeListStatus = "failed";
+      })
+      .addCase(getParticipantStatus.pending, (state) => {
+        state.participantStatusListStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getParticipantStatus.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.participantStatusListStatus = "succeeded";
+          if (action.payload.data) {
+            state.participantStatusList = action.payload.data;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getParticipantStatus.rejected, (state) => {
+        state.participantStatusListStatus = "failed";
       });
   },
 });

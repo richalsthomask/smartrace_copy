@@ -24,6 +24,8 @@ import {
   formModalTwoToggler,
   getBanTransactionReason,
 } from "../../../store/slices/commonSlice";
+import moment from "moment";
+import { exportTableToExcel } from "../../../lib/exportUtils";
 
 function BannedCamel() {
   const router = useRouter();
@@ -71,6 +73,22 @@ function BannedCamel() {
     );
   };
 
+  const handleExportClick = () => {
+    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    const filteredData = bannedCamels.map((item: { [x: string]: any }) =>
+      columns.reduce((acc: any, column: any) => {
+        const dataIndex = column.dataIndex;
+        acc[dataIndex] = item[dataIndex];
+        return acc;
+      }, {})
+    );
+    exportTableToExcel(
+      filteredData,
+      `Camel-Management-Banned-Camels-${date}`,
+      `Banned-Camels-${date}`
+    );
+  };
+
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);
   };
@@ -97,7 +115,7 @@ function BannedCamel() {
           <ExtraContent
             columns={columns}
             setColumns={setColumns}
-            handleExportClick={() => {}}
+            handleExportClick={handleExportClick}
             additionalColumns={bannedCamelsAdditionalColumns(t, router?.locale)}
             additionalButtons={false}
           />
