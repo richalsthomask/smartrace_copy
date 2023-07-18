@@ -17,7 +17,7 @@ function UpdateStatusFormModal({
     <Modal
       title={t("common:qualification_modal_title_update_status")}
       footer={false}
-      visible={formModalTwoVisible}
+      open={formModalTwoVisible}
       onCancel={() => {
         dispatch(formModalTwoToggler(false));
       }}

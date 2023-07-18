@@ -14,7 +14,7 @@ function QualificationFormModal() {
     <Modal
       title={t("common:qualification_modal_title_add_qualification")}
       footer={false}
-      visible={formModalVisible}
+      open={formModalVisible}
       onCancel={() => {
         dispatch(formModalToggler(false));
         dispatch(resetCamel());

@@ -1,0 +1,126 @@
+import moment from "moment";
+import NotFound from "../../NotFound";
+import { useRouter } from "next/router";
+import { TableLoader } from "../../Loaders";
+import { useTranslation } from "react-i18next";
+import Card from "../../../components/CustomCard";
+import React, { useEffect, useState } from "react";
+import CardTitle from "../../CustomCard/CardTitle";
+import Table from "../../../components/CustomTable";
+import ExtraContent from "../../Camel/ExtraContent";
+import { useDispatch, useSelector } from "react-redux";
+import { ITEMS_PER_PAGE } from "../../../lib/constants";
+import { exportTableToExcel } from "../../../lib/exportUtils";
+import { getBannedParticipants } from "../../../store/slices/bannedParticipantSlice";
+import {
+  bannedParticipantsAdditionalColumns,
+  bannedParticipantsColumns,
+} from "../../../lib/columns";
+import BannedParticipantFormModal from "./BannedParticipantFormModal";
+
+function BannedParticipants() {
+  const router = useRouter();
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const [columns, setColumns] = useState(
+    bannedParticipantsColumns(t, router?.locale)
+  );
+
+  const {
+    bannedParticipants,
+    fetchingStatus,
+    TotalRecords,
+    filters: bannedParticipantFilters,
+  } = useSelector((state: any) => state.bannedParticipant);
+
+  const handleExportClick = () => {
+    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    const filteredData = bannedParticipants.map((item: { [x: string]: any }) =>
+      columns.reduce((acc: any, column: any) => {
+        const dataIndex = column.dataIndex;
+        acc[dataIndex] = item[dataIndex];
+        return acc;
+      }, {})
+    );
+    exportTableToExcel(
+      filteredData,
+      `Banned-Participants-List-${date}`,
+      `Banned-Participants-${date}`
+    );
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, [currentPage]);
+
+  const fetchData = () => {
+    // Calculate the beginIndex and endIndex based on the current page and pageSize
+    const beginIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+    const endIndex = currentPage * ITEMS_PER_PAGE - 1;
+    // Make your API call here with the beginIndex and endIndex
+    // Pass any additional parameters required by your API
+    dispatch(
+      getBannedParticipants({
+        ...bannedParticipantFilters,
+        beginIndex: beginIndex,
+        endIndex: endIndex,
+      }) as any
+    );
+  };
+
+  const handleTableChange = (pagination: any, filters: any, sorter: any) => {
+    setCurrentPage(pagination.current);
+  };
+
+  const paginationConfig = {
+    current: currentPage,
+    pageSize: ITEMS_PER_PAGE,
+    total: TotalRecords,
+    onChange: handleTableChange,
+    showSizeChanger: false,
+  };
+
+  return (
+    <Card
+      title={
+        <CardTitle
+          title={t("common:participant_card_title")}
+          subTitle={`${t("common:participant_card_sub_title")}`}
+        />
+      }
+      extra={
+        <ExtraContent
+          columns={columns}
+          setColumns={setColumns}
+          handleExportClick={handleExportClick}
+          additionalColumns={bannedParticipantsAdditionalColumns(
+            t,
+            router?.locale
+          )}
+          additionalButtons={false}
+        />
+      }
+    >
+      {fetchingStatus === "loading" ? (
+        <TableLoader />
+      ) : bannedParticipants?.length < 1 ? (
+        <NotFound description={t("common:no_participants_found")} />
+      ) : (
+        <Table
+          columns={columns}
+          dataSource={bannedParticipants}
+          scroll={{ x: 1000 }}
+          currentPage={currentPage}
+          onChange={handleTableChange}
+          rowKey={(row: { Id: any }) => row.Id}
+          pagination={paginationConfig}
+        />
+      )}
+      <BannedParticipantFormModal />
+    </Card>
+  );
+}
+
+export default BannedParticipants;

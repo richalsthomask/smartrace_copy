@@ -19,7 +19,7 @@ function SearchCamelFormModal() {
           : t("common:search_camels_modal_title_add_camel")
       }
       footer={false}
-      visible={formModalVisible}
+      open={formModalVisible}
       onCancel={() => {
         dispatch(formModalToggler(false));
         dispatch(resetCamel());

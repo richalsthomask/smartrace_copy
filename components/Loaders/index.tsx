@@ -59,3 +59,10 @@ export const CamelDetailsLoader = () => (
     <Skeleton active />
   </>
 );
+
+export const ParticipantDetailsLoader = () => (
+  <>
+    <Skeleton active />
+    <Skeleton active />
+  </>
+);

@@ -29,7 +29,7 @@ function ParticipantsFormModal() {
     <Modal
       title={t("common:participant_modal_title_add_participant")}
       footer={false}
-      visible={formModalVisible}
+      open={formModalVisible}
       onCancel={() => {
         dispatch(formModalToggler(false));
         dispatch(resetParticipant());

@@ -14,7 +14,7 @@ function SelfTrainingFormModal() {
     <Modal
       title={t("common:self_training_modal_title_add_self_train_camel")}
       footer={false}
-      visible={formModalVisible}
+      open={formModalVisible}
       onCancel={() => {
         dispatch(formModalToggler(false));
         dispatch(resetCamel());

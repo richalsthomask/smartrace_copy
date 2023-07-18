@@ -14,7 +14,7 @@ function BannedCamelEditFormModal() {
     <Modal
       title={t("common:banned_camel_modal_title_edit_camel_ban")}
       footer={false}
-      visible={formModalTwoVisible}
+      open={formModalTwoVisible}
       onCancel={() => {
         dispatch(formModalTwoToggler(false));
         dispatch(resetCamel());

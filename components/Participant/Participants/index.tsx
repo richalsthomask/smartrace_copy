@@ -15,8 +15,12 @@ import {
   participantsAdditionalColumns,
   participantsColumns,
 } from "../../../lib/columns";
-import { getParticipantList } from "../../../store/slices/participantSlice";
+import {
+  getParticipantList,
+  getParticipantsDetailById,
+} from "../../../store/slices/participantSlice";
 import ParticipantsFormModal from "./ParticipantsFormModal";
+import { formModalToggler } from "../../../store/slices/commonSlice";
 
 function SerchParticipants() {
   const router = useRouter();
@@ -24,8 +28,18 @@ function SerchParticipants() {
   const dispatch = useDispatch();
 
   const [currentPage, setCurrentPage] = useState(1);
+
+  const handleParticipantIdClick = (participantId: any) => {
+    dispatch(
+      getParticipantsDetailById({
+        participantId: participantId,
+      }) as any
+    );
+    dispatch(formModalToggler(true));
+  };
+
   const [columns, setColumns] = useState(
-    participantsColumns(t, router?.locale)
+    participantsColumns(t, router?.locale, handleParticipantIdClick)
   );
 
   const {

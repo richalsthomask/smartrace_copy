@@ -22,7 +22,7 @@ function TrophyQualificationFormModal() {
         "common:trophy_qualification_modal_title_add_new_trophy_qualification_camel"
       )}
       footer={false}
-      visible={formModalVisible}
+      open={formModalVisible}
       onCancel={() => {
         dispatch(formModalToggler(false));
         dispatch(resetCamel());

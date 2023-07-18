@@ -90,6 +90,36 @@ export const createNewParticipant = createAsyncThunk(
   }
 );
 
+export const updateParticipant = createAsyncThunk(
+  "participant/updateParticipant",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Participants/updateParticipant",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
 const participantSlice = createSlice({
   name: "participant",
   initialState,
@@ -148,6 +178,24 @@ const participantSlice = createSlice({
       )
       .addCase(
         createNewParticipant.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      )
+      .addCase(updateParticipant.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        updateParticipant.fulfilled,
+        (state, action: PayloadAction<any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        updateParticipant.rejected,
         (state, action: PayloadAction<any>) => {
           state.error = action?.payload;
           state.message = action?.payload?.Message;

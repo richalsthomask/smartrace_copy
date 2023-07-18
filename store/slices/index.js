@@ -8,6 +8,7 @@ import bannedCamelReducer from "./bannedCamelSlice";
 import selfTrainingReducer from "./selfTrainingSlice";
 import qualificationReducer from "./qualificationSlice";
 import toastNotificationReducer from "./toastNotificationSlice";
+import bannedParticipantReducer from "./bannedParticipantSlice";
 import trophyQualificationReducer from "./trophyQualificationSlice";
 
 const rootReducer = combineReducers({
@@ -20,6 +21,7 @@ const rootReducer = combineReducers({
   selfTraining: selfTrainingReducer,
   qualification: qualificationReducer,
   toastNotification: toastNotificationReducer,
+  bannedParticipant: bannedParticipantReducer,
   trophyQualification: trophyQualificationReducer,
 });
 

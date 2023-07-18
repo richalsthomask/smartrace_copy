@@ -1,28 +1,31 @@
 import React from "react";
 import * as Yup from "yup";
+import moment from "moment";
 import { Formik } from "formik";
 import Inputs from "../../Inputs";
-import FormField from "../../FormField";
 import Buttons from "../../Buttons";
+import FormField from "../../FormField";
 import { FormLoader } from "../../Loaders";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import Checkbox from "../../../components/CustomTable/TableCheckbox";
 import { formModalToggler } from "../../../store/slices/commonSlice";
+import { Col, Divider, Form, Row, Select as SelectOption, Space } from "antd";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import {
   createNewParticipant,
   resetParticipant,
+  updateParticipant,
 } from "../../../store/slices/participantSlice";
-import { Col, Divider, Form, Row, Select as SelectOption, Space } from "antd";
-import { createNotification } from "../../../store/slices/toastNotificationSlice";
-import moment from "moment";
 
 function ParticipantForm() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+
   const { participant, participantFetchingStatus } = useSelector(
     (state: any) => state.participant
   );
+
   const {
     countryList,
     countryListStatus,
@@ -81,6 +84,31 @@ function ParticipantForm() {
     }
   };
 
+  const updateData = async (
+    data: any,
+    setErrors: (arg0: any) => void,
+    resetForm: () => void,
+    setSubmitting: (arg0: boolean) => void
+  ) => {
+    const resultAction = await dispatch(
+      updateParticipant({ Id: participant?.Id, ...data }) as any
+    );
+    setSubmitting(false);
+    if (updateParticipant.fulfilled.match(resultAction)) {
+      resetForm();
+      dispatch(
+        createNotification({
+          message: t("common:participant_participant_updated_successfully"),
+          type: "success",
+        })
+      );
+      dispatch(formModalToggler(false));
+      dispatch(resetParticipant());
+    } else {
+      setErrors(resultAction?.payload);
+    }
+  };
+
   return participantFetchingStatus === "loading" ? (
     <FormLoader />
   ) : (
@@ -89,19 +117,24 @@ function ParticipantForm() {
         ParticipantNumber: participant ? participant?.ParticipantNumber : "",
         ParticipantNameE: participant ? participant?.ParticipantNameE : "",
         ParticipantNameA: participant ? participant?.ParticipantNameA : "",
+        IdNumber: participant ? participant?.IdNumber : "",
         ParticipantType: participant ? participant?.ParticipantType : null,
+        ParticipantStatus: participant ? participant?.ParticipantStatus : null,
+        RegistrationPlace: participant ? participant?.RegistrationPlace : null,
         LocationType: participant ? participant?.LocationType : null,
         Address: participant ? participant?.Address : "",
         CountryOfRegistration: participant
           ? participant?.CountryOfRegistration
           : null,
-        DOB: participant ? participant?.DOB : null,
+        DOB: participant ? moment(participant?.DOB) : null,
         Email: participant ? participant?.Email : "",
         IdIssuedCountry: participant ? participant?.IdIssuedCountry : null,
         MobileNumber: participant ? participant?.MobileNumber : "",
         Nation: participant ? participant?.Nation : null,
-        RegistrationDate: participant ? participant?.RegistrationDate : null,
-        ExpiryDate: participant ? participant?.ExpiryDate : null,
+        RegistrationDate: participant
+          ? moment(participant?.RegistrationDate)
+          : null,
+        ExpiryDate: participant ? moment(participant?.ExpiryDate) : null,
         Remarks: participant ? participant?.Remarks : "",
         IsTaligUser: participant ? participant?.IsTaligUser : false,
         TaligNeckNumber: participant ? participant?.TaligNeckNumber : "",
@@ -121,7 +154,9 @@ function ParticipantForm() {
         };
         console.log("payload", payload);
         // return;
-        saveData(payload, setErrors, resetForm, setSubmitting);
+        participant
+          ? updateData(payload, setErrors, resetForm, setSubmitting)
+          : saveData(payload, setErrors, resetForm, setSubmitting);
       }}
     >
       {({ isSubmitting, errors, submitForm, values, setFieldValue }) => (
@@ -236,13 +271,14 @@ function ParticipantForm() {
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
               <FormField
-                format="DD/MM/YYYY"
+                // format="DD/MM/YYYY"
                 name="DOB"
                 component={Inputs.Datepicker}
                 label={t("form:participant_label_DOB")}
                 placeholder={t("form:participant_placeholder_DOB")}
                 children={undefined}
                 submitButton={undefined}
+                format="YYYY-MM-DD"
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
@@ -455,7 +491,7 @@ function ParticipantForm() {
                 >
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
-                <Buttons.Button onClick={submitForm}>
+                <Buttons.Button onClick={submitForm} loading={isSubmitting}>
                   {t("common:button_text_save")}
                 </Buttons.Button>
               </Space>

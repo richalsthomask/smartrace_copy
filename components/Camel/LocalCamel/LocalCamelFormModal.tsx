@@ -14,7 +14,7 @@ function LocalCamelFormModal() {
     <Modal
       title={t("common:local_camel_modal_title_add_local_camel")}
       footer={false}
-      visible={formModalVisible}
+      open={formModalVisible}
       onCancel={() => {
         dispatch(formModalToggler(false));
         dispatch(resetCamel());

@@ -1175,13 +1175,22 @@ export let trophyQualificationAdditionalColumns = (t: any, locale: any) => [
   },
 ];
 
-export let participantsColumns = (t: any, locale: any) => [
+export let participantsColumns = (
+  t: any,
+  locale: any,
+  handleParticipantIdClick: any
+) => [
   {
     title: t("common:participant_table_column_ParticipantNumber"),
     dataIndex: "ParticipantNumber",
     key: "ParticipantNumber",
     render: (text: any, record: any, index: any) => (
-      <TableYellowText>{text}</TableYellowText>
+      <Buttons.Ghost
+        onClick={() => handleParticipantIdClick(record.Id)}
+        style={{ padding: 0 }}
+      >
+        <TableYellowText>{text}</TableYellowText>
+      </Buttons.Ghost>
     ),
   },
   {
@@ -1340,6 +1349,146 @@ export let participantsAdditionalColumns = (t: any, locale: any) => [
     title: t("common:participant_table_column_Id"),
     dataIndex: "Id",
     key: "Id",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>{text || "-"}</TableYellowText>
+    ),
+  },
+];
+
+export let bannedParticipantsColumns = (t: any, locale: any) => [
+  {
+    title: t("common:participant_table_column_ParticipantNumber"),
+    dataIndex: "DisplayParticipantNumber",
+    key: "DisplayParticipantNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>{text}</TableYellowText>
+    ),
+  },
+  {
+    title: t("common:participant_table_column_ParticipantName"),
+    dataIndex: locale === "ar" ? "ParticipantNameA" : "ParticipantNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar" ? record?.ParticipantNameA : record?.ParticipantNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:banned_camels_table_column_PeriodFrom"),
+    dataIndex: "PeriodFrom",
+    key: "PeriodFrom",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:banned_camels_table_column_PeriodTo"),
+    dataIndex: "PeriodTo",
+    key: "PeriodTo",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:banned_camels_table_column_BanReasonName"),
+    dataIndex: "BanReasonName",
+    key: "BanReasonName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:banned_camels_table_column_BanReasonDescription"),
+    dataIndex: "BanReasonDescription",
+    key: "BanReasonDescription",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:banned_camels_table_column_camel_deleted"),
+    dataIndex: "IsDeleted",
+    key: "camel_banned",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.IsDeleted} />
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_created_date"),
+    dataIndex: "CreatedDate",
+    key: "CreatedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD-MM-YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_source"),
+    dataIndex: "Source",
+    key: "Source",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:banned_camels_table_column_camel_active"),
+    dataIndex: "IsActive",
+    key: "camel_banned",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.IsActive} />
+    ),
+  },
+];
+
+export let bannedParticipantsAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:search_camels_table_column_created_by"),
+    dataIndex: "CreatedBy",
+    key: "CreatedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_by"),
+    dataIndex: "ModifiedBy",
+    key: "ModifiedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_date"),
+    dataIndex: "ModifiedDate",
+    key: "ModifiedDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:participant_table_column_Id"),
+    dataIndex: "ParticipantId",
+    key: "ParticipantId",
     align: "center",
     render: (text: any, record: any, index: any) => (
       <TableYellowText>{text || "-"}</TableYellowText>

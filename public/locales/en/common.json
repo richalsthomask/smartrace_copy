@@ -20,6 +20,7 @@
   "btn_text_new_local_camel": "New Local Camel",
   "btn_text_new_trophy_qualification": "New Trophy Qualification",
   "btn_text_new_participant": "New Participant",
+  "btn_text_new_participant_ban": "New Participant Ban",
   "pagination_next": "Next",
   "pagination_previous": "Previous",
   "pagination_page_count": "Page {{current}} of {{total}}",
@@ -228,6 +229,7 @@
 
   "__comment_participants_page": "Participants",
   "participants_content_header_title": "Participants",
+  "no_participants_found": "No Participants Found",
   "bread_crumb_title_participants": "Participants",
   "bread_crumb_title_search_participants": "Search Participants",
   "participant_card_title": "Search Participants",
@@ -246,5 +248,15 @@
   "participant_table_column_Email": "Email",
   "participant_table_column_MobileNumber": "Mobile #",
   "participant_table_column_Id": "Participant Id",
-  "participant_new_participant_created_successfully": "New Participant Created Successfully"
+  "participant_new_participant_created_successfully": "New Participant Created Successfully",
+  "participant_participant_updated_successfully": "Participant Details Updated Successfully",
+  "participant_modal_title_add_participant": "New Participant",
+
+  "__comment_banned_participants_page": "Banned Participants",
+  "bread_crumb_title_banned_participants": "Banned Participants",
+  "banned_participant_modal_title_add_participant_ban": "New Participant Ban",
+  "banned_participant_details_label_ParticipantID": "Participant ID",
+  "banned_participant_details_label_ParticipantName": "Participant",
+  "banned_participant_details_label_NationalityName": "Nationality",
+  "banned_participant_new_baneed_participant_created_successfully": "New Participant Ban Created Successfully"
 }
