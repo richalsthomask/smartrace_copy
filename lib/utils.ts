@@ -37,3 +37,13 @@ export const getOpenKeys = (key: any) => {
   }
   return [];
 };
+
+export const replaceSemicolonAndRemoveLastComma = (inputString: string) => {
+  // Replace all semicolons with commas
+  let stringWithCommas = inputString.replace(/;/g, ",");
+
+  // Remove the last comma or semicolon (if any)
+  stringWithCommas = stringWithCommas.replace(/,\s*$/, "");
+
+  return stringWithCommas;
+};

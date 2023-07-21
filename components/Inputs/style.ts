@@ -25,3 +25,9 @@ export const DatePickerStyled = styled.div`
     border-color: ${(props) => props.theme.colors.RED} !important;
   }
 `;
+
+export const TimePickerStyled = styled.div`
+  .ant-picker:not(.ant-picker-disabled).ant-picker-status-error {
+    border-color: ${(props) => props.theme.colors.RED} !important;
+  }
+`;

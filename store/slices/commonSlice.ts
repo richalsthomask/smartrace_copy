@@ -25,6 +25,8 @@ export interface CommonState {
   locationTypeListStatus: string;
   participantStatusList: any[];
   participantStatusListStatus: string;
+  raceTrackList: any[];
+  raceTrackListStatus: string;
   message: string | null;
   formModalVisible: boolean;
   formModalTwoVisible: boolean;
@@ -53,6 +55,8 @@ const initialState: CommonState = {
   locationTypeListStatus: "idle",
   participantStatusList: [],
   participantStatusListStatus: "idle",
+  raceTrackList: [],
+  raceTrackListStatus: "idle",
   message: null,
   formModalVisible: false,
   formModalTwoVisible: false,
@@ -165,6 +169,16 @@ export const getParticipantStatus = createAsyncThunk(
   "common/getParticipantStatus",
   async (params: any) => {
     const response = await axiosInstance.get("Common/getParticipantStatus", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
+export const getRaceTrackList = createAsyncThunk(
+  "common/getRaceTrackList",
+  async (params: any) => {
+    const response = await axiosInstance.get("Common/getRaceTrackList", {
       params,
     });
     return response?.data;
@@ -387,6 +401,23 @@ const commonSlice = createSlice({
       )
       .addCase(getParticipantStatus.rejected, (state) => {
         state.participantStatusListStatus = "failed";
+      })
+      .addCase(getRaceTrackList.pending, (state) => {
+        state.raceTrackListStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getRaceTrackList.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.raceTrackListStatus = "succeeded";
+          if (action.payload.data) {
+            state.raceTrackList = action.payload.data;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getRaceTrackList.rejected, (state) => {
+        state.raceTrackListStatus = "failed";
       });
   },
 });

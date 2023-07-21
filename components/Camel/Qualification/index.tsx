@@ -84,23 +84,18 @@ function Qualification() {
   };
 
   const onSelectChange = (newSelectedRowKeys: React.Key[]) => {
-    console.log("selectedRowKeys changed: ", newSelectedRowKeys);
     setSelectedRowKeys(newSelectedRowKeys);
   };
 
-  console.log("qualificationCamels", qualificationCamels);
   const rowSelection = {
     selectedRowKeys,
     onChange: onSelectChange,
   };
 
   const bulkDelete = async () => {
-    console.log("bulkDeleteIds inside fun", selectedRowKeys);
     const data = {
       BulkIds: _.join(selectedRowKeys, ","),
     };
-    console.log("data budl de", data);
-    // return;
     const resultAction = await dispatch(bulkDeleteQualification(data) as any);
     if (bulkDeleteQualification.fulfilled.match(resultAction)) {
       dispatch(

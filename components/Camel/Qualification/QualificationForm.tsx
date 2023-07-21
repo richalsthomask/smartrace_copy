@@ -232,7 +232,6 @@ function QualificationForm() {
               ...data,
               CamelId: camel?.Id,
             };
-            console.log("payload", payload);
             saveData(payload, setErrors, resetForm, setSubmitting);
           }}
         >

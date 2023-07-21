@@ -85,10 +85,8 @@ function TrophyQualification() {
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);
   };
-  console.log("trophyQualifiedCamels", trophyQualifiedCamels);
 
   const onSelectChange = (newSelectedRowKeys: React.Key[]) => {
-    console.log("selectedRowKeys changed: ", newSelectedRowKeys);
     setSelectedRowKeys(newSelectedRowKeys);
   };
 
@@ -98,12 +96,9 @@ function TrophyQualification() {
   };
 
   const bulkDelete = async () => {
-    console.log("bulkDeleteIds inside fun", selectedRowKeys);
     const data = {
       BulkIds: _.join(selectedRowKeys, ";"),
     };
-    console.log("data budl de", data);
-    // return;
     const resultAction = await dispatch(
       bulkDeleteTrophyQualification(data) as any
     );

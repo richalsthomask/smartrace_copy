@@ -1,15 +1,17 @@
+import moment from "moment";
 import { Space } from "antd";
 import Icons from "../components/Icons";
+import Buttons from "../components/Buttons";
+import Switch from "../components/CustomSwitch";
 import Tooltip from "../components/CustomTooltip";
+import Popconfirm from "../components/CustomPopconfirm";
 import Checkbox from "../components/CustomTable/TableCheckbox";
 import {
   TableBlackText,
   TableGreyText,
   TableYellowText,
 } from "../components/Titles";
-import moment from "moment";
-import Buttons from "../components/Buttons";
-import Popconfirm from "../components/CustomPopconfirm";
+import { replaceSemicolonAndRemoveLastComma } from "./utils";
 
 export const cardRenewalRequestsColumns = (t: any) => [
   {
@@ -1492,6 +1494,250 @@ export let bannedParticipantsAdditionalColumns = (t: any, locale: any) => [
     align: "center",
     render: (text: any, record: any, index: any) => (
       <TableYellowText>{text || "-"}</TableYellowText>
+    ),
+  },
+];
+
+export let tarsisAppointmensColumns = (t: any, locale: any) => [
+  {
+    title: t("common:tarsis_appointment_table_column_AppointmentReference"),
+    dataIndex: "AppointmentReference",
+    key: "AppointmentReference",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>{text}</TableYellowText>
+    ),
+  },
+  {
+    title: t("common:tarsis_appointment_table_column_AppointmentDate"),
+    dataIndex: "AppointmentDate",
+    key: "AppointmentDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:participant_table_column_ParticipantName"),
+    dataIndex: locale === "ar" ? "ParticipantNameA" : "ParticipantNameE",
+    key: "ParticipantName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.Participant?.ParticipantNameA
+          : record?.Participant?.ParticipantNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:participant_table_column_ParticipantNumber"),
+    dataIndex: "DisplayParticipantNumber",
+    key: "DisplayParticipantNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>
+        {record?.Participant?.DisplayParticipantNumber}
+      </TableYellowText>
+    ),
+  },
+  {
+    title: t("common:tarsis_appointment_table_column_CamelName"),
+    dataIndex: "CamelName",
+    key: "CamelName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:tarsis_appointment_table_column_AgeName"),
+    dataIndex: "AgeName",
+    key: "AgeName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:tarsis_appointment_table_column_GenderName"),
+    dataIndex: "GenderName",
+    key: "GenderName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:tarsis_appointment_table_column_Location"),
+    dataIndex: "Location",
+    key: "Location",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.Location?.CamelTrackNameA
+          : record?.Location?.CamelTrackNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:tarsis_appointment_table_column_Amount"),
+    dataIndex: "Amount",
+    key: "Amount",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_microchip_number"),
+    dataIndex: "MicrochipNumber",
+    key: "microchip_number",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>{record?.MicrochipNumber}</TableGreyText>
+    ),
+  },
+  {
+    title: t("common:tarsis_appointment_table_column_TarseesStatusName"),
+    dataIndex: "TarseesStatusName",
+    key: "TarseesStatusName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:tarsis_appointment_table_column_ChipInsertedDate"),
+    dataIndex: "ChipInsertedDate",
+    key: "ChipInsertedDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+];
+
+export let tarsisAppointmensAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:tarsis_appointment_table_column_ChipInsertedBy"),
+    dataIndex: "ChipInsertedBy",
+    key: "ChipInsertedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>{text || "-"}</TableYellowText>
+    ),
+  },
+  {
+    title: t("common:tarsis_appointment_table_column_CreatedDate"),
+    dataIndex: "CreatedDate",
+    key: "CreatedDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+];
+
+export let tarsisManageScheduleColumns = (
+  t: any,
+  locale: any,
+  updateTarsisScheduleById: any
+) => [
+  {
+    title: t("common:tarsis_manage_schedule_table_column_ScheduleDescription"),
+    dataIndex: "ScheduleDescription",
+    key: "ScheduleDescription",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:tarsis_manage_schedule_table_column_ScheduleDate"),
+    dataIndex: "ScheduleDate",
+    key: "ScheduleDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:tarsis_manage_schedule_table_column_StartTimeString"),
+    dataIndex: "StartTimeString",
+    key: "StartTimeString",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:tarsis_manage_schedule_table_column_EndTimeString"),
+    dataIndex: "EndTimeString",
+    key: "EndTimeString",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:tarsis_manage_schedule_table_column_Location"),
+    dataIndex: "Location",
+    key: "Location",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.Location?.CamelTrackNameA
+          : record?.Location?.CamelTrackNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:tarsis_manage_schedule_table_column_Amount"),
+    dataIndex: "Amount",
+    key: "Amount",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:tarsis_manage_schedule_table_column_AllowedAgeString"),
+    dataIndex: "AllowedAgeString",
+    key: "AllowedAgeString",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {replaceSemicolonAndRemoveLastComma(text) || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:tarsis_manage_schedule_table_column_IsActive"),
+    dataIndex: "IsActive",
+    key: "IsActive",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Switch
+        checkedChildren={t("form:switch_checked_active")}
+        unCheckedChildren={t("form:switch_unchecked_inactive")}
+        defaultChecked={record?.IsActive}
+        checked={record?.IsActive}
+        onChange={() => {}}
+      />
+    ),
+  },
+  {
+    title: "",
+    dataIndex: "DeleteQualification",
+    key: "Action",
+    render: (text: any, record: any, index: any) => (
+      <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+        <Buttons.Ghost onClick={() => updateTarsisScheduleById(record?.Id)}>
+          <Icons.EditTwo />
+        </Buttons.Ghost>
+      </Tooltip>
     ),
   },
 ];
