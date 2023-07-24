@@ -67,13 +67,11 @@ function UpdateStatusForm({ selectedRowKeys }: { selectedRowKeys: any[] }) {
       }}
       validationSchema={updateStatusSchema}
       onSubmit={(data, { setErrors, setSubmitting, resetForm }) => {
-        console.log("data update", data);
         const payload = {
           periodFrom: moment(data?.periodFrom).format("DD/MM/YYYY"),
           periodTo: moment(data?.periodTo).format("DD/MM/YYYY"),
           //   Ids: _.join(selectedRowKeys, ","),
         };
-        console.log("payload", payload);
         updateStatus(payload, setErrors, resetForm, setSubmitting);
       }}
     >

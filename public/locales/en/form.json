@@ -114,11 +114,11 @@
   "trophy_qualification_placeholder_camel": "Select Camel",
 
   "__comment_participant": "Participant",
-  "participant_label_ParticipantNumber": "Participant Number",
   "participant_placeholder_ParticipantNumber": "Enter Participant Number",
   "participant_label_CountryOfRegistration": "Registration Country",
   "participant_placeholder_CountryOfRegistration": "Select Registration Country",
   "participant_label_ParticipantNameE": "Partcipant Name (English)",
+  "participant_label_ParticipantNumber": "Participant Number",
   "participant_placeholder_ParticipantNameE": "Enter Partcipant Name (English)",
   "participant_label_ParticipantNameA": "Partcipant Name (Arabic)",
   "participant_placeholder_ParticipantNameA": "Enter Partcipant Name (Arabic)",
@@ -152,5 +152,21 @@
   "participant_placeholder_RegistrationPlace": "Select Registration Place",
   "participant_label_IsTaligUser": "Is Taleg User",
   "participant_label_TaligNeckNumber": "Taleg Neck Number ",
-  "participant_placeholder_TaligNeckNumber": "Enter Taleg Neck Number"
+  "participant_placeholder_TaligNeckNumber": "Enter Taleg Neck Number",
+
+  "__comment_service_tarsis_schedule": "Tarsis Schedule",
+  "tarsis_schedule_label_LocationId": "Location",
+  "tarsis_schedule_placeholder_LocationId": "Select Location",
+  "tarsis_schedule_label_ScheduleDescription": "Description",
+  "tarsis_schedule_placeholder_ScheduleDescripti": "Enter Description",
+  "tarsis_schedule_label_ScheduleDate": "Date",
+  "tarsis_schedule_placeholder_ScheduleDate": "Select Date",
+  "tarsis_schedule_label_StartTime": "Start Time",
+  "tarsis_schedule_placeholder_StartTime": "Select Start Time",
+  "tarsis_schedule_label_EndTime": "End Time",
+  "tarsis_schedule_placeholder_EndTime": "Select End Time",
+  "tarsis_schedule_label_Amount": "Amount",
+  "tarsis_schedule_placeholder_Amount": "Enter Amount",
+  "tarsis_schedule_label_AllowedAges": "Allowed Ages",
+  "tarsis_schedule_label_Locations": "Select Locations"
 }

@@ -154,12 +154,10 @@ function TrophyQualificationForm() {
         }}
         validationSchema={validationSchema}
         onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
-          console.log("data", data);
           const payload = {
             CamelId: data?.CamelId,
             RoundId: data?.RoundId,
           };
-          console.log("payload", payload);
           saveData(payload, setErrors, resetForm, setSubmitting);
         }}
       >
@@ -177,7 +175,6 @@ function TrophyQualificationForm() {
                   label={t("form:qualification_label_EventId")}
                   placeholder={t("form:qualification_placeholder_EventId")}
                   onSelect={(value: any) => {
-                    console.log("values", value);
                     dispatch(getRaceListByEvent({ eventId: value }) as any);
                   }}
                 >
@@ -204,7 +201,6 @@ function TrophyQualificationForm() {
                   label={t("form:trophy_qualification_label_Race")}
                   placeholder={t("form:trophy_qualification_placeholder_Race")}
                   onSelect={(value: any) => {
-                    console.log("values", value);
                     dispatch(getRoundListByRace({ raceId: value }) as any);
                   }}
                 >

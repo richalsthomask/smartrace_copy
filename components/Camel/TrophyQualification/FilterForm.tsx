@@ -30,7 +30,6 @@ function FilterForm() {
           ),
         function (value) {
           const { raceDateFrom } = this.parent;
-          console.log("raceDateFrom validation", raceDateFrom);
           if (raceDateFrom) {
             return moment(value).isAfter(moment(raceDateFrom));
           }
@@ -48,7 +47,6 @@ function FilterForm() {
       }}
       validationSchema={trophyQualificationFilterSchema}
       onSubmit={(data, { setErrors, setSubmitting, resetForm }) => {
-        console.log("data", data);
         const payload = {
           raceDateFrom: moment(data?.raceDateFrom).format("YYYY-MM-DD"),
           raceDateTo: moment(data?.raceDateTo).format("YYYY-MM-DD"),
@@ -56,8 +54,6 @@ function FilterForm() {
           beginIndex: 0,
           endIndex: 100,
         };
-        console.log("payload", payload);
-        // return;
         dispatch(getTrophyQualifiedCamelList(payload) as any);
       }}
     >

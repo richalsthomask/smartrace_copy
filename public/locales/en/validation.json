@@ -25,5 +25,10 @@
   "trophy_qualification_EventId_required": "Event Required",
   "trophy_qualification_RaceId_required": "Race Required",
   "trophy_qualification_RoundId_required": "Round Required",
-  "trophy_qualification_CamelId_required": "Camel Required"
+  "trophy_qualification_CamelId_required": "Camel Required",
+
+  "__comment_service_tarsis_schedule": "Tarsis Schedule",
+  "tarsis_schedule_ScheduleDate_required": "Schedule Date Required",
+  "tarsis_schedule_StartTime_required": "Start Time Required",
+  "tarsis_schedule_EndTime_required": "End Time Required"
 }

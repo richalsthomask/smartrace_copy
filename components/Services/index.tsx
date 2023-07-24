@@ -1,0 +1,74 @@
+import { TabTitle } from "../Titles";
+import { useRouter } from "next/router";
+import React, { useState } from "react";
+import { useDispatch } from "react-redux";
+import Tab from "../../components/CustomTab";
+import { useTranslation } from "react-i18next";
+import Card from "../../components/CustomCard";
+import CardTitle from "../CustomCard/CardTitle";
+import ManageTarsisAppointment from "./ManageTarsisAppointment";
+
+function ServicesTabList() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const dispatch = useDispatch();
+
+  const [activeTabKey, setActiveTabKey] = useState<number>(1);
+
+  const onChange = (key: number) => {
+    setActiveTabKey(key);
+  };
+
+  return (
+    <Card
+      title={
+        <CardTitle title={t("common:services_card_title")} subTitle={false} />
+      }
+    >
+      <Tab
+        defaultActiveKey="1"
+        onChange={onChange}
+        items={[
+          {
+            key: 1,
+            label: (
+              <TabTitle active={activeTabKey == 1}>
+                {t("common:services_card_tab_title_tarsis")}
+              </TabTitle>
+            ),
+            children: <ManageTarsisAppointment />,
+          },
+          {
+            key: 2,
+            label: (
+              <TabTitle active={activeTabKey == 2}>
+                {t("common:services_card_tab_title_proofing")}
+              </TabTitle>
+            ),
+            children: "Proofing",
+          },
+          {
+            key: 3,
+            label: (
+              <TabTitle active={activeTabKey == 3}>
+                {t("common:services_card_tab_title_transfer")}
+              </TabTitle>
+            ),
+            children: "Transfer",
+          },
+          {
+            key: 4,
+            label: (
+              <TabTitle active={activeTabKey == 4}>
+                {t("common:services_card_tab_title_renewal")}
+              </TabTitle>
+            ),
+            children: "Renewal",
+          },
+        ]}
+      />
+    </Card>
+  );
+}
+
+export default ServicesTabList;

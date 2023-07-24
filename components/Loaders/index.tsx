@@ -66,3 +66,28 @@ export const ParticipantDetailsLoader = () => (
     <Skeleton active />
   </>
 );
+
+export const FormLoaderTwo = () => (
+  <Row
+    gutter={[16, 16]}
+    style={{
+      width: "98%",
+      marginLeft: "1%",
+      marginRight: "1%",
+      marginTop: "1%",
+    }}
+  >
+    <Col span={24}>
+      <Skeleton active />
+    </Col>
+    <Col span={24}>
+      <Skeleton active />
+    </Col>
+    <Col span={24}>
+      <Skeleton active />
+    </Col>
+    <Col span={24}>
+      <Skeleton active />
+    </Col>
+  </Row>
+);

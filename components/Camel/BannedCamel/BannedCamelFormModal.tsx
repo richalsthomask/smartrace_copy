@@ -10,7 +10,7 @@ function BannedCamelFormModal() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { formModalVisible } = useSelector((state: any) => state.common);
-  console.log("formModalVisible", formModalVisible);
+
   return (
     <Modal
       title={t("common:banned_camel_modal_title_add_camel_ban")}

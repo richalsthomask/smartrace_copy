@@ -4,8 +4,8 @@ import { useRouter } from "next/router";
 import Icons from "../components/Icons";
 
 const useMenu = () => {
-  const router = useRouter();
   const Icon = Icons;
+  const router = useRouter();
 
   let roles: any | null = null;
   let actualMenuData: any = [];
@@ -72,38 +72,49 @@ const useMenu = () => {
         });
         i++;
       } else {
-        actualMenuData.push({
-          key: "sub-" + i.toString(),
-          label:
-            router.locale === "ar"
-              ? value[0].Role.MenuTextA
-              : value[0].Role.MenuTextE,
-          icon:
-            value[0].Role.RoleCategory === "Administrator"
-              ? React.createElement(Icon.Building)
-              : value[0].Role.RoleCategory === "Camel Management"
-              ? React.createElement(Icon.SignPost)
-              : value[0].Role.RoleCategory === "Participants Management"
-              ? React.createElement(Icon.TagUser)
-              : value[0].Role.RoleCategory === "Races and Registration"
-              ? React.createElement(Icon.Flag)
-              : value[0].Role.RoleCategory === "Result Management"
-              ? React.createElement(Icon.ClipboardText)
-              : value[0].Role.RoleCategory === "Media"
-              ? React.createElement(Icon.Gallery)
-              : value[0].Role.RoleCategory === "Services"
-              ? React.createElement(Icon.Note)
-              : null,
-          children: _.map(value, (item, index) => ({
-            // key: (i + index).toString(),
+        if (value[0].Role.RoleCategory === "Services") {
+          // Add a new menu in the position of "Services"
+          actualMenuData.push({
+            key: "/SupportServices",
             label:
               router.locale === "ar"
-                ? item.Role.MenuTextA
-                : item.Role.MenuTextE,
-            key: "/" + item.Role.MenuURL,
-          })),
-        });
-        i += value.length;
+                ? value[0].Role.MenuTextA
+                : value[0].Role.MenuTextE,
+            icon: React.createElement(Icon.ClipboardText),
+          });
+          i++;
+        } else if (value[0].Role.RoleCategory !== "Services") {
+          actualMenuData.push({
+            key: "sub-" + i.toString(),
+            label:
+              router.locale === "ar"
+                ? value[0].Role.MenuTextA
+                : value[0].Role.MenuTextE,
+            icon:
+              value[0].Role.RoleCategory === "Administrator"
+                ? React.createElement(Icon.Building)
+                : value[0].Role.RoleCategory === "Camel Management"
+                ? React.createElement(Icon.SignPost)
+                : value[0].Role.RoleCategory === "Participants Management"
+                ? React.createElement(Icon.TagUser)
+                : value[0].Role.RoleCategory === "Races and Registration"
+                ? React.createElement(Icon.Flag)
+                : value[0].Role.RoleCategory === "Result Management"
+                ? React.createElement(Icon.ClipboardText)
+                : value[0].Role.RoleCategory === "Media"
+                ? React.createElement(Icon.Gallery)
+                : null,
+            children: _.map(value, (item, index) => ({
+              // key: (i + index).toString(),
+              label:
+                router.locale === "ar"
+                  ? item.Role.MenuTextA
+                  : item.Role.MenuTextE,
+              key: "/" + item.Role.MenuURL,
+            })),
+          });
+          i += value.length;
+        }
       }
     });
   }
