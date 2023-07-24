@@ -294,5 +294,10 @@
   "no_tarsis_schedules_found": "No Tarsees Schedule Found",
   "no_tarsis_appointments": "No Tarsees Appointments Found",
   "tarsis_manage_schedule_new_schedule_created_successfully": "New Schedule Created Successfully",
-  "tarsis_manage_schedule_modal_title_new_schedule": "New Schedule"
+  "tarsis_manage_schedule_modal_title_new_schedule": "New Schedule",
+  "tarsis_update_location_modal_title_update_location": "Update Location",
+  "tarsis_manage_schedule_table_column_AllowedLocationString": "Tracks",
+  "tarsis_update_location_updated_successfully": "Tarsis Location Updated Successfully",
+  "tarsis_schedule_activate_inactivate_successfully": "Status Updated Successfully",
+  "tarsis_schedule_activate_inactivate_error": "Status Update Failed"
 }

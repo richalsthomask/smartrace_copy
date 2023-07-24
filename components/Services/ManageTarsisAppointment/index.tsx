@@ -18,9 +18,13 @@ import {
   tarsisAppointmensAdditionalColumns,
   tarsisAppointmensColumns,
 } from "../../../lib/columns";
-import { formModalToggler } from "../../../store/slices/commonSlice";
+import {
+  formModalThreeToggler,
+  formModalToggler,
+} from "../../../store/slices/commonSlice";
 import ManageScheduleModal from "./ManageScheduleModal";
 import ScheduleFormModal from "./ScheduleFormModal";
+import UpdateLocationFormModal from "./UpdateLocationFormModal";
 
 function ManageTarsisAppointment() {
   const router = useRouter();
@@ -177,7 +181,10 @@ function ManageTarsisAppointment() {
                 {t("common:btn_text_manage_schedule")}
               </Buttons.Button>
 
-              <Buttons.Button filled={false}>
+              <Buttons.Button
+                filled={false}
+                onClick={() => dispatch(formModalThreeToggler(true))}
+              >
                 {t("common:btn_text_update_location")}
               </Buttons.Button>
             </Fragment>
@@ -211,6 +218,7 @@ function ManageTarsisAppointment() {
       )}
       <ManageScheduleModal />
       <ScheduleFormModal />
+      <UpdateLocationFormModal />
     </Fragment>
   );
 }

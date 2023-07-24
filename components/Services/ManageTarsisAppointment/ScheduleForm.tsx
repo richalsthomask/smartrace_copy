@@ -39,16 +39,16 @@ function ScheduleForm() {
 
   const [selectedAllowedAges, setSelectedAllowedAges] = useState<any>([]);
 
-  const { tarsisSchedule, tarsisScheduleFetchingStatus } = useSelector(
-    (state: any) => state.tarsisAppointment
-  );
-
   const {
-    raceTrackList,
-    raceTrackListStatus,
-    camelAgeList,
-    camelAgeListStatus,
-  } = useSelector((state: any) => state.common);
+    tarsisSchedule,
+    tarsisLocationList,
+    tarsisScheduleFetchingStatus,
+    tarsisLocationListFetchingStatus,
+  } = useSelector((state: any) => state.tarsisAppointment);
+
+  const { camelAgeList, camelAgeListStatus } = useSelector(
+    (state: any) => state.common
+  );
 
   useEffect(() => {
     if (tarsisSchedule && tarsisScheduleFetchingStatus === "succeeded") {
@@ -170,13 +170,13 @@ function ScheduleForm() {
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
-                loading={raceTrackListStatus === "loading"}
                 label={t("form:tarsis_schedule_label_LocationId")}
+                loading={tarsisLocationListFetchingStatus === "loading"}
                 placeholder={t("form:tarsis_schedule_placeholder_LocationId")}
               >
-                {raceTrackList?.map((item: any, index: any) => (
+                {tarsisLocationList?.map((item: any, index: any) => (
                   <SelectOption.Option
-                    key={`race-track-list-item-${
+                    key={`tarsis-location-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
                     value={item?.id}

@@ -167,5 +167,6 @@
   "tarsis_schedule_placeholder_EndTime": "Select End Time",
   "tarsis_schedule_label_Amount": "Amount",
   "tarsis_schedule_placeholder_Amount": "Enter Amount",
-  "tarsis_schedule_label_AllowedAges": "Allowed Ages"
+  "tarsis_schedule_label_AllowedAges": "Allowed Ages",
+  "tarsis_schedule_label_Locations": "Select Locations"
 }

@@ -8,12 +8,17 @@ import { ITEMS_PER_PAGE } from "../../../lib/constants";
 import React, { Fragment, useEffect, useState } from "react";
 import { tarsisManageScheduleColumns } from "../../../lib/columns";
 import {
+  activateInactivateSchedule,
   getTarsisSchedule,
   getTarsisScheduleById,
 } from "../../../store/slices/tarsisAppointmentSlice";
 import Buttons from "../../Buttons";
 import { ButtonContainer } from "../style";
-import { formModalTwoToggler } from "../../../store/slices/commonSlice";
+import {
+  formModalToggler,
+  formModalTwoToggler,
+} from "../../../store/slices/commonSlice";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
 
 function ManageSchedule() {
   const router = useRouter();
@@ -29,9 +34,36 @@ function ManageSchedule() {
     );
   };
 
+  const updateTarsisStatus = async (id: any) => {
+    const resultAction = await dispatch(
+      activateInactivateSchedule({ Id: id }) as any
+    );
+    if (activateInactivateSchedule.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message: t("common:tarsis_schedule_activate_inactivate_successfully"),
+          type: "success",
+        })
+      );
+      dispatch(formModalToggler(false));
+    } else {
+      dispatch(
+        createNotification({
+          message: t("common:tarsis_schedule_activate_inactivate_error"),
+          type: "success",
+        })
+      );
+    }
+  };
+
   const [currentPage, setCurrentPage] = useState(1);
   const [columns, setColumns] = useState(
-    tarsisManageScheduleColumns(t, router?.locale, updateTarsisScheduleById)
+    tarsisManageScheduleColumns(
+      t,
+      router?.locale,
+      updateTarsisScheduleById,
+      updateTarsisStatus
+    )
   );
 
   useEffect(() => {
@@ -70,7 +102,6 @@ function ManageSchedule() {
     <Fragment>
       <ButtonContainer>
         <Buttons.Button onClick={() => dispatch(formModalTwoToggler(true))}>
-          {" "}
           {t("common:btn_text_new_schedule")}
         </Buttons.Button>
       </ButtonContainer>

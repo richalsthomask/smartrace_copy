@@ -6,9 +6,11 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   formModalTwoToggler,
   getCamelAgeList,
-  getRaceTrackList,
 } from "../../../store/slices/commonSlice";
-import { resetTarsisSchedule } from "../../../store/slices/tarsisAppointmentSlice";
+import {
+  getTarsisLocations,
+  resetTarsisSchedule,
+} from "../../../store/slices/tarsisAppointmentSlice";
 
 function ScheduleFormModal() {
   const { t } = useTranslation();
@@ -16,7 +18,7 @@ function ScheduleFormModal() {
   const { formModalTwoVisible } = useSelector((state: any) => state.common);
 
   useEffect(() => {
-    dispatch(getRaceTrackList({}) as any);
+    dispatch(getTarsisLocations({}) as any);
     dispatch(getCamelAgeList({}) as any);
   }, [dispatch]);
 

@@ -1644,7 +1644,8 @@ export let tarsisAppointmensAdditionalColumns = (t: any, locale: any) => [
 export let tarsisManageScheduleColumns = (
   t: any,
   locale: any,
-  updateTarsisScheduleById: any
+  updateTarsisScheduleById: any,
+  updateTarsisStatus: any
 ) => [
   {
     title: t("common:tarsis_manage_schedule_table_column_ScheduleDescription"),
@@ -1724,7 +1725,7 @@ export let tarsisManageScheduleColumns = (
         unCheckedChildren={t("form:switch_unchecked_inactive")}
         defaultChecked={record?.IsActive}
         checked={record?.IsActive}
-        onChange={() => {}}
+        onChange={() => updateTarsisStatus(record?.Id)}
       />
     ),
   },
@@ -1738,6 +1739,45 @@ export let tarsisManageScheduleColumns = (
           <Icons.EditTwo />
         </Buttons.Ghost>
       </Tooltip>
+    ),
+  },
+];
+
+export let tarsisLocationColumns = (t: any, locale: any) => [
+  {
+    title: t("common:participant_table_column_ParticipantNumber"),
+    dataIndex: "DisplayParticipantNumber",
+    key: "DisplayParticipantNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>{text}</TableYellowText>
+    ),
+  },
+  {
+    title: t("common:participant_table_column_ParticipantTypeName"),
+    dataIndex: "ParticipantTypeName",
+    key: "ParticipantTypeName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:participant_table_column_ParticipantName"),
+    dataIndex: "ParticipantName",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t(
+      "common:tarsis_manage_schedule_table_column_AllowedLocationString"
+    ),
+    dataIndex: "AllowedLocationString",
+    key: "AllowedLocationString",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {replaceSemicolonAndRemoveLastComma(text) || "-"}
+      </TableBlackText>
     ),
   },
 ];
