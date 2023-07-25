@@ -7,6 +7,7 @@ import participantReducer from "./participantSlice";
 import bannedCamelReducer from "./bannedCamelSlice";
 import selfTrainingReducer from "./selfTrainingSlice";
 import qualificationReducer from "./qualificationSlice";
+import proofingRequestReducer from "./proofingRequestSlice";
 import toastNotificationReducer from "./toastNotificationSlice";
 import bannedParticipantReducer from "./bannedParticipantSlice";
 import tarsisAppointmentReducer from "./tarsisAppointmentSlice";
@@ -21,6 +22,7 @@ const rootReducer = combineReducers({
   bannedCamel: bannedCamelReducer,
   selfTraining: selfTrainingReducer,
   qualification: qualificationReducer,
+  proofinRequest: proofingRequestReducer,
   tarsisAppointment: tarsisAppointmentReducer,
   toastNotification: toastNotificationReducer,
   bannedParticipant: bannedParticipantReducer,

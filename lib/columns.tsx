@@ -11,7 +11,7 @@ import {
   TableGreyText,
   TableYellowText,
 } from "../components/Titles";
-import { replaceSemicolonAndRemoveLastComma } from "./utils";
+import { proofingType, replaceSemicolonAndRemoveLastComma } from "./utils";
 
 export const cardRenewalRequestsColumns = (t: any) => [
   {
@@ -1778,6 +1778,225 @@ export let tarsisLocationColumns = (t: any, locale: any) => [
       <TableBlackText>
         {replaceSemicolonAndRemoveLastComma(text) || "-"}
       </TableBlackText>
+    ),
+  },
+];
+
+export let proofingRequestColumns = (
+  t: any,
+  locale: any,
+  handleCamelCountClick: any,
+  handleProofingRequestCancel: any
+) => [
+  {
+    title: t("common:proofing_request_table_column_ProofingRefernce"),
+    dataIndex: "ProofingRefernce",
+    key: "ProofingRefernce",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>{text}</TableYellowText>
+    ),
+  },
+  {
+    title: t("common:proofing_request_table_column_ProofTypeString"),
+    dataIndex: "ProofType",
+    key: "ProofType",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{proofingType(text, t)}</TableBlackText>
+    ),
+  },
+
+  {
+    title: t("common:participant_table_column_ParticipantNumber"),
+    dataIndex: "ParticipantNumber",
+    key: "ParticipantNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>
+        {record?.Participant?.ParticipantNumber}
+      </TableYellowText>
+    ),
+  },
+  {
+    title: t("common:participant_table_column_ParticipantName"),
+    dataIndex: locale === "ar" ? "ParticipantNameA" : "ParticipantNameE",
+    key: "ParticipantName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.Participant?.ParticipantNameA || "-"
+          : record?.Participant?.ParticipantNameE ||
+            record?.Participant?.ParticipantNameA ||
+            "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:proofing_request_table_column_CamelCount"),
+    dataIndex: "CamelCount",
+    key: "CamelCount",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Buttons.Ghost
+        onClick={() =>
+          handleCamelCountClick({
+            proofingType: record?.ProofType,
+            appointmentDate: moment(record?.AppointmentDate).format(
+              "YYYY-MM-DD"
+            ),
+            appointmentTime: moment(
+              moment().format("YYYY-MM-DD") + " " + record?.AppointmentTime
+            ).format("HH:mm"),
+            participantId: record?.Participant?.Id,
+          })
+        }
+        style={{ padding: 0 }}
+      >
+        <TableYellowText>{text}</TableYellowText>
+      </Buttons.Ghost>
+    ),
+  },
+  {
+    title: t("common:tarsis_appointment_table_column_AppointmentDate"),
+    dataIndex: "AppointmentDate",
+    key: "AppointmentDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:proofing_request_table_column_AppointmentTime"),
+    dataIndex: "AppointmentTime",
+    key: "AppointmentTime",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_created_date"),
+    dataIndex: "CreatedDate",
+    key: "CreatedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD-MM-YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: "",
+    dataIndex: "DeleteQualification",
+    key: "Action",
+    render: (text: any, record: any, index: any) => (
+      <Space>
+        <Tooltip placement="top" title={t("common:table_tooltip_print")}>
+          <Buttons.Ghost onClick={() => {}}>
+            <Icons.CPU />
+          </Buttons.Ghost>
+        </Tooltip>
+        <Tooltip placement="top" title={t("common:table_tooltip_cancel")}>
+          <Popconfirm
+            placement="bottom"
+            title={t("common:popup_confirm_alert_text")}
+            description={t("common:proofing_request_cancel_confirm_text")}
+            onConfirm={() =>
+              handleProofingRequestCancel({
+                ProofType: record?.ProofType,
+                AppointmentDate: moment(record?.AppointmentDate).format(
+                  "YYYY-MM-DD"
+                ),
+                AppointmentTime: moment(
+                  moment().format("YYYY-MM-DD") + " " + record?.AppointmentTime
+                ).format("HH:mm"),
+                ParticipantId: record?.Participant?.Id,
+              })
+            }
+            okText={t("common:popup_confirm_ok_text")}
+            cancelText={t("common:popup_confirm_cancel_text")}
+            loading={false}
+          >
+            <Icons.CloseCircle />
+          </Popconfirm>
+        </Tooltip>
+      </Space>
+    ),
+  },
+];
+
+export let proofingRequestAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:search_camels_table_column_created_by"),
+    dataIndex: "CreatedBy",
+    key: "CreatedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:proofing_request_table_column_CancelledBy"),
+    dataIndex: "CancelledBy",
+    key: "CancelledBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:proofing_request_table_column_CancelledDate"),
+    dataIndex: "CancelledDate",
+    key: "CancelledDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_by"),
+    dataIndex: "ModifiedBy",
+    key: "ModifiedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_date"),
+    dataIndex: "ModifiedDate",
+    key: "ModifiedDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+];
+
+export let proofingCamelsColumns = (t: any, locale: any) => [
+  {
+    title: t("common:search_camels_table_column_camel_name"),
+    dataIndex: locale === "ar" ? "CamelNameA" : "CamelNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.Camel?.CamelNameA
+          : record?.Camel?.CamelNameE || record?.Camel?.CamelNameA || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_microchip_number"),
+    dataIndex: "MicrochipNumber",
+    key: "microchip_number",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{record?.Camel?.MicrochipNumber}</TableBlackText>
     ),
   },
 ];

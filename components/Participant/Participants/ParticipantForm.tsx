@@ -17,10 +17,12 @@ import {
   resetParticipant,
   updateParticipant,
 } from "../../../store/slices/participantSlice";
+import { useRouter } from "next/router";
 
 function ParticipantForm() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const router = useRouter();
 
   const { participant, participantFetchingStatus } = useSelector(
     (state: any) => state.participant
@@ -485,8 +487,7 @@ function ParticipantForm() {
                 <Buttons.Button
                   filled={false}
                   onClick={() => {
-                    dispatch(formModalToggler(false));
-                    dispatch(resetParticipant());
+                    router.back();
                   }}
                 >
                   {t("common:button_text_cancel")}

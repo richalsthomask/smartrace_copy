@@ -31,6 +31,7 @@ export interface CommonState {
   formModalVisible: boolean;
   formModalTwoVisible: boolean;
   formModalThreeVisible: boolean;
+  formModalFourVisible: boolean;
 }
 
 const initialState: CommonState = {
@@ -62,6 +63,7 @@ const initialState: CommonState = {
   formModalVisible: false,
   formModalTwoVisible: false,
   formModalThreeVisible: false,
+  formModalFourVisible: false,
 };
 
 export const getCamelSearchList = createAsyncThunk(
@@ -201,6 +203,10 @@ const commonSlice = createSlice({
     formModalThreeToggler: (state, action) => {
       console.log("action", action);
       state.formModalThreeVisible = action.payload;
+    },
+    formModalFourToggler: (state, action) => {
+      console.log("action", action);
+      state.formModalFourVisible = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -429,5 +435,9 @@ const commonSlice = createSlice({
 });
 
 export default commonSlice.reducer;
-export const { formModalToggler, formModalTwoToggler, formModalThreeToggler } =
-  commonSlice.actions;
+export const {
+  formModalToggler,
+  formModalTwoToggler,
+  formModalThreeToggler,
+  formModalFourToggler,
+} = commonSlice.actions;

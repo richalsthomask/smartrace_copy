@@ -5,7 +5,7 @@ import { colors } from "../../lib/constants";
 
 const TabStyled = styled.div`
   .ant-tabs-tab {
-    margin: 0 20px;
+    margin: 0 20px !important;
     .ant-tabs-tab-btn {
       font-size: 16px;
       font-weight: 500;

@@ -47,3 +47,14 @@ export const replaceSemicolonAndRemoveLastComma = (inputString: string) => {
 
   return stringWithCommas;
 };
+
+export const proofingType = (typeValue: number, t: any) => {
+  const proofingTypeStrings: any = {
+    1: t("common:proofing_type_string_SelfTraining"),
+    2: t("common:proofing_type_string_FirstParticipation"),
+    3: t("common:proofing_type_string_BairaqAlNamusGeneral"),
+    4: t("common:proofing_type_string_BairaqAlNamusSelfTrain"),
+  };
+  var value = proofingTypeStrings[typeValue];
+  return value;
+};
