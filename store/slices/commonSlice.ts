@@ -21,6 +21,8 @@ export interface CommonState {
   countryListStatus: string;
   participantTypeList: any[];
   participantTypeListStatus: string;
+  proofingType: any[];
+  proofingTypeStatus: string;
   locationTypeList: any[];
   locationTypeListStatus: string;
   participantStatusList: any[];
@@ -32,6 +34,7 @@ export interface CommonState {
   formModalTwoVisible: boolean;
   formModalThreeVisible: boolean;
   formModalFourVisible: boolean;
+  formModalFiveVisible: boolean;
 }
 
 const initialState: CommonState = {
@@ -53,6 +56,8 @@ const initialState: CommonState = {
   countryListStatus: "idle",
   participantTypeList: [],
   participantTypeListStatus: "idle",
+  proofingType: [],
+  proofingTypeStatus: "idle",
   locationTypeList: [],
   locationTypeListStatus: "idle",
   participantStatusList: [],
@@ -64,6 +69,7 @@ const initialState: CommonState = {
   formModalTwoVisible: false,
   formModalThreeVisible: false,
   formModalFourVisible: false,
+  formModalFiveVisible: false,
 };
 
 export const getCamelSearchList = createAsyncThunk(
@@ -189,6 +195,16 @@ export const getRaceTrackList = createAsyncThunk(
   }
 );
 
+export const getProofingType = createAsyncThunk(
+  "common/getProofingType",
+  async (params: any) => {
+    const response = await axiosInstance.get("Common/getProofingType", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
 const commonSlice = createSlice({
   name: "common",
   initialState,
@@ -207,6 +223,10 @@ const commonSlice = createSlice({
     formModalFourToggler: (state, action) => {
       console.log("action", action);
       state.formModalFourVisible = action.payload;
+    },
+    formModalFiveToggler: (state, action) => {
+      console.log("action", action);
+      state.formModalFiveVisible = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -430,6 +450,23 @@ const commonSlice = createSlice({
       )
       .addCase(getRaceTrackList.rejected, (state) => {
         state.raceTrackListStatus = "failed";
+      })
+      .addCase(getProofingType.pending, (state) => {
+        state.proofingTypeStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getProofingType.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.proofingTypeStatus = "succeeded";
+          if (action.payload.data) {
+            state.proofingType = action.payload.data;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getProofingType.rejected, (state) => {
+        state.proofingTypeStatus = "failed";
       });
   },
 });
@@ -440,4 +477,5 @@ export const {
   formModalTwoToggler,
   formModalThreeToggler,
   formModalFourToggler,
+  formModalFiveToggler,
 } = commonSlice.actions;

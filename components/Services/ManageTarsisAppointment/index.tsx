@@ -40,10 +40,19 @@ function ManageTarsisAppointment({
   const [columns, setColumns] = useState(
     tarsisAppointmensColumns(t, router?.locale)
   );
+  const [selectedTarsisStatusName, setSelectedTarsisStatusName] =
+    useState<any>(1);
+  const [countItems, setcountItems] = useState([]);
 
-  const { tarsisAppointments, fetchingStatus, TotalRecords } = useSelector(
-    (state: any) => state.tarsisAppointment
-  );
+  const {
+    tarsisAppointments,
+    fetchingStatus,
+    TotalRecords,
+    tarsisDashboardCounts,
+    tarsisDashboardCountsFetchingStatus,
+  } = useSelector((state: any) => state.tarsisAppointment);
+
+  console.log("tarsisDashboardCounts", tarsisDashboardCounts);
 
   const handleExportClick = () => {
     var date = moment(new Date()).format("YYYYMMDDHHmmss");
@@ -67,6 +76,47 @@ function ManageTarsisAppointment({
     }
   }, [currentPage]);
 
+  useEffect(() => {
+    if (
+      tarsisDashboardCountsFetchingStatus === "succeeded" &&
+      tarsisDashboardCounts
+    ) {
+      const items = [
+        {
+          label: t("common:tarsis_count_label_pending"),
+          value: 1,
+          count: tarsisDashboardCounts?.PendingCount,
+        },
+        {
+          label: t("common:tarsis_count_label_paid"),
+          value: 2,
+          count: tarsisDashboardCounts?.PaidCount,
+        },
+        {
+          label: t("common:tarsis_count_label_cancelled"),
+          value: 3,
+          count: tarsisDashboardCounts?.CancelledCount,
+        },
+        {
+          label: t("common:tarsis_count_label_chipinserted"),
+          value: 4,
+          count: tarsisDashboardCounts?.ChipInsertedCount,
+        },
+        {
+          label: t("common:tarsis_count_label_verified"),
+          value: 5,
+          count: tarsisDashboardCounts?.VerifiedCount,
+        },
+        {
+          label: t("common:tarsis_count_label_paymentfailed"),
+          value: 6,
+          count: tarsisDashboardCounts?.PaymentFailedCount,
+        },
+      ];
+      setcountItems(items as []);
+    }
+  }, [tarsisDashboardCountsFetchingStatus]);
+
   const fetchData = () => {
     // Calculate the beginIndex and endIndex based on the current page and pageSize
     const beginIndex = (currentPage - 1) * ITEMS_PER_PAGE;
@@ -77,6 +127,7 @@ function ManageTarsisAppointment({
       getTarsisList({
         beginIndex: beginIndex,
         endIndex: endIndex,
+        status: selectedTarsisStatusName,
       }) as any
     );
   };
@@ -96,10 +147,10 @@ function ManageTarsisAppointment({
   return (
     <Fragment>
       <CountContent
-        items={[]}
-        setTableLoading={false}
-        selectedTarsisStatusName={"undefined"}
-        setSelectedTarsisStatusName={() => {}}
+        items={countItems}
+        selectedCountItem={selectedTarsisStatusName}
+        setSelectedCountItem={setSelectedTarsisStatusName}
+        countType="tarsis"
       />
       <ExtraContentContainer>
         <ExtraContent

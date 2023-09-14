@@ -1,27 +1,46 @@
 import React from "react";
 import { BoxItem, CountContentContainer, Label, Value } from "./style";
 import _ from "lodash";
+import { useDispatch } from "react-redux";
+import { getTarsisList } from "../../../store/slices/tarsisAppointmentSlice";
+import { getProofingList } from "../../../store/slices/proofingRequestSlice";
 
 function CountContent({
   items,
-  setSelectedTarsisStatusName,
-  setTableLoading,
-  selectedTarsisStatusName,
+  selectedCountItem,
+  setSelectedCountItem,
+  countType,
 }: {
   items: [] | any;
-  setSelectedTarsisStatusName: any;
-  setTableLoading: any;
-  selectedTarsisStatusName: string;
+  selectedCountItem: any;
+  setSelectedCountItem: any;
+  countType: string;
 }) {
+  const dispatch = useDispatch();
   return (
     <CountContentContainer>
       {_.map(items, (item) => (
         <BoxItem
-          active={selectedTarsisStatusName === item.label}
+          active={selectedCountItem === item.value}
           onClick={() => {
-            console.log("item", item);
-            setTableLoading(true);
-            setSelectedTarsisStatusName(item.label);
+            setSelectedCountItem(item.value);
+            if (countType === "tarsis") {
+              dispatch(
+                getTarsisList({
+                  beginIndex: 0,
+                  endIndex: 9,
+                  status: item.value,
+                }) as any
+              );
+            } else if (countType === "proofing") {
+              dispatch(
+                getProofingList({
+                  beginIndex: 0,
+                  endIndex: 9,
+                  type: item.value,
+                }) as any
+              );
+            }
           }}
         >
           <Value>{item?.count}</Value>

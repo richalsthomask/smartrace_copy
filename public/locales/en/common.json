@@ -34,6 +34,13 @@
   "popup_confirm_alert_text": "Alert",
   "popup_confirm_ok_text": "Proceed",
   "popup_confirm_cancel_text": "Cancel",
+  "week_days_label_sunday": "Sunday",
+  "week_days_label_monday": "Monday",
+  "week_days_label_tuesday": "Tuesday",
+  "week_days_label_wednesday": "Wednesday",
+  "week_days_label_thursday": "Thursday",
+  "week_days_label_friday": "Friday",
+  "week_days_label_saturday": "Saturday",
 
   "__comment_footer": "Footer",
   "copyright_text": "DCRC ©2023 Created by Soulxes",
@@ -319,5 +326,16 @@
   "proofing_type_string_FirstParticipation": "First Participation",
   "proofing_type_string_BairaqAlNamusGeneral": "Bairaq AlNamus General",
   "proofing_type_string_BairaqAlNamusSelfTrain": "Bairaq AlNamus SelfTrain",
-  "proofing_camels_list": "Proofing Camels"
+  "proofing_camels_list": "Proofing Camels",
+  "tarsis_count_label_pending": "Pending",
+  "tarsis_count_label_paid": "Paid",
+  "tarsis_count_label_cancelled": "Cancelled",
+  "tarsis_count_label_chipinserted": "Chip Inserted",
+  "tarsis_count_label_verified": "Verified",
+  "tarsis_count_label_paymentfailed": "Payment Failed",
+  "proofing_count_label_selftrain": "Self Training",
+  "proofing_count_label_firstparticipation": "First Participation",
+  "proofing_count_label_bairaqalnamusgeneral": "Bairaq Al Namus General",
+  "proofing_count_label_bairaqalnamusselftrain": "Bairaq Al Namus Self Train",
+  "proofing_configuration": "Proofing Configuration"
 }

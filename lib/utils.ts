@@ -1,6 +1,7 @@
 import * as _ from "lodash";
 import useMenu from "../hooks/useMenu";
 import { useRouter } from "next/router";
+import moment from "moment";
 
 //remove the zero after decimal points
 export const removeZeroAfterDecimal = (value: string) => {
@@ -58,3 +59,51 @@ export const proofingType = (typeValue: number, t: any) => {
   var value = proofingTypeStrings[typeValue];
   return value;
 };
+
+export const generateTimeArray = (
+  startTime: string,
+  endTime: string,
+  intervalMinutes: number
+) => {
+  const start = moment(startTime, "HH:mm");
+  const end = moment(endTime, "HH:mm");
+  const timeArray = [];
+
+  while (start <= end) {
+    timeArray.push(start.format("HH:mm"));
+    start.add(intervalMinutes, "minutes");
+  }
+
+  return timeArray;
+};
+
+export const weekDays = (t: any) => [
+  {
+    value: "Sunday",
+    name: t("common:week_days_label_sunday"),
+  },
+  {
+    value: "Monday",
+    name: t("common:week_days_label_monday"),
+  },
+  {
+    value: "Tuesday",
+    name: t("common:week_days_label_tuesday"),
+  },
+  {
+    value: "Wednesday",
+    name: t("common:week_days_label_wednesday"),
+  },
+  {
+    value: "Thursday",
+    name: t("common:week_days_label_thursday"),
+  },
+  {
+    value: "Friday",
+    name: t("common:week_days_label_friday"),
+  },
+  {
+    value: "Saturday",
+    name: t("common:week_days_label_saturday"),
+  },
+];

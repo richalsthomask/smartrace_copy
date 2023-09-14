@@ -12,8 +12,9 @@ import NotFound from "../../NotFound";
 import { exportTableToExcel } from "../../../lib/exportUtils";
 import Buttons from "../../Buttons";
 import {
+  formModalFiveToggler,
   formModalFourToggler,
-  formModalToggler,
+  getProofingType,
 } from "../../../store/slices/commonSlice";
 import Table from "../../../components/CustomTable";
 import {
@@ -23,10 +24,12 @@ import {
 import {
   cancelProofingRequest,
   getProofingCamels,
+  getProofingConfigDetails,
   getProofingList,
 } from "../../../store/slices/proofingRequestSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import ProofingCamelsModal from "./ProofingCamelsModal";
+import ProofingConfigurationModal from "./ProofingConfigurationModal";
 
 function ProofingContent({
   currentPage,
@@ -67,9 +70,16 @@ function ProofingContent({
     )
   );
 
-  const { fetchingStatus, TotalRecords, proofinRequests } = useSelector(
-    (state: any) => state.proofinRequest
-  );
+  const [selectedProofingName, setSelectedProofingName] = useState<any>(1);
+  const [countItems, setcountItems] = useState([]);
+
+  const {
+    fetchingStatus,
+    TotalRecords,
+    proofinRequests,
+    proofingDashboardCountFetching,
+    proofingDashboardCounts,
+  } = useSelector((state: any) => state.proofinRequest);
 
   const handleExportClick = () => {
     var date = moment(new Date()).format("YYYYMMDDHHmmss");
@@ -93,6 +103,37 @@ function ProofingContent({
     }
   }, [currentPage]);
 
+  useEffect(() => {
+    if (
+      proofingDashboardCountFetching === "succeeded" &&
+      proofingDashboardCounts
+    ) {
+      const items = [
+        {
+          label: t("common:proofing_count_label_selftrain"),
+          value: 1,
+          count: proofingDashboardCounts?.SelfTrainingCount,
+        },
+        {
+          label: t("common:proofing_count_label_firstparticipation"),
+          value: 2,
+          count: proofingDashboardCounts?.FairstParticipationCount,
+        },
+        {
+          label: t("common:proofing_count_label_bairaqalnamusgeneral"),
+          value: 3,
+          count: proofingDashboardCounts?.BairaqAlNamusGeneralCount,
+        },
+        {
+          label: t("common:proofing_count_label_bairaqalnamusselftrain"),
+          value: 4,
+          count: proofingDashboardCounts?.BairaqAlNamusSelfTrain,
+        },
+      ];
+      setcountItems(items as []);
+    }
+  }, [proofingDashboardCountFetching]);
+
   const fetchData = () => {
     // Calculate the beginIndex and endIndex based on the current page and pageSize
     const beginIndex = (currentPage - 1) * ITEMS_PER_PAGE;
@@ -103,6 +144,7 @@ function ProofingContent({
       getProofingList({
         beginIndex: beginIndex,
         endIndex: endIndex,
+        type: selectedProofingName,
       }) as any
     );
   };
@@ -122,10 +164,10 @@ function ProofingContent({
   return (
     <Fragment>
       <CountContent
-        items={[]}
-        setTableLoading={false}
-        selectedTarsisStatusName={"undefined"}
-        setSelectedTarsisStatusName={() => {}}
+        items={countItems}
+        selectedCountItem={selectedProofingName}
+        setSelectedCountItem={setSelectedProofingName}
+        countType="proofing"
       />
       <ExtraContentContainer>
         <ExtraContent
@@ -140,7 +182,13 @@ function ProofingContent({
             <Fragment>
               <Buttons.Button
                 filled={false}
-                onClick={() => dispatch(formModalToggler(true))}
+                onClick={() => {
+                  dispatch(formModalFiveToggler(true));
+                  dispatch(getProofingType({}) as any);
+                  dispatch(
+                    getProofingConfigDetails({ proofingType: 1 }) as any
+                  );
+                }}
               >
                 {t("common:btn_text_configuration")}
               </Buttons.Button>
@@ -162,6 +210,7 @@ function ProofingContent({
         />
       )}
       <ProofingCamelsModal />
+      <ProofingConfigurationModal />
     </Fragment>
   );
 }

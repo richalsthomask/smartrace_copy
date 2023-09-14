@@ -8,8 +8,14 @@ import Card from "../../components/CustomCard";
 import CardTitle from "../CustomCard/CardTitle";
 import ManageTarsisAppointment from "./ManageTarsisAppointment";
 import ProofingContent from "./Proofing";
-import { getTarsisList } from "../../store/slices/tarsisAppointmentSlice";
-import { getProofingList } from "../../store/slices/proofingRequestSlice";
+import {
+  getTarsisDashBoard,
+  getTarsisList,
+} from "../../store/slices/tarsisAppointmentSlice";
+import {
+  getProofingDashBoard,
+  getProofingList,
+} from "../../store/slices/proofingRequestSlice";
 
 function ServicesTabList() {
   const { t } = useTranslation();
@@ -34,15 +40,19 @@ function ServicesTabList() {
         getTarsisList({
           beginIndex: 0,
           endIndex: 9,
+          status: 1,
         }) as any
       );
+      dispatch(getTarsisDashBoard({}) as any);
     } else if (activeTabKey === 2) {
       dispatch(
         getProofingList({
           beginIndex: 0,
           endIndex: 9,
+          type: 1,
         }) as any
       );
+      dispatch(getProofingDashBoard({}) as any);
     }
   }, [dispatch, activeTabKey]);
 
