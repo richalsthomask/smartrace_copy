@@ -2,6 +2,7 @@ import * as _ from "lodash";
 import useMenu from "../hooks/useMenu";
 import { useRouter } from "next/router";
 import moment from "moment";
+import dayjs from "dayjs";
 
 //remove the zero after decimal points
 export const removeZeroAfterDecimal = (value: string) => {
@@ -107,3 +108,24 @@ export const weekDays = (t: any) => [
     name: t("common:week_days_label_saturday"),
   },
 ];
+
+export const formatDateWithDayJs = (date: string) => {
+  // Use a regular expression to extract day, month, and year
+  const match = date.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  let formattedDateString = null;
+  if (match) {
+    const [, day, month, year] = match;
+
+    // Create a new date using dayjs with the extracted components
+    const formattedDate = dayjs(`${year}-${month}-${day}`);
+
+    // Format the date as needed
+    formattedDateString = formattedDate.format("YYYY/MM/DD"); // Change the output format as desired
+
+    console.log(formattedDateString);
+    return formattedDateString;
+  } else {
+    console.error("Invalid date format");
+    return null;
+  }
+};

@@ -1,5 +1,22 @@
+import _ from "lodash";
+import dayjs from "dayjs";
+import * as Yup from "yup";
+import { Formik } from "formik";
+import Inputs from "../../Inputs";
+import Buttons from "../../Buttons";
+import { FormWrapper } from "./style";
+import FormField from "../../FormField";
+import { useTranslation } from "react-i18next";
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { formModalFiveToggler } from "../../../store/slices/commonSlice";
+import { getProofingConfigDetails } from "../../../store/slices/proofingRequestSlice";
 import {
-  Button,
+  formatDateWithDayJs,
+  generateTimeArray,
+  weekDays,
+} from "../../../lib/utils";
+import {
   Checkbox,
   Col,
   Divider,
@@ -10,19 +27,6 @@ import {
   Skeleton,
   Space,
 } from "antd";
-import { Formik } from "formik";
-import _ from "lodash";
-import React, { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { useDispatch, useSelector } from "react-redux";
-import FormField from "../../FormField";
-import Inputs from "../../Inputs";
-import Buttons from "../../Buttons";
-import { formModalFiveToggler } from "../../../store/slices/commonSlice";
-import { generateTimeArray, weekDays } from "../../../lib/utils";
-import { getProofingConfigDetails } from "../../../store/slices/proofingRequestSlice";
-import moment from "moment";
-import { FormWrapper } from "./style";
 
 function ProofingConfigurationForm() {
   const { t } = useTranslation();
@@ -45,29 +49,24 @@ function ProofingConfigurationForm() {
     (state: any) => state.proofinRequest
   );
 
-  console.log("proofingConfigDetails", proofingConfigDetails);
   useEffect(() => {
     if (proofingConfigDetailsStatus === "succeeded" && proofingConfigDetails) {
-      /**
-       * * Available Times
-       */
-      const availableTimes = _.find(proofingConfigDetails, { ConfigKey: 2 });
-      console.log("availableTimes", availableTimes);
-      const availableTimesTemp = _.split(availableTimes.ConfigValue, ";");
-      console.log("availableTimesTemp", availableTimesTemp);
-      /**
-       * * Available Days
-       */
-      const availableDays = _.find(proofingConfigDetails, { ConfigKey: 3 });
-      console.log("availableDays", availableDays);
-      const availableDaysTemp = _.split(availableDays.ConfigValue, ";");
-      console.log("availableDaysTemp", availableDaysTemp);
       /**
        * * No of Booking Per Slot
        */
       const noOfBookingPerSlot = parseInt(
         _.find(proofingConfigDetails, { ConfigKey: 1 })?.ConfigValue
       );
+      /**
+       * * Available Times
+       */
+      const availableTimes = _.find(proofingConfigDetails, { ConfigKey: 2 });
+      const availableTimesTemp = _.split(availableTimes.ConfigValue, ";");
+      /**
+       * * Available Days
+       */
+      const availableDays = _.find(proofingConfigDetails, { ConfigKey: 3 });
+      const availableDaysTemp = _.split(availableDays.ConfigValue, ";");
       /**
        * * No of Booking Days
        */
@@ -80,15 +79,12 @@ function ProofingConfigurationForm() {
       const StopDay = _.find(proofingConfigDetails, {
         ConfigKey: 5,
       })?.ConfigValue;
-      console.log("StopDay", StopDay);
       /**
        * * Send Automatic Report
        */
       const sendAutomaticReport = _.find(proofingConfigDetails, {
         ConfigKey: 6,
       })?.ConfigValue;
-
-      console.log("sendAutomaticReport", sendAutomaticReport);
       /**
        * * Updating the initial values
        */
@@ -98,18 +94,42 @@ function ProofingConfigurationForm() {
         availableTimes: availableTimesTemp,
         noOfBookingPerSlot: noOfBookingPerSlot,
         noOfBookingDays: noOfBookingDays,
-        StopDay: moment(StopDay),
+        StopDay: dayjs(formatDateWithDayJs(StopDay)),
         sendAutomaticReport: sendAutomaticReport,
       });
     }
   }, [proofingConfigDetailsStatus, proofingConfigDetails]);
+
+  const proofinConfigurationSchema = Yup.object().shape({
+    noOfBookingPerSlot: Yup.string()
+      .matches(/^[0-9]+$/, () =>
+        t("validation:proofing_configuration_noOfBookingPerSlot_validNumber")
+      )
+      .required(() =>
+        t("validation:proofing_configuration_noOfBookingPerSlot_required")
+      ),
+    noOfBookingDays: Yup.string()
+      .matches(/^[0-9]+$/, () =>
+        t("validation:proofing_configuration_noOfBookingDays_validNumber")
+      )
+      .required(() =>
+        t("validation:proofing_configuration_noOfBookingDays_required")
+      ),
+  });
 
   return (
     <FormWrapper>
       <Formik
         enableReinitialize
         initialValues={initialValues}
-        onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {}}
+        validationSchema={proofinConfigurationSchema}
+        onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
+          const payload = {
+            ...data,
+            StopDay: dayjs(data.StopDay).format("DD/MM/YYYY"),
+          };
+          console.log("payload", payload);
+        }}
       >
         {({
           submitForm,
@@ -120,7 +140,6 @@ function ProofingConfigurationForm() {
           isSubmitting,
         }) => (
           <Form layout="vertical" autoComplete="off">
-            {console.log("values", values)}
             <Row gutter={[16, 8]}>
               <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
                 {proofingTypeStatus === "loading" ? (

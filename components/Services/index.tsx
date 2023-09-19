@@ -16,6 +16,16 @@ import {
   getProofingDashBoard,
   getProofingList,
 } from "../../store/slices/proofingRequestSlice";
+import TransferRequestContent from "./TransferRequest";
+import {
+  getTransferDashBoard,
+  getTransferRequestList,
+} from "../../store/slices/transferRequestSlice";
+import RegistrationRenewalContent from "./RegistrationRenewal";
+import {
+  getRegistrationRenewalList,
+  getRenewalDashBoard,
+} from "../../store/slices/registrationRenewalSlice";
 
 function ServicesTabList() {
   const { t } = useTranslation();
@@ -53,6 +63,24 @@ function ServicesTabList() {
         }) as any
       );
       dispatch(getProofingDashBoard({}) as any);
+    } else if (activeTabKey === 3) {
+      dispatch(
+        getTransferRequestList({
+          beginIndex: 0,
+          endIndex: 9,
+          status: 1,
+        }) as any
+      );
+      dispatch(getTransferDashBoard({}) as any);
+    } else if (activeTabKey === 4) {
+      dispatch(
+        getRegistrationRenewalList({
+          beginIndex: 0,
+          endIndex: 9,
+          status: 1,
+        }) as any
+      );
+      dispatch(getRenewalDashBoard({}) as any);
     }
   }, [dispatch, activeTabKey]);
 
@@ -101,7 +129,12 @@ function ServicesTabList() {
                 {t("common:services_card_tab_title_transfer")}
               </TabTitle>
             ),
-            children: "Transfer",
+            children: (
+              <TransferRequestContent
+                currentPage={currentPage}
+                setCurrentPage={setCurrentPage}
+              />
+            ),
           },
           {
             key: 4,
@@ -110,7 +143,12 @@ function ServicesTabList() {
                 {t("common:services_card_tab_title_renewal")}
               </TabTitle>
             ),
-            children: "Renewal",
+            children: (
+              <RegistrationRenewalContent
+                currentPage={currentPage}
+                setCurrentPage={setCurrentPage}
+              />
+            ),
           },
         ]}
       />

@@ -1,5 +1,5 @@
 import moment from "moment";
-import { Space } from "antd";
+import { Button, Space } from "antd";
 import Icons from "../components/Icons";
 import Buttons from "../components/Buttons";
 import Switch from "../components/CustomSwitch";
@@ -11,7 +11,11 @@ import {
   TableGreyText,
   TableYellowText,
 } from "../components/Titles";
-import { proofingType, replaceSemicolonAndRemoveLastComma } from "./utils";
+import {
+  proofingType,
+  removeZeroAfterDecimal,
+  replaceSemicolonAndRemoveLastComma,
+} from "./utils";
 
 export const cardRenewalRequestsColumns = (t: any) => [
   {
@@ -1998,5 +2002,330 @@ export let proofingCamelsColumns = (t: any, locale: any) => [
     render: (text: any, record: any, index: any) => (
       <TableBlackText>{record?.Camel?.MicrochipNumber}</TableBlackText>
     ),
+  },
+];
+
+export let transferRequestColumns = (
+  t: any,
+  locale: any,
+  handleVerificationClick: any
+) => [
+  {
+    title: t("common:transfer_request_table_column_RequestReferenceNumber"),
+    dataIndex: "RequestReferenceNumber",
+    key: "RequestReferenceNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:transfer_request_table_column_TransferTypeName"),
+    dataIndex: "TransferTypeName",
+    key: "TransferTypeName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:transfer_request_table_column_RequestTypeName"),
+    dataIndex: "RequestTypeName",
+    key: "RequestTypeName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:transfer_request_table_column_RequestDate"),
+    dataIndex: "CreatedDate",
+    key: "CreatedDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:transfer_request_table_column_FromParticipant"),
+    dataIndex: "FromParticipant",
+    key: "FromParticipant",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.FromParticipant?.ParticipantNameA
+          : record?.FromParticipant?.ParticipantNameE ||
+            record?.FromParticipant?.ParticipantNameA ||
+            "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:transfer_request_table_column_FromParticipantNumber"),
+    dataIndex: "FromParticipantNumber",
+    key: "FromParticipantNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {record?.FromParticipant?.DisplayParticipantNumber}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:transfer_request_table_column_ToParticipant"),
+    dataIndex: "ToParticipant",
+    key: "ToParticipant",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.ToParticipant?.ParticipantNameA
+          : record?.ToParticipant?.ParticipantNameE ||
+            record?.ToParticipant?.ParticipantNameA ||
+            "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:transfer_request_table_column_ToParticipantNumber"),
+    dataIndex: "ToParticipantNumber",
+    key: "ToParticipantNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {record?.ToParticipant?.DisplayParticipantNumber}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_camel_name"),
+    dataIndex: locale === "ar" ? "CamelNameA" : "CamelNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.Camel?.CamelNameA
+          : record?.Camel?.CamelNameE || record?.Camel?.CamelNameA || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_microchip_number"),
+    dataIndex: "MicrochipNumber",
+    key: "microchip_number",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{record?.Camel?.MicrochipNumber}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:transfer_request_table_column_NewCamelName"),
+    dataIndex: "NewCamelName",
+    key: "NewCamelName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:transfer_request_table_column_RequestStatusName"),
+    dataIndex: "RequestStatusName",
+    key: "RequestStatusName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Docs"),
+    dataIndex: "Documents",
+    key: "Action",
+    render: (text: any, record: any, index: any) => (
+      <Space>
+        {record?.RequestStatus === 2 ? (
+          <Tooltip placement="top" title={t("common:table_tooltip_verify")}>
+            <Buttons.Ghost
+              onClick={() => {
+                handleVerificationClick(record?.id);
+              }}
+            >
+              <Icons.CircleTick />
+            </Buttons.Ghost>
+          </Tooltip>
+        ) : null}
+        <Tooltip placement="top" title={t("common:table_tooltip_explore")}>
+          <Icons.ImportDark />
+        </Tooltip>
+      </Space>
+    ),
+  },
+];
+
+export let transferRequestAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:transfer_request_table_column_Age"),
+    dataIndex: "Age",
+    key: "Age",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:transfer_request_table_column_ApprovedDate"),
+    dataIndex: "ApprovedDate",
+    key: "ApprovedDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:search_camels_table_column_gender"),
+    dataIndex: "GenderName",
+    key: "GenderName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{record?.Camel?.GenderName || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:transfer_request_table_column_VerifiedDate"),
+    dataIndex: "VerifiedDate",
+    key: "VerifiedDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+];
+
+export let renewalRequestColumns = (t: any, locale: any) => [
+  {
+    title: t("common:renewal_request_table_column_RenewalReference"),
+    dataIndex: "RenewalReference",
+    key: "RenewalReference",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:renewal_request_table_column_RequestedDate"),
+    dataIndex: "RequestedDate",
+    key: "RequestedDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:renewal_request_table_column_Participant"),
+    dataIndex: "Participant",
+    key: "Participant",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.Participant?.ParticipantNameA
+          : record?.Participant?.ParticipantNameE ||
+            record?.Participant?.ParticipantNameA ||
+            "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:renewal_request_table_column_ParticipantNumber"),
+    dataIndex: "ParticipantNumber",
+    key: "ParticipantNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {record?.Participant?.DisplayParticipantNumber}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:renewal_request_table_column_Fees"),
+    dataIndex: "Fees",
+    key: "Fees",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {t("common:price_text_with_value", {
+          price: removeZeroAfterDecimal(text),
+        })}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:renewal_request_table_column_PaymentStatusString"),
+    dataIndex: "PaymentStatusString",
+    key: "PaymentStatusString",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:renewal_request_table_column_RenewalStatusString"),
+    dataIndex: "RenewalStatusString",
+    key: "RenewalStatusString",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:renewal_request_table_column_PaymentReferenceNumber"),
+    dataIndex: "PaymentReferenceNumber",
+    key: "PaymentReferenceNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:renewal_request_table_column_VerifiedBy"),
+    dataIndex: "VerifiedBy",
+    key: "VerifiedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:renewal_request_table_column_VerifiedDate"),
+    dataIndex: "VerifiedDate",
+    key: "VerifiedDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:renewal_request_table_column_Comments"),
+    dataIndex: "Comments",
+    key: "Comments",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+];
+
+export let renewalRequestAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:renewal_request_table_column_PaidDate"),
+    dataIndex: "PaidDate",
+    key: "PaidDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
   },
 ];

@@ -52,8 +52,6 @@ function ManageTarsisAppointment({
     tarsisDashboardCountsFetchingStatus,
   } = useSelector((state: any) => state.tarsisAppointment);
 
-  console.log("tarsisDashboardCounts", tarsisDashboardCounts);
-
   const handleExportClick = () => {
     var date = moment(new Date()).format("YYYYMMDDHHmmss");
     const filteredData = tarsisAppointments.map((item: { [x: string]: any }) =>
@@ -69,7 +67,7 @@ function ManageTarsisAppointment({
       `Tarsees-Appointments-${date}`
     );
   };
-  console.log("currentPage", currentPage);
+
   useEffect(() => {
     if (currentPage !== 1) {
       fetchData();

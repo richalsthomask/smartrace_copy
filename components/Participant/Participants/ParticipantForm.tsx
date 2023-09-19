@@ -154,7 +154,6 @@ function ParticipantForm() {
             : null,
           DOB: data?.DOB ? moment(data?.DOB).format("YYYY-MM-DD") : null,
         };
-        console.log("payload", payload);
         // return;
         participant
           ? updateData(payload, setErrors, resetForm, setSubmitting)

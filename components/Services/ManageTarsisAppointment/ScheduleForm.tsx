@@ -107,8 +107,6 @@ function ScheduleForm() {
     }
   };
 
-  console.log("selected allowed ages", selectedAllowedAges);
-
   return tarsisScheduleFetchingStatus === "loading" ? (
     <FormLoaderTwo />
   ) : (

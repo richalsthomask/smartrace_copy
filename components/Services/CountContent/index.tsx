@@ -4,6 +4,9 @@ import _ from "lodash";
 import { useDispatch } from "react-redux";
 import { getTarsisList } from "../../../store/slices/tarsisAppointmentSlice";
 import { getProofingList } from "../../../store/slices/proofingRequestSlice";
+import { count } from "console";
+import { getTransferRequestList } from "../../../store/slices/transferRequestSlice";
+import { getRegistrationRenewalList } from "../../../store/slices/registrationRenewalSlice";
 
 function CountContent({
   items,
@@ -38,6 +41,22 @@ function CountContent({
                   beginIndex: 0,
                   endIndex: 9,
                   type: item.value,
+                }) as any
+              );
+            } else if (countType === "transfer") {
+              dispatch(
+                getTransferRequestList({
+                  beginIndex: 0,
+                  endIndex: 9,
+                  status: item.value,
+                }) as any
+              );
+            } else if (countType === "renewal") {
+              dispatch(
+                getRegistrationRenewalList({
+                  beginIndex: 0,
+                  endIndex: 9,
+                  status: item.value,
                 }) as any
               );
             }

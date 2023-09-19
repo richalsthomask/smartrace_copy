@@ -176,8 +176,17 @@
   "proofing_configuration_placeholder_No_Of_booking_per_slot": "Enter no of booking per slot",
   "proofing_configuration_label_available_times": "Available Times",
   "proofing_configuration_label_available_days": "Available Days",
-  "proofing_configuration_label_No_Of_booking_days": "No Of Booking Days",
-  "proofing_configuration_placeholder_No_Of_booking_days": "Enter no of booking days",
+  "proofing_configuration_label_No_Of_booking_days": "No Of Booking Per Days",
+  "proofing_configuration_placeholder_No_Of_booking_days": "Enter no of booking per days",
   "proofing_configuration_label_StopDay": "Stop Day",
-  "proofing_configuration_placeholder_StopDay": "Select stop day"
+  "proofing_configuration_placeholder_StopDay": "Select stop day",
+
+  "__comment_service_transfer_request_verification": "Transfer Request Verification",
+  "transfer_request_verification_label_Remarks": "Remarks",
+  "transfer_request_verification_placeholder_Remarks": "Enter remarks",
+  "transfer_request_configuration_label_requestType": "Request Type",
+  "transfer_request_configuration_placeholder_requestType": "Select request type",
+  "transfer_request_configuration_label_select_documents": "Select Documents",
+  "transfer_request_verification_label_TransferFees": "Transfer Fees",
+  "transfer_request_verification_placeholder_TransferFees": "Enter transfer fees"
 }
