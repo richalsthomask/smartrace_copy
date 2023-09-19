@@ -125,7 +125,6 @@ export const deleteQualification = createAsyncThunk(
         "Camel/deleteQualification",
         data
       );
-      console.log("response", response);
       if (response?.data?.success) {
         return response?.data;
       }
@@ -137,7 +136,6 @@ export const deleteQualification = createAsyncThunk(
       );
       return rejectWithValue(response?.data);
     } catch (error: any) {
-      console.log("response", error, error?.response);
       dispatch(
         createNotification({
           message: error?.response?.data?.ExceptionMessage,
@@ -203,9 +201,7 @@ const qualificationSlice = createSlice({
         bulkDeleteQualification.fulfilled,
         (state, action: PayloadAction<any, any, any>) => {
           if (action.payload) {
-            console.log("action ful bul de", action);
             const ids = _.split(action?.meta?.arg?.BulkIds, ",");
-            console.log("action ful bul ids", ids);
             _.forEach(ids, (id) =>
               _.remove(state.qualificationCamels, (camel) => camel.Id == id)
             );
@@ -245,7 +241,6 @@ const qualificationSlice = createSlice({
         deleteQualification.fulfilled,
         (state, action: PayloadAction<any, any, any>) => {
           if (action.payload) {
-            console.log("action ful bul de", action);
             const id = action?.meta?.arg?.Id;
             _.remove(state.qualificationCamels, (camel) => camel.Id == id);
             state.message = action.payload.message;

@@ -32,7 +32,17 @@ function ServicesTabList() {
   const router = useRouter();
   const dispatch = useDispatch();
 
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPageForTarsis, setCurrentPageForTarsis] = useState(1);
+  const [currentPageForRenewal, setCurrentPageForRenewal] = useState(1);
+  const [currentPageForProofing, setCurrentPageForProofing] = useState(1);
+  const [currentPageForTransfer, setCurrentPageForTransfer] = useState(1);
+
+  const [selectedTarsisStatusName, setSelectedTarsisStatusName] =
+    useState<any>(1);
+  const [selectedProofingName, setSelectedProofingName] = useState<any>(1);
+  const [selectedTransferName, setSelectedTransferName] = useState<any>(1);
+  const [selectedRenewalName, setSelectedRenewalName] = useState<any>(1);
+
   const [activeTabKey, setActiveTabKey] = useState<number>(1);
 
   useEffect(() => {
@@ -41,11 +51,12 @@ function ServicesTabList() {
 
   const onChange = (key: number) => {
     setActiveTabKey(key);
-    setCurrentPage(1);
   };
 
   useEffect(() => {
     if (activeTabKey === 1) {
+      setCurrentPageForTarsis(1);
+      setSelectedTarsisStatusName(1);
       dispatch(
         getTarsisList({
           beginIndex: 0,
@@ -55,6 +66,8 @@ function ServicesTabList() {
       );
       dispatch(getTarsisDashBoard({}) as any);
     } else if (activeTabKey === 2) {
+      setCurrentPageForProofing(1);
+      setSelectedProofingName(1);
       dispatch(
         getProofingList({
           beginIndex: 0,
@@ -64,6 +77,8 @@ function ServicesTabList() {
       );
       dispatch(getProofingDashBoard({}) as any);
     } else if (activeTabKey === 3) {
+      setCurrentPageForTransfer(1);
+      setSelectedTransferName(1);
       dispatch(
         getTransferRequestList({
           beginIndex: 0,
@@ -73,6 +88,8 @@ function ServicesTabList() {
       );
       dispatch(getTransferDashBoard({}) as any);
     } else if (activeTabKey === 4) {
+      setCurrentPageForRenewal(1);
+      setSelectedRenewalName(1);
       dispatch(
         getRegistrationRenewalList({
           beginIndex: 0,
@@ -103,8 +120,10 @@ function ServicesTabList() {
             ),
             children: (
               <ManageTarsisAppointment
-                currentPage={currentPage}
-                setCurrentPage={setCurrentPage}
+                currentPage={currentPageForTarsis}
+                setCurrentPage={setCurrentPageForTarsis}
+                selectedTarsisStatusName={selectedTarsisStatusName}
+                setSelectedTarsisStatusName={setSelectedTarsisStatusName}
               />
             ),
           },
@@ -117,8 +136,10 @@ function ServicesTabList() {
             ),
             children: (
               <ProofingContent
-                currentPage={currentPage}
-                setCurrentPage={setCurrentPage}
+                currentPage={currentPageForProofing}
+                setCurrentPage={setCurrentPageForProofing}
+                selectedProofingName={selectedProofingName}
+                setSelectedProofingName={setSelectedProofingName}
               />
             ),
           },
@@ -131,8 +152,10 @@ function ServicesTabList() {
             ),
             children: (
               <TransferRequestContent
-                currentPage={currentPage}
-                setCurrentPage={setCurrentPage}
+                currentPage={currentPageForTransfer}
+                setCurrentPage={setCurrentPageForTransfer}
+                selectedTransferName={selectedTransferName}
+                setSelectedTransferName={setSelectedTransferName}
               />
             ),
           },
@@ -145,8 +168,10 @@ function ServicesTabList() {
             ),
             children: (
               <RegistrationRenewalContent
-                currentPage={currentPage}
-                setCurrentPage={setCurrentPage}
+                currentPage={currentPageForRenewal}
+                setCurrentPage={setCurrentPageForRenewal}
+                selectedRenewalName={selectedRenewalName}
+                setSelectedRenewalName={setSelectedRenewalName}
               />
             ),
           },

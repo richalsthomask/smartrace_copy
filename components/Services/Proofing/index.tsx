@@ -34,9 +34,13 @@ import ProofingConfigurationModal from "./ProofingConfigurationModal";
 function ProofingContent({
   currentPage,
   setCurrentPage,
+  selectedProofingName,
+  setSelectedProofingName,
 }: {
   currentPage: number;
   setCurrentPage: any;
+  selectedProofingName: number;
+  setSelectedProofingName: any;
 }) {
   const router = useRouter();
   const { t } = useTranslation();
@@ -48,7 +52,6 @@ function ProofingContent({
   };
 
   const handleProofingRequestCancel = async (data: any) => {
-    console.log("data", data);
     const resultAction = await dispatch(cancelProofingRequest(data) as any);
     if (cancelProofingRequest.fulfilled.match(resultAction)) {
       fetchData();
@@ -70,7 +73,6 @@ function ProofingContent({
     )
   );
 
-  const [selectedProofingName, setSelectedProofingName] = useState<any>(1);
   const [countItems, setcountItems] = useState([]);
 
   const {

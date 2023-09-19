@@ -128,7 +128,6 @@ function ProofingConfigurationForm() {
             ...data,
             StopDay: dayjs(data.StopDay).format("DD/MM/YYYY"),
           };
-          console.log("payload", payload);
         }}
       >
         {({
@@ -158,7 +157,6 @@ function ProofingConfigurationForm() {
                       buttonStyle="solid"
                       value={values.proofingType}
                       onChange={({ target: { value } }: RadioChangeEvent) => {
-                        console.log("radio1 checked", value);
                         setFieldValue("proofingType", value);
                         dispatch(
                           getProofingConfigDetails({

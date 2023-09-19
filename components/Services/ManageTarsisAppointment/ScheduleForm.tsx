@@ -135,7 +135,6 @@ function ScheduleForm() {
       enableReinitialize={tarsisSchedule}
       validationSchema={tarsisScheduleSchema}
       onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
-        console.log("data", data);
         const payload = {
           ...data,
           ScheduleDate: moment(data?.ScheduleDate).format("YYYY-MM-DD"),
@@ -143,8 +142,6 @@ function ScheduleForm() {
           EndTime: moment(data?.EndTime).format("HH:mm:ss"),
           AllowedAges: _.join(selectedAllowedAges, ";"),
         };
-        console.log("payload", payload);
-        // return;
         tarsisSchedule
           ? updateData(payload, setErrors, resetForm, setSubmitting)
           : saveData(payload, setErrors, resetForm, setSubmitting);
@@ -249,20 +246,11 @@ function ScheduleForm() {
                     key={`schedule-form-camel-age-list-item-${age?.id}-${index}`}
                     filled={_.includes(selectedAllowedAges, age?.id)}
                     onClick={() => {
-                      console.log("selectedAllowedAges", selectedAllowedAges);
                       if (_.includes(selectedAllowedAges, age?.id)) {
-                        console.log(
-                          "selectedAllowedAges 2",
-                          selectedAllowedAges
-                        );
                         const temp = [...selectedAllowedAges];
                         _.remove(temp, (item: any) => item == age?.id);
                         setSelectedAllowedAges(temp);
                       } else {
-                        console.log(
-                          "selectedAllowedAges 3  ",
-                          selectedAllowedAges
-                        );
                         setSelectedAllowedAges([
                           ...selectedAllowedAges,
                           age?.id,
