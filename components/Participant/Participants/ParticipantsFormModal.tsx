@@ -16,7 +16,6 @@ function ParticipantsFormModal() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { formModalVisible } = useSelector((state: any) => state.common);
-  console.log("formModalVisible", formModalVisible);
 
   useEffect(() => {
     dispatch(getCountryList({}) as any);

@@ -21,6 +21,10 @@ export interface CommonState {
   countryListStatus: string;
   participantTypeList: any[];
   participantTypeListStatus: string;
+  transferRequestTypes: any[];
+  transferRequestTypeStatus: string;
+  proofingType: any[];
+  proofingTypeStatus: string;
   locationTypeList: any[];
   locationTypeListStatus: string;
   participantStatusList: any[];
@@ -31,6 +35,10 @@ export interface CommonState {
   formModalVisible: boolean;
   formModalTwoVisible: boolean;
   formModalThreeVisible: boolean;
+  formModalFourVisible: boolean;
+  formModalFiveVisible: boolean;
+  formModalSixVisible: boolean;
+  formModalSevenVisible: boolean;
 }
 
 const initialState: CommonState = {
@@ -52,16 +60,24 @@ const initialState: CommonState = {
   countryListStatus: "idle",
   participantTypeList: [],
   participantTypeListStatus: "idle",
+  proofingType: [],
+  proofingTypeStatus: "idle",
   locationTypeList: [],
   locationTypeListStatus: "idle",
   participantStatusList: [],
   participantStatusListStatus: "idle",
+  transferRequestTypes: [],
+  transferRequestTypeStatus: "idle",
   raceTrackList: [],
   raceTrackListStatus: "idle",
   message: null,
   formModalVisible: false,
   formModalTwoVisible: false,
   formModalThreeVisible: false,
+  formModalFourVisible: false,
+  formModalFiveVisible: false,
+  formModalSixVisible: false,
+  formModalSevenVisible: false,
 };
 
 export const getCamelSearchList = createAsyncThunk(
@@ -187,6 +203,26 @@ export const getRaceTrackList = createAsyncThunk(
   }
 );
 
+export const getProofingType = createAsyncThunk(
+  "common/getProofingType",
+  async (params: any) => {
+    const response = await axiosInstance.get("Common/getProofingType", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
+export const getTransferRequestType = createAsyncThunk(
+  "common/getTransferRequestType",
+  async (params: any) => {
+    const response = await axiosInstance.get("Common/getTransferRequestType", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
 const commonSlice = createSlice({
   name: "common",
   initialState,
@@ -201,6 +237,22 @@ const commonSlice = createSlice({
     formModalThreeToggler: (state, action) => {
       console.log("action", action);
       state.formModalThreeVisible = action.payload;
+    },
+    formModalFourToggler: (state, action) => {
+      console.log("action", action);
+      state.formModalFourVisible = action.payload;
+    },
+    formModalFiveToggler: (state, action) => {
+      console.log("action", action);
+      state.formModalFiveVisible = action.payload;
+    },
+    formModalSixToggler: (state, action) => {
+      console.log("action", action);
+      state.formModalSixVisible = action.payload;
+    },
+    formModalSevenToggler: (state, action) => {
+      console.log("action", action);
+      state.formModalSevenVisible = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -424,10 +476,51 @@ const commonSlice = createSlice({
       )
       .addCase(getRaceTrackList.rejected, (state) => {
         state.raceTrackListStatus = "failed";
+      })
+      .addCase(getProofingType.pending, (state) => {
+        state.proofingTypeStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getProofingType.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.proofingTypeStatus = "succeeded";
+          if (action.payload.data) {
+            state.proofingType = action.payload.data;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getProofingType.rejected, (state) => {
+        state.proofingTypeStatus = "failed";
+      })
+      .addCase(getTransferRequestType.pending, (state) => {
+        state.transferRequestTypeStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getTransferRequestType.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.transferRequestTypeStatus = "succeeded";
+          if (action.payload.data) {
+            state.transferRequestTypes = action.payload.data;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getTransferRequestType.rejected, (state) => {
+        state.transferRequestTypeStatus = "failed";
       });
   },
 });
 
 export default commonSlice.reducer;
-export const { formModalToggler, formModalTwoToggler, formModalThreeToggler } =
-  commonSlice.actions;
+export const {
+  formModalToggler,
+  formModalTwoToggler,
+  formModalThreeToggler,
+  formModalFourToggler,
+  formModalFiveToggler,
+  formModalSixToggler,
+  formModalSevenToggler,
+} = commonSlice.actions;

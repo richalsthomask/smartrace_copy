@@ -5,9 +5,11 @@ import { createNotification } from "./toastNotificationSlice";
 // Define a type for the slice state
 export interface TarsisAppointmentState {
   tarsisAppointments: any[];
+  tarsisDashboardCounts: any;
   fetchingStatus: string;
   tarsisScheduleList: any[];
   tarsisScheduleListFetchingStatus: string;
+  tarsisDashboardCountsFetchingStatus: string;
   tarsisSchedule: null;
   tarsisScheduleFetchingStatus: string;
   tarsisLocationList: any[];
@@ -25,6 +27,7 @@ export interface TarsisAppointmentState {
 const initialState: TarsisAppointmentState = {
   tarsisAppointments: [],
   tarsisScheduleList: [],
+  tarsisDashboardCounts: null,
   TotalRecords: 1,
   fetchingStatus: "idle",
   tarsisLocationList: [],
@@ -33,6 +36,7 @@ const initialState: TarsisAppointmentState = {
   participantTarsisLocationsFetchingStatus: "idle",
   tarsisLocationsByParticipant: null,
   tarsisLocationsByParticipantFetchingStatus: "idle",
+  tarsisDashboardCountsFetchingStatus: "idle",
   tarsisLocationListFetchingStatus: "idle",
   tarsisSchedule: null,
   tarsisScheduleFetchingStatus: "idle",
@@ -46,6 +50,20 @@ export const getTarsisList = createAsyncThunk(
   async (params: any) => {
     try {
       const response = await axiosInstance.get("Services/getTarsisList", {
+        params,
+      });
+      return response?.data;
+    } catch (error: any) {
+      throw error; // Rethrow the error to propagate it to the rejected case
+    }
+  }
+);
+
+export const getTarsisDashBoard = createAsyncThunk(
+  "tarsisAppointment/getTarsisDashBoard",
+  async (params: any) => {
+    try {
+      const response = await axiosInstance.get("Services/getTarsisDashBoard", {
         params,
       });
       return response?.data;
@@ -279,6 +297,23 @@ const tarsisAppointmentSlice = createSlice({
       })
       .addCase(getTarsisList.rejected, (state) => {
         state.fetchingStatus = "failed";
+      })
+      .addCase(getTarsisDashBoard.pending, (state) => {
+        state.tarsisDashboardCountsFetchingStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getTarsisDashBoard.fulfilled,
+        (state, action: PayloadAction<any>) => {
+          state.tarsisDashboardCountsFetchingStatus = "succeeded";
+          if (action.payload) {
+            state.tarsisDashboardCounts = action.payload.data || null;
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(getTarsisDashBoard.rejected, (state) => {
+        state.tarsisDashboardCountsFetchingStatus = "failed";
       })
       .addCase(getTarsisSchedule.pending, (state) => {
         state.tarsisScheduleListFetchingStatus = "loading";

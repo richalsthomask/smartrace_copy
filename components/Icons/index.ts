@@ -33,6 +33,7 @@ import GalleryIcon from "./Gallery";
 import CloseCircleIcon from "./CloseCircle";
 import ExclamationIcon, { ExclamationSmallIcon } from "./Exclamation";
 import AddGridIcon from "./AddGrid";
+import CircleTickIcon from "./CircleTick";
 
 const Icons = {
   CPU: CPUIcon,
@@ -74,6 +75,7 @@ const Icons = {
   CloseCircle: CloseCircleIcon,
   Exclamation: ExclamationIcon,
   ExclamationSmall: ExclamationSmallIcon,
+  CircleTick: CircleTickIcon,
 };
 
 export default Icons;

@@ -30,5 +30,14 @@
   "__comment_service_tarsis_schedule": "Tarsis Schedule",
   "tarsis_schedule_ScheduleDate_required": "Schedule Date Required",
   "tarsis_schedule_StartTime_required": "Start Time Required",
-  "tarsis_schedule_EndTime_required": "End Time Required"
+  "tarsis_schedule_EndTime_required": "End Time Required",
+
+  "__comment_service_proofing_configuration": "Proofing Configuration",
+  "proofing_configuration_noOfBookingPerSlot_validNumber": "No of booking per slot must be a number",
+  "proofing_configuration_noOfBookingPerSlot_required": "No of booking per slot required",
+  "proofing_configuration_noOfBookingDays_validNumber": "No of booking per days must be a number",
+  "proofing_configuration_noOfBookingDays_required": "No of booking per days required",
+
+  "__comment_service_transfer_request_verification": "Transfer Request Verification",
+  "transfer_request_Remarks_required": "Remarks required"
 }

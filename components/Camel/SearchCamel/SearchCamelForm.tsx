@@ -139,7 +139,6 @@ function SearchCamelForm() {
           RegistrationDate: moment(data?.RegistrationDate).format("DD/MM/YYYY"),
           ParticipantNumber: _.split(data?.ParticipantNumber, "-")[1] || "",
         };
-        console.log("payload", payload);
       }}
     >
       {({ isSubmitting, errors, submitForm, values, setFieldValue }) => (

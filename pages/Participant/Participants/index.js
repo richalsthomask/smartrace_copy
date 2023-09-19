@@ -8,10 +8,12 @@ import { formModalToggler } from "../../../store/slices/commonSlice";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import ParticipantContent from "../../../components/Participant/Participants";
 import { resetParticipant } from "../../../store/slices/participantSlice";
+import { useRouter } from "next/router";
 
 function Participants() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const router = useRouter();
 
   return (
     <MainLayout>
@@ -29,8 +31,10 @@ function Participants() {
         buttonSectionChildren={
           <Buttons.Add
             onClick={() => {
-              dispatch(formModalToggler(true));
               dispatch(resetParticipant());
+              router.push({
+                pathname: "/Participant/Participants/NewParticipant",
+              });
             }}
           >
             {t("common:btn_text_new_participant")}

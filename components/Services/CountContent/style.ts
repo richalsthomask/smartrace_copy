@@ -9,7 +9,7 @@ export const CountContentContainer = styled.div`
 `;
 
 export const BoxItem = styled.button<BoxItemProps>`
-  flex: 1 0 calc(20% - 20px); /* adjust the width percentage and margin to your needs */
+  flex: 1 0 calc(10% - 10px); /* adjust the width percentage and margin to your needs */
   margin: 10px;
   background-color: ${(props) => props.theme.colors.CREAMYCLOUDDREAMS};
   padding: 30px;

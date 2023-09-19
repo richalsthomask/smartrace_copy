@@ -30,12 +30,16 @@ function SerchParticipants() {
   const [currentPage, setCurrentPage] = useState(1);
 
   const handleParticipantIdClick = (participantId: any) => {
-    dispatch(
-      getParticipantsDetailById({
-        participantId: participantId,
-      }) as any
-    );
-    dispatch(formModalToggler(true));
+    // dispatch(
+    //   getParticipantsDetailById({
+    //     participantId: participantId,
+    //   }) as any
+    // );
+    // dispatch(formModalToggler(true));
+    router.push({
+      pathname: "/Participant/Participants/[participantId]",
+      query: { participantId: participantId },
+    });
   };
 
   const [columns, setColumns] = useState(
