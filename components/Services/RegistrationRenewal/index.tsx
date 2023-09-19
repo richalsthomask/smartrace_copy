@@ -20,9 +20,13 @@ import Table from "../../CustomTable";
 function RegistrationRenewalContent({
   currentPage,
   setCurrentPage,
+  selectedRenewalName,
+  setSelectedRenewalName,
 }: {
   currentPage: number;
   setCurrentPage: any;
+  selectedRenewalName: number;
+  setSelectedRenewalName: any;
 }) {
   const router = useRouter();
   const { t } = useTranslation();
@@ -39,11 +43,7 @@ function RegistrationRenewalContent({
     registrationRenewalDashboardCounts,
     registrationRenewalDashboardCountsFetchingStatus,
   } = useSelector((state: any) => state.registrationRenewal);
-  console.log(
-    "registrationRenewalDashboardCounts",
-    registrationRenewalDashboardCounts
-  );
-  const [selectedRenewalName, setSelectedRenewalName] = useState<any>(1);
+
   const [countItems, setcountItems] = useState([]);
 
   const handleExportClick = () => {
@@ -154,7 +154,7 @@ function RegistrationRenewalContent({
       {fetchingStatus === "loading" ? (
         <TableLoader />
       ) : registrationRenewals?.length < 1 ? (
-        <NotFound description={t("common:no_transfer_requests")} />
+        <NotFound description={t("common:no_renewal_requests")} />
       ) : (
         <Table
           columns={columns}

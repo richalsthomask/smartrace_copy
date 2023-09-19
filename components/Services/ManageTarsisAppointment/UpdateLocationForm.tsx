@@ -240,24 +240,11 @@ function UpdateLocationForm() {
                       key={`schedule-form-camel-age-list-item-${age?.id}-${index}`}
                       filled={_.includes(selectedTarsisLocations, age?.id)}
                       onClick={() => {
-                        setSubmitting;
-                        console.log(
-                          "selectedTarsisLocations",
-                          selectedTarsisLocations
-                        );
                         if (_.includes(selectedTarsisLocations, age?.id)) {
-                          console.log(
-                            "selectedTarsisLocations 2",
-                            selectedTarsisLocations
-                          );
                           const temp = [...selectedTarsisLocations];
                           _.remove(temp, (item: any) => item == age?.id);
                           setSelectedTarsisLocations(temp);
                         } else {
-                          console.log(
-                            "selectedTarsisLocations 3  ",
-                            selectedTarsisLocations
-                          );
                           setSelectedTarsisLocations([
                             ...selectedTarsisLocations,
                             age?.id,

@@ -44,7 +44,6 @@ export const deleteLocalCamels = createAsyncThunk(
         "Camel/deleteLocalCamels",
         data
       );
-      console.log("response", response);
       if (response?.data?.success) {
         return response?.data;
       }
@@ -56,7 +55,6 @@ export const deleteLocalCamels = createAsyncThunk(
       );
       return rejectWithValue(response?.data);
     } catch (error: any) {
-      console.log("response", error, error?.response);
       dispatch(
         createNotification({
           message: error?.response?.data?.ExceptionMessage,
@@ -133,7 +131,6 @@ const localCamelSlice = createSlice({
         deleteLocalCamels.fulfilled,
         (state, action: PayloadAction<any, any, any>) => {
           if (action.payload) {
-            console.log("action ful bul de", action);
             const id = action?.meta?.arg?.Id;
             _.remove(state.localCamels, (camel) => camel.Id == id);
             state.message = action.payload.message;

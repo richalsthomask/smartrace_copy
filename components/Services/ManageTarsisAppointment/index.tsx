@@ -29,9 +29,13 @@ import UpdateLocationFormModal from "./UpdateLocationFormModal";
 function ManageTarsisAppointment({
   currentPage,
   setCurrentPage,
+  selectedTarsisStatusName,
+  setSelectedTarsisStatusName,
 }: {
   currentPage: number;
   setCurrentPage: any;
+  selectedTarsisStatusName: number;
+  setSelectedTarsisStatusName: any;
 }) {
   const router = useRouter();
   const { t } = useTranslation();
@@ -40,8 +44,7 @@ function ManageTarsisAppointment({
   const [columns, setColumns] = useState(
     tarsisAppointmensColumns(t, router?.locale)
   );
-  const [selectedTarsisStatusName, setSelectedTarsisStatusName] =
-    useState<any>(1);
+
   const [countItems, setcountItems] = useState([]);
 
   const {

@@ -231,27 +231,21 @@ const commonSlice = createSlice({
       state.formModalVisible = action.payload;
     },
     formModalTwoToggler: (state, action) => {
-      console.log("action", action);
       state.formModalTwoVisible = action.payload;
     },
     formModalThreeToggler: (state, action) => {
-      console.log("action", action);
       state.formModalThreeVisible = action.payload;
     },
     formModalFourToggler: (state, action) => {
-      console.log("action", action);
       state.formModalFourVisible = action.payload;
     },
     formModalFiveToggler: (state, action) => {
-      console.log("action", action);
       state.formModalFiveVisible = action.payload;
     },
     formModalSixToggler: (state, action) => {
-      console.log("action", action);
       state.formModalSixVisible = action.payload;
     },
     formModalSevenToggler: (state, action) => {
-      console.log("action", action);
       state.formModalSevenVisible = action.payload;
     },
   },

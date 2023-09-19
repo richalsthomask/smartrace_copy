@@ -28,9 +28,13 @@ import TransferRequestConfigurationModal from "./TransferRequestConfigurationMod
 function TransferRequestContent({
   currentPage,
   setCurrentPage,
+  selectedTransferName,
+  setSelectedTransferName,
 }: {
   currentPage: number;
   setCurrentPage: any;
+  selectedTransferName: number;
+  setSelectedTransferName: any;
 }) {
   const router = useRouter();
   const { t } = useTranslation();
@@ -47,7 +51,7 @@ function TransferRequestContent({
   const [columns, setColumns] = useState(
     transferRequestColumns(t, router?.locale, handleVerificationClick)
   );
-  const [selectedTransferName, setSelectedTransferName] = useState<any>(1);
+
   const [countItems, setcountItems] = useState([]);
 
   const {

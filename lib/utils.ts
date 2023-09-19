@@ -122,7 +122,6 @@ export const formatDateWithDayJs = (date: string) => {
     // Format the date as needed
     formattedDateString = formattedDate.format("YYYY/MM/DD"); // Change the output format as desired
 
-    console.log(formattedDateString);
     return formattedDateString;
   } else {
     console.error("Invalid date format");

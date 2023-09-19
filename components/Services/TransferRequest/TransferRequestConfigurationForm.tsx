@@ -37,7 +37,6 @@ function TransferRequestConfigurationForm() {
     transferDocumentList,
     transferDocumentListStatus,
   } = useSelector((state: any) => state.transferRequest);
-  console.log("config", transferConfig);
 
   const updateData = async (
     data: any,

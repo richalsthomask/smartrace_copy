@@ -107,7 +107,6 @@ export const deleteTrophyQualification = createAsyncThunk(
         "Camel/deleteTrophyQualification",
         data
       );
-      console.log("response", response);
       if (response?.data?.success) {
         return response?.data;
       }
@@ -119,7 +118,6 @@ export const deleteTrophyQualification = createAsyncThunk(
       );
       return rejectWithValue(response?.data);
     } catch (error: any) {
-      console.log("response", error, error?.response);
       dispatch(
         createNotification({
           message: error?.response?.data?.ExceptionMessage,
@@ -185,9 +183,7 @@ const trophyQualificationSlice = createSlice({
         bulkDeleteTrophyQualification.fulfilled,
         (state, action: PayloadAction<any, any, any>) => {
           if (action.payload) {
-            console.log("action ful bul de", action);
             const ids = _.split(action?.meta?.arg?.BulkIds, ";");
-            console.log("action ful bul ids", ids);
             const integerArray = ids.map((element) => parseInt(element));
             const updatedCamels = state.trophyQualifiedCamels.filter(
               (camel) => !integerArray.includes(camel.IdLong)
@@ -211,7 +207,6 @@ const trophyQualificationSlice = createSlice({
         deleteTrophyQualification.fulfilled,
         (state, action: PayloadAction<any, any, any>) => {
           if (action.payload) {
-            console.log("action ful bul de", action);
             const id = action?.meta?.arg?.Id;
             _.remove(
               state.trophyQualifiedCamels,
