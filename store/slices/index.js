@@ -7,6 +7,7 @@ import participantReducer from "./participantSlice";
 import bannedCamelReducer from "./bannedCamelSlice";
 import selfTrainingReducer from "./selfTrainingSlice";
 import qualificationReducer from "./qualificationSlice";
+import ageBreedCheckReducer from "./ageBreedCheckSlice";
 import proofingRequestReducer from "./proofingRequestSlice";
 import transferRequestReducer from "./transferRequestSlice";
 import toastNotificationReducer from "./toastNotificationSlice";
@@ -14,7 +15,6 @@ import bannedParticipantReducer from "./bannedParticipantSlice";
 import tarsisAppointmentReducer from "./tarsisAppointmentSlice";
 import trophyQualificationReducer from "./trophyQualificationSlice";
 import registrationRenewalReducer from "./registrationRenewalSlice";
-
 const rootReducer = combineReducers({
   camel: camelReducer,
   common: commonReducer,
@@ -24,6 +24,7 @@ const rootReducer = combineReducers({
   bannedCamel: bannedCamelReducer,
   selfTraining: selfTrainingReducer,
   qualification: qualificationReducer,
+  ageBreedCheck: ageBreedCheckReducer,
   proofinRequest: proofingRequestReducer,
   transferRequest: transferRequestReducer,
   tarsisAppointment: tarsisAppointmentReducer,

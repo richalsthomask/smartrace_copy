@@ -34,6 +34,11 @@ import CloseCircleIcon from "./CloseCircle";
 import ExclamationIcon, { ExclamationSmallIcon } from "./Exclamation";
 import AddGridIcon from "./AddGrid";
 import CircleTickIcon from "./CircleTick";
+import CancelIcon from "./CancelIcon";
+import BlockIcon from "./BlockIcon";
+import UnBlockIcon from "./UnBlockIcon";
+import HoldIcon from "./HoldIcon";
+import UnHoldIcon from "./UnHoldIcon";
 
 const Icons = {
   CPU: CPUIcon,
@@ -76,6 +81,11 @@ const Icons = {
   Exclamation: ExclamationIcon,
   ExclamationSmall: ExclamationSmallIcon,
   CircleTick: CircleTickIcon,
+  Cancel: CancelIcon,
+  Block: BlockIcon,
+  UnBlock: UnBlockIcon,
+  Hold: HoldIcon,
+  UnHold: UnHoldIcon,
 };
 
 export default Icons;

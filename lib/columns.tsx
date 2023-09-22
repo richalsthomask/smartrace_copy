@@ -2329,3 +2329,357 @@ export let renewalRequestAdditionalColumns = (t: any, locale: any) => [
       ),
   },
 ];
+
+export let camelAgeBreedCheckColumns = (
+  t: any,
+  locale: any,
+  cancelAgeBreedCheckRequest: any,
+  blockUnblockAgeBreedCheckRequest: any,
+  holdUnHoldAgeBreedCheckRequest: any,
+  handleApplicationNoClick: any
+) => [
+  {
+    title: t("common:age_breed_check_table_column_ApplicationNo"),
+    dataIndex: "ApplicationNo",
+    key: "ApplicationNo",
+    render: (text: any, record: any, index: any) => (
+      <Buttons.Ghost
+        onClick={() => handleApplicationNoClick(record.Id)}
+        style={{ padding: 0 }}
+      >
+        <TableYellowText>{text}</TableYellowText>
+      </Buttons.Ghost>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_MicroChipNo"),
+    dataIndex: "MicroChipNo",
+    key: "MicroChipNo",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_CamelAgeName"),
+    dataIndex: "CamelAgeName",
+    key: "CamelAgeName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_CamelCategoryName"),
+    dataIndex: "CamelCategoryName",
+    key: "CamelCategoryName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_DisplayParticipantNumber"),
+    dataIndex: "DisplayParticipantNumber",
+    key: "DisplayParticipantNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>{text || "-"}</TableYellowText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_InitialDecisionName"),
+    dataIndex: "InitialDecisionName",
+    key: "InitialDecisionName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_FinalDecisionName"),
+    dataIndex: "FinalDecisionName",
+    key: "FinalDecisionName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_IsAppointmentRequired"),
+    dataIndex: "IsAppointmentRequired",
+    key: "IsAppointmentRequired",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.IsAppointmentRequired} />
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_CamelStatusName"),
+    dataIndex: "CamelStatusName",
+    key: "CamelStatusName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_HoldResult"),
+    dataIndex: "HoldResult",
+    key: "HoldResult",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.HoldResult} />
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_InProgressResultsCount"),
+    dataIndex: "InProgressResultsCount",
+    key: "InProgressResultsCount",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_StatusName"),
+    dataIndex: "StatusName",
+    key: "StatusName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Docs"),
+    dataIndex: "Documents",
+    key: "Action",
+    render: (text: any, record: any, index: any) => (
+      <Space>
+        <Tooltip placement="top" title={t("common:table_tooltip_add_new")}>
+          <Icons.AddGrid />
+        </Tooltip>
+        <Tooltip placement="top" title={t("common:table_tooltip_explore")}>
+          <Icons.ImportDark />
+        </Tooltip>
+      </Space>
+    ),
+  },
+  {
+    title: t("common:dashboard_card_renewal_requests_table_column_action"),
+    dataIndex: "action",
+    key: "action",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Space size={"middle"}>
+        {record?.Status === 3 ? null : (
+          <Tooltip placement="top" title={t("common:table_tooltip_cancel")}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:age_breed_check_cancel_confirm_text")}
+              onConfirm={() => cancelAgeBreedCheckRequest(record?.Id)}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.Cancel />
+            </Popconfirm>
+          </Tooltip>
+        )}
+        {record?.IsBlocked ? (
+          <Tooltip placement="top" title={t("common:table_tooltip_unblock")}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:age_breed_check_unblock_confirm_text")}
+              onConfirm={() =>
+                blockUnblockAgeBreedCheckRequest(record?.Id, "False")
+              }
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.UnBlock />
+            </Popconfirm>
+          </Tooltip>
+        ) : (
+          <Tooltip placement="top" title={t("common:table_tooltip_block")}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:age_breed_check_block_confirm_text")}
+              onConfirm={() =>
+                blockUnblockAgeBreedCheckRequest(record?.Id, "True")
+              }
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.Block />
+            </Popconfirm>
+          </Tooltip>
+        )}
+        {record?.HoldResult ? (
+          <Tooltip placement="top" title={t("common:table_tooltip_unhold")}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:age_breed_check_unhold_confirm_text")}
+              onConfirm={() =>
+                holdUnHoldAgeBreedCheckRequest(record?.Id, "False")
+              }
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.UnHold />
+            </Popconfirm>
+          </Tooltip>
+        ) : (
+          <Tooltip placement="top" title={t("common:table_tooltip_hold")}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:age_breed_check_hold_confirm_text")}
+              onConfirm={() =>
+                holdUnHoldAgeBreedCheckRequest(record?.Id, "True")
+              }
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.Hold />
+            </Popconfirm>
+          </Tooltip>
+        )}
+      </Space>
+    ),
+  },
+];
+
+export let camelAgeBreedCheckAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:age_breed_check_table_column_ContactNo"),
+    dataIndex: "ContactNo",
+    key: "ContactNo",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_participant"),
+    dataIndex: locale === "ar" ? "ParticipantA" : "ParticipantE",
+    key: "participant",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar" ? record?.ParticipantNameA : record?.ParticipantNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_CountryOfregistrationName"),
+    dataIndex: "CountryOfregistrationName",
+    key: "CountryOfregistrationName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_NationalityName"),
+    dataIndex: "NationalityName",
+    key: "NationalityName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_ParticipantTypeName"),
+    dataIndex: "ParticipantTypeName",
+    key: "ParticipantTypeName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_RequestedBy"),
+    dataIndex: "RequestedBy",
+    key: "RequestedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_RequestedDate"),
+    dataIndex: "RequestedDate",
+    key: "RequestedDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD-MM-YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_RequestComment"),
+    dataIndex: "RequestComment",
+    key: "RequestComment",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_track"),
+    dataIndex: locale === "ar" ? "TrackNameA" : "TrackNameE",
+    key: "track",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar" ? record?.TrackNameA : record?.TrackNameE}
+      </TableBlackText>
+    ),
+  },
+];
+
+export let camelAgeBreedCheckAppointmentsColumns = (t: any, locale: any) => [
+  {
+    title: t("common:age_breed_check_table_column_ContactPerson"),
+    dataIndex: "ContactPerson",
+    key: "ContactPerson",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_ContactNumber"),
+    dataIndex: "ContactNumber",
+    key: "ContactNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+];
+
+export let camelAgeBreedCheckAppointmentsAdditionalColumns = (
+  t: any,
+  locale: any
+) => [
+  {
+    title: t("common:search_camels_table_column_modified_by"),
+    dataIndex: "ModifiedBy",
+    key: "ModifiedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_date"),
+    dataIndex: "ModifiedDate",
+    key: "ModifiedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD-MM-YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_reg_status"),
+    dataIndex: "StatusName",
+    key: "StatusName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+];
