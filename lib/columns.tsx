@@ -356,7 +356,7 @@ export let searchCamelsAdditionalColumns = (t: any, locale: any) => [
     key: "CheckingDate",
     render: (text: any, record: any, index: any) => (
       <TableBlackText>
-        {moment(text).format("DD-MM-YYYY") || " - "}
+        {moment(text).format("DD/MM/YYYY") || " - "}
       </TableBlackText>
     ),
   },
@@ -374,7 +374,7 @@ export let searchCamelsAdditionalColumns = (t: any, locale: any) => [
     key: "CreatedDate",
     render: (text: any, record: any, index: any) => (
       <TableBlackText>
-        {moment(text).format("DD-MM-YYYY") || " - "}
+        {moment(text).format("DD/MM/YYYY") || " - "}
       </TableBlackText>
     ),
   },
@@ -392,7 +392,7 @@ export let searchCamelsAdditionalColumns = (t: any, locale: any) => [
     key: "ModifiedDate",
     render: (text: any, record: any, index: any) => (
       <TableBlackText>
-        {moment(text).format("DD-MM-YYYY") || " - "}
+        {moment(text).format("DD/MM/YYYY") || " - "}
       </TableBlackText>
     ),
   },
@@ -410,7 +410,7 @@ export let searchCamelsAdditionalColumns = (t: any, locale: any) => [
     key: "RegistrationDate",
     render: (text: any, record: any, index: any) => (
       <TableBlackText>
-        {moment(text).format("DD-MM-YYYY") || " - "}
+        {moment(text).format("DD/MM/YYYY") || " - "}
       </TableBlackText>
     ),
   },
@@ -508,7 +508,7 @@ export let selfTrainingCamelsColumns = (t: any, locale: any) => [
     key: "CreatedDate",
     render: (text: any, record: any, index: any) => (
       <TableBlackText>
-        {moment(text).format("DD-MM-YYYY") || " - "}
+        {moment(text).format("DD/MM/YYYY") || " - "}
       </TableBlackText>
     ),
   },
@@ -538,7 +538,7 @@ export let selfTrainingCamelsAdditionalColumns = (t: any, locale: any) => [
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -559,7 +559,7 @@ export let selfTrainingCamelsAdditionalColumns = (t: any, locale: any) => [
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -647,7 +647,7 @@ export let qualificationCamelsColumns = (
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -698,7 +698,7 @@ export let qualificationCamelsAdditionalColumns = (t: any, locale: any) => [
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -766,7 +766,7 @@ export let bannedCamelsColumns = (
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -779,7 +779,7 @@ export let bannedCamelsColumns = (
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -825,7 +825,7 @@ export let bannedCamelsColumns = (
     key: "CreatedDate",
     render: (text: any, record: any, index: any) => (
       <TableBlackText>
-        {moment(text).format("DD-MM-YYYY") || " - "}
+        {moment(text).format("DD/MM/YYYY") || " - "}
       </TableBlackText>
     ),
   },
@@ -871,7 +871,7 @@ export let bannedCamelsAdditionalColumns = (t: any, locale: any) => [
     key: "ModifiedDate",
     render: (text: any, record: any, index: any) => (
       <TableBlackText>
-        {moment(text).format("DD-MM-YYYY") || " - "}
+        {moment(text).format("DD/MM/YYYY") || " - "}
       </TableBlackText>
     ),
   },
@@ -932,7 +932,7 @@ export let localCamelsColumns = (
     key: "CreatedDate",
     render: (text: any, record: any, index: any) => (
       <TableBlackText>
-        {moment(text).format("DD-MM-YYYY") || " - "}
+        {moment(text).format("DD/MM/YYYY") || " - "}
       </TableBlackText>
     ),
   },
@@ -981,7 +981,7 @@ export let localCamelsAdditionalColumns = (t: any, locale: any) => [
     key: "ModifiedDate",
     render: (text: any, record: any, index: any) => (
       <TableBlackText>
-        {moment(text).format("DD-MM-YYYY") || " - "}
+        {moment(text).format("DD/MM/YYYY") || " - "}
       </TableBlackText>
     ),
   },
@@ -1076,7 +1076,7 @@ export let trophyQualificationColumns = (
     render: (text: any, record: any, index: any) =>
       record?.Race?.RaceExecutiondate ? (
         <TableBlackText>
-          {moment(record?.Race?.RaceExecutiondate).format("DD-MM-YYYY") ||
+          {moment(record?.Race?.RaceExecutiondate).format("DD/MM/YYYY") ||
             " - "}
         </TableBlackText>
       ) : (
@@ -1109,7 +1109,7 @@ export let trophyQualificationColumns = (
     key: "CreatedDate",
     render: (text: any, record: any, index: any) => (
       <TableBlackText>
-        {moment(text).format("DD-MM-YYYY") || " - "}
+        {moment(text).format("DD/MM/YYYY") || " - "}
       </TableBlackText>
     ),
   },
@@ -1175,7 +1175,7 @@ export let trophyQualificationAdditionalColumns = (t: any, locale: any) => [
     key: "ModifiedDate",
     render: (text: any, record: any, index: any) => (
       <TableBlackText>
-        {moment(text).format("DD-MM-YYYY") || " - "}
+        {moment(text).format("DD/MM/YYYY") || " - "}
       </TableBlackText>
     ),
   },
@@ -1224,7 +1224,7 @@ export let participantsColumns = (
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : null,
   },
@@ -1243,7 +1243,7 @@ export let participantsColumns = (
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : null,
   },
@@ -1254,7 +1254,7 @@ export let participantsColumns = (
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : null,
   },
@@ -1308,7 +1308,7 @@ export let participantsAdditionalColumns = (t: any, locale: any) => [
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -1345,7 +1345,7 @@ export let participantsAdditionalColumns = (t: any, locale: any) => [
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -1388,7 +1388,7 @@ export let bannedParticipantsColumns = (t: any, locale: any) => [
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -1401,7 +1401,7 @@ export let bannedParticipantsColumns = (t: any, locale: any) => [
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -1438,7 +1438,7 @@ export let bannedParticipantsColumns = (t: any, locale: any) => [
     key: "CreatedDate",
     render: (text: any, record: any, index: any) => (
       <TableBlackText>
-        {moment(text).format("DD-MM-YYYY") || " - "}
+        {moment(text).format("DD/MM/YYYY") || " - "}
       </TableBlackText>
     ),
   },
@@ -1485,7 +1485,7 @@ export let bannedParticipantsAdditionalColumns = (t: any, locale: any) => [
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -1518,7 +1518,7 @@ export let tarsisAppointmensColumns = (t: any, locale: any) => [
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -1613,7 +1613,7 @@ export let tarsisAppointmensColumns = (t: any, locale: any) => [
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -1637,7 +1637,7 @@ export let tarsisAppointmensAdditionalColumns = (t: any, locale: any) => [
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -1666,7 +1666,7 @@ export let tarsisManageScheduleColumns = (
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -1865,7 +1865,7 @@ export let proofingRequestColumns = (
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -1885,7 +1885,7 @@ export let proofingRequestColumns = (
     key: "CreatedDate",
     render: (text: any, record: any, index: any) => (
       <TableBlackText>
-        {moment(text).format("DD-MM-YYYY") || " - "}
+        {moment(text).format("DD/MM/YYYY") || " - "}
       </TableBlackText>
     ),
   },
@@ -1953,7 +1953,7 @@ export let proofingRequestAdditionalColumns = (t: any, locale: any) => [
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -1974,7 +1974,7 @@ export let proofingRequestAdditionalColumns = (t: any, locale: any) => [
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -2041,7 +2041,7 @@ export let transferRequestColumns = (
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -2172,7 +2172,7 @@ export let transferRequestAdditionalColumns = (t: any, locale: any) => [
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -2193,7 +2193,7 @@ export let transferRequestAdditionalColumns = (t: any, locale: any) => [
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -2217,7 +2217,7 @@ export let renewalRequestColumns = (t: any, locale: any) => [
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -2298,7 +2298,7 @@ export let renewalRequestColumns = (t: any, locale: any) => [
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -2322,7 +2322,7 @@ export let renewalRequestAdditionalColumns = (t: any, locale: any) => [
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -2607,7 +2607,7 @@ export let camelAgeBreedCheckAdditionalColumns = (t: any, locale: any) => [
     render: (text: any, record: any, index: any) =>
       text ? (
         <TableBlackText>
-          {moment(text).format("DD-MM-YYYY") || " - "}
+          {moment(text).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -2650,6 +2650,104 @@ export let camelAgeBreedCheckAppointmentsColumns = (t: any, locale: any) => [
       <TableBlackText>{text}</TableBlackText>
     ),
   },
+  {
+    title: t("common:age_breed_check_table_column_StatusName"),
+    dataIndex: "StatusName",
+    key: "StatusName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_AppointmentDate"),
+    dataIndex: "AppointmentDate",
+    key: "AppointmentDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD/MM/YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_AttendedDate"),
+    dataIndex: "AttendedDate",
+    key: "AttendedDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD/MM/YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_Comments"),
+    dataIndex: "Comments",
+    key: "Comments",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_CreatedBy"),
+    dataIndex: "CreatedBy",
+    key: "CreatedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_CreatedDate"),
+    dataIndex: "CreatedDate",
+    key: "CreatedDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD/MM/YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:dashboard_card_renewal_requests_table_column_action"),
+    dataIndex: "action",
+    key: "action",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Space size={"middle"}>
+        {record?.Status === 3 ? null : (
+          <Tooltip
+            placement="top"
+            title={t("common:table_tooltip_mark_attendance")}
+          >
+            <Icons.CircleTick />
+          </Tooltip>
+        )}
+        {record?.Status === 3 ? null : (
+          <Tooltip placement="top" title={t("common:table_tooltip_cancel")}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t(
+                "common:age_breed_check_appointments_cancel_confirm_text"
+              )}
+              onConfirm={() => {}}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.Cancel />
+            </Popconfirm>
+          </Tooltip>
+        )}
+      </Space>
+    ),
+  },
 ];
 
 export let camelAgeBreedCheckAppointmentsAdditionalColumns = (
@@ -2668,18 +2766,133 @@ export let camelAgeBreedCheckAppointmentsAdditionalColumns = (
     title: t("common:search_camels_table_column_modified_date"),
     dataIndex: "ModifiedDate",
     key: "ModifiedDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD/MM/YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+];
+
+export let camelAgeBreedCheckInProgressResultsColumns = (
+  t: any,
+  locale: any
+) => [
+  {
+    title: t("common:age_breed_check_table_column_Event"),
+    dataIndex: "Event",
+    key: "Event",
     render: (text: any, record: any, index: any) => (
       <TableBlackText>
-        {moment(text).format("DD-MM-YYYY") || " - "}
+        {locale === "ar"
+          ? record?.RegistartionDetails?.Event?.EventsNameA
+          : record?.RegistartionDetails?.Event?.EventsNameE}
       </TableBlackText>
     ),
   },
   {
-    title: t("common:search_camels_table_column_reg_status"),
-    dataIndex: "StatusName",
-    key: "StatusName",
+    title: t("common:age_breed_check_table_column_Races"),
+    dataIndex: "Races",
+    key: "Races",
     render: (text: any, record: any, index: any) => (
-      <TableBlackText>{text}</TableBlackText>
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.RegistartionDetails?.Races?.RaceNameA
+          : record?.RegistartionDetails?.Races?.RaceNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_Round"),
+    dataIndex: "Round",
+    key: "Round",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.RegistartionDetails?.Round?.RoundNameA
+          : record?.RegistartionDetails?.Round?.RoundNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_DisplayRaceExecutionDate"),
+    dataIndex: "DisplayRaceExecutionDate",
+    key: "DisplayRaceExecutionDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {record?.RegistartionDetails?.Races?.DisplayRaceExecutionDate || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:renewal_request_table_column_Participant"),
+    dataIndex: "Participant",
+    key: "Participant",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.RegistartionDetails?.Participants?.ParticipantNameA
+          : record?.RegistartionDetails?.Participants?.ParticipantNameE ||
+            record?.RegistartionDetails?.Participants?.ParticipantNameA ||
+            "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:renewal_request_table_column_ParticipantNumber"),
+    dataIndex: "ParticipantNumber",
+    key: "ParticipantNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {record?.RegistartionDetails?.Participants?.DisplayParticipantNumber}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_NeckNumber"),
+    dataIndex: "NeckNumber",
+    key: "NeckNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {record?.RegistartionDetails?.NeckNumber || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_Rank"),
+    dataIndex: "Rank",
+    key: "Rank",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {record?.RegistartionDetails?.Rank || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_StatusString"),
+    dataIndex: "StatusString",
+    key: "StatusString",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_CashStatusString"),
+    dataIndex: "CashStatusString",
+    key: "CashStatusString",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_NonCashStatusString"),
+    dataIndex: "NonCashStatusString",
+    key: "NonCashStatusString",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
     ),
   },
 ];

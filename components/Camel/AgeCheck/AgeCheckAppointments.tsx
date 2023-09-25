@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { useSelector } from "react-redux";
+import React, { Fragment, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import Card from "../../CustomCard";
 import { useTranslation } from "react-i18next";
 import CardTitle from "../../CustomCard/CardTitle";
@@ -14,10 +14,14 @@ import NotFound from "../../NotFound";
 import Table from "../../CustomTable";
 import moment from "moment";
 import { exportTableToExcel } from "../../../lib/exportUtils";
+import Buttons from "../../Buttons";
+import { formModalToggler } from "../../../store/slices/commonSlice";
+import AgeCheckAppointmentFormModal from "./AgeCheckAppointmentFormModal";
 
 function AgeCheckAppointments() {
-  const { t } = useTranslation();
   const router = useRouter();
+  const dispatch = useDispatch();
+  const { t } = useTranslation();
 
   const { ageBreedCheckAppointments, ageBreedCheckAppointmentsFetchingStatus } =
     useSelector((state: any) => state.ageBreedCheck);
@@ -43,43 +47,55 @@ function AgeCheckAppointments() {
     );
   };
 
+  console.log("ageBreedCheckAppointments", ageBreedCheckAppointments);
   return (
-    <Card
-      title={
-        <CardTitle
-          title={t("common:age_check_card_title")}
-          subTitle={`${t("common:age_check_card_sub_title")}`}
-        />
-      }
-      extra={
-        <ExtraContent
-          columns={columns}
-          setColumns={setColumns}
-          handleExportClick={handleExportClick}
-          additionalColumns={camelAgeBreedCheckAppointmentsAdditionalColumns(
-            t,
-            router?.locale
-          )}
-          additionalButtons={false}
-        />
-      }
-    >
-      {ageBreedCheckAppointmentsFetchingStatus === "loading" ? (
-        <TableLoader />
-      ) : ageBreedCheckAppointments?.length < 1 ? (
-        <NotFound description={t("common:no_age_check_appointments")} />
-      ) : (
-        <Table
-          columns={columns}
-          dataSource={ageBreedCheckAppointments}
-          scroll={{ x: 1000 }}
-          // currentPage={currentPage}
-          // onChange={handleTableChange}
-          rowKey={(row: { Id: any }) => row.Id}
-          pagination={false}
-        />
-      )}
-    </Card>
+    <Fragment>
+      <Card
+        title={
+          <CardTitle
+            title={t("common:age_check_appointments_card_title")}
+            subTitle={`${t("common:age_check_appointments_card_sub_title")}`}
+          />
+        }
+        extra={
+          <ExtraContent
+            columns={columns}
+            setColumns={setColumns}
+            handleExportClick={handleExportClick}
+            additionalColumns={camelAgeBreedCheckAppointmentsAdditionalColumns(
+              t,
+              router?.locale
+            )}
+            additionalButtons={
+              <Buttons.Button
+                onClick={() => {
+                  dispatch(formModalToggler(true));
+                }}
+              >
+                {t("common:btn_text_new_appointment")}
+              </Buttons.Button>
+            }
+          />
+        }
+      >
+        {ageBreedCheckAppointmentsFetchingStatus === "loading" ? (
+          <TableLoader />
+        ) : ageBreedCheckAppointments?.length < 1 ? (
+          <NotFound description={t("common:no_age_check_appointments")} />
+        ) : (
+          <Table
+            columns={columns}
+            dataSource={ageBreedCheckAppointments}
+            scroll={{ x: 1000 }}
+            // currentPage={currentPage}
+            // onChange={handleTableChange}
+            rowKey={(row: { Id: any }) => row.Id}
+            pagination={false}
+          />
+        )}
+      </Card>
+      <AgeCheckAppointmentFormModal />
+    </Fragment>
   );
 }
 

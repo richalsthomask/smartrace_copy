@@ -43,5 +43,9 @@
 
   "__comment_age_breed_check": "Age Breed Check",
   "age_breed_check_cancel_RequestComment_required": "Comment required",
-  "age_check_TrackId_required": "Track required"
+  "age_check_TrackId_required": "Track required",
+  "age_breed_check_appointment_AppointmentDate_required": "Appointment Date Required",
+  "age_breed_check_appointment_ContactPerson_required": "Contact Person Required",
+  "age_breed_check_appointment_ContactNumber_required": "Contact Number Required",
+  "age_breed_check_appointment_Comments_required": "Comment Required"
 }

@@ -37,7 +37,7 @@ function ExtraContent({
         if (newColumn) {
           const actionColumn = _.find(
             columns,
-            (column) => column.key === "Action"
+            (column) => _.lowerCase(column.key) === "action"
           );
           const index = actionColumn
             ? columns.indexOf(actionColumn)

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
 import MainLayout from "../../../../components/MainLayout";
 import ContentHeader from "../../../../components/ContentHeader";
@@ -10,14 +10,16 @@ import AgeCheckEditForm from "../../../../components/Camel/AgeCheck/AgeCheckEdit
 import {
   getAgeBreedCheckAppointments,
   getAgeBreedCheckDetailById,
+  getAgeBreedCheckInProgressResults,
 } from "../../../../store/slices/ageBreedCheckSlice";
-import { Card } from "antd";
+import { Card, Divider } from "antd";
 import {
   getAgeCheckDecisionType,
   getDecisionMode,
   getRaceTrackList,
 } from "../../../../store/slices/commonSlice";
 import AgeCheckAppointments from "../../../../components/Camel/AgeCheck/AgeCheckAppointments";
+import AgeCheckInProgressResults from "../../../../components/Camel/AgeCheck/AgeCheckInProgressResults";
 
 function EditAgeCheck() {
   const router = useRouter();
@@ -25,6 +27,9 @@ function EditAgeCheck() {
   const dispatch = useDispatch();
 
   const [fetchDataNow, setFetchDataNow] = useState(false);
+
+  const { ageBreedCheckDetails, ageBreedCheckDetailsFetchingStatus } =
+    useSelector((state) => state.ageBreedCheck);
 
   useEffect(() => {
     setFetchDataNow(true);
@@ -37,16 +42,30 @@ function EditAgeCheck() {
           ageCheckId: router?.query?.AgeCheckId,
         })
       );
-      dispatch(
-        getAgeBreedCheckAppointments({
-          checkId: router?.query?.AgeCheckId,
-        })
-      );
+
       dispatch(getDecisionMode({}));
       dispatch(getRaceTrackList({}));
       dispatch(getAgeCheckDecisionType({}));
     }
   }, [dispatch, router, fetchDataNow]);
+
+  useEffect(() => {
+    if (
+      ageBreedCheckDetails &&
+      ageBreedCheckDetailsFetchingStatus === "succeeded"
+    ) {
+      dispatch(
+        getAgeBreedCheckAppointments({
+          checkId: ageBreedCheckDetails?.Id,
+        })
+      );
+      dispatch(
+        getAgeBreedCheckInProgressResults({
+          camelId: ageBreedCheckDetails?.CamelId,
+        })
+      );
+    }
+  }, [ageBreedCheckDetails, ageBreedCheckDetailsFetchingStatus]);
 
   return (
     <MainLayout>
@@ -72,7 +91,10 @@ function EditAgeCheck() {
       <Card>
         <AgeCheckEditForm />
       </Card>
-      {/* <AgeCheckAppointments /> */}
+      <Divider />
+      <AgeCheckInProgressResults />
+      <Divider />
+      <AgeCheckAppointments />
     </MainLayout>
   );
 }

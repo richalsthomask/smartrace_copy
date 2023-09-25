@@ -211,5 +211,13 @@
   "age_check_label_FinalDecisionAgeCheck": "Final Decision",
   "age_check_placeholder_FinalDecisionAgeCheck": "Select final decision",
   "age_check_label_VerifierComments": "Verifier Comment",
-  "age_check_placeholder_VerifierComments": "Enter verifier comment"
+  "age_check_placeholder_VerifierComments": "Enter verifier comment",
+  "age_breed_check_appointment_label_AppointmentDate": "Appointment Date",
+  "age_breed_check_appointment_placeholder_AppointmentDate": "Select appointment date",
+  "age_breed_check_appointment_label_ContactPerson": "Contact Person",
+  "age_breed_check_appointment_placeholder_ContactPerson": "Enter contact person",
+  "age_breed_check_appointment_label_ContactNumber": "Contact Number",
+  "age_breed_check_appointment_placeholder_ContactNumber": "Enter contact number",
+  "age_check_appointment_label_Comments": "Comment",
+  "age_check_appointment_placeholder_Comments": "Enter comment"
 }
