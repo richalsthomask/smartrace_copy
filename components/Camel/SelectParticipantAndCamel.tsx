@@ -30,6 +30,10 @@ import {
   getLocalCamels,
   setFilters as setLocalCamelFilters,
 } from "../../store/slices/localCamelSlice";
+import {
+  getAgeBreedCheckCamels,
+  setFilters as setAgeBreedCheckFilters,
+} from "../../store/slices/ageBreedCheckSlice";
 
 function SelectParticipantAndCamel({ type }: { type: string }) {
   const dispatch = useDispatch();
@@ -209,6 +213,22 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                 microchipNumber: data?.microchipNumber || "",
               })
             );
+          } else if (type === "ageCkeck") {
+            const payload = {
+              participantId: _.split(data?.participantNumber, "-")[1] || "",
+              microchipNumber: data?.microchipNumber || "",
+              beginIndex: 0,
+              endIndex: 9,
+              checkType: 1,
+            };
+            dispatch(
+              setAgeBreedCheckFilters({
+                participantId: _.split(data?.participantNumber, "-")[1] || "",
+                microchipNumber: data?.microchipNumber || "",
+                checkType: 1,
+              })
+            );
+            dispatch(getAgeBreedCheckCamels(payload) as any);
           }
         }}
       >
@@ -219,6 +239,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                 <FormField
                   showSearch
                   isSearchable
+                  allowClear
                   onSelect={submitForm}
                   name="participantNumber"
                   validateStatus={false}
@@ -260,6 +281,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                 <FormField
                   showSearch
                   isSearchable
+                  allowClear
                   onSelect={submitForm}
                   name="microchipNumber"
                   validateStatus={false}

@@ -31,6 +31,12 @@ export interface CommonState {
   participantStatusListStatus: string;
   raceTrackList: any[];
   raceTrackListStatus: string;
+  ageCheckDecisionTypes: any[];
+  ageCheckDecisionTypeStatus: string;
+  breedCheckDecisionTypes: any[];
+  breedCheckDecisionTypeStatus: string;
+  decisionModes: any[];
+  decisionModeStatus: string;
   message: string | null;
   formModalVisible: boolean;
   formModalTwoVisible: boolean;
@@ -70,6 +76,12 @@ const initialState: CommonState = {
   transferRequestTypeStatus: "idle",
   raceTrackList: [],
   raceTrackListStatus: "idle",
+  ageCheckDecisionTypes: [],
+  ageCheckDecisionTypeStatus: "idle",
+  breedCheckDecisionTypes: [],
+  breedCheckDecisionTypeStatus: "idle",
+  decisionModes: [],
+  decisionModeStatus: "idle",
   message: null,
   formModalVisible: false,
   formModalTwoVisible: false,
@@ -217,6 +229,39 @@ export const getTransferRequestType = createAsyncThunk(
   "common/getTransferRequestType",
   async (params: any) => {
     const response = await axiosInstance.get("Common/getTransferRequestType", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
+export const getAgeCheckDecisionType = createAsyncThunk(
+  "common/getAgeCheckDecisionType",
+  async (params: any) => {
+    const response = await axiosInstance.get("Common/getAgeCheckDecisionType", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
+export const getBreedCheckDecisionType = createAsyncThunk(
+  "common/getBreedCheckDecisionType",
+  async (params: any) => {
+    const response = await axiosInstance.get(
+      "Common/getBreedCheckDecisionType",
+      {
+        params,
+      }
+    );
+    return response?.data;
+  }
+);
+
+export const getDecisionMode = createAsyncThunk(
+  "common/getDecisionMode",
+  async (params: any) => {
+    const response = await axiosInstance.get("Common/getDecisionMode", {
       params,
     });
     return response?.data;
@@ -504,6 +549,57 @@ const commonSlice = createSlice({
       )
       .addCase(getTransferRequestType.rejected, (state) => {
         state.transferRequestTypeStatus = "failed";
+      })
+      .addCase(getAgeCheckDecisionType.pending, (state) => {
+        state.ageCheckDecisionTypeStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getAgeCheckDecisionType.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.ageCheckDecisionTypeStatus = "succeeded";
+          if (action.payload.data) {
+            state.ageCheckDecisionTypes = action.payload.data;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getAgeCheckDecisionType.rejected, (state) => {
+        state.ageCheckDecisionTypeStatus = "failed";
+      })
+      .addCase(getBreedCheckDecisionType.pending, (state) => {
+        state.breedCheckDecisionTypeStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getBreedCheckDecisionType.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.breedCheckDecisionTypeStatus = "succeeded";
+          if (action.payload.data) {
+            state.breedCheckDecisionTypes = action.payload.data;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getBreedCheckDecisionType.rejected, (state) => {
+        state.breedCheckDecisionTypeStatus = "failed";
+      })
+      .addCase(getDecisionMode.pending, (state) => {
+        state.decisionModeStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getDecisionMode.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.decisionModeStatus = "succeeded";
+          if (action.payload.data) {
+            state.decisionModes = action.payload.data;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getDecisionMode.rejected, (state) => {
+        state.decisionModeStatus = "failed";
       });
   },
 });

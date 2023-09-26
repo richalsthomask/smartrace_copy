@@ -1,11 +1,20 @@
-import React from "react";
+import React, { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import MainLayout from "../../../components/MainLayout";
 import ContentHeader from "../../../components/ContentHeader";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import AgeCheckContent from "../../../components/Camel/AgeCheck";
+import Buttons from "../../../components/Buttons";
+import { resetAgeBreedCheckDetails } from "../../../store/slices/ageBreedCheckSlice";
+import { useDispatch } from "react-redux";
+import { useRouter } from "next/router";
+import { formModalFourToggler } from "../../../store/slices/commonSlice";
 
 function AgeCheck() {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const router = useRouter();
+
   return (
     <MainLayout>
       <ContentHeader
@@ -19,7 +28,20 @@ function AgeCheck() {
             title: t("common:bread_crumb_title_age_check"),
           },
         ]}
+        buttonSectionChildren={
+          <Buttons.Add
+            onClick={() => {
+              dispatch(resetAgeBreedCheckDetails());
+              router.push({
+                pathname: "/Camel/AgeCheck/NewAgeCheck",
+              });
+            }}
+          >
+            {t("common:btn_text_new_age_check")}
+          </Buttons.Add>
+        }
       />
+      <AgeCheckContent />
     </MainLayout>
   );
 }
@@ -29,7 +51,11 @@ export default AgeCheck;
 export async function getStaticProps({ locale }) {
   return {
     props: {
-      ...(await serverSideTranslations(locale, ["common"])),
+      ...(await serverSideTranslations(locale, [
+        "common",
+        "form",
+        "validation",
+      ])),
       // Will be passed to the page component as props
     },
   };

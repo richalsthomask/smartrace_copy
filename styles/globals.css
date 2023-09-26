@@ -27,7 +27,8 @@ a {
   justify-content: center;
 }
 .custom-popconfirm-custom-style .ant-popconfirm-message-title {
-  margin-bottom: auto;
+  margin-bottom: auto !important;
+  margin-top: -15px;
 }
 .custom-popconfirm-custom-style .ant-popconfirm-description {
   margin-inline-start: 0;
