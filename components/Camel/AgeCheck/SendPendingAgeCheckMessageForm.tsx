@@ -11,7 +11,7 @@ import { createNotification } from "../../../store/slices/toastNotificationSlice
 import { formModalFourToggler } from "../../../store/slices/commonSlice";
 import Buttons from "../../Buttons";
 import { RadioGroupWrapper } from "./style";
-import { FormLoader } from "../../Loaders";
+import { FormLoaderTwo } from "../../Loaders";
 
 function SendPendingAgeCheckMessageForm() {
   const { t } = useTranslation();
@@ -52,7 +52,7 @@ function SendPendingAgeCheckMessageForm() {
   };
 
   return ageCheckMessageFetchingStatus === "loading" ? (
-    <FormLoader />
+    <FormLoaderTwo />
   ) : (
     <Formik
       initialValues={{
