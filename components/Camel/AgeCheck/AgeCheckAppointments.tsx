@@ -15,8 +15,17 @@ import Table from "../../CustomTable";
 import moment from "moment";
 import { exportTableToExcel } from "../../../lib/exportUtils";
 import Buttons from "../../Buttons";
-import { formModalToggler } from "../../../store/slices/commonSlice";
+import {
+  formModalToggler,
+  formModalTwoToggler,
+} from "../../../store/slices/commonSlice";
 import AgeCheckAppointmentFormModal from "./AgeCheckAppointmentFormModal";
+import {
+  cancelAgeBreedCheckAppointment,
+  getAgeBreedCheckAppointments,
+} from "../../../store/slices/ageBreedCheckSlice";
+import { date } from "yup";
+import AgeCheckAppointmentAttendanceMarkFormModal from "./AgeCheckAppointmentAttendanceMarkFormModal";
 
 function AgeCheckAppointments() {
   const router = useRouter();
@@ -26,8 +35,28 @@ function AgeCheckAppointments() {
   const { ageBreedCheckAppointments, ageBreedCheckAppointmentsFetchingStatus } =
     useSelector((state: any) => state.ageBreedCheck);
 
+  const [selectedAppointmentId, setSelectedAppointmentId] = useState(null);
+  const cancelAgeCheckAppointment = async (id: any, CheckId: any) => {
+    await dispatch(cancelAgeBreedCheckAppointment({ Id: id }) as any);
+    dispatch(
+      getAgeBreedCheckAppointments({
+        checkId: CheckId,
+      }) as any
+    );
+  };
+
+  const markAttendance = (id: any) => {
+    dispatch(formModalTwoToggler(true));
+    setSelectedAppointmentId(id);
+  };
+
   const [columns, setColumns] = useState(
-    camelAgeBreedCheckAppointmentsColumns(t, router?.locale)
+    camelAgeBreedCheckAppointmentsColumns(
+      t,
+      router?.locale,
+      cancelAgeCheckAppointment,
+      markAttendance
+    )
   );
 
   const handleExportClick = () => {
@@ -47,7 +76,6 @@ function AgeCheckAppointments() {
     );
   };
 
-  console.log("ageBreedCheckAppointments", ageBreedCheckAppointments);
   return (
     <Fragment>
       <Card
@@ -95,6 +123,9 @@ function AgeCheckAppointments() {
         )}
       </Card>
       <AgeCheckAppointmentFormModal />
+      <AgeCheckAppointmentAttendanceMarkFormModal
+        selectedAppointmentId={selectedAppointmentId}
+      />
     </Fragment>
   );
 }

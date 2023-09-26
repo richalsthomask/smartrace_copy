@@ -47,5 +47,7 @@
   "age_breed_check_appointment_AppointmentDate_required": "Appointment Date Required",
   "age_breed_check_appointment_ContactPerson_required": "Contact Person Required",
   "age_breed_check_appointment_ContactNumber_required": "Contact Number Required",
-  "age_breed_check_appointment_Comments_required": "Comment Required"
+  "age_breed_check_appointment_Comments_required": "Comment Required",
+  "age_breed_check_cancel_Message_required": "Message required",
+  "age_breed_check_appointment_AttendedDate_required": "Attended date required"
 }

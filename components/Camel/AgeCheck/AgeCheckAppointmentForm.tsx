@@ -91,9 +91,8 @@ function AgeCheckAppointmentForm() {
         const payload = {
           ...data,
           CheckId: router?.query?.AgeCheckId,
-          StopDay: dayjs(data.AppointmentDate).format("DD/MM/YYYY"),
+          AppointmentDate: dayjs(data.AppointmentDate).format("YYYY-MM-DD"),
         };
-        console.log("payload", payload);
         saveData(payload, setErrors, resetForm, setSubmitting);
       }}
     >

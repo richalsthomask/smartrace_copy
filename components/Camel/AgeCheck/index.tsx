@@ -9,7 +9,10 @@ import {
 import { exportTableToExcel } from "../../../lib/exportUtils";
 import { ITEMS_PER_PAGE } from "../../../lib/constants";
 import moment from "moment";
-import { getAgeBreedCheckCamels } from "../../../store/slices/ageBreedCheckSlice";
+import {
+  generateAgeCheckMessage,
+  getAgeBreedCheckCamels,
+} from "../../../store/slices/ageBreedCheckSlice";
 import SelectParticipantAndCamel from "../SelectParticipantAndCamel";
 import Card from "../../CustomCard";
 import ExtraContent from "../ExtraContent";
@@ -18,6 +21,7 @@ import NotFound from "../../NotFound";
 import Table from "../../CustomTable";
 import CardTitle from "../../CustomCard/CardTitle";
 import {
+  formModalFourToggler,
   formModalThreeToggler,
   formModalToggler,
   formModalTwoToggler,
@@ -26,6 +30,8 @@ import CancelAgeCheckFormModal from "./CancelAgeCheckFormModal";
 import BlockUnblockAgeCheckFormModal from "./BlockUnblockAgeCheckFormModal";
 import HoldUnholdAgeCheckFormModal from "./HoldUnholdAgeCheckFormModal";
 import _ from "lodash";
+import SendPendingAgeCheckMessageFormModal from "./SendPendingAgeCheckMessageFormModal";
+import Buttons from "../../Buttons";
 
 function AgeCheckContent() {
   const router = useRouter();
@@ -38,7 +44,6 @@ function AgeCheckContent() {
     useState<any>(null);
 
   useEffect(() => {
-    console.log("initial");
     setFetchDataNow(true);
   }, []);
 
@@ -90,7 +95,6 @@ function AgeCheckContent() {
 
   useEffect(() => {
     if (fetchDataNow) {
-      console.log("initial data fetching");
       fetchData();
     }
   }, [currentPage, fetchDataNow]);
@@ -141,7 +145,6 @@ function AgeCheckContent() {
     onChange: handleTableChange,
     showSizeChanger: false,
   };
-  console.log("agechec", ageBreedCheckCamels);
 
   return (
     <Fragment>
@@ -162,7 +165,16 @@ function AgeCheckContent() {
               t,
               router?.locale
             )}
-            additionalButtons={false}
+            additionalButtons={
+              <Buttons.Button
+                onClick={() => {
+                  dispatch(formModalFourToggler(true));
+                  dispatch(generateAgeCheckMessage({}) as any);
+                }}
+              >
+                {t("common:btn_text_send_pending_age_check_message")}
+              </Buttons.Button>
+            }
           />
         }
       >
@@ -193,6 +205,7 @@ function AgeCheckContent() {
         selectedAgeBreedCheckId={selectedAgeBreedCheckId}
         setFetchDataNow={setFetchDataNow}
       />
+      <SendPendingAgeCheckMessageFormModal />
     </Fragment>
   );
 }

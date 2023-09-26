@@ -221,11 +221,13 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
               endIndex: 9,
               checkType: 1,
             };
-            setAgeBreedCheckFilters({
-              participantId: _.split(data?.participantNumber, "-")[1] || "",
-              microchipNumber: data?.microchipNumber || "",
-              checkType: 1,
-            });
+            dispatch(
+              setAgeBreedCheckFilters({
+                participantId: _.split(data?.participantNumber, "-")[1] || "",
+                microchipNumber: data?.microchipNumber || "",
+                checkType: 1,
+              })
+            );
             dispatch(getAgeBreedCheckCamels(payload) as any);
           }
         }}

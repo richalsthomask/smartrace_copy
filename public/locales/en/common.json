@@ -37,6 +37,7 @@
   "btn_text_manage_configuration": "Manage Configuration",
   "btn_text_new_age_check": "New Age Check",
   "btn_text_new_appointment": "New Appointment",
+  "btn_text_send_pending_age_check_message": "Send Pending AgeCheck Message",
   "pagination_next": "Next",
   "pagination_previous": "Previous",
   "pagination_page_count": "Page {{current}} of {{total}}",
@@ -462,5 +463,11 @@
   "age_breed_check_table_column_Rank": "Rank",
   "age_breed_check_table_column_StatusString": "Status",
   "age_breed_check_table_column_CashStatusString": "Cash Status",
-  "age_breed_check_table_column_NonCashStatusString": "Non Cash Status"
+  "age_breed_check_table_column_NonCashStatusString": "Non Cash Status",
+  "age_breed_check_send_pending_message_modal_title": "Send Pending AgeCheck Message",
+  "age_breed_check_pending_message_send_successfully": "Pending Message Sent Successfully",
+  "no_age_check_inprogress_results": "No Age Check In Progress Results",
+  "age_breed_check_appointments_cancel_confirm_text": "Do you want to cancel this appointment?",
+  "age_breed_check_appointment_attendance_mark_modal_title": "Mark Attendance",
+  "age_breed_check_appointment_mark_attendance_created_successfully": "Attendance Marked Successfully"
 }

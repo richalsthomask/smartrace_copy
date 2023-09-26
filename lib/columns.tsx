@@ -2633,7 +2633,12 @@ export let camelAgeBreedCheckAdditionalColumns = (t: any, locale: any) => [
   },
 ];
 
-export let camelAgeBreedCheckAppointmentsColumns = (t: any, locale: any) => [
+export let camelAgeBreedCheckAppointmentsColumns = (
+  t: any,
+  locale: any,
+  cancelAgeCheckAppointment: any,
+  markAttendance: any
+) => [
   {
     title: t("common:age_breed_check_table_column_ContactPerson"),
     dataIndex: "ContactPerson",
@@ -2718,17 +2723,21 @@ export let camelAgeBreedCheckAppointmentsColumns = (t: any, locale: any) => [
     dataIndex: "action",
     key: "action",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Space size={"middle"}>
-        {record?.Status === 3 ? null : (
+    render: (text: any, record: any, index: any) =>
+      record?.Status === 3 ? null : (
+        <Space size={"middle"}>
           <Tooltip
             placement="top"
             title={t("common:table_tooltip_mark_attendance")}
           >
-            <Icons.CircleTick />
+            <Buttons.Ghost
+              onClick={() => {
+                markAttendance(record?.Id);
+              }}
+            >
+              <Icons.CircleTick />
+            </Buttons.Ghost>
           </Tooltip>
-        )}
-        {record?.Status === 3 ? null : (
           <Tooltip placement="top" title={t("common:table_tooltip_cancel")}>
             <Popconfirm
               placement="bottom"
@@ -2736,7 +2745,9 @@ export let camelAgeBreedCheckAppointmentsColumns = (t: any, locale: any) => [
               description={t(
                 "common:age_breed_check_appointments_cancel_confirm_text"
               )}
-              onConfirm={() => {}}
+              onConfirm={() =>
+                cancelAgeCheckAppointment(record?.Id, record?.CheckId)
+              }
               okText={t("common:popup_confirm_ok_text")}
               cancelText={t("common:popup_confirm_cancel_text")}
               loading={false}
@@ -2744,9 +2755,8 @@ export let camelAgeBreedCheckAppointmentsColumns = (t: any, locale: any) => [
               <Icons.Cancel />
             </Popconfirm>
           </Tooltip>
-        )}
-      </Space>
-    ),
+        </Space>
+      ),
   },
 ];
 

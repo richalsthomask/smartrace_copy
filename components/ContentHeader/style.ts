@@ -11,6 +11,8 @@ export const ContentHeaderStyled = styled.div`
 export const TitleSection = styled.div``;
 
 export const ButtonSection = styled.div`
+  display: flex;
+  justify-content: space-evenly;
   ${(props) =>
     props.theme.dir === "rtl"
       ? css`

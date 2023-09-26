@@ -204,8 +204,6 @@ function AgeCheckEditForm() {
             ...data,
           };
           delete payload?.InitialDecisionAgeCheck;
-          console.log("payload", payload);
-          // return;
           updateData(payload, setErrors, resetForm, setSubmitting);
         }}
       >

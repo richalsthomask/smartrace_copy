@@ -55,7 +55,6 @@ function AgeCheckForm() {
   const { camel, camelFetchingStatus } = useSelector(
     (state: any) => state.camel
   );
-  console.log("camel", camel);
 
   const ageCheckSchema = Yup.object().shape({
     TrackId: Yup.string().required(() =>
@@ -284,8 +283,6 @@ function AgeCheckForm() {
             const payload = {
               ...data,
             };
-            console.log("payload", payload);
-            // return;
             saveData(payload, setErrors, resetForm, setSubmitting);
           }}
         >
