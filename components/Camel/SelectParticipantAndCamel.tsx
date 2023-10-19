@@ -229,6 +229,22 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
               })
             );
             dispatch(getAgeBreedCheckCamels(payload) as any);
+          } else if (type === "breedCkeck") {
+            const payload = {
+              participantId: _.split(data?.participantNumber, "-")[1] || "",
+              microchipNumber: data?.microchipNumber || "",
+              beginIndex: 0,
+              endIndex: 9,
+              checkType: 2,
+            };
+            dispatch(
+              setAgeBreedCheckFilters({
+                participantId: _.split(data?.participantNumber, "-")[1] || "",
+                microchipNumber: data?.microchipNumber || "",
+                checkType: 2,
+              })
+            );
+            dispatch(getAgeBreedCheckCamels(payload) as any);
           }
         }}
       >

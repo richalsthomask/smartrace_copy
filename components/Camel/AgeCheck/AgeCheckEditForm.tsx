@@ -60,7 +60,10 @@ function AgeCheckEditForm() {
       dispatch(
         createNotification({
           message: t(
-            "common:age_breed_check_new_age_check_created_successfully"
+            "common:age_breed_check_new_age_check_updated_successfully",
+            {
+              type: "Age",
+            }
           ),
           type: "success",
         })

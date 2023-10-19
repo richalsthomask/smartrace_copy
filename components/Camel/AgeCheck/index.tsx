@@ -79,6 +79,7 @@ function AgeCheckContent() {
     camelAgeBreedCheckColumns(
       t,
       router?.locale,
+      "age",
       cancelAgeBreedCheckRequest,
       blockUnblockAgeBreedCheckRequest,
       holdUnHoldAgeBreedCheckRequest,
