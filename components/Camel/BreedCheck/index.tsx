@@ -19,14 +19,19 @@ import Table from "../../CustomTable";
 import { ITEMS_PER_PAGE } from "../../../lib/constants";
 import CancelBreedCheckFormModal from "./CancelBreedCheckFormModal";
 import {
+  formModalFourToggler,
   formModalThreeToggler,
   formModalToggler,
   formModalTwoToggler,
 } from "../../../store/slices/commonSlice";
-import { getAgeBreedCheckCamels } from "../../../store/slices/ageBreedCheckSlice";
+import {
+  generateBreedCheckMessage,
+  getAgeBreedCheckCamels,
+} from "../../../store/slices/ageBreedCheckSlice";
 import _ from "lodash";
 import BlockUnblockBreedCheckFormModal from "./BlockUnblockBreedCheckFormModal";
 import HoldUnholdBreedCheckFormModal from "./HoldUnholdBreedCheckFormModal";
+import SendPendingBreedCheckMessageFormModal from "./SendPendingBreedCheckMessageFormModal";
 
 function BreedCheck() {
   const router = useRouter();
@@ -161,7 +166,16 @@ function BreedCheck() {
               t,
               router?.locale
             )}
-            additionalButtons={false}
+            additionalButtons={
+              <Buttons.Button
+                onClick={() => {
+                  dispatch(formModalFourToggler(true));
+                  dispatch(generateBreedCheckMessage({}) as any);
+                }}
+              >
+                {t("common:btn_text_send_pending_breed_check_message")}
+              </Buttons.Button>
+            }
           />
         }
       >
@@ -192,6 +206,7 @@ function BreedCheck() {
         selectedAgeBreedCheckId={selectedAgeBreedCheckId}
         setFetchDataNow={setFetchDataNow}
       />
+      <SendPendingBreedCheckMessageFormModal />
     </Fragment>
   );
 }

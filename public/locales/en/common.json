@@ -38,7 +38,8 @@
   "btn_text_new_age_check": "New Age Check",
   "btn_text_new_appointment": "New Appointment",
   "btn_text_send_pending_age_check_message": "Send Pending AgeCheck Message",
-  "btn_text_new_breed_check": "Breed Check",
+  "btn_text_new_breed_check": "New Breed Check",
+  "btn_text_send_pending_breed_check_message": "Send Pending Tahjeen Message",
   "pagination_next": "Next",
   "pagination_previous": "Previous",
   "pagination_page_count": "Page {{current}} of {{total}}",
@@ -478,5 +479,6 @@
   "bread_crumb_title_new_breed_check": "New Breed Check",
   "age_breed_check_new_age_check_created_successfully": "{{type}} Check Created Successfully",
   "age_breed_check_new_age_check_updated_successfully": "{{type}} Check Updated Successfully",
-  "bread_crumb_title_edit_breed_check": "Edit Breed Check"
+  "bread_crumb_title_edit_breed_check": "Edit Breed Check",
+  "breed_check_send_pending_message_modal_title": "Send Pending Tahjeen Message"
 }

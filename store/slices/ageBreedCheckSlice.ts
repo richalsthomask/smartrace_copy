@@ -14,6 +14,8 @@ export interface AgeBreedCheckCamelState {
   ageBreedCheckInProgressResultsFetchingStatus: string;
   ageCheckMessage: null;
   ageCheckMessageFetchingStatus: string;
+  breedCheckMessage: null;
+  breedCheckMessageFetchingStatus: string;
   message: string | null;
   TotalRecords: number;
   filters: any;
@@ -31,6 +33,8 @@ const initialState: AgeBreedCheckCamelState = {
   ageBreedCheckInProgressResultsFetchingStatus: "idle",
   ageCheckMessage: null,
   ageCheckMessageFetchingStatus: "idle",
+  breedCheckMessage: null,
+  breedCheckMessageFetchingStatus: "idle",
   TotalRecords: 1,
   message: null,
   filters: {},
@@ -359,6 +363,23 @@ export const generateAgeCheckMessage = createAsyncThunk(
   }
 );
 
+export const generateBreedCheckMessage = createAsyncThunk(
+  "ageBreedCheck/generateBreedCheckMessage",
+  async (params: any) => {
+    try {
+      const response = await axiosInstance.get(
+        "Camel/generateBreedCheckMessage",
+        {
+          params,
+        }
+      );
+      return response?.data;
+    } catch (error: any) {
+      throw error; // Rethrow the error to propagate it to the rejected case
+    }
+  }
+);
+
 export const sendAgeBreedCheckMessage = createAsyncThunk(
   "ageBreedCheck/sendAgeBreedCheckMessage",
   async (data: any, { dispatch, rejectWithValue }) => {
@@ -635,6 +656,23 @@ const ageBreedCheckSlice = createSlice({
       )
       .addCase(generateAgeCheckMessage.rejected, (state) => {
         state.ageCheckMessageFetchingStatus = "failed";
+      })
+      .addCase(generateBreedCheckMessage.pending, (state) => {
+        state.breedCheckMessageFetchingStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        generateBreedCheckMessage.fulfilled,
+        (state, action: PayloadAction<any>) => {
+          state.breedCheckMessageFetchingStatus = "succeeded";
+          if (action.payload) {
+            state.breedCheckMessage = action.payload.data || null;
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(generateBreedCheckMessage.rejected, (state) => {
+        state.breedCheckMessageFetchingStatus = "failed";
       })
       .addCase(sendAgeBreedCheckMessage.pending, (state) => {
         state.message = null;

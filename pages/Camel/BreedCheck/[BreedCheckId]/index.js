@@ -18,8 +18,8 @@ import {
   getDecisionMode,
   getRaceTrackList,
 } from "../../../../store/slices/commonSlice";
-import AgeCheckAppointments from "../../../../components/Camel/AgeCheck/AgeCheckAppointments";
-import AgeCheckInProgressResults from "../../../../components/Camel/AgeCheck/AgeCheckInProgressResults";
+import BreedCheckAppointments from "../../../../components/Camel/BreedCheck/BreedCheckAppointments";
+import BreedCheckInProgressResults from "../../../../components/Camel/BreedCheck/BreedCheckInProgressResults";
 import BreedCheckEditForm from "../../../../components/Camel/BreedCheck/BreedCheckEditForm";
 
 function EditBreedCheck() {
@@ -50,23 +50,23 @@ function EditBreedCheck() {
     }
   }, [dispatch, router, fetchDataNow]);
 
-  //   useEffect(() => {
-  //     if (
-  //       ageBreedCheckDetails &&
-  //       ageBreedCheckDetailsFetchingStatus === "succeeded"
-  //     ) {
-  //       dispatch(
-  //         getAgeBreedCheckAppointments({
-  //           checkId: ageBreedCheckDetails?.Id,
-  //         })
-  //       );
-  //       dispatch(
-  //         getAgeBreedCheckInProgressResults({
-  //           camelId: ageBreedCheckDetails?.CamelId,
-  //         })
-  //       );
-  //     }
-  //   }, [ageBreedCheckDetails, ageBreedCheckDetailsFetchingStatus]);
+  useEffect(() => {
+    if (
+      ageBreedCheckDetails &&
+      ageBreedCheckDetailsFetchingStatus === "succeeded"
+    ) {
+      dispatch(
+        getAgeBreedCheckAppointments({
+          checkId: ageBreedCheckDetails?.Id,
+        })
+      );
+      dispatch(
+        getAgeBreedCheckInProgressResults({
+          camelId: ageBreedCheckDetails?.CamelId,
+        })
+      );
+    }
+  }, [ageBreedCheckDetails, ageBreedCheckDetailsFetchingStatus]);
 
   return (
     <MainLayout>
@@ -92,10 +92,10 @@ function EditBreedCheck() {
       <Card>
         <BreedCheckEditForm />
       </Card>
-      {/* <Divider />
-      <AgeCheckInProgressResults />
       <Divider />
-      <AgeCheckAppointments /> */}
+      <BreedCheckInProgressResults />
+      <Divider />
+      <BreedCheckAppointments />
     </MainLayout>
   );
 }
