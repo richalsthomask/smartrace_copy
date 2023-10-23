@@ -117,7 +117,10 @@ function AgeCheckForm() {
       dispatch(
         createNotification({
           message: t(
-            "common:age_breed_check_new_age_check_created_successfully"
+            "common:age_breed_check_new_age_check_created_successfully",
+            {
+              type: "Age",
+            }
           ),
           type: "success",
         })
@@ -334,7 +337,7 @@ function AgeCheckForm() {
                 <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
                   <RadioGroupWrapper>
                     <p style={{ marginBottom: "10px" }}>
-                      {t("form:proofing_configuration_label_DecisionMode")}
+                      {t("form:age_breed_check_label_DecisionMode")}
                     </p>
                     <Radio.Group
                       optionType="button"

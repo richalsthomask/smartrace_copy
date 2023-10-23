@@ -4,7 +4,6 @@ import _ from "lodash";
 import { useDispatch } from "react-redux";
 import { getTarsisList } from "../../../store/slices/tarsisAppointmentSlice";
 import { getProofingList } from "../../../store/slices/proofingRequestSlice";
-import { count } from "console";
 import { getTransferRequestList } from "../../../store/slices/transferRequestSlice";
 import { getRegistrationRenewalList } from "../../../store/slices/registrationRenewalSlice";
 

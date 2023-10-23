@@ -1,0 +1,102 @@
+import { Col, Divider, Form, Row, Space } from "antd";
+import { Formik } from "formik";
+import React from "react";
+import { useTranslation } from "react-i18next";
+import { useDispatch } from "react-redux";
+import * as Yup from "yup";
+import FormField from "../../FormField";
+import Inputs from "../../Inputs";
+import Buttons from "../../Buttons";
+import { formModalToggler } from "../../../store/slices/commonSlice";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
+import { cancelAgeBreedCheck } from "../../../store/slices/ageBreedCheckSlice";
+
+function CancelBreedCheckForm({
+  selectedAgeBreedCheckId,
+}: {
+  selectedAgeBreedCheckId: any;
+}) {
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
+
+  const ageBreedCheckCancelSchema = Yup.object().shape({
+    RequestComment: Yup.string()
+      .required(() =>
+        t("validation:age_breed_check_cancel_RequestComment_required")
+      )
+      .nullable(),
+  });
+
+  const saveData = async (
+    data: any,
+    setErrors: (arg0: any) => void,
+    resetForm: () => void,
+    setSubmitting: (arg0: boolean) => void
+  ) => {
+    const resultAction = await dispatch(cancelAgeBreedCheck(data) as any);
+    setSubmitting(false);
+    if (cancelAgeBreedCheck.fulfilled.match(resultAction)) {
+      resetForm();
+      dispatch(
+        createNotification({
+          message: t("common:age_breed_check_cancelled_successfully", {
+            type: "Breed",
+          }),
+          type: "success",
+        })
+      );
+      dispatch(formModalToggler(false));
+    } else {
+      setErrors(resultAction?.payload);
+    }
+  };
+
+  return (
+    <Formik
+      initialValues={{ RequestComment: "", Id: selectedAgeBreedCheckId }}
+      validationSchema={ageBreedCheckCancelSchema}
+      onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
+        saveData(data, setErrors, resetForm, setSubmitting);
+      }}
+    >
+      {({ submitForm, isSubmitting }) => (
+        <Form layout="vertical" autoComplete="off">
+          <Row gutter={[16, 8]}>
+            <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
+              <FormField
+                component={Inputs.Input}
+                name="RequestComment"
+                label={t("form:age_breed_check_cancel_label_RequestComment")}
+                placeholder={t(
+                  "form:age_breed_check_cancel_placeholder_RequestComment"
+                )}
+                children={undefined}
+                submitButton={undefined}
+              />
+            </Col>
+          </Row>
+          <Divider />
+          <Row justify="end">
+            <Col>
+              <Space>
+                <Buttons.Button
+                  filled={false}
+                  onClick={() => {
+                    dispatch(formModalToggler(false));
+                  }}
+                >
+                  {t("common:button_text_cancel")}
+                </Buttons.Button>
+                <Buttons.Button onClick={submitForm} loading={isSubmitting}>
+                  {t("common:button_text_save")}
+                </Buttons.Button>
+              </Space>
+            </Col>
+          </Row>
+        </Form>
+      )}
+    </Formik>
+  );
+}
+
+export default CancelBreedCheckForm;

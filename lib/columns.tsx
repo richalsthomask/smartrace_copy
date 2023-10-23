@@ -2333,6 +2333,7 @@ export let renewalRequestAdditionalColumns = (t: any, locale: any) => [
 export let camelAgeBreedCheckColumns = (
   t: any,
   locale: any,
+  type: string,
   cancelAgeBreedCheckRequest: any,
   blockUnblockAgeBreedCheckRequest: any,
   holdUnHoldAgeBreedCheckRequest: any,
@@ -2468,7 +2469,9 @@ export let camelAgeBreedCheckColumns = (
             <Popconfirm
               placement="bottom"
               title={t("common:popup_confirm_alert_text")}
-              description={t("common:age_breed_check_cancel_confirm_text")}
+              description={t("common:age_breed_check_cancel_confirm_text", {
+                type: type,
+              })}
               onConfirm={() => cancelAgeBreedCheckRequest(record?.Id)}
               okText={t("common:popup_confirm_ok_text")}
               cancelText={t("common:popup_confirm_cancel_text")}
@@ -2483,7 +2486,9 @@ export let camelAgeBreedCheckColumns = (
             <Popconfirm
               placement="bottom"
               title={t("common:popup_confirm_alert_text")}
-              description={t("common:age_breed_check_unblock_confirm_text")}
+              description={t("common:age_breed_check_unblock_confirm_text", {
+                type: type,
+              })}
               onConfirm={() =>
                 blockUnblockAgeBreedCheckRequest(record?.Id, "False")
               }
@@ -2499,7 +2504,9 @@ export let camelAgeBreedCheckColumns = (
             <Popconfirm
               placement="bottom"
               title={t("common:popup_confirm_alert_text")}
-              description={t("common:age_breed_check_block_confirm_text")}
+              description={t("common:age_breed_check_block_confirm_text", {
+                type: type,
+              })}
               onConfirm={() =>
                 blockUnblockAgeBreedCheckRequest(record?.Id, "True")
               }
@@ -2516,7 +2523,9 @@ export let camelAgeBreedCheckColumns = (
             <Popconfirm
               placement="bottom"
               title={t("common:popup_confirm_alert_text")}
-              description={t("common:age_breed_check_unhold_confirm_text")}
+              description={t("common:age_breed_check_unhold_confirm_text", {
+                type: type,
+              })}
               onConfirm={() =>
                 holdUnHoldAgeBreedCheckRequest(record?.Id, "False")
               }
@@ -2532,7 +2541,9 @@ export let camelAgeBreedCheckColumns = (
             <Popconfirm
               placement="bottom"
               title={t("common:popup_confirm_alert_text")}
-              description={t("common:age_breed_check_hold_confirm_text")}
+              description={t("common:age_breed_check_hold_confirm_text", {
+                type: type,
+              })}
               onConfirm={() =>
                 holdUnHoldAgeBreedCheckRequest(record?.Id, "True")
               }
