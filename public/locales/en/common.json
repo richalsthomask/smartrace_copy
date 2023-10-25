@@ -83,6 +83,10 @@
   "dashboard_card_renewal_requests_table_column_chipping_number": "CHIPPING NUMBER",
   "dashboard_card_renewal_requests_table_column_action": "ACTION",
   "dashboard_card_renewal_requests_placeholder_content_search": "Search any appointment",
+  "dashboard_banned_camels_card_title": "Banned Camels Registered in Upcoming Race",
+  "no_banned_camels_found": "No Banned Camels Found",
+  "no_banned_participant_found": "No Banned Participant Found",
+  "dashboard_banned_participant_card_title": "Banned Participants Registered in Upcoming Race",
 
   "__comment_manage_users_page": "Manage Users",
   "manage_users_content_header_title": "Administrator",
@@ -225,6 +229,7 @@
   "banned_camel_details_label_MicrochipNumber": "Microchip #",
   "banned_camel_details_label_GenderName": "Gender",
   "banned_camel_modal_title_edit_camel_ban": "Camel Ban Details",
+  "banned_camel_new_ban_created_successfully": "Banned Camel Created Successfully",
 
   "__comment_local_camels_page": "Local Camels",
   "bread_crumb_title_local_camels": "Local Camels",

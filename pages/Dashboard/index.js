@@ -5,19 +5,42 @@ import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import DashboardServicesTab from "../../components/DashboardServicesTab";
 import CamelCancellationsGraph from "../../components/CamelCancellationsGraph";
 import AppointmentTab from "../../components/AppointmentTab";
-import { Col, Row } from "antd";
+import { Col, Row, Select } from "antd";
 import CardRenewalRequests from "../../components/CardRenewalRequests";
+import BannedCamelRegistered from "../../components/Dashboard/BannedCamelRegistered";
+import BannedParticipantRegistered from "../../components/Dashboard/BannedParticipantRegistered";
+import DashboardCounts from "../../components/Dashboard/DashboardCounts";
+import Inputs from "../../components/Inputs";
+import { useDispatch } from "react-redux";
+import { getDashBoardFigureDuration } from "../../store/slices/dashboardSlice";
 
 export default function Home() {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
 
   return (
     <MainLayout>
       <ContentHeader
         title={t("common:dashboard_content_header_title")}
         subTitle={t("common:dashboard_content_header_sub_title")}
+        buttonSectionChildren={
+          <Inputs.Select
+            customWidth="150px"
+            defaultValue={2}
+            onChange={(value) => {
+              dispatch(getDashBoardFigureDuration({ duration: value }));
+            }}
+          >
+            <Select.Option value={1}>Today</Select.Option>
+            <Select.Option value={2}>7 Days</Select.Option>
+            <Select.Option value={3}>1 Month</Select.Option>
+            <Select.Option value={4}>3 Months</Select.Option>
+            <Select.Option value={5}>6 Months</Select.Option>
+            <Select.Option value={6}>1 Year</Select.Option>
+          </Inputs.Select>
+        }
       />
-      <DashboardServicesTab />
+      {/* <DashboardServicesTab />
       <Row gutter={[16, 8]}>
         <Col xs={24} sm={24} md={24} lg={24} xl={14} xxl={16}>
           <CamelCancellationsGraph />
@@ -26,7 +49,17 @@ export default function Home() {
           <AppointmentTab />
         </Col>
       </Row>
-      <CardRenewalRequests />
+      <CardRenewalRequests /> */}
+      <DashboardCounts placeToShow="top" />
+      <Row gutter={[16, 8]}>
+        <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
+          <BannedCamelRegistered />
+        </Col>
+        <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
+          <BannedParticipantRegistered />
+        </Col>
+      </Row>
+      <DashboardCounts placeToShow="bottom" />
     </MainLayout>
   );
 }

@@ -53,7 +53,7 @@ function CustomSelect({ ...props }) {
           )
         }
         style={{
-          width: "100%",
+          width: props.customWidth ? props.customWidth : "100%",
           height: "44px",
           borderRadius: "8px",
           padding: "10px, 14px, 10px, 14px",

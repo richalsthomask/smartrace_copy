@@ -1,0 +1,82 @@
+import React, { useEffect, useState } from "react";
+import { getCamelBanList } from "../../store/slices/dashboardSlice";
+import { useRouter } from "next/router";
+import { useTranslation } from "react-i18next";
+import { useDispatch, useSelector } from "react-redux";
+import { ITEMS_PER_PAGE } from "../../lib/constants";
+import { bannedCamelDashboardColumns } from "../../lib/columns";
+import { TableLoader } from "../Loaders";
+import NotFound from "../NotFound";
+import Table from "../../components/CustomTable";
+import Card from "../../components/CustomCard";
+import CardTitle from "../CustomCard/CardTitle";
+
+function BannedCamelRegistered() {
+  const router = useRouter();
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
+
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const { bannedCamelsList, bannedCamelsListStatus, TotalRecords } =
+    useSelector((state: any) => state.dashboard);
+
+  useEffect(() => {
+    fetchData();
+  }, [currentPage]);
+
+  const fetchData = () => {
+    // Calculate the beginIndex and endIndex based on the current page and pageSize
+    const beginIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+    const endIndex = currentPage * ITEMS_PER_PAGE - 1;
+    // Make your API call here with the beginIndex and endIndex
+    // Pass any additional parameters required by your API
+    dispatch(
+      getCamelBanList({
+        beginIndex: beginIndex,
+        endIndex: endIndex,
+      }) as any
+    );
+  };
+
+  const handleTableChange = (pagination: any, filters: any, sorter: any) => {
+    setCurrentPage(pagination.current);
+  };
+
+  const paginationConfig = {
+    current: currentPage,
+    pageSize: ITEMS_PER_PAGE,
+    total: TotalRecords,
+    onChange: handleTableChange,
+    showSizeChanger: false,
+  };
+
+  return (
+    <Card
+      title={
+        <CardTitle
+          title={t("common:dashboard_banned_camels_card_title")}
+          subTitle={false}
+        />
+      }
+    >
+      {bannedCamelsListStatus === "loading" ? (
+        <TableLoader />
+      ) : bannedCamelsList?.length < 1 ? (
+        <NotFound description={t("common:no_banned_camels_found")} />
+      ) : (
+        <Table
+          columns={bannedCamelDashboardColumns(t, router?.locale)}
+          dataSource={bannedCamelsList}
+          scroll={{ x: 1000 }}
+          currentPage={currentPage}
+          onChange={handleTableChange}
+          rowKey={(row: { Id: any }) => row.Id}
+          pagination={paginationConfig}
+        />
+      )}
+    </Card>
+  );
+}
+
+export default BannedCamelRegistered;

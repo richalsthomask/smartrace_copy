@@ -20,7 +20,7 @@ function CountContent({
 }) {
   const dispatch = useDispatch();
   return (
-    <CountContentContainer>
+    <CountContentContainer noPadding={false}>
       {_.map(items, (item) => (
         <BoxItem
           active={selectedCountItem === item.value}

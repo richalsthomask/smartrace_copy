@@ -2917,3 +2917,158 @@ export let camelAgeBreedCheckInProgressResultsColumns = (
     ),
   },
 ];
+
+export let bannedParticipantDashboardColumns = (t: any, locale: any) => [
+  {
+    title: t("common:trophy_qualification_table_column_Event"),
+    dataIndex: "Event",
+    key: "Event",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.Events?.EventsNameA
+          : record?.Events?.EventsNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_RaceDate"),
+    dataIndex: "RaceDate",
+    key: "RaceDate",
+    render: (text: any, record: any, index: any) =>
+      record?.Race?.RaceExecutiondate ? (
+        <TableBlackText>
+          {moment(record?.Race?.RaceExecutiondate).format("DD/MM/YYYY") ||
+            " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Track"),
+    dataIndex: "Track",
+    key: "Track",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar" ? record?.Race?.TrackNameA : record?.Race?.TrackNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Round"),
+    dataIndex: "RaceDate",
+    key: "RaceDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.Round?.RoundNameA
+          : record?.Round?.RoundNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_NeckNumber"),
+    dataIndex: "NeckNumber",
+    key: "NeckNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {record?.RegistartionDetails?.NeckNumber || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:manage_mobile_users_table_column_participant_number"),
+    dataIndex: "participant_number",
+    key: "participant_number",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>{text}</TableGreyText>
+    ),
+  },
+  {
+    title: t("common:manage_mobile_users_table_column_participant_name"),
+    dataIndex: "participant_name",
+    key: "participant_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+];
+
+export let bannedCamelDashboardColumns = (t: any, locale: any) => [
+  {
+    title: t("common:trophy_qualification_table_column_Event"),
+    dataIndex: "Event",
+    key: "Event",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.Events?.EventsNameA
+          : record?.Events?.EventsNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_RaceDate"),
+    dataIndex: "RaceDate",
+    key: "RaceDate",
+    render: (text: any, record: any, index: any) =>
+      record?.Race?.RaceExecutiondate ? (
+        <TableBlackText>
+          {moment(record?.Race?.RaceExecutiondate).format("DD/MM/YYYY") ||
+            " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Track"),
+    dataIndex: "Track",
+    key: "Track",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar" ? record?.Race?.TrackNameA : record?.Race?.TrackNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Round"),
+    dataIndex: "RaceDate",
+    key: "RaceDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.Round?.RoundNameA
+          : record?.Round?.RoundNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_NeckNumber"),
+    dataIndex: "NeckNumber",
+    key: "NeckNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {record?.RegistartionDetails?.NeckNumber || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:dashboard_card_renewal_requests_table_column_camel_name"),
+    dataIndex: "camel_name",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_microchip_number"),
+    dataIndex: "MicrochipNumber",
+    key: "microchip_number",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>{record?.MicrochipNumber}</TableGreyText>
+    ),
+  },
+];

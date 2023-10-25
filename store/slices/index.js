@@ -1,6 +1,7 @@
 import camelReducer from "./camelSlice";
 import commonReducer from "./commonSlice";
 import eventsReducer from "./eventsSlice";
+import dashboardReducer from "./dashboardSlice";
 import localCamelReducer from "./localCamelSlice";
 import { combineReducers } from "@reduxjs/toolkit";
 import participantReducer from "./participantSlice";
@@ -15,10 +16,12 @@ import bannedParticipantReducer from "./bannedParticipantSlice";
 import tarsisAppointmentReducer from "./tarsisAppointmentSlice";
 import trophyQualificationReducer from "./trophyQualificationSlice";
 import registrationRenewalReducer from "./registrationRenewalSlice";
+
 const rootReducer = combineReducers({
   camel: camelReducer,
   common: commonReducer,
   events: eventsReducer,
+  dashboard: dashboardReducer,
   localCamel: localCamelReducer,
   participant: participantReducer,
   bannedCamel: bannedCamelReducer,
