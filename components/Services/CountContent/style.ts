@@ -1,7 +1,12 @@
 import styled, { css } from "styled-components";
 
-export const CountContentContainer = styled.div`
+export const CountContentContainer = styled.div<CountContentContainerProps>`
   padding: 20px;
+  ${(props) =>
+    props.noPadding &&
+    css`
+      padding: 20px 0;
+    `}
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-start;
@@ -43,4 +48,7 @@ export const Label = styled.p`
 
 interface BoxItemProps {
   readonly active: boolean;
+}
+interface CountContentContainerProps {
+  readonly noPadding: boolean;
 }

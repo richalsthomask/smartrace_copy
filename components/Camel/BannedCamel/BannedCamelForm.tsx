@@ -111,9 +111,7 @@ function BannedCamelForm() {
       resetForm();
       dispatch(
         createNotification({
-          message: t(
-            "common:self_training_new_self_train_created_successfully"
-          ),
+          message: t("common:banned_camel_new_ban_created_successfully"),
           type: "success",
         })
       );
