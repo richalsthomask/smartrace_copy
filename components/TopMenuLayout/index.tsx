@@ -34,6 +34,7 @@ function TopMenuLayout({ children }: { children: React.ReactNode }) {
               alt={"side-menu-logo"}
               width={151}
               height={34}
+              priority
             />
           </div>
           <TopMenu />

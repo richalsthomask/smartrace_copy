@@ -20,6 +20,25 @@ export const InputStyled = styled.div`
   }
 `;
 
+export const SelectStyled = styled.div`
+  width: 100%;
+  .ant-select-selector {
+    height: 44px !important;
+    /* border: none !important; */
+  }
+  .ant-select-selection-search-input {
+    height: 44px !important;
+  }
+  .ant-select-selection-placeholder,
+  .ant-select-selection-item {
+    display: flex !important;
+    align-items: center !important;
+  }
+  .ant-select:hover .ant-select-selector {
+    border-color: ${(props) => props.theme.colors.NOTYOCHEESE} !important;
+  }
+`;
+
 export const DatePickerStyled = styled.div`
   .ant-picker:not(.ant-picker-disabled).ant-picker-status-error {
     border-color: ${(props) => props.theme.colors.RED} !important;

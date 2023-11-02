@@ -49,5 +49,23 @@
   "age_breed_check_appointment_ContactNumber_required": "Contact Number Required",
   "age_breed_check_appointment_Comments_required": "Comment Required",
   "age_breed_check_cancel_Message_required": "Message required",
-  "age_breed_check_appointment_AttendedDate_required": "Attended date required"
+  "age_breed_check_appointment_AttendedDate_required": "Attended date required",
+
+  "__comment_event": "Event",
+  "events_EventsNameA_required": "Events Name Arabic Required",
+  "events_EventsNameE_required": "Events Name English Required",
+  "events_StartDate_required": "Start Date Required",
+  "events_EndDate_required": "End Date Required",
+  "events_EventStatus_required": "Status Required",
+  "events_EventType_required": "Event Type Required",
+
+  "__comment_race": "Race",
+  "races_RaceNameA_required": "Race Name Arabic Required",
+  "races_RaceNameE_required": "Race Name English Required",
+  "races_RegStartDate_required": "Registration Start Date Required",
+  "races_RegEndDate_required": "Registration End Date Required",
+
+  "__comment_round": "Round",
+  "rounds_RoundNameA_required": "Round Name Arabic Required",
+  "rounds_RoundNameE_required": "Round Name English Required"
 }

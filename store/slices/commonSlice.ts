@@ -37,6 +37,14 @@ export interface CommonState {
   breedCheckDecisionTypeStatus: string;
   decisionModes: any[];
   decisionModeStatus: string;
+  eventTypes: any[];
+  eventTypesStatus: string;
+  eventStatuses: any[];
+  eventStatusesStatus: string;
+  raceCategoryList: any[];
+  raceCategoryListStatus: string;
+  raceTimingList: any[];
+  raceTimingListStatus: string;
   message: string | null;
   formModalVisible: boolean;
   formModalTwoVisible: boolean;
@@ -45,6 +53,7 @@ export interface CommonState {
   formModalFiveVisible: boolean;
   formModalSixVisible: boolean;
   formModalSevenVisible: boolean;
+  activeTabKey: number;
 }
 
 const initialState: CommonState = {
@@ -82,6 +91,14 @@ const initialState: CommonState = {
   breedCheckDecisionTypeStatus: "idle",
   decisionModes: [],
   decisionModeStatus: "idle",
+  eventTypes: [],
+  eventTypesStatus: "idle",
+  eventStatuses: [],
+  eventStatusesStatus: "idle",
+  raceCategoryList: [],
+  raceCategoryListStatus: "idle",
+  raceTimingList: [],
+  raceTimingListStatus: "idle",
   message: null,
   formModalVisible: false,
   formModalTwoVisible: false,
@@ -90,6 +107,7 @@ const initialState: CommonState = {
   formModalFiveVisible: false,
   formModalSixVisible: false,
   formModalSevenVisible: false,
+  activeTabKey: 1,
 };
 
 export const getCamelSearchList = createAsyncThunk(
@@ -268,6 +286,46 @@ export const getDecisionMode = createAsyncThunk(
   }
 );
 
+export const getEventType = createAsyncThunk(
+  "common/getEventType",
+  async (params: any) => {
+    const response = await axiosInstance.get("Common/getEventType", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
+export const getEventStatus = createAsyncThunk(
+  "common/getEventStatus",
+  async (params: any) => {
+    const response = await axiosInstance.get("Common/getEventStatus", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
+export const getRaceCategory = createAsyncThunk(
+  "common/getRaceCategory",
+  async (params: any) => {
+    const response = await axiosInstance.get("Common/getRaceCategory", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
+export const getRaceTiming = createAsyncThunk(
+  "common/getRaceTiming",
+  async (params: any) => {
+    const response = await axiosInstance.get("Common/getRaceTiming", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
 const commonSlice = createSlice({
   name: "common",
   initialState,
@@ -292,6 +350,9 @@ const commonSlice = createSlice({
     },
     formModalSevenToggler: (state, action) => {
       state.formModalSevenVisible = action.payload;
+    },
+    tabSwitcher: (state, action) => {
+      state.activeTabKey = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -600,6 +661,74 @@ const commonSlice = createSlice({
       )
       .addCase(getDecisionMode.rejected, (state) => {
         state.decisionModeStatus = "failed";
+      })
+      .addCase(getEventType.pending, (state) => {
+        state.eventTypesStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getEventType.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.eventTypesStatus = "succeeded";
+          if (action.payload.data) {
+            state.eventTypes = action.payload.data;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getEventType.rejected, (state) => {
+        state.eventTypesStatus = "failed";
+      })
+      .addCase(getEventStatus.pending, (state) => {
+        state.eventStatusesStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getEventStatus.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.eventStatusesStatus = "succeeded";
+          if (action.payload.data) {
+            state.eventStatuses = action.payload.data;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getEventStatus.rejected, (state) => {
+        state.eventStatusesStatus = "failed";
+      })
+      .addCase(getRaceCategory.pending, (state) => {
+        state.raceCategoryListStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getRaceCategory.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.raceCategoryListStatus = "succeeded";
+          if (action.payload.data) {
+            state.raceCategoryList = action.payload.data;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getRaceCategory.rejected, (state) => {
+        state.raceCategoryListStatus = "failed";
+      })
+      .addCase(getRaceTiming.pending, (state) => {
+        state.raceTimingListStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getRaceTiming.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.raceTimingListStatus = "succeeded";
+          if (action.payload.data) {
+            state.raceTimingList = action.payload.data;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getRaceTiming.rejected, (state) => {
+        state.raceTimingListStatus = "failed";
       });
   },
 });
@@ -613,4 +742,5 @@ export const {
   formModalFiveToggler,
   formModalSixToggler,
   formModalSevenToggler,
+  tabSwitcher,
 } = commonSlice.actions;

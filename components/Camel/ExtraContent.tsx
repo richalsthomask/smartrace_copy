@@ -72,11 +72,14 @@ function ExtraContent({
       >
         <Row>
           {_.map(additionalColumns, (column: any) => (
-            <Col span={24}>
+            <Col span={24} key={`extracontent-additional-clumns-${column.key}`}>
               <Checkbox
                 style={{ marginBottom: "10px" }}
                 key={column.key}
-                checked={_.some(columns, (col: any) => col.key === column.key)}
+                checked={_.some(
+                  columns,
+                  (col: any) => col?.key === column?.key
+                )}
                 onChange={(e: any) =>
                   handleCustomizeColumns(column.key, e.target.checked)
                 }
