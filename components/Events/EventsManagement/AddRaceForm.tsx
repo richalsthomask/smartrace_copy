@@ -21,9 +21,11 @@ import { FormLoader } from "../../Loaders";
 function AddRaceForm({
   setCurrentPage,
   selectedEvent,
+  raceViewMode,
 }: {
   setCurrentPage: any;
   selectedEvent: any;
+  raceViewMode: any;
 }) {
   const router = useRouter();
   const { t } = useTranslation();
@@ -139,6 +141,7 @@ function AddRaceForm({
           ? raceDetail?.MinimumRequiredRegistartion
           : "",
         FineAmount: raceDetail ? raceDetail?.FineAmount : "",
+        Distance: raceDetail ? raceDetail?.Distance : "",
       }}
       enableReinitialize={raceDetail}
       validationSchema={raceSchema}
@@ -169,7 +172,7 @@ function AddRaceForm({
       }}
     >
       {({ submitForm, isSubmitting, setFieldValue, values, errors }) => (
-        <Form layout="vertical" autoComplete="off">
+        <Form layout="vertical" autoComplete="off" disabled={raceViewMode}>
           <Row gutter={[16, 8]}>
             <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
               <FormField
@@ -374,23 +377,25 @@ function AddRaceForm({
             </Col>
           </Row>
           <Divider />
-          <Row justify="end">
-            <Col>
-              <Space>
-                <Buttons.Button
-                  filled={false}
-                  onClick={() => {
-                    dispatch(formModalTwoToggler(false));
-                  }}
-                >
-                  {t("common:button_text_cancel")}
-                </Buttons.Button>
-                <Buttons.Button onClick={submitForm} loading={isSubmitting}>
-                  {t("common:button_text_save")}
-                </Buttons.Button>
-              </Space>
-            </Col>
-          </Row>
+          {raceViewMode ? null : (
+            <Row justify="end">
+              <Col>
+                <Space>
+                  <Buttons.Button
+                    filled={false}
+                    onClick={() => {
+                      dispatch(formModalTwoToggler(false));
+                    }}
+                  >
+                    {t("common:button_text_cancel")}
+                  </Buttons.Button>
+                  <Buttons.Button onClick={submitForm} loading={isSubmitting}>
+                    {t("common:button_text_save")}
+                  </Buttons.Button>
+                </Space>
+              </Col>
+            </Row>
+          )}
         </Form>
       )}
     </Formik>

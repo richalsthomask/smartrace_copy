@@ -1,35 +1,27 @@
-import { Card, Skeleton } from "antd";
-import React, { Fragment, useState } from "react";
-import { TabTitle } from "../../Titles";
-import EventsContent from "./EventsContent";
-import { useTranslation } from "react-i18next";
-import Tab from "../../../components/CustomTab";
-import { useDispatch } from "react-redux";
-import { TabButtonSection } from "../style";
+import { Card } from "antd";
+import Icons from "../../Icons";
 import Buttons from "../../Buttons";
 import { useRouter } from "next/router";
-import RoundsContent from "./RoundsContent";
 import RacesContent from "./RacesContent";
-import AddEventFormModal from "./AddEventFormModal";
+import { TabButtonSection } from "../style";
+import RoundsContent from "./RoundsContent";
+import EventsContent from "./EventsContent";
+import { useTranslation } from "react-i18next";
+import React, { Fragment, useState } from "react";
 import AddRaceFormModal from "./AddRaceFormModal";
+import AddEventFormModal from "./AddEventFormModal";
 import AddRoundFormModal from "./AddRoundFormModal";
 
 function EventsManagement() {
   const { t } = useTranslation();
   const { locale } = useRouter();
-  const dispatch = useDispatch();
 
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedEvent, setSelectedEvent] = useState<any>(null);
   const [selectedRace, setSelectedRace] = useState<any>(null);
-  const [activeTabKey, setActiveTabKey] = useState<string>("1");
   const [isRaceTabActive, setIsRaceTabActive] = useState(false);
   const [isRoundTabActive, setIsRoundTabActive] = useState(false);
-
-  const onChange = (key: string) => {
-    setActiveTabKey(key);
-    setCurrentPage(1);
-  };
+  const [raceViewMode, setRaceViewMode] = useState(false);
 
   return (
     <Fragment>
@@ -48,24 +40,30 @@ function EventsManagement() {
             : t("common:events_management_tab_title_event")}
         </Buttons.Button>
         {isRaceTabActive ? (
-          <Buttons.Button
-            filled={!isRoundTabActive}
-            onClick={() => {
-              setIsRoundTabActive(false);
-            }}
-          >
-            {" "}
-            {isRoundTabActive
-              ? locale === "ar"
-                ? selectedRace?.RaceNameA
-                : selectedRace?.RaceNameE
-              : t("common:events_management_tab_title_race")}
-          </Buttons.Button>
+          <Fragment>
+            <Icons.DoubleArrowRight />
+            <Buttons.Button
+              filled={!isRoundTabActive}
+              onClick={() => {
+                setIsRoundTabActive(false);
+              }}
+            >
+              {" "}
+              {isRoundTabActive
+                ? locale === "ar"
+                  ? selectedRace?.RaceNameA
+                  : selectedRace?.RaceNameE
+                : t("common:events_management_tab_title_race")}
+            </Buttons.Button>
+          </Fragment>
         ) : null}
         {isRoundTabActive ? (
-          <Buttons.Button>
-            {t("common:events_management_tab_title_round")}
-          </Buttons.Button>
+          <Fragment>
+            <Icons.DoubleArrowRight />
+            <Buttons.Button>
+              {t("common:events_management_tab_title_round")}
+            </Buttons.Button>
+          </Fragment>
         ) : null}
       </TabButtonSection>
       <Card bodyStyle={{ padding: 0 }}>
@@ -82,6 +80,7 @@ function EventsManagement() {
             setIsRoundTabActive={setIsRoundTabActive}
             setSelectedRace={setSelectedRace}
             selectedEvent={selectedEvent}
+            setRaceViewMode={setRaceViewMode}
           />
         ) : (
           <EventsContent
@@ -96,6 +95,7 @@ function EventsManagement() {
       <AddRaceFormModal
         setCurrentPage={setCurrentPage}
         selectedEvent={selectedEvent}
+        raceViewMode={raceViewMode}
       />
       <AddRoundFormModal
         setCurrentPage={setCurrentPage}

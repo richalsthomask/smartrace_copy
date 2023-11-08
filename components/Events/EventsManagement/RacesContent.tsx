@@ -5,9 +5,12 @@ import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { ITEMS_PER_PAGE } from "../../../lib/constants";
 import {
+  closeRace,
   getRaceByEvent,
   getRaceByRaceId,
+  openRace,
   resetRaceDetail,
+  showHideRace,
 } from "../../../store/slices/eventsSlice";
 import Card from "../../../components/CustomCard";
 import CardTitle from "../../CustomCard/CardTitle";
@@ -19,18 +22,21 @@ import NotFound from "../../NotFound";
 import { TableLoader } from "../../Loaders";
 import Table from "../../../components/CustomTable";
 import { formModalTwoToggler } from "../../../store/slices/commonSlice";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
 
 function RacesContent({
   currentPage,
   setCurrentPage,
   setIsRoundTabActive,
   setSelectedRace,
+  setRaceViewMode,
   selectedEvent,
 }: {
   currentPage: number;
   setCurrentPage: any;
   setIsRoundTabActive: any;
   setSelectedRace: any;
+  setRaceViewMode: any;
   selectedEvent: any;
 }) {
   const router = useRouter();
@@ -44,6 +50,7 @@ function RacesContent({
 
   const handleEditRace = (race: any) => {
     dispatch(formModalTwoToggler(true));
+    setRaceViewMode(false);
     dispatch(
       getRaceByRaceId({
         raceId: race?.Id,
@@ -51,8 +58,65 @@ function RacesContent({
     );
   };
 
+  const handleViewRace = (race: any) => {
+    dispatch(formModalTwoToggler(true));
+    setRaceViewMode(true);
+    dispatch(
+      getRaceByRaceId({
+        raceId: race?.Id,
+      }) as any
+    );
+  };
+
+  const handleCloseRace = async (race: any) => {
+    const resultAction = await dispatch(closeRace({ Id: race?.Id }) as any);
+    if (closeRace.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message: t("common:races_closed_successfully"),
+          type: "success",
+        })
+      );
+    }
+  };
+
+  const handleOpenRace = async (race: any) => {
+    const resultAction = await dispatch(openRace({ Id: race?.Id }) as any);
+    if (openRace.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message: t("common:races_opened_successfully"),
+          type: "success",
+        })
+      );
+    }
+  };
+
+  const handleShowHideRace = async (race: any) => {
+    const resultAction = await dispatch(showHideRace(race) as any);
+    if (showHideRace.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message: race?.IsHidden
+            ? t("common:races_hide_successfully")
+            : t("common:races_show_successfully"),
+          type: "success",
+        })
+      );
+    }
+  };
+
   const [columns, setColumns] = useState(
-    racesColumns(t, router?.locale, handleRaceNameClick, handleEditRace)
+    racesColumns(
+      t,
+      router?.locale,
+      handleRaceNameClick,
+      handleEditRace,
+      handleViewRace,
+      handleCloseRace,
+      handleOpenRace,
+      handleShowHideRace
+    )
   );
 
   const { races, racesStatus, TotalRecords } = useSelector(
@@ -89,7 +153,6 @@ function RacesContent({
     const endIndex = currentPage * ITEMS_PER_PAGE - 1;
     // Make your API call here with the beginIndex and endIndex
     // Pass any additional parameters required by your API
-
     dispatch(
       getRaceByEvent({
         beginIndex: beginIndex,
@@ -121,6 +184,7 @@ function RacesContent({
           additionalButtons={
             <Buttons.Button
               onClick={() => {
+                setRaceViewMode(false);
                 dispatch(formModalTwoToggler(true));
                 dispatch(resetRaceDetail());
               }}

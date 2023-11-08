@@ -13,6 +13,7 @@
   "table_tooltip_unhold": "Un Hold",
   "table_tooltip_hold": "Hold",
   "table_tooltip_mark_attendance": "Mark Attendance",
+  "table_tooltip_view": "View",
   "price_text_with_value": "AED {{price}}",
   "button_text_customize_columns": "Costumize Coloumns",
   "button_text_download": "Download",
@@ -527,6 +528,7 @@
   "races_table_column_NumberOfWinners": "No of Winners",
   "races_table_column_NumberOfRounds": "No of Rounds",
   "races_table_column_FineAmount": "Fine Amount",
+  "races_table_column_MobRegStatus": "Mob Reg. Status",
   "events_table_column_MinimumRequiredRegistartion": "Min. Req. Registration",
   "races_card_title": "Race Management",
   "rounds_card_title": "Round Management",
@@ -552,5 +554,16 @@
   "races_updated_successfully": "Race Updated Successfully",
   "rounds_created_successfully": "Round Created Successfully",
   "rounds_updated_successfully": "Round Updated Successfully",
-  "no_rounds": "No Rounds Found"
+  "no_rounds": "No Rounds Found",
+  "events_delete_confirm_text": "You are going to permanently delete the selected event. Do you confirm?",
+  "events_management_view_race_form_modal_title": "View Race Details",
+  "races_close_confirm_text": "The race registration will be closed. Do you confirm?",
+  "races_open_confirm_text": "The race will open for registration. Do you confirm?",
+  "races_first_open_confirm_text": "The race will open for registration. Do you confirm?",
+  "races_closed_successfully": "Race Close for Registration",
+  "races_opened_successfully": "Race Open for Registration",
+  "races_show_successfully": "Race Registration Show Successfully",
+  "races_hide_successfully": "Race Registration Hide Successfully",
+  "races_hide_confirm_text": "The race registration will be hide. Do you confirm?",
+  "races_show_confirm_text": "The race registration will be show. Do you confirm?"
 }

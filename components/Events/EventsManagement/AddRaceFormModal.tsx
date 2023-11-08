@@ -14,9 +14,11 @@ import Modal from "../../../components/CustomModal";
 function AddRaceFormModal({
   setCurrentPage,
   selectedEvent,
+  raceViewMode,
 }: {
   setCurrentPage: any;
   selectedEvent: any;
+  raceViewMode: any;
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -31,7 +33,11 @@ function AddRaceFormModal({
 
   return (
     <Modal
-      title={t("common:events_management_add_edit_race_form_modal_title")}
+      title={
+        raceViewMode
+          ? t("common:events_management_view_race_form_modal_title")
+          : t("common:events_management_add_edit_race_form_modal_title")
+      }
       footer={false}
       open={formModalTwoVisible}
       onCancel={() => {
@@ -42,6 +48,7 @@ function AddRaceFormModal({
       maskClosable={false}
     >
       <AddRaceForm
+        raceViewMode={raceViewMode}
         setCurrentPage={setCurrentPage}
         selectedEvent={selectedEvent}
       />

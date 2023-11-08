@@ -16,6 +16,7 @@ import {
   removeZeroAfterDecimal,
   replaceSemicolonAndRemoveLastComma,
 } from "./utils";
+import { Fragment } from "react";
 
 export const cardRenewalRequestsColumns = (t: any) => [
   {
@@ -3077,7 +3078,8 @@ export let eventsColumns = (
   t: any,
   locale: any,
   handleEventNameClick: any,
-  handleEditEvent: any
+  handleEditEvent: any,
+  deleteEvent: any
 ) => [
   {
     title: t("common:events_table_column_Event"),
@@ -3096,7 +3098,7 @@ export let eventsColumns = (
     dataIndex: "Season",
     key: "Season",
     render: (text: any, record: any, index: any) => (
-      <TableBlackText>{text || "-"}</TableBlackText>
+      <TableGreyText>{text || "-"}</TableGreyText>
     ),
   },
   {
@@ -3124,7 +3126,7 @@ export let eventsColumns = (
     dataIndex: "EventTypeName",
     key: "EventTypeName",
     render: (text: any, record: any, index: any) => (
-      <TableBlackText>{text || "-"}</TableBlackText>
+      <TableGreyText>{text || "-"}</TableGreyText>
     ),
   },
   {
@@ -3175,7 +3177,7 @@ export let eventsColumns = (
     dataIndex: "NumberOfRaces",
     key: "NumberOfRaces",
     render: (text: any, record: any, index: any) => (
-      <TableBlackText>{text || "-"}</TableBlackText>
+      <TableBlackText>{text || "0"}</TableBlackText>
     ),
   },
   {
@@ -3183,15 +3185,32 @@ export let eventsColumns = (
     dataIndex: "DeleteQualification",
     key: "Action",
     render: (text: any, record: any, index: any) => (
-      <Tooltip placement="top" title={t("common:table_tooltip_edit")}>
-        <Buttons.Ghost
-          onClick={() => {
-            handleEditEvent(record);
-          }}
-        >
-          <Icons.EditTwo />
-        </Buttons.Ghost>
-      </Tooltip>
+      <Space>
+        <Tooltip placement="top" title={t("common:table_tooltip_edit")}>
+          <Buttons.Ghost
+            onClick={() => {
+              handleEditEvent(record);
+            }}
+          >
+            <Icons.EditTwo />
+          </Buttons.Ghost>
+        </Tooltip>
+        {record?.NumberOfRaces == 0 ? (
+          <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:events_delete_confirm_text")}
+              onConfirm={() => deleteEvent(record?.Id)}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.Trash />
+            </Popconfirm>
+          </Tooltip>
+        ) : null}
+      </Space>
     ),
   },
 ];
@@ -3239,7 +3258,11 @@ export let racesColumns = (
   t: any,
   locale: any,
   handleRaceNameClick: any,
-  handleEditRace: any
+  handleEditRace: any,
+  handleViewRace: any,
+  handleCloseRace: any,
+  handleOpenRace: any,
+  handleShowHideRace: any
 ) => [
   {
     title: t("common:races_table_column_Race"),
@@ -3286,7 +3309,7 @@ export let racesColumns = (
     dataIndex: "CategoryName",
     key: "CategoryName",
     render: (text: any, record: any, index: any) => (
-      <TableBlackText>{text || "-"}</TableBlackText>
+      <TableGreyText>{text || "-"}</TableGreyText>
     ),
   },
   {
@@ -3311,13 +3334,53 @@ export let racesColumns = (
     key: "IsActive",
     align: "center",
     render: (text: any, record: any, index: any) => (
-      <Switch
-        checkedChildren={t("form:switch_checked_active")}
-        unCheckedChildren={t("form:switch_unchecked_inactive")}
-        defaultChecked={record?.IsActive}
-        checked={record?.IsActive}
-        onChange={() => {}}
-      />
+      <Fragment>
+        {record?.Status === 1 ? (
+          <Tooltip placement="top" title={record?.StatusName}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:races_first_open_confirm_text")}
+              onConfirm={() => handleOpenRace(record)}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.StatusPaused />
+            </Popconfirm>
+          </Tooltip>
+        ) : record?.Status === 2 ? (
+          <Tooltip placement="top" title={record?.StatusName}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:races_close_confirm_text")}
+              onConfirm={() => handleCloseRace(record)}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.SuccessFilled />
+            </Popconfirm>
+          </Tooltip>
+        ) : record?.Status === 3 ? (
+          <Tooltip placement="top" title={record?.StatusName}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:races_open_confirm_text")}
+              onConfirm={() => handleOpenRace(record)}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.CloseFilled />
+            </Popconfirm>
+          </Tooltip>
+        ) : (
+          <TableGreyText>{record?.StatusName || "-"}</TableGreyText>
+        )}
+      </Fragment>
     ),
   },
   {
@@ -3355,13 +3418,21 @@ export let racesColumns = (
     key: "IsHidden",
     align: "center",
     render: (text: any, record: any, index: any) => (
-      <Switch
-        checkedChildren={t("form:switch_checked_active")}
-        unCheckedChildren={t("form:switch_unchecked_inactive")}
-        defaultChecked={record?.IsHidden}
-        checked={record?.IsHidden}
-        onChange={() => {}}
-      />
+      <Popconfirm
+        placement="bottom"
+        title={t("common:popup_confirm_alert_text")}
+        description={
+          record?.IsHidden
+            ? t("common:races_hide_confirm_text")
+            : t("common:races_show_confirm_text")
+        }
+        onConfirm={() => handleShowHideRace(record)}
+        okText={t("common:popup_confirm_ok_text")}
+        cancelText={t("common:popup_confirm_cancel_text")}
+        loading={false}
+      >
+        {record?.IsHidden ? <Icons.CloseFilled /> : <Icons.SuccessFilled />}
+      </Popconfirm>
     ),
   },
   {
@@ -3393,22 +3464,33 @@ export let racesColumns = (
     dataIndex: "action",
     key: "action",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Space size={"middle"}>
-        <Tooltip placement="top" title={t("common:table_tooltip_edit")}>
+    render: (text: any, record: any, index: any) =>
+      record?.Status === 2 ? (
+        <Space size={"middle"}>
+          <Tooltip placement="top" title={t("common:table_tooltip_edit")}>
+            <Buttons.Ghost
+              onClick={() => {
+                handleEditRace(record);
+              }}
+            >
+              <Icons.EditTwo />
+            </Buttons.Ghost>
+          </Tooltip>
+          <Tooltip placement="top" title={t("common:table_tooltip_cancel")}>
+            <Icons.CloseCircle />
+          </Tooltip>
+        </Space>
+      ) : (
+        <Tooltip placement="top" title={t("common:table_tooltip_view")}>
           <Buttons.Ghost
             onClick={() => {
-              handleEditRace(record);
+              handleViewRace(record);
             }}
           >
-            <Icons.EditTwo />
+            <Icons.Eye />
           </Buttons.Ghost>
         </Tooltip>
-        <Tooltip placement="top" title={t("common:table_tooltip_cancel")}>
-          <Icons.CloseCircle />
-        </Tooltip>
-      </Space>
-    ),
+      ),
   },
 ];
 

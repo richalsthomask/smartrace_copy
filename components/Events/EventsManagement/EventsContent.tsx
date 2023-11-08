@@ -52,8 +52,20 @@ function EventsContent({
     );
   };
 
+  const deleteEvent = (event: any) => {
+    /**
+     * TODO: Delete Event
+     */
+  };
+
   const [columns, setColumns] = useState(
-    eventsColumns(t, router?.locale, handleEventNameClick, handleEditEvent)
+    eventsColumns(
+      t,
+      router?.locale,
+      handleEventNameClick,
+      handleEditEvent,
+      deleteEvent
+    )
   );
 
   const { events, eventsStatus, TotalRecords } = useSelector(

@@ -1,6 +1,7 @@
 import axiosInstance from "../../apis";
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { createNotification } from "./toastNotificationSlice";
+import _ from "lodash";
 
 // Define a type for the slice state
 export interface EventsState {
@@ -227,6 +228,114 @@ export const updateRaces = createAsyncThunk(
   async (data: any, { dispatch, rejectWithValue }) => {
     try {
       const response = await axiosInstance.post("Events/updateRaces", data);
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const cancelRace = createAsyncThunk(
+  "events/cancelRace",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post("Events/cancelRace", data);
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+export const openRace = createAsyncThunk(
+  "events/openRace",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post("Events/openRace", data);
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const closeRace = createAsyncThunk(
+  "events/closeRace",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post("Events/closeRace", data);
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+export const showHideRace = createAsyncThunk(
+  "events/showHideRace",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post("Events/showHideRace", {
+        Id: data?.Id,
+      });
       if (response?.data?.success) {
         return response?.data;
       }
@@ -541,6 +650,99 @@ const eventsSlice = createSlice({
         }
       })
       .addCase(updateRounds.rejected, (state, action: PayloadAction<any>) => {
+        state.error = action?.payload;
+        state.message = action?.payload?.Message;
+      })
+      .addCase(cancelRace.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(cancelRace.fulfilled, (state, action: PayloadAction<any>) => {
+        if (action.payload) {
+          state.message = action.payload.message;
+        }
+      })
+      .addCase(cancelRace.rejected, (state, action: PayloadAction<any>) => {
+        state.error = action?.payload;
+        state.message = action?.payload?.Message;
+      })
+      .addCase(openRace.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        openRace.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            const Id = action?.meta?.arg?.Id;
+            const existingRaceIndex = _.findIndex(state.races, {
+              Id,
+            });
+            if (existingRaceIndex > -1) {
+              const tempRaces = [...state.races];
+              const updatedObj = {
+                ...tempRaces[existingRaceIndex],
+                Status: 2,
+              };
+              state.races[existingRaceIndex] = updatedObj;
+            }
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(openRace.rejected, (state, action: PayloadAction<any>) => {
+        state.error = action?.payload;
+        state.message = action?.payload?.Message;
+      })
+      .addCase(closeRace.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        closeRace.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            const Id = action?.meta?.arg?.Id;
+            const existingRaceIndex = _.findIndex(state.races, {
+              Id,
+            });
+            if (existingRaceIndex > -1) {
+              const tempRaces = [...state.races];
+              const updatedObj = {
+                ...tempRaces[existingRaceIndex],
+                Status: 3,
+              };
+              state.races[existingRaceIndex] = updatedObj;
+            }
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(closeRace.rejected, (state, action: PayloadAction<any>) => {
+        state.error = action?.payload;
+        state.message = action?.payload?.Message;
+      })
+      .addCase(showHideRace.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        showHideRace.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            const Id = action?.meta?.arg?.Id;
+            const existingRaceIndex = _.findIndex(state.races, {
+              Id,
+            });
+            if (existingRaceIndex > -1) {
+              const tempRaces = [...state.races];
+              const updatedObj = {
+                ...tempRaces[existingRaceIndex],
+                IsHidden: action?.meta?.arg?.IsHidden ? false : true,
+              };
+              state.races[existingRaceIndex] = updatedObj;
+            }
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(showHideRace.rejected, (state, action: PayloadAction<any>) => {
         state.error = action?.payload;
         state.message = action?.payload?.Message;
       });
