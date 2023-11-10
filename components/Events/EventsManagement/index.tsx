@@ -22,6 +22,7 @@ function EventsManagement() {
   const [isRaceTabActive, setIsRaceTabActive] = useState(false);
   const [isRoundTabActive, setIsRoundTabActive] = useState(false);
   const [raceViewMode, setRaceViewMode] = useState(false);
+  const [roundViewMode, setRoundViewMode] = useState(false);
 
   return (
     <Fragment>
@@ -72,6 +73,7 @@ function EventsManagement() {
             currentPage={currentPage}
             setCurrentPage={setCurrentPage}
             selectedRace={selectedRace}
+            setRoundViewMode={setRoundViewMode}
           />
         ) : isRaceTabActive ? (
           <RacesContent
@@ -100,6 +102,7 @@ function EventsManagement() {
       <AddRoundFormModal
         setCurrentPage={setCurrentPage}
         selectedRace={selectedRace}
+        roundViewMode={roundViewMode}
       />
     </Fragment>
   );

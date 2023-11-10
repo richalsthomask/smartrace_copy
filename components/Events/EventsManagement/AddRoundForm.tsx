@@ -28,9 +28,11 @@ import Buttons from "../../Buttons";
 function AddRoundForm({
   setCurrentPage,
   selectedRace,
+  roundViewMode,
 }: {
   setCurrentPage: any;
   selectedRace: any;
+  roundViewMode: any;
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -151,7 +153,7 @@ function AddRoundForm({
       }}
     >
       {({ submitForm, isSubmitting, setFieldValue, values, errors }) => (
-        <Form layout="vertical" autoComplete="off">
+        <Form layout="vertical" autoComplete="off" disabled={roundViewMode}>
           <Row gutter={[16, 8]}>
             <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
               <FormField
@@ -285,23 +287,25 @@ function AddRoundForm({
             </Col>
           </Row>
           <Divider />
-          <Row justify="end">
-            <Col>
-              <Space>
-                <Buttons.Button
-                  filled={false}
-                  onClick={() => {
-                    dispatch(formModalThreeToggler(false));
-                  }}
-                >
-                  {t("common:button_text_cancel")}
-                </Buttons.Button>
-                <Buttons.Button onClick={submitForm} loading={isSubmitting}>
-                  {t("common:button_text_save")}
-                </Buttons.Button>
-              </Space>
-            </Col>
-          </Row>
+          {roundViewMode ? null : (
+            <Row justify="end">
+              <Col>
+                <Space>
+                  <Buttons.Button
+                    filled={false}
+                    onClick={() => {
+                      dispatch(formModalThreeToggler(false));
+                    }}
+                  >
+                    {t("common:button_text_cancel")}
+                  </Buttons.Button>
+                  <Buttons.Button onClick={submitForm} loading={isSubmitting}>
+                    {t("common:button_text_save")}
+                  </Buttons.Button>
+                </Space>
+              </Col>
+            </Row>
+          )}
         </Form>
       )}
     </Formik>

@@ -11,7 +11,7 @@ const ArabicSvg = () => (
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
   >
-    <g clip-path="url(#clip0_316_114)">
+    <g clipPath="url(#clip0_316_114)">
       <path d="M0 0H16V5.33333H0V0Z" fill={colors.FORESTIAL} />
       <path d="M0 5.33333H16V10.6667H0V5.33333Z" fill={colors.WHITE} />
       <path d="M0 10.6667H16V16H0V10.6667Z" fill={colors.BLACK} />

@@ -6,8 +6,15 @@ import { useDispatch, useSelector } from "react-redux";
 import { exportTableToExcel } from "../../../lib/exportUtils";
 import { ITEMS_PER_PAGE } from "../../../lib/constants";
 import {
+  cancelRound,
+  closeRound,
+  deleteRound,
+  enableDisableVoteForRound,
   getRoundByRace,
   getRoundByRoundId,
+  openRound,
+  resetRoundDetail,
+  showHideRound,
 } from "../../../store/slices/eventsSlice";
 import CardTitle from "../../CustomCard/CardTitle";
 import ExtraContent from "../../Camel/ExtraContent";
@@ -18,14 +25,17 @@ import Card from "../../../components/CustomCard";
 import Table from "../../../components/CustomTable";
 import { roundsAdditionalColumns, roundsColumns } from "../../../lib/columns";
 import { formModalThreeToggler } from "../../../store/slices/commonSlice";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
 
 function RoundsContent({
   currentPage,
   setCurrentPage,
+  setRoundViewMode,
   selectedRace,
 }: {
   currentPage: number;
   setCurrentPage: any;
+  setRoundViewMode: any;
   selectedRace: any;
 }) {
   const router = useRouter();
@@ -34,6 +44,103 @@ function RoundsContent({
 
   const handleEditRound = (round: any) => {
     dispatch(formModalThreeToggler(true));
+    setRoundViewMode(false);
+    dispatch(
+      getRoundByRoundId({
+        roundId: round?.IdLong,
+      }) as any
+    );
+  };
+
+  const handleOpenRound = async (round: any) => {
+    const resultAction = await dispatch(
+      openRound({ Id: round?.IdLong }) as any
+    );
+    if (openRound.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message: t("common:rounds_opened_successfully"),
+          type: "success",
+        })
+      );
+    }
+  };
+
+  const handleCloseRound = async (round: any) => {
+    const resultAction = await dispatch(
+      closeRound({ Id: round?.IdLong }) as any
+    );
+    if (closeRound.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message: t("common:rounds_closed_successfully"),
+          type: "success",
+        })
+      );
+    }
+  };
+
+  const handleShowHideRound = async (round: any) => {
+    const resultAction = await dispatch(showHideRound(round) as any);
+    if (showHideRound.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message: round?.IsHidden
+            ? t("common:rounds_hide_successfully")
+            : t("common:rounds_show_successfully"),
+          type: "success",
+        })
+      );
+    }
+  };
+
+  const handleCancelRound = async (round: any) => {
+    const resultAction = await dispatch(
+      cancelRound({ Id: round?.IdLong }) as any
+    );
+    if (cancelRound.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message: t("common:rounds_cancel_successfully"),
+          type: "success",
+        })
+      );
+    }
+  };
+
+  const handleDeleteRound = async (round: any) => {
+    const resultAction = await dispatch(
+      deleteRound({ Id: round?.IdLong }) as any
+    );
+    if (deleteRound.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message: t("common:rounds_delete_successfully"),
+          type: "success",
+        })
+      );
+    }
+  };
+
+  const handleEnableDisableVoteForRound = async (round: any) => {
+    const resultAction = await dispatch(
+      enableDisableVoteForRound(round) as any
+    );
+    if (enableDisableVoteForRound.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message: round?.IsVoteAllowed
+            ? t("common:rounds_vote_disable_successfully")
+            : t("common:rounds_vote_enable_successfully"),
+          type: "success",
+        })
+      );
+    }
+  };
+
+  const handleViewRound = (round: any) => {
+    dispatch(formModalThreeToggler(true));
+    setRoundViewMode(true);
     dispatch(
       getRoundByRoundId({
         roundId: round?.IdLong,
@@ -42,7 +149,18 @@ function RoundsContent({
   };
 
   const [columns, setColumns] = useState(
-    roundsColumns(t, router?.locale, handleEditRound)
+    roundsColumns(
+      t,
+      router?.locale,
+      handleEditRound,
+      handleOpenRound,
+      handleCloseRound,
+      handleShowHideRound,
+      handleCancelRound,
+      handleDeleteRound,
+      handleEnableDisableVoteForRound,
+      handleViewRound
+    )
   );
 
   const { rounds, roundsStatus, TotalRecords } = useSelector(
@@ -111,6 +229,8 @@ function RoundsContent({
           additionalButtons={
             <Buttons.Button
               onClick={() => {
+                dispatch(resetRoundDetail());
+                setRoundViewMode(false);
                 dispatch(formModalThreeToggler(true));
               }}
             >
@@ -131,7 +251,7 @@ function RoundsContent({
           scroll={{ x: 1000 }}
           currentPage={currentPage}
           onChange={handleTableChange}
-          rowKey={(row: { Id: any }) => row.Id}
+          rowKey={(row: { IdLong: any }) => row.IdLong}
           pagination={paginationConfig}
         />
       )}

@@ -5,7 +5,9 @@ import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { ITEMS_PER_PAGE } from "../../../lib/constants";
 import {
+  cancelRace,
   closeRace,
+  deleteRace,
   getRaceByEvent,
   getRaceByRaceId,
   openRace,
@@ -106,6 +108,30 @@ function RacesContent({
     }
   };
 
+  const handleCancelRace = async (race: any) => {
+    const resultAction = await dispatch(cancelRace({ Id: race?.Id }) as any);
+    if (cancelRace.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message: t("common:races_cancel_successfully"),
+          type: "success",
+        })
+      );
+    }
+  };
+
+  const handleDeleteRace = async (race: any) => {
+    const resultAction = await dispatch(deleteRace({ Id: race?.Id }) as any);
+    if (deleteRace.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message: t("common:races_delete_successfully"),
+          type: "success",
+        })
+      );
+    }
+  };
+
   const [columns, setColumns] = useState(
     racesColumns(
       t,
@@ -115,7 +141,9 @@ function RacesContent({
       handleViewRace,
       handleCloseRace,
       handleOpenRace,
-      handleShowHideRace
+      handleShowHideRace,
+      handleCancelRace,
+      handleDeleteRace
     )
   );
 

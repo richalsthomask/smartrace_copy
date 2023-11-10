@@ -14,16 +14,16 @@ const DoubleArrowRightSvg = () => (
     <path
       d="M20.1666 34.8333L31.1666 22L20.1666 9.16667"
       stroke={colors.DEEPRESERVOIR}
-      stroke-width="2.75"
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      strokeWidth="2.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     />
     <path
       d="M12.8333 34.8333L23.8333 22L12.8333 9.16667"
       stroke={colors.DEEPRESERVOIR}
-      stroke-width="2.75"
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      strokeWidth="2.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     />
   </svg>
 );

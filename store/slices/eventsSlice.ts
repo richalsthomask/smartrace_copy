@@ -276,6 +276,7 @@ export const cancelRace = createAsyncThunk(
     }
   }
 );
+
 export const openRace = createAsyncThunk(
   "events/openRace",
   async (data: any, { dispatch, rejectWithValue }) => {
@@ -329,6 +330,34 @@ export const closeRace = createAsyncThunk(
     }
   }
 );
+
+export const deleteRace = createAsyncThunk(
+  "events/deleteRace",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post("Events/deleteRace", data);
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
 export const showHideRace = createAsyncThunk(
   "events/showHideRace",
   async (data: any, { dispatch, rejectWithValue }) => {
@@ -412,6 +441,175 @@ export const updateRounds = createAsyncThunk(
   }
 );
 
+export const openRound = createAsyncThunk(
+  "events/openRound",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post("Events/openRound", data);
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const closeRound = createAsyncThunk(
+  "events/closeRound",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post("Events/closeRound", data);
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const showHideRound = createAsyncThunk(
+  "events/showHideRound",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post("Events/showHideRound", {
+        Id: data?.IdLong,
+      });
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const deleteRound = createAsyncThunk(
+  "events/deleteRound",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post("Events/deleteRound", data);
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const cancelRound = createAsyncThunk(
+  "events/cancelRound",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post("Events/cancelRound", data);
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const enableDisableVoteForRound = createAsyncThunk(
+  "events/enableDisableVoteForRound",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Events/enableDisableVoteForRound",
+        {
+          Id: data?.IdLong,
+        }
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
 const eventsSlice = createSlice({
   name: "events",
   initialState,
@@ -421,6 +619,9 @@ const eventsSlice = createSlice({
     },
     resetRaceDetail: (state) => {
       state.raceDetail = null;
+    },
+    resetRoundDetail: (state) => {
+      state.roundDetail = null;
     },
   },
   extraReducers: (builder) => {
@@ -656,11 +857,26 @@ const eventsSlice = createSlice({
       .addCase(cancelRace.pending, (state) => {
         state.message = null;
       })
-      .addCase(cancelRace.fulfilled, (state, action: PayloadAction<any>) => {
-        if (action.payload) {
-          state.message = action.payload.message;
+      .addCase(
+        cancelRace.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            const Id = action?.meta?.arg?.Id;
+            const existingRaceIndex = _.findIndex(state.races, {
+              Id,
+            });
+            if (existingRaceIndex > -1) {
+              const tempRaces = [...state.races];
+              const updatedObj = {
+                ...tempRaces[existingRaceIndex],
+                Status: 4,
+              };
+              state.races[existingRaceIndex] = updatedObj;
+            }
+            state.message = action.payload.message;
+          }
         }
-      })
+      )
       .addCase(cancelRace.rejected, (state, action: PayloadAction<any>) => {
         state.error = action?.payload;
         state.message = action?.payload?.Message;
@@ -719,6 +935,23 @@ const eventsSlice = createSlice({
         state.error = action?.payload;
         state.message = action?.payload?.Message;
       })
+      .addCase(deleteRace.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        deleteRace.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            const Id = action?.meta?.arg?.Id;
+            _.remove(state.races, (item) => item.Id == Id);
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(deleteRace.rejected, (state, action: PayloadAction<any>) => {
+        state.error = action?.payload;
+        state.message = action?.payload?.Message;
+      })
       .addCase(showHideRace.pending, (state) => {
         state.message = null;
       })
@@ -745,10 +978,167 @@ const eventsSlice = createSlice({
       .addCase(showHideRace.rejected, (state, action: PayloadAction<any>) => {
         state.error = action?.payload;
         state.message = action?.payload?.Message;
-      });
+      })
+      .addCase(openRound.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        openRound.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            const IdLong = action?.meta?.arg?.Id;
+            const existingRoundIndex = _.findIndex(state.rounds, {
+              IdLong,
+            });
+            if (existingRoundIndex > -1) {
+              const tempRounds = [...state.rounds];
+              const updatedObj = {
+                ...tempRounds[existingRoundIndex],
+                Status: 2,
+              };
+              state.rounds[existingRoundIndex] = updatedObj;
+            }
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(openRound.rejected, (state, action: PayloadAction<any>) => {
+        state.error = action?.payload;
+        state.message = action?.payload?.Message;
+      })
+      .addCase(closeRound.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        closeRound.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            const IdLong = action?.meta?.arg?.Id;
+            const existingRoundIndex = _.findIndex(state.rounds, {
+              IdLong,
+            });
+            if (existingRoundIndex > -1) {
+              const tempRounds = [...state.rounds];
+              const updatedObj = {
+                ...tempRounds[existingRoundIndex],
+                Status: 3,
+              };
+              state.rounds[existingRoundIndex] = updatedObj;
+            }
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(closeRound.rejected, (state, action: PayloadAction<any>) => {
+        state.error = action?.payload;
+        state.message = action?.payload?.Message;
+      })
+      .addCase(showHideRound.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        showHideRound.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            const IdLong = action?.meta?.arg?.IdLong;
+            const existingRoundIndex = _.findIndex(state.rounds, {
+              IdLong,
+            });
+            if (existingRoundIndex > -1) {
+              const tempRounds = [...state.rounds];
+              const updatedObj = {
+                ...tempRounds[existingRoundIndex],
+                IsHidden: action?.meta?.arg?.IsHidden ? false : true,
+              };
+              state.rounds[existingRoundIndex] = updatedObj;
+            }
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(showHideRound.rejected, (state, action: PayloadAction<any>) => {
+        state.error = action?.payload;
+        state.message = action?.payload?.Message;
+      })
+      .addCase(deleteRound.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        deleteRound.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            const Id = action?.meta?.arg?.Id;
+            _.remove(state.rounds, (item) => item.IdLong == Id);
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(deleteRound.rejected, (state, action: PayloadAction<any>) => {
+        state.error = action?.payload;
+        state.message = action?.payload?.Message;
+      })
+      .addCase(cancelRound.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        cancelRound.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            const IdLong = action?.meta?.arg?.Id;
+            const existingRoundIndex = _.findIndex(state.rounds, {
+              IdLong,
+            });
+            if (existingRoundIndex > -1) {
+              const tempRounds = [...state.rounds];
+              const updatedObj = {
+                ...tempRounds[existingRoundIndex],
+                Status: 4,
+              };
+              state.rounds[existingRoundIndex] = updatedObj;
+            }
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(cancelRound.rejected, (state, action: PayloadAction<any>) => {
+        state.error = action?.payload;
+        state.message = action?.payload?.Message;
+      })
+      .addCase(enableDisableVoteForRound.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        enableDisableVoteForRound.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            const IdLong = action?.meta?.arg?.IdLong;
+            const existingRoundIndex = _.findIndex(state.rounds, {
+              IdLong,
+            });
+            console.log("itlongs", IdLong, action?.meta);
+            if (existingRoundIndex > -1) {
+              const tempRounds = [...state.rounds];
+              const updatedObj = {
+                ...tempRounds[existingRoundIndex],
+                IsVoteAllowed: action?.meta?.arg?.IsVoteAllowed ? false : true,
+              };
+              state.rounds[existingRoundIndex] = updatedObj;
+            }
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        enableDisableVoteForRound.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      );
   },
 });
 
 export default eventsSlice.reducer;
 
-export const { resetEventDetail, resetRaceDetail } = eventsSlice.actions;
+export const { resetEventDetail, resetRaceDetail, resetRoundDetail } =
+  eventsSlice.actions;

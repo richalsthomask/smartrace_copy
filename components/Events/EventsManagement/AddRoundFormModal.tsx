@@ -12,9 +12,11 @@ import Modal from "../../../components/CustomModal";
 function AddRoundFormModal({
   setCurrentPage,
   selectedRace,
+  roundViewMode,
 }: {
   setCurrentPage: any;
   selectedRace: any;
+  roundViewMode: any;
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -27,7 +29,11 @@ function AddRoundFormModal({
 
   return (
     <Modal
-      title={t("common:events_management_add_edit_round_form_modal_title")}
+      title={
+        roundViewMode
+          ? t("common:events_management_view_round_form_modal_title")
+          : t("common:events_management_add_edit_round_form_modal_title")
+      }
       footer={false}
       open={formModalThreeVisible}
       onCancel={() => {
@@ -40,6 +46,7 @@ function AddRoundFormModal({
       <AddRoundForm
         setCurrentPage={setCurrentPage}
         selectedRace={selectedRace}
+        roundViewMode={roundViewMode}
       />
     </Modal>
   );

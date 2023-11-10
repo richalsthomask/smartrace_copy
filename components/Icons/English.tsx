@@ -11,7 +11,7 @@ const EnglishSvg = () => (
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
   >
-    <g clip-path="url(#clip0_315_98)">
+    <g clipPath="url(#clip0_315_98)">
       <path
         d="M0.831884 16H15.1681C15.629 15.9625 16 15.4083 16 14.7375V1.2625C16 0.570833 15.6087 0.00416667 15.1275 0H0.872464C0.391304 0.00416667 0 0.570833 0 1.2625V14.7333C0 15.4083 0.371014 15.9625 0.831884 16Z"
         fill={colors.WHITEASHEAVEN}
