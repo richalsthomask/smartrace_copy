@@ -17,6 +17,10 @@ export interface EventsState {
   racesStatus: string;
   rounds: any[];
   roundsStatus: string;
+  templateList: any[];
+  templateListStatus: string;
+  templateDetailList: any[];
+  templateDetailListStatus: string;
   eventDetail: null;
   eventDetailStatus: string;
   raceDetail: null;
@@ -41,6 +45,10 @@ const initialState: EventsState = {
   racesStatus: "idle",
   rounds: [],
   roundsStatus: "idle",
+  templateList: [],
+  templateListStatus: "idle",
+  templateDetailList: [],
+  templateDetailListStatus: "idle",
   eventDetail: null,
   eventDetailStatus: "idle",
   raceDetail: null,
@@ -138,6 +146,29 @@ export const getRoundListByRace = createAsyncThunk(
     const response = await axiosInstance.get("Events/getRoundListByRace", {
       params,
     });
+    return response?.data;
+  }
+);
+
+export const getTemplateList = createAsyncThunk(
+  "events/getTemplateList",
+  async (params: any) => {
+    const response = await axiosInstance.get("Events/getTemplateList", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
+export const getTemplateDetailsByTemplateId = createAsyncThunk(
+  "events/getTemplateDetailsByTemplateId",
+  async (params: any) => {
+    const response = await axiosInstance.get(
+      "Events/getTemplateDetailsByTemplateId",
+      {
+        params,
+      }
+    );
     return response?.data;
   }
 );
@@ -610,6 +641,66 @@ export const enableDisableVoteForRound = createAsyncThunk(
   }
 );
 
+export const createRoundTemplate = createAsyncThunk(
+  "events/createRoundTemplate",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Events/createRoundTemplate",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const updateRoundTemplate = createAsyncThunk(
+  "events/updateRoundTemplate",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Events/updateRoundTemplate",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
 const eventsSlice = createSlice({
   name: "events",
   initialState,
@@ -765,6 +856,42 @@ const eventsSlice = createSlice({
       .addCase(getRaceListByEvent.rejected, (state) => {
         state.raceListByEventStatus = "failed";
       })
+      .addCase(getTemplateList.pending, (state) => {
+        state.templateListStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getTemplateList.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.templateListStatus = "succeeded";
+          if (action.payload.data) {
+            state.templateList = action.payload.data.Templates || [];
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getTemplateList.rejected, (state) => {
+        state.templateListStatus = "failed";
+      })
+      .addCase(getTemplateDetailsByTemplateId.pending, (state) => {
+        state.templateDetailListStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getTemplateDetailsByTemplateId.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.templateDetailListStatus = "succeeded";
+          if (action.payload.data) {
+            state.templateDetailList =
+              action.payload.data.TemplateDetails || [];
+            state.TotalRecords = action.payload.data.TotalRecord || 10;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getTemplateDetailsByTemplateId.rejected, (state) => {
+        state.templateDetailListStatus = "failed";
+      })
       .addCase(getRoundListByRace.pending, (state) => {
         state.roundListByRaceStatus = "loading";
         state.message = null;
@@ -854,6 +981,42 @@ const eventsSlice = createSlice({
         state.error = action?.payload;
         state.message = action?.payload?.Message;
       })
+      .addCase(createRoundTemplate.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        createRoundTemplate.fulfilled,
+        (state, action: PayloadAction<any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        createRoundTemplate.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      )
+      .addCase(updateRoundTemplate.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        updateRoundTemplate.fulfilled,
+        (state, action: PayloadAction<any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        updateRoundTemplate.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      )
       .addCase(cancelRace.pending, (state) => {
         state.message = null;
       })

@@ -586,5 +586,14 @@
   "rounds_vote_enable_successfully": "Round Vote Enable Successfully",
   "rounds_vote_disable_confirm_text": "The round vote will be disable. Do you confirm?",
   "rounds_vote_enable_confirm_text": "The round vote will be enable. Do you confirm?",
-  "events_management_view_round_form_modal_title": "View Round Detaiil"
+  "events_management_view_round_form_modal_title": "View Round Detaiil",
+
+  "__comment_round_templates_page": "Round Templates Page",
+  "bread_crumb_title_round_templates": "Round Templates",
+  "race_management_round_template_template_selecter_label_template": "Template",
+  "race_management_round_template_template_selecter_placeholder_template": "Select a template",
+  "no_templates": "No rounds",
+  "rounds_table_column_RoundEN": "Round EN",
+  "rounds_table_column_RoundAR": "Round AR",
+  "rounds_table_column_IsPublicOnly": "Public Only"
 }

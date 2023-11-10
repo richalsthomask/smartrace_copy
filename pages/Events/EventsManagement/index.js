@@ -1,17 +1,12 @@
-import { useRouter } from "next/router";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { useDispatch } from "react-redux";
 import MainLayout from "../../../components/MainLayout";
 import ContentHeader from "../../../components/ContentHeader";
-import Buttons from "../../../components/Buttons";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import EventsManagementContent from "../../../components/Events/EventsManagement";
 
 function EventsManagement() {
   const { t } = useTranslation();
-  const dispatch = useDispatch();
-  const router = useRouter();
 
   return (
     <MainLayout>
