@@ -16,6 +16,7 @@ import {
   removeZeroAfterDecimal,
   replaceSemicolonAndRemoveLastComma,
 } from "./utils";
+import { Fragment } from "react";
 
 export const cardRenewalRequestsColumns = (t: any) => [
   {
@@ -3069,6 +3070,861 @@ export let bannedCamelDashboardColumns = (t: any, locale: any) => [
     key: "microchip_number",
     render: (text: any, record: any, index: any) => (
       <TableGreyText>{record?.MicrochipNumber}</TableGreyText>
+    ),
+  },
+];
+
+export let eventsColumns = (
+  t: any,
+  locale: any,
+  handleEventNameClick: any,
+  handleEditEvent: any,
+  deleteEvent: any
+) => [
+  {
+    title: t("common:events_table_column_Event"),
+    dataIndex: "Event",
+    key: "Event",
+    render: (text: any, record: any, index: any) => (
+      <Buttons.Ghost onClick={() => handleEventNameClick(record)}>
+        <TableYellowText>
+          {locale === "ar" ? record?.EventsNameA : record?.EventsNameE}
+        </TableYellowText>
+      </Buttons.Ghost>
+    ),
+  },
+  {
+    title: t("common:events_table_column_Season"),
+    dataIndex: "Season",
+    key: "Season",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>{text || "-"}</TableGreyText>
+    ),
+  },
+  {
+    title: t("common:events_table_column_StartDate"),
+    dataIndex: "StartDate",
+    key: "StartDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD/MM/YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:events_table_column_EndDate"),
+    dataIndex: "EndDate",
+    key: "EndDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD/MM/YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:events_table_column_EventTypeName"),
+    dataIndex: "EventTypeName",
+    key: "EventTypeName",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>{text || "-"}</TableGreyText>
+    ),
+  },
+  {
+    title: t("common:events_table_column_EventStatusName"),
+    dataIndex: "EventStatusName",
+    key: "EventStatusName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:events_table_column_IsMultiRegistration"),
+    dataIndex: "IsMultiRegistration",
+    key: "IsMultiRegistration",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.IsMultiRegistration} />
+    ),
+  },
+  {
+    title: t("common:events_table_column_AccountCode"),
+    dataIndex: "AccountCode",
+    key: "AccountCode",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>{text || "-"}</TableGreyText>
+    ),
+  },
+  {
+    title: t("common:events_table_column_LocalRegistrationOnly"),
+    dataIndex: "LocalRegistrationOnly",
+    key: "LocalRegistrationOnly",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.LocalRegistrationOnly} />
+    ),
+  },
+  {
+    title: t("common:events_table_column_TransferVerificationRequired"),
+    dataIndex: "TransferVerificationRequired",
+    key: "TransferVerificationRequired",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.TransferVerificationRequired} />
+    ),
+  },
+  {
+    title: t("common:events_table_column_NumberOfRaces"),
+    dataIndex: "NumberOfRaces",
+    key: "NumberOfRaces",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "0"}</TableBlackText>
+    ),
+  },
+  {
+    title: "",
+    dataIndex: "DeleteQualification",
+    key: "Action",
+    render: (text: any, record: any, index: any) => (
+      <Space>
+        <Tooltip placement="top" title={t("common:table_tooltip_edit")}>
+          <Buttons.Ghost
+            onClick={() => {
+              handleEditEvent(record);
+            }}
+          >
+            <Icons.EditTwo />
+          </Buttons.Ghost>
+        </Tooltip>
+        {record?.NumberOfRaces == 0 ? (
+          <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:events_delete_confirm_text")}
+              onConfirm={() => deleteEvent(record?.Id)}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.Trash />
+            </Popconfirm>
+          </Tooltip>
+        ) : null}
+      </Space>
+    ),
+  },
+];
+
+export let eventsAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:events_table_column_created_by"),
+    dataIndex: "CreatedBy",
+    key: "CreatedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:events_table_column_created_date"),
+    dataIndex: "CreatedDate",
+    key: "CreatedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD/MM/YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:events_table_column_modified_by"),
+    dataIndex: "ModifiedBy",
+    key: "ModifiedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:events_table_column_modified_date"),
+    dataIndex: "ModifiedDate",
+    key: "ModifiedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD/MM/YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+];
+
+export let racesColumns = (
+  t: any,
+  locale: any,
+  handleRaceNameClick: any,
+  handleEditRace: any,
+  handleViewRace: any,
+  handleCloseRace: any,
+  handleOpenRace: any,
+  handleShowHideRace: any,
+  handleCancelRace: any,
+  handleDeleteRace: any
+) => [
+  {
+    title: t("common:races_table_column_Race"),
+    dataIndex: "Race",
+    key: "Race",
+    render: (text: any, record: any, index: any) => (
+      <Buttons.Ghost onClick={() => handleRaceNameClick(record)}>
+        <TableYellowText>
+          {locale === "ar" ? record?.RaceNameA : record?.RaceNameE}
+        </TableYellowText>
+      </Buttons.Ghost>
+    ),
+  },
+  {
+    title: t("common:races_table_column_RaceExecutiondate"),
+    dataIndex: "RaceExecutiondate",
+    key: "RaceExecutiondate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD/MM/YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:races_table_column_age"),
+    dataIndex: "AgeName",
+    key: "AgeName",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>{text}</TableGreyText>
+    ),
+  },
+  {
+    title: t("common:races_table_column_Track"),
+    dataIndex: "Track",
+    key: "Track",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar" ? record?.TrackNameA : record?.TrackNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:races_table_column_category"),
+    dataIndex: "CategoryName",
+    key: "CategoryName",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>{text || "-"}</TableGreyText>
+    ),
+  },
+  {
+    title: t("common:races_table_column_TimingName"),
+    dataIndex: "TimingName",
+    key: "TimingName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:races_table_column_Distance"),
+    dataIndex: "Distance",
+    key: "Distance",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:races_table_column_Status"),
+    dataIndex: "IsActive",
+    key: "IsActive",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Fragment>
+        {record?.Status === 1 ? (
+          <Tooltip placement="top" title={record?.StatusName}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:races_first_open_confirm_text")}
+              onConfirm={() => handleOpenRace(record)}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.StatusPaused />
+            </Popconfirm>
+          </Tooltip>
+        ) : record?.Status === 2 ? (
+          <Tooltip placement="top" title={record?.StatusName}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:races_close_confirm_text")}
+              onConfirm={() => handleCloseRace(record)}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.SuccessFilled />
+            </Popconfirm>
+          </Tooltip>
+        ) : record?.Status === 3 ? (
+          <Tooltip placement="top" title={record?.StatusName}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:races_open_confirm_text")}
+              onConfirm={() => handleOpenRace(record)}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.CloseFilled />
+            </Popconfirm>
+          </Tooltip>
+        ) : record?.Status === 4 ? (
+          <Tooltip placement="top" title={record?.StatusName}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:races_open_confirm_text")}
+              onConfirm={() => handleOpenRace(record)}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.ExclamationSolid />
+            </Popconfirm>
+          </Tooltip>
+        ) : (
+          <TableGreyText>{record?.StatusName || "-"}</TableGreyText>
+        )}
+      </Fragment>
+    ),
+  },
+  {
+    title: t("common:races_table_column_RegStartDate"),
+    dataIndex: "RegStartDate",
+    key: "RegStartDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD/MM/YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:races_table_column_RegEndDate"),
+    dataIndex: "RegEndDate",
+    key: "RegEndDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD/MM/YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:races_table_column_MobRegStatus"),
+    dataIndex: "MobRegStatus",
+    key: "MobRegStatus",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.MobRegStatus} />
+    ),
+  },
+  {
+    title: t("common:races_table_column_IsHidden"),
+    dataIndex: "IsHidden",
+    key: "IsHidden",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Popconfirm
+        placement="bottom"
+        title={t("common:popup_confirm_alert_text")}
+        description={
+          record?.IsHidden
+            ? t("common:races_hide_confirm_text")
+            : t("common:races_show_confirm_text")
+        }
+        onConfirm={() => handleShowHideRace(record)}
+        okText={t("common:popup_confirm_ok_text")}
+        cancelText={t("common:popup_confirm_cancel_text")}
+        loading={false}
+      >
+        {record?.IsHidden ? <Icons.CloseFilled /> : <Icons.SuccessFilled />}
+      </Popconfirm>
+    ),
+  },
+  {
+    title: t("common:races_table_column_NumberOfWinners"),
+    dataIndex: "NumberOfWinners",
+    key: "NumberOfWinners",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:races_table_column_NumberOfRounds"),
+    dataIndex: "NumberOfRounds",
+    key: "NumberOfRounds",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:races_table_column_FineAmount"),
+    dataIndex: "FineAmount",
+    key: "FineAmount",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: "",
+    dataIndex: "action",
+    key: "action",
+    align: "center",
+    render: (text: any, record: any, index: any) =>
+      record?.Status === 3 || record?.Status === 4 ? (
+        <Space>
+          <Tooltip placement="top" title={t("common:table_tooltip_view")}>
+            <Buttons.Ghost
+              onClick={() => {
+                handleViewRace(record);
+              }}
+            >
+              <Icons.Eye />
+            </Buttons.Ghost>
+          </Tooltip>
+          <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:races_delete_confirm_text")}
+              onConfirm={() => handleDeleteRace(record)}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.Trash />
+            </Popconfirm>
+          </Tooltip>
+        </Space>
+      ) : (
+        <Space size={"middle"}>
+          <Tooltip placement="top" title={t("common:table_tooltip_edit")}>
+            <Buttons.Ghost
+              onClick={() => {
+                handleEditRace(record);
+              }}
+            >
+              <Icons.EditTwo />
+            </Buttons.Ghost>
+          </Tooltip>
+          <Tooltip placement="top" title={t("common:table_tooltip_cancel")}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:races_cancel_confirm_text")}
+              onConfirm={() => handleCancelRace(record)}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.CloseCircle />
+            </Popconfirm>
+          </Tooltip>
+          <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:races_delete_confirm_text")}
+              onConfirm={() => handleDeleteRace(record)}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.Trash />
+            </Popconfirm>
+          </Tooltip>
+        </Space>
+      ),
+  },
+];
+
+export let racesAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:events_table_column_created_by"),
+    dataIndex: "CreatedBy",
+    key: "CreatedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:events_table_column_created_date"),
+    dataIndex: "CreatedDate",
+    key: "CreatedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD/MM/YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:events_table_column_MinimumRequiredRegistartion"),
+    dataIndex: "MinimumRequiredRegistartion",
+    key: "MinimumRequiredRegistartion",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:events_table_column_modified_by"),
+    dataIndex: "ModifiedBy",
+    key: "ModifiedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:events_table_column_modified_date"),
+    dataIndex: "ModifiedDate",
+    key: "ModifiedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD/MM/YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+];
+
+export let roundsColumns = (
+  t: any,
+  locale: any,
+  handleEditRound: any,
+  handleOpenRound: any,
+  handleCloseRound: any,
+  handleShowHideRound: any,
+  handleCancelRound: any,
+  handleDeleteRound: any,
+  handleEnableDisableVoteForRound: any,
+  handleViewRound: any
+) => [
+  {
+    title: t("common:rounds_table_column_Round"),
+    dataIndex: "RaceDate",
+    key: "RaceDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar" ? record?.RoundNameA : record?.RoundNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:rounds_table_column_SerailNumber"),
+    dataIndex: "SerailNumber",
+    key: "SerailNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:rounds_table_column_CategoryName"),
+    dataIndex: "CategoryName",
+    key: "CategoryName",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>{text || " - "}</TableGreyText>
+    ),
+  },
+  {
+    title: t("common:rounds_table_column_GenderName"),
+    dataIndex: "GenderName",
+    key: "GenderName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:rounds_table_column_IsSelfTrained"),
+    dataIndex: "IsSelfTrained",
+    key: "IsSelfTrained",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.IsSelfTrained} />
+    ),
+  },
+  {
+    title: t("common:rounds_table_column_IsLocalCamel"),
+    dataIndex: "IsLocalCamel",
+    key: "IsLocalCamel",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.IsLocalCamel} />
+    ),
+  },
+  {
+    title: t("common:rounds_table_column_Status"),
+    dataIndex: "Status",
+    key: "Status",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Fragment>
+        {record?.Status === 1 ? (
+          <Tooltip placement="top" title={record?.StatusName}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:rounds_open_confirm_text")}
+              onConfirm={() => handleOpenRound(record)}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.StatusPaused />
+            </Popconfirm>
+          </Tooltip>
+        ) : record?.Status === 2 ? (
+          <Tooltip placement="top" title={record?.StatusName}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:rounds_close_confirm_text")}
+              onConfirm={() => handleCloseRound(record)}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.SuccessFilled />
+            </Popconfirm>
+          </Tooltip>
+        ) : record?.Status === 3 ? (
+          <Tooltip placement="top" title={record?.StatusName}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:rounds_open_confirm_text")}
+              onConfirm={() => handleOpenRound(record)}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.CloseFilled />
+            </Popconfirm>
+          </Tooltip>
+        ) : record?.Status === 4 ? (
+          <Tooltip placement="top" title={record?.StatusName}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:rounds_open_confirm_text")}
+              onConfirm={() => handleOpenRound(record)}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.ExclamationSolid />
+            </Popconfirm>
+          </Tooltip>
+        ) : (
+          <TableGreyText>{record?.StatusName || "-"}</TableGreyText>
+        )}
+      </Fragment>
+    ),
+  },
+  {
+    title: t("common:rounds_table_column_MobRegStatus"),
+    dataIndex: "MobRegStatus",
+    key: "MobRegStatus",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.MobRegStatus} />
+    ),
+  },
+  {
+    title: t("common:rounds_table_column_IsHidden"),
+    dataIndex: "IsHidden",
+    key: "IsHidden",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Popconfirm
+        placement="bottom"
+        title={t("common:popup_confirm_alert_text")}
+        description={
+          record?.IsHidden
+            ? t("common:rounds_hide_confirm_text")
+            : t("common:rounds_show_confirm_text")
+        }
+        onConfirm={() => handleShowHideRound(record)}
+        okText={t("common:popup_confirm_ok_text")}
+        cancelText={t("common:popup_confirm_cancel_text")}
+        loading={false}
+      >
+        {record?.IsHidden ? <Icons.CloseFilled /> : <Icons.SuccessFilled />}
+      </Popconfirm>
+    ),
+  },
+  {
+    title: t("common:rounds_table_column_IsVoteAllowed"),
+    dataIndex: "IsVoteAllowed",
+    key: "IsVoteAllowed",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Popconfirm
+        placement="bottom"
+        title={t("common:popup_confirm_alert_text")}
+        description={
+          record?.IsVoteAllowed
+            ? t("common:rounds_vote_disable_confirm_text")
+            : t("common:rounds_vote_enable_confirm_text")
+        }
+        onConfirm={() => handleEnableDisableVoteForRound(record)}
+        okText={t("common:popup_confirm_ok_text")}
+        cancelText={t("common:popup_confirm_cancel_text")}
+        loading={false}
+      >
+        {record?.IsVoteAllowed ? (
+          <Icons.SuccessFilled />
+        ) : (
+          <Icons.CloseFilled />
+        )}
+      </Popconfirm>
+    ),
+  },
+  {
+    title: t("common:rounds_table_column_TrophyQualificationRequired"),
+    dataIndex: "TrophyQualificationRequired",
+    key: "TrophyQualificationRequired",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.TrophyQualificationRequired} />
+    ),
+  },
+  {
+    title: "",
+    dataIndex: "action",
+    key: "action",
+    align: "center",
+    render: (text: any, record: any, index: any) =>
+      record?.Status === 3 ? (
+        <Space>
+          <Tooltip placement="top" title={t("common:table_tooltip_view")}>
+            <Buttons.Ghost
+              onClick={() => {
+                handleViewRound(record);
+              }}
+            >
+              <Icons.Eye />
+            </Buttons.Ghost>
+          </Tooltip>
+        </Space>
+      ) : record?.Status === 4 ? (
+        <Space>
+          <Tooltip placement="top" title={t("common:table_tooltip_view")}>
+            <Buttons.Ghost
+              onClick={() => {
+                handleViewRound(record);
+              }}
+            >
+              <Icons.Eye />
+            </Buttons.Ghost>
+          </Tooltip>
+          <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:rounds_delete_confirm_text")}
+              onConfirm={() => handleDeleteRound(record)}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.Trash />
+            </Popconfirm>
+          </Tooltip>
+        </Space>
+      ) : (
+        <Space size={"middle"}>
+          <Tooltip placement="top" title={t("common:table_tooltip_edit")}>
+            <Buttons.Ghost
+              onClick={() => {
+                handleEditRound(record);
+              }}
+            >
+              <Icons.EditTwo />
+            </Buttons.Ghost>
+          </Tooltip>
+          <Tooltip placement="top" title={t("common:table_tooltip_cancel")}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:rounds_cancel_confirm_text")}
+              onConfirm={() => handleCancelRound(record)}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.CloseCircle />
+            </Popconfirm>
+          </Tooltip>
+          <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:rounds_delete_confirm_text")}
+              onConfirm={() => handleDeleteRound(record)}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.Trash />
+            </Popconfirm>
+          </Tooltip>
+        </Space>
+      ),
+  },
+];
+
+export let roundsAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:events_table_column_created_by"),
+    dataIndex: "CreatedBy",
+    key: "CreatedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:events_table_column_created_date"),
+    dataIndex: "CreatedDate",
+    key: "CreatedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD/MM/YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:rounds_table_column_PublicOnly"),
+    dataIndex: "PublicOnly",
+    key: "PublicOnly",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.PublicOnly} />
+    ),
+  },
+  {
+    title: t("common:events_table_column_modified_by"),
+    dataIndex: "ModifiedBy",
+    key: "ModifiedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:events_table_column_modified_date"),
+    dataIndex: "ModifiedDate",
+    key: "ModifiedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD/MM/YYYY") || " - "}
+      </TableBlackText>
     ),
   },
 ];

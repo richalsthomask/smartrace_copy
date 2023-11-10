@@ -75,6 +75,7 @@ const SideMenu = () => {
             alt={"side-menu-logo"}
             width={151}
             height={34}
+            priority
           />
         </div>
         <Menu

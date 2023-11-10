@@ -39,10 +39,17 @@ import BlockIcon from "./BlockIcon";
 import UnBlockIcon from "./UnBlockIcon";
 import HoldIcon from "./HoldIcon";
 import UnHoldIcon from "./UnHoldIcon";
+import EyeIcon from "./EyeIcon";
+import DoubleArrowRightIcon from "./DoubleArrowRightIcon";
+import StatusPausedIcon from "./StatusPausedIcon";
+import SuccessFilledIcon from "./SuccessFilledIcon";
+import CloseFilledIcon from "./CloseFilledIcon";
+import ExclamationSolidIcon from "./ExclamationSolidIcon";
 
 const Icons = {
   CPU: CPUIcon,
   SMS: SMSIcon,
+  Eye: EyeIcon,
   More: MoreIcon,
   Edit: EditIcon,
   Lock: LockIcon,
@@ -86,6 +93,11 @@ const Icons = {
   UnBlock: UnBlockIcon,
   Hold: HoldIcon,
   UnHold: UnHoldIcon,
+  DoubleArrowRight: DoubleArrowRightIcon,
+  StatusPaused: StatusPausedIcon,
+  SuccessFilled: SuccessFilledIcon,
+  CloseFilled: CloseFilledIcon,
+  ExclamationSolid: ExclamationSolidIcon,
 };
 
 export default Icons;
