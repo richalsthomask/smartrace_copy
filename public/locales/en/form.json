@@ -291,5 +291,22 @@
   "rounds_placeholder_RoundNameE": "Enter round name english",
   "rounds_placeholder_SerailNumber": "Enter serial number",
   "rounds_placeholder_Category": "Select camel category",
-  "rounds_placeholder_Gender": "Select gender"
+  "rounds_placeholder_Gender": "Select gender",
+
+  "__comment_round_template": "Round Template",
+  "round_template_edit_label_RoundNameA": "Round Name (A)",
+  "round_template_edit_placeholder_RoundNameA": "Enter round name arabic",
+  "round_template_edit_label_RoundNameE": "Round Name (E)",
+  "round_template_edit_placeholder_RoundNameE": "Enter round name english",
+  "round_template_edit_label_TemplateName": "Template Name",
+  "round_template_edit_placeholder_TemplateName": "Enter template name",
+  "round_template_edit_label_Category": "Category",
+  "round_template_edit_placeholder_Category": "Select category",
+  "round_template_edit_label_Gender": "Gender",
+  "round_template_edit_placeholder_Gender": "Select gender",
+  "round_template_edit_label_IsSelfTrained": "Is Self Trained",
+  "round_template_edit_label_IsLocalCamel": "Is Local Camel",
+  "round_template_edit_label_IsPublicOnly": "Is Public Only",
+  "round_template_edit_label_SerailNumber": "Number Of Rounds",
+  "round_template_edit_placeholder_SerailNumber": "Enter number of rounds"
 }

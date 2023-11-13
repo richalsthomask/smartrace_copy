@@ -9,13 +9,23 @@ import { TableLoader } from "../../Loaders";
 import NotFound from "../../NotFound";
 import Table from "../../../components/CustomTable";
 import { ITEMS_PER_PAGE } from "../../../lib/constants";
-import { getTemplateDetailsByTemplateId } from "../../../store/slices/eventsSlice";
+import {
+  deleteRoundTemplateDetails,
+  getTemplateDetailsByDetailId,
+  getTemplateDetailsByTemplateId,
+} from "../../../store/slices/eventsSlice";
 import _ from "lodash";
+import { formModalTwoToggler } from "../../../store/slices/commonSlice";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
 
 function RoundTemplateList({
   selectedTemplateId,
+  setCurrentPage,
+  currentPage,
 }: {
   selectedTemplateId: any;
+  setCurrentPage: any;
+  currentPage: any;
 }) {
   const router = useRouter();
   const { t } = useTranslation();
@@ -24,17 +34,34 @@ function RoundTemplateList({
   const { templateDetailList, templateDetailListStatus, TotalRecords } =
     useSelector((state: any) => state.events);
 
-  const [currentPage, setCurrentPage] = useState(1);
-
   useEffect(() => {
     if (selectedTemplateId) {
       fetchData();
     }
   }, [currentPage]);
 
-  const handleEditRound = (round: any) => {};
+  const handleEditRound = (round: any) => {
+    dispatch(formModalTwoToggler(true));
+    dispatch(
+      getTemplateDetailsByDetailId({
+        templateDetailId: round?.Id,
+      }) as any
+    );
+  };
 
-  const handleDeleteRound = async (round: any) => {};
+  const handleDeleteRound = async (round: any) => {
+    const resultAction = await dispatch(
+      deleteRoundTemplateDetails({ Id: round?.Id }) as any
+    );
+    if (deleteRoundTemplateDetails.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message: t("common:round_template_detail_delete_successfully"),
+          type: "success",
+        })
+      );
+    }
+  };
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);

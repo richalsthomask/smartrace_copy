@@ -44,6 +44,8 @@
   "btn_text_new_event": "Add Event",
   "btn_text_new_race": "Add Race",
   "btn_text_new_round": "Add Round",
+  "btn_text_delete_template": "Delete Template",
+  "btn_text_new_template": "New Template",
   "pagination_next": "Next",
   "pagination_previous": "Previous",
   "pagination_page_count": "Page {{current}} of {{total}}",
@@ -595,5 +597,12 @@
   "no_templates": "No rounds",
   "rounds_table_column_RoundEN": "Round EN",
   "rounds_table_column_RoundAR": "Round AR",
-  "rounds_table_column_IsPublicOnly": "Public Only"
+  "rounds_table_column_IsPublicOnly": "Public Only",
+  "rounds_round_template_edit": "Round Edit",
+  "round_template_updated_successfully": "Round Template Updated Successfully",
+  "round_template_detail_delete_successfully": "Round Template Deleted Successfully",
+  "rounds_round_template_add": "Create New Template",
+  "rounds_template_delete_successfully": "Round Template Deleted Successfully",
+  "round_template_created_successfully": "Round Template Created Successfully",
+  "rounds_template_delete_confirm_text": "You are going to permanently delete the selected template. Do you confirm?"
 }

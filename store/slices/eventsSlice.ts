@@ -27,6 +27,8 @@ export interface EventsState {
   raceDetailStatus: string;
   roundDetail: null;
   roundDetailStatus: string;
+  templateDetails: null;
+  templateDetailsStatus: string;
   message: string | null;
   TotalRecords: number;
   error: string | null;
@@ -55,6 +57,8 @@ const initialState: EventsState = {
   raceDetailStatus: "idle",
   roundDetail: null,
   roundDetailStatus: "idle",
+  templateDetails: null,
+  templateDetailsStatus: "idle",
   message: null,
   TotalRecords: 10,
   error: null,
@@ -165,6 +169,19 @@ export const getTemplateDetailsByTemplateId = createAsyncThunk(
   async (params: any) => {
     const response = await axiosInstance.get(
       "Events/getTemplateDetailsByTemplateId",
+      {
+        params,
+      }
+    );
+    return response?.data;
+  }
+);
+
+export const getTemplateDetailsByDetailId = createAsyncThunk(
+  "events/getTemplateDetailsByDetailId",
+  async (params: any) => {
+    const response = await axiosInstance.get(
+      "Events/getTemplateDetailsByDetailId",
       {
         params,
       }
@@ -367,6 +384,66 @@ export const deleteRace = createAsyncThunk(
   async (data: any, { dispatch, rejectWithValue }) => {
     try {
       const response = await axiosInstance.post("Events/deleteRace", data);
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const deleteRoundTemplateDetails = createAsyncThunk(
+  "events/deleteRoundTemplateDetails",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Events/deleteRoundTemplateDetails",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const deleteRoundTemplate = createAsyncThunk(
+  "events/deleteRoundTemplate",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Events/deleteRoundTemplate",
+        data
+      );
       if (response?.data?.success) {
         return response?.data;
       }
@@ -714,6 +791,9 @@ const eventsSlice = createSlice({
     resetRoundDetail: (state) => {
       state.roundDetail = null;
     },
+    resetTemplateDetailList: (state) => {
+      state.templateDetailList = [];
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -891,6 +971,23 @@ const eventsSlice = createSlice({
       )
       .addCase(getTemplateDetailsByTemplateId.rejected, (state) => {
         state.templateDetailListStatus = "failed";
+      })
+      .addCase(getTemplateDetailsByDetailId.pending, (state) => {
+        state.templateDetailsStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getTemplateDetailsByDetailId.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.templateDetailsStatus = "succeeded";
+          if (action.payload.data) {
+            state.templateDetails = action.payload.data.TemplateDetail || null;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getTemplateDetailsByDetailId.rejected, (state) => {
+        state.templateDetailsStatus = "failed";
       })
       .addCase(getRoundListByRace.pending, (state) => {
         state.roundListByRaceStatus = "loading";
@@ -1115,6 +1212,44 @@ const eventsSlice = createSlice({
         state.error = action?.payload;
         state.message = action?.payload?.Message;
       })
+      .addCase(deleteRoundTemplateDetails.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        deleteRoundTemplateDetails.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            const Id = action?.meta?.arg?.Id;
+            _.remove(state.templateDetailList, (item) => item.Id == Id);
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        deleteRoundTemplateDetails.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      )
+      .addCase(deleteRoundTemplate.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        deleteRoundTemplate.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        deleteRoundTemplate.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      )
       .addCase(showHideRace.pending, (state) => {
         state.message = null;
       })
@@ -1278,7 +1413,6 @@ const eventsSlice = createSlice({
             const existingRoundIndex = _.findIndex(state.rounds, {
               IdLong,
             });
-            console.log("itlongs", IdLong, action?.meta);
             if (existingRoundIndex > -1) {
               const tempRounds = [...state.rounds];
               const updatedObj = {
@@ -1303,5 +1437,9 @@ const eventsSlice = createSlice({
 
 export default eventsSlice.reducer;
 
-export const { resetEventDetail, resetRaceDetail, resetRoundDetail } =
-  eventsSlice.actions;
+export const {
+  resetEventDetail,
+  resetRaceDetail,
+  resetRoundDetail,
+  resetTemplateDetailList,
+} = eventsSlice.actions;
