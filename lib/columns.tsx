@@ -3609,8 +3609,8 @@ export let roundsColumns = (
 ) => [
   {
     title: t("common:rounds_table_column_Round"),
-    dataIndex: "RaceDate",
-    key: "RaceDate",
+    dataIndex: "RoundName",
+    key: "RoundName",
     render: (text: any, record: any, index: any) => (
       <TableBlackText>
         {locale === "ar" ? record?.RoundNameA : record?.RoundNameE}
@@ -3925,6 +3925,113 @@ export let roundsAdditionalColumns = (t: any, locale: any) => [
       <TableBlackText>
         {moment(text).format("DD/MM/YYYY") || " - "}
       </TableBlackText>
+    ),
+  },
+];
+
+export let roundsTemplateColumns = (
+  t: any,
+  locale: any,
+  handleEditRound: any,
+  handleDeleteRound: any
+) => [
+  {
+    title: t("common:rounds_table_column_RoundEN"),
+    dataIndex: "RoundNameE",
+    key: "RoundNameE",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:rounds_table_column_RoundAR"),
+    dataIndex: "RoundNameA",
+    key: "RoundNameA",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:rounds_table_column_SerailNumber"),
+    dataIndex: "SerailNumber",
+    key: "SerailNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:rounds_table_column_CategoryName"),
+    dataIndex: "CategoryName",
+    key: "CategoryName",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>{text || " - "}</TableGreyText>
+    ),
+  },
+  {
+    title: t("common:rounds_table_column_GenderName"),
+    dataIndex: "GenderName",
+    key: "GenderName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:rounds_table_column_IsSelfTrained"),
+    dataIndex: "IsSelfTrained",
+    key: "IsSelfTrained",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.IsSelfTrained} />
+    ),
+  },
+  {
+    title: t("common:rounds_table_column_IsLocalCamel"),
+    dataIndex: "IsLocalCamel",
+    key: "IsLocalCamel",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.IsLocalCamel} />
+    ),
+  },
+  {
+    title: t("common:rounds_table_column_IsPublicOnly"),
+    dataIndex: "IsPublicOnly",
+    key: "IsPublicOnly",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.IsPublicOnly} />
+    ),
+  },
+  {
+    title: "",
+    dataIndex: "action",
+    key: "action",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Space size={"middle"}>
+        <Tooltip placement="top" title={t("common:table_tooltip_edit")}>
+          <Buttons.Ghost
+            onClick={() => {
+              handleEditRound(record);
+            }}
+          >
+            <Icons.EditTwo />
+          </Buttons.Ghost>
+        </Tooltip>
+        <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+          <Popconfirm
+            placement="bottom"
+            title={t("common:popup_confirm_alert_text")}
+            description={t("common:rounds_delete_confirm_text")}
+            onConfirm={() => handleDeleteRound(record)}
+            okText={t("common:popup_confirm_ok_text")}
+            cancelText={t("common:popup_confirm_cancel_text")}
+            loading={false}
+          >
+            <Icons.Trash />
+          </Popconfirm>
+        </Tooltip>
+      </Space>
     ),
   },
 ];
