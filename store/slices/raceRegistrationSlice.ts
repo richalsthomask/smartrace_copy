@@ -1,0 +1,252 @@
+import axiosInstance from "../../apis";
+import { createNotification } from "./toastNotificationSlice";
+import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
+
+// Define a type for the slice state
+export interface RaceRegistrationState {
+  raceRegistrations: any[];
+  fetchingStatus: string;
+  camelListForRegistration: any[];
+  camelListForRegistrationStatus: string;
+  cancelledRaceRegistrations: any[];
+  cancelledRaceRegistrationsStatus: string;
+  raceRegistration: null;
+  raceRegistrationFetchingStatus: string;
+  TotalRecords: number;
+  message: string | null;
+  filters: any;
+  error: string | null;
+}
+
+const initialState: RaceRegistrationState = {
+  raceRegistrations: [],
+  fetchingStatus: "idle",
+  camelListForRegistration: [],
+  camelListForRegistrationStatus: "idle",
+  cancelledRaceRegistrations: [],
+  cancelledRaceRegistrationsStatus: "idle",
+  raceRegistration: null,
+  raceRegistrationFetchingStatus: "idle",
+  TotalRecords: 1,
+  message: null,
+  filters: {},
+  error: null,
+};
+
+export const getRaceRegistrationList = createAsyncThunk(
+  "raceRegistration/getRaceRegistrationList",
+  async (params: any) => {
+    try {
+      const response = await axiosInstance.get(
+        "Events/getRaceRegistrationList",
+        {
+          params,
+        }
+      );
+      return response?.data;
+    } catch (error: any) {
+      throw error; // Rethrow the error to propagate it to the rejected case
+    }
+  }
+);
+
+export const getCamelListForRegistration = createAsyncThunk(
+  "raceRegistration/getCamelListForRegistration",
+  async (params: any) => {
+    try {
+      const response = await axiosInstance.get(
+        "Events/getCamelListForRegistration",
+        {
+          params,
+        }
+      );
+      return response?.data;
+    } catch (error: any) {
+      throw error; // Rethrow the error to propagate it to the rejected case
+    }
+  }
+);
+
+export const getCancelledRaceRegistrations = createAsyncThunk(
+  "raceRegistration/getCancelledRaceRegistrations",
+  async (params: any) => {
+    try {
+      const response = await axiosInstance.get(
+        "Events/getCancelledRaceRegistrations",
+        {
+          params,
+        }
+      );
+      return response?.data;
+    } catch (error: any) {
+      throw error; // Rethrow the error to propagate it to the rejected case
+    }
+  }
+);
+
+export const registerRace = createAsyncThunk(
+  "events/registerRace",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post("Events/registerRace", data);
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const unRegisterRace = createAsyncThunk(
+  "events/unRegisterRace",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post("Events/unRegisterRace", data);
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+const raceRegistrationSlice = createSlice({
+  name: "raceRegistration",
+  initialState,
+  reducers: {
+    resetRegistration: (state) => {
+      state.raceRegistration = null;
+    },
+    resetraceRegistrations: (state) => {
+      state.raceRegistrations = [];
+    },
+    resetCancelledRaceRegistrations: (state) => {
+      state.cancelledRaceRegistrations = [];
+    },
+    setFilters: (state, action) => {
+      state.filters = action?.payload;
+    },
+  },
+  extraReducers: (builder) => {
+    builder
+      .addCase(getRaceRegistrationList.pending, (state) => {
+        state.fetchingStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getRaceRegistrationList.fulfilled,
+        (state, action: PayloadAction<any>) => {
+          state.fetchingStatus = "succeeded";
+          if (action.payload) {
+            state.raceRegistrations =
+              action?.payload?.data?.RaceRegistrations || [];
+            state.TotalRecords = action?.payload?.data?.TotalRecord || 10;
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(getRaceRegistrationList.rejected, (state) => {
+        state.fetchingStatus = "failed";
+      })
+      .addCase(getCamelListForRegistration.pending, (state) => {
+        state.camelListForRegistrationStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getCamelListForRegistration.fulfilled,
+        (state, action: PayloadAction<any>) => {
+          state.camelListForRegistrationStatus = "succeeded";
+          if (action.payload) {
+            state.camelListForRegistration =
+              action?.payload?.data?.RaceRegistrations || [];
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(getCamelListForRegistration.rejected, (state) => {
+        state.camelListForRegistrationStatus = "failed";
+      })
+      .addCase(getCancelledRaceRegistrations.pending, (state) => {
+        state.cancelledRaceRegistrationsStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getCancelledRaceRegistrations.fulfilled,
+        (state, action: PayloadAction<any>) => {
+          state.cancelledRaceRegistrationsStatus = "succeeded";
+          if (action.payload) {
+            state.cancelledRaceRegistrations =
+              action?.payload?.data?.RaceRegistrations || [];
+            state.TotalRecords = action?.payload?.data?.TotalRecord || 10;
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(getCancelledRaceRegistrations.rejected, (state) => {
+        state.cancelledRaceRegistrationsStatus = "failed";
+      })
+      .addCase(registerRace.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(registerRace.fulfilled, (state, action: PayloadAction<any>) => {
+        if (action.payload) {
+          state.message = action.payload.message;
+        }
+      })
+      .addCase(registerRace.rejected, (state, action: PayloadAction<any>) => {
+        state.error = action?.payload;
+        state.message = action?.payload?.Message;
+      })
+      .addCase(unRegisterRace.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        unRegisterRace.fulfilled,
+        (state, action: PayloadAction<any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(unRegisterRace.rejected, (state, action: PayloadAction<any>) => {
+        state.error = action?.payload;
+        state.message = action?.payload?.Message;
+      });
+  },
+});
+
+export default raceRegistrationSlice.reducer;
+export const {
+  resetraceRegistrations,
+  resetRegistration,
+  resetCancelledRaceRegistrations,
+  setFilters,
+} = raceRegistrationSlice.actions;

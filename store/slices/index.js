@@ -11,6 +11,7 @@ import qualificationReducer from "./qualificationSlice";
 import ageBreedCheckReducer from "./ageBreedCheckSlice";
 import proofingRequestReducer from "./proofingRequestSlice";
 import transferRequestReducer from "./transferRequestSlice";
+import raceRegistrationReducer from "./raceRegistrationSlice";
 import toastNotificationReducer from "./toastNotificationSlice";
 import bannedParticipantReducer from "./bannedParticipantSlice";
 import tarsisAppointmentReducer from "./tarsisAppointmentSlice";
@@ -30,6 +31,7 @@ const rootReducer = combineReducers({
   ageBreedCheck: ageBreedCheckReducer,
   proofinRequest: proofingRequestReducer,
   transferRequest: transferRequestReducer,
+  raceRegistrations: raceRegistrationReducer,
   tarsisAppointment: tarsisAppointmentReducer,
   toastNotification: toastNotificationReducer,
   bannedParticipant: bannedParticipantReducer,

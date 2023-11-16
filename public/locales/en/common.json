@@ -46,6 +46,8 @@
   "btn_text_new_round": "Add Round",
   "btn_text_delete_template": "Delete Template",
   "btn_text_new_template": "New Template",
+  "button_text_clear": "Clear",
+  "btn_text_quick_registration": "Quick Registration",
   "pagination_next": "Next",
   "pagination_previous": "Previous",
   "pagination_page_count": "Page {{current}} of {{total}}",
@@ -173,6 +175,7 @@
   "no_camels_found": "No Camels Found",
   "search_camels_modal_title_camel_details": "Camel Details",
   "search_camels_modal_title_add_camel": "Add Camel",
+  "search_camels_table_column_IsDeleted": "Is Deleted",
 
   "__comment_age_check_page": "Age Check",
   "bread_crumb_title_age_check": "Age Check",
@@ -446,6 +449,7 @@
   "age_breed_check_hold_confirm_text": "The selected camel result is going to be hold. Do you confirm?",
   "age_breed_check_holdunhold_modal_title": "{{IsBlocked}} {{type}} Check Camel",
   "age_breed_check_holdunhold_successfully": "{{IsBlocked}} {{type}} Check Camel Successfully",
+  "age_breed_check_table_column_raceCategory": "Race Category",
   "age_check_created_successful": "Age Check Created Successfully",
   "age_check_details_label_ApplicationNo": "Application Number",
   "age_check_details_label_IdCardNo": "ID Card Number",
@@ -604,5 +608,20 @@
   "rounds_round_template_add": "Create New Template",
   "rounds_template_delete_successfully": "Round Template Deleted Successfully",
   "round_template_created_successfully": "Round Template Created Successfully",
-  "rounds_template_delete_confirm_text": "You are going to permanently delete the selected template. Do you confirm?"
+  "rounds_template_delete_confirm_text": "You are going to permanently delete the selected template. Do you confirm?",
+
+  "__comment_registration_summary_page": "Registration Summary",
+  "bread_crumb_title_registration_summary": "Registration Summary",
+  "no_race_registrations": "No Race Registrations",
+  "race_registrations_card_title": "Race Registrations",
+  "race_quick_registration_modal_title": "Quick Registration",
+  "race_register_successfully": "Race Registration Completed Successfully",
+
+  "__comment_cancelled_registrations_page": "Cancelled Registrations",
+  "bread_crumb_title_cancelled_registrations": "Cancelled Registrations",
+  "cancelled_race_registrations_card_title": "Cancelled Registrations",
+  "no_cancelled_race_registrations": "No Cancelled Registrations",
+  "cancelled_race_registration_table_column_Published": "Published",
+  "cancelled_race_registration_table_column_deletedBy": "Deleted By",
+  "cancelled_race_registration_table_column_deletedDate": "Deleted Date"
 }
