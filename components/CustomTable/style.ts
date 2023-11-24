@@ -19,6 +19,13 @@ export const CustomTableStyled = styled.div`
       white-space: nowrap;
     }
   }
+  .selected-race-row,
+  .selected-round-row {
+    background: ${(props) => props.theme.colors.CREAMYCLOUDDREAMS};
+  }
+  /* .selected-round-row {
+    background: ${(props) => props.theme.colors.UNICORNSILVER};
+  } */
   .ant-table-wrapper
     .ant-table-container
     table

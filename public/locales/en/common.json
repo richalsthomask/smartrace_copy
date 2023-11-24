@@ -14,6 +14,8 @@
   "table_tooltip_hold": "Hold",
   "table_tooltip_mark_attendance": "Mark Attendance",
   "table_tooltip_view": "View",
+  "table_tooltip_register": "Register",
+  "table_tooltip_un_register": "Un Register",
   "price_text_with_value": "AED {{price}}",
   "button_text_customize_columns": "Costumize Coloumns",
   "button_text_download": "Download",
@@ -623,5 +625,20 @@
   "no_cancelled_race_registrations": "No Cancelled Registrations",
   "cancelled_race_registration_table_column_Published": "Published",
   "cancelled_race_registration_table_column_deletedBy": "Deleted By",
-  "cancelled_race_registration_table_column_deletedDate": "Deleted Date"
+  "cancelled_race_registration_table_column_deletedDate": "Deleted Date",
+
+  "__comment_race_registration_page": "Race Registration",
+  "bread_crumb_title_new_registration": "New Registration",
+  "new_registration_races_card_title": "Races",
+  "new_registration_rounds_card_title": "Rounds",
+  "events_table_column_TotalNumberOfRegistration": "Total Registration",
+  "no_rounds_for_registration": "No Rounds",
+  "no_races_for_registration": "No Races",
+  "new_registration_camels_card_title": "Qualified Camels",
+  "no_camels_for_registration": "No Qaulified Camels",
+  "new_regisration_qualified_camel_register_confirm_text": "The selected camel will be registered for the race. Do you want to continue?",
+  "new_regisration_qualified_camel_un_register_confirm_text": "The selected camel will be un registered from the race. Do you want to continue?",
+  "race_registration_successfully": "Race Registration Completed Successfully",
+  "new_race_registration_is_trainer_label_IsTrainer": "As Trainer",
+  "new_race_registration_label_reg_country": "Registration Country:"
 }

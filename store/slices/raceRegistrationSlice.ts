@@ -1,3 +1,4 @@
+import _ from "lodash";
 import axiosInstance from "../../apis";
 import { createNotification } from "./toastNotificationSlice";
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
@@ -10,6 +11,10 @@ export interface RaceRegistrationState {
   camelListForRegistrationStatus: string;
   cancelledRaceRegistrations: any[];
   cancelledRaceRegistrationsStatus: string;
+  raceListForRegistration: any[];
+  raceListForRegistrationStatus: string;
+  roundListForRegistration: any[];
+  roundListForRegistrationStatus: string;
   raceRegistration: null;
   raceRegistrationFetchingStatus: string;
   TotalRecords: number;
@@ -25,6 +30,10 @@ const initialState: RaceRegistrationState = {
   camelListForRegistrationStatus: "idle",
   cancelledRaceRegistrations: [],
   cancelledRaceRegistrationsStatus: "idle",
+  raceListForRegistration: [],
+  raceListForRegistrationStatus: "idle",
+  roundListForRegistration: [],
+  roundListForRegistrationStatus: "idle",
   raceRegistration: null,
   raceRegistrationFetchingStatus: "idle",
   TotalRecords: 1,
@@ -73,6 +82,40 @@ export const getCancelledRaceRegistrations = createAsyncThunk(
     try {
       const response = await axiosInstance.get(
         "Events/getCancelledRaceRegistrations",
+        {
+          params,
+        }
+      );
+      return response?.data;
+    } catch (error: any) {
+      throw error; // Rethrow the error to propagate it to the rejected case
+    }
+  }
+);
+
+export const getRaceListForRegistration = createAsyncThunk(
+  "raceRegistration/getRaceListForRegistration",
+  async (params: any) => {
+    try {
+      const response = await axiosInstance.get(
+        "Events/getRaceListForRegistration",
+        {
+          params,
+        }
+      );
+      return response?.data;
+    } catch (error: any) {
+      throw error; // Rethrow the error to propagate it to the rejected case
+    }
+  }
+);
+
+export const getRoundForRegistration = createAsyncThunk(
+  "raceRegistration/getRoundForRegistration",
+  async (params: any) => {
+    try {
+      const response = await axiosInstance.get(
+        "Events/getRoundForRegistration",
         {
           params,
         }
@@ -186,7 +229,7 @@ const raceRegistrationSlice = createSlice({
           state.camelListForRegistrationStatus = "succeeded";
           if (action.payload) {
             state.camelListForRegistration =
-              action?.payload?.data?.RaceRegistrations || [];
+              action?.payload?.data?.Camels || [];
             state.message = action.payload.message;
           }
         }
@@ -213,14 +256,52 @@ const raceRegistrationSlice = createSlice({
       .addCase(getCancelledRaceRegistrations.rejected, (state) => {
         state.cancelledRaceRegistrationsStatus = "failed";
       })
+      .addCase(getRaceListForRegistration.pending, (state) => {
+        state.raceListForRegistrationStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getRaceListForRegistration.fulfilled,
+        (state, action: PayloadAction<any>) => {
+          state.raceListForRegistrationStatus = "succeeded";
+          if (action.payload) {
+            state.raceListForRegistration = action?.payload?.data?.Races || [];
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(getRaceListForRegistration.rejected, (state) => {
+        state.raceListForRegistrationStatus = "failed";
+      })
+      .addCase(getRoundForRegistration.pending, (state) => {
+        state.roundListForRegistrationStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getRoundForRegistration.fulfilled,
+        (state, action: PayloadAction<any>) => {
+          state.roundListForRegistrationStatus = "succeeded";
+          if (action.payload) {
+            state.roundListForRegistration =
+              action?.payload?.data?.Rounds || [];
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(getRoundForRegistration.rejected, (state) => {
+        state.roundListForRegistrationStatus = "failed";
+      })
       .addCase(registerRace.pending, (state) => {
         state.message = null;
       })
-      .addCase(registerRace.fulfilled, (state, action: PayloadAction<any>) => {
-        if (action.payload) {
-          state.message = action.payload.message;
+      .addCase(
+        registerRace.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
         }
-      })
+      )
       .addCase(registerRace.rejected, (state, action: PayloadAction<any>) => {
         state.error = action?.payload;
         state.message = action?.payload?.Message;
@@ -230,7 +311,7 @@ const raceRegistrationSlice = createSlice({
       })
       .addCase(
         unRegisterRace.fulfilled,
-        (state, action: PayloadAction<any>) => {
+        (state, action: PayloadAction<any, any, any>) => {
           if (action.payload) {
             state.message = action.payload.message;
           }
