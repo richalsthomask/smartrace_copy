@@ -45,6 +45,8 @@ import StatusPausedIcon from "./StatusPausedIcon";
 import SuccessFilledIcon from "./SuccessFilledIcon";
 import CloseFilledIcon from "./CloseFilledIcon";
 import ExclamationSolidIcon from "./ExclamationSolidIcon";
+import ForbiddenCircleIcon from "./ForbiddenCircle";
+import LockLinearIcon from "./LockLinear";
 
 const Icons = {
   CPU: CPUIcon,
@@ -98,6 +100,8 @@ const Icons = {
   SuccessFilled: SuccessFilledIcon,
   CloseFilled: CloseFilledIcon,
   ExclamationSolid: ExclamationSolidIcon,
+  ForbiddenCircle: ForbiddenCircleIcon,
+  LockLinear: LockLinearIcon,
 };
 
 export default Icons;

@@ -308,5 +308,31 @@
   "round_template_edit_label_IsLocalCamel": "Is Local Camel",
   "round_template_edit_label_IsPublicOnly": "Is Public Only",
   "round_template_edit_label_SerailNumber": "Number Of Rounds",
-  "round_template_edit_placeholder_SerailNumber": "Enter number of rounds"
+  "round_template_edit_placeholder_SerailNumber": "Enter number of rounds",
+
+  "__comment_registration_summary_filter": "Registration Summary Filter",
+  "registration_summary_filter_label_participant": "Participant #",
+  "registration_summary_filter_placeholder_participant": "Select participant",
+  "registration_summary_filter_label_microchip": "Microchip #",
+  "registration_summary_filter_placeholder_microchip": "Select microchip",
+  "registration_summary_filter_label_raceDateFrom": "Race Date From",
+  "registration_summary_filter_placeholder_raceDateFrom": "Select race date from",
+  "registration_summary_filter_label_raceDateTo": "Race Date To",
+  "registration_summary_filter_placeholder_raceDateTo": "Select race date to",
+  "registration_summary_filter_label_EventId": "Event",
+  "registration_summary_filter_placeholder_EventId": "Select event",
+  "registration_summary_filter_label_Race": "Race",
+  "registration_summary_filter_placeholder_Race": "Select race",
+  "registration_summary_filter_label_Round": "Round",
+  "registration_summary_filter_placeholder_Round": "Select round",
+
+  "__comment_race_quick_registration_filter": "Race Quick Registration",
+  "race_quick_registration_label_participant": "Participant",
+  "race_quick_registration_placeholder_participant": "Select participant",
+  "race_quick_registration_label_camelId": "Camel",
+  "race_quick_registration_placeholder_camelId": "Select camel",
+  "race_quick_registration_label_CamelName": "Camel Name",
+  "race_quick_registration_placeholder_CamelName": "Enter camel name",
+  "race_quick_registration_label_NeckNumber": "Neck Number",
+  "race_quick_registration_placeholder_NeckNumber": "Enter neck number"
 }
