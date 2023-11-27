@@ -36,6 +36,63 @@ export const getResultList = createAsyncThunk(
   }
 );
 
+export const deleteResult = createAsyncThunk(
+  "events/deleteResult",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post("Result/deleteResult", data);
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const createUpdateResult = createAsyncThunk(
+  "events/createUpdateResult",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Result/createUpdateResult",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
 const raceResultSlice = createSlice({
   name: "raceResult",
   initialState,
@@ -60,7 +117,45 @@ const raceResultSlice = createSlice({
       })
       .addCase(getResultList.rejected, (state) => {
         state.raceResultsStatus = "failed";
-      });
+      })
+      .addCase(deleteResult.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        deleteResult.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            const Id = action?.meta?.arg?.Id;
+            _.remove(
+              state.raceResults,
+              (item) => item.RegistartionDetails.Id == Id
+            );
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(deleteResult.rejected, (state, action: PayloadAction<any>) => {
+        state.error = action?.payload;
+        state.message = action?.payload?.Message;
+      })
+      .addCase(createUpdateResult.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        createUpdateResult.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        createUpdateResult.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      );
   },
 });
 

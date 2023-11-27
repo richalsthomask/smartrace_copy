@@ -93,12 +93,12 @@ function EventRaceRoundSelection() {
               >
                 {raceListByEvent?.map((item: any, index: any) => (
                   <SelectOption.Option
-                    key={`races-for-race-list-item-${
+                    key={`races-for-race-result-list-item-${
                       item?.Id + "-" + item?.RaceNameA + index
                     }`}
                     value={item?.Id}
                   >
-                    {locale === "ar" ? item?.RaceNameA : item?.RaceNameE}
+                    {item?.RaceDisplayName}
                   </SelectOption.Option>
                 ))}
               </FormField>

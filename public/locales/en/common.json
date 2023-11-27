@@ -645,5 +645,16 @@
   "__comment_result_management_page": "Result Management",
   "result_management_content_header_title": "Result Management",
   "bread_crumb_title_result_management": "Result Management",
-  "bread_crumb_title_race_results": "Race Results"
+  "bread_crumb_title_race_results": "Race Results",
+  "race_results_card_title": "Race Results",
+  "no_race_results": "No Race Results",
+  "race_results_table_column_FinalRank": "Rank",
+  "race_results_table_column_LabTest": "Lab Test",
+  "race_results_table_column_DurationString": "Duration",
+  "race_result_delete_confirm_text": "The selected rank will be deleted. Do you confirm?",
+  "races_result_delete_successfully": "Race Result Deleted Successfully",
+  "race_results_table_column_FinanceVerfiedBy": "Finance Verfied By",
+  "race_results_table_column_FinanceVerfiedDate": "Finance Verfied Date",
+  "race_results_table_column_Rank": "Rank",
+  "race_results_update_result_modal_title": "Update Result"
 }

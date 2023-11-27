@@ -4725,3 +4725,281 @@ export let newRegistrarionCamelColumns = (
     ),
   },
 ];
+
+export let raceResultColumns = (
+  t: any,
+  locale: any,
+  handleDeleteRaceResult: any,
+  handleUpdateResult: any
+) => [
+  {
+    title: t("common:age_breed_check_table_column_NeckNumber"),
+    dataIndex: "NeckNumber",
+    key: "NeckNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {console.log("recors", record)}
+        {record?.RegistartionDetails?.NeckNumber || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_camel_name"),
+    dataIndex: locale === "ar" ? "CamelNameA" : "CamelNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.RegistartionDetails?.Camel?.CamelNameA
+          : record?.RegistartionDetails?.Camel?.CamelNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_microchip_number"),
+    dataIndex: "MicrochipNumber",
+    key: "microchip_number",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>
+        {record?.RegistartionDetails?.Camel?.MicrochipNumber}
+      </TableGreyText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_ParticipantNumber"),
+    dataIndex: "ParticipantId",
+    key: "ParticipantId",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>
+        {record?.RegistartionDetails?.Participants?.DisplayParticipantNumber}
+      </TableYellowText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_ParticipantName"),
+    dataIndex: locale === "ar" ? "ParticipantNameA" : "ParticipantNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.RegistartionDetails?.Participants?.ParticipantNameA
+          : record?.RegistartionDetails?.Participants?.ParticipantNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_CountryOfregistrationName"),
+    dataIndex: "CountryOfregistrationName",
+    key: "CountryOfregistrationName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {record?.RegistartionDetails?.Participants?.CountryOfregistrationName ||
+          "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:race_results_table_column_DurationString"),
+    dataIndex: "DurationString",
+    key: "DurationString",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{record?.DurationString || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:race_results_table_column_Rank"),
+    dataIndex: "Rank",
+    key: "Rank",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {record?.RegistartionDetails?.Rank || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:race_results_table_column_LabTest"),
+    dataIndex: "LabTest",
+    key: "LabTest",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{record?.LabTest || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_StatusString"),
+    dataIndex: "StatusString",
+    key: "StatusString",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{record?.StatusString || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:dashboard_card_renewal_requests_table_column_action"),
+    dataIndex: "action",
+    key: "action",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Space size={"middle"}>
+        <Tooltip placement="top" title={t("common:table_tooltip_edit")}>
+          <Buttons.Ghost
+            onClick={() => {
+              handleUpdateResult(record);
+            }}
+          >
+            <Icons.EditTwo />
+          </Buttons.Ghost>
+        </Tooltip>
+        <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+          <Popconfirm
+            placement="bottom"
+            title={t("common:popup_confirm_alert_text")}
+            description={t("common:race_result_delete_confirm_text")}
+            onConfirm={() => handleDeleteRaceResult(record)}
+            okText={t("common:popup_confirm_ok_text")}
+            cancelText={t("common:popup_confirm_cancel_text")}
+            loading={false}
+          >
+            <Icons.Trash />
+          </Popconfirm>
+        </Tooltip>
+      </Space>
+    ),
+  },
+];
+
+export let raceResultAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:search_camels_table_column_age"),
+    dataIndex: "AgeName",
+    key: "AgeName",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>
+        {record?.RegistartionDetails?.Camel?.AgeName || "-"}
+      </TableGreyText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_CamelCategoryName"),
+    dataIndex: "CamelCategoryName",
+    key: "CamelCategoryName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {record?.RegistartionDetails?.Camel?.CamelCategoryName || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_gender"),
+    dataIndex: "GenderName",
+    key: "GenderName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {record?.RegistartionDetails?.Camel?.GenderName || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_created_by"),
+    dataIndex: "CreatedBy",
+    key: "CreatedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_created_date"),
+    dataIndex: "CreatedDate",
+    key: "CreatedDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD/MM/YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_by"),
+    dataIndex: "ModifiedBy",
+    key: "ModifiedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_date"),
+    dataIndex: "ModifiedDate",
+    key: "ModifiedDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD/MM/YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Event"),
+    dataIndex: "Event",
+    key: "Event",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.RegistartionDetails?.Event?.EventsNameA
+          : record?.RegistartionDetails?.Event?.EventsNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_DisplayRaceExecutionDate"),
+    dataIndex: "DisplayRaceExecutionDate",
+    key: "DisplayRaceExecutionDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {record?.RegistartionDetails?.Races?.DisplayRaceExecutionDate || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:race_results_table_column_FinalRank"),
+    dataIndex: "FinalRank",
+    key: "FinalRank",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{record?.FinalRank || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:race_results_table_column_FinanceVerfiedBy"),
+    dataIndex: "FinanceVerfiedBy",
+    key: "FinanceVerfiedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:race_results_table_column_FinanceVerfiedDate"),
+    dataIndex: "FinanceVerfiedDate",
+    key: "FinanceVerfiedDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText>
+          {moment(text).format("DD/MM/YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Race"),
+    dataIndex: "Race",
+    key: "Race",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.RegistartionDetails?.Races?.RaceNameA
+          : record?.RegistartionDetails?.Races?.RaceNameE}
+      </TableBlackText>
+    ),
+  },
+];
