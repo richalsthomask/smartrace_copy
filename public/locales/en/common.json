@@ -640,5 +640,10 @@
   "new_regisration_qualified_camel_un_register_confirm_text": "The selected camel will be un registered from the race. Do you want to continue?",
   "race_registration_successfully": "Race Registration Completed Successfully",
   "new_race_registration_is_trainer_label_IsTrainer": "As Trainer",
-  "new_race_registration_label_reg_country": "Registration Country:"
+  "new_race_registration_label_reg_country": "Registration Country:",
+
+  "__comment_result_management_page": "Result Management",
+  "result_management_content_header_title": "Result Management",
+  "bread_crumb_title_result_management": "Result Management",
+  "bread_crumb_title_race_results": "Race Results"
 }

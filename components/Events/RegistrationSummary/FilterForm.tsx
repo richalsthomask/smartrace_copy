@@ -179,7 +179,7 @@ function FilterForm({ setSelectedRoundId }: { setSelectedRoundId: any }) {
                 showSearch
                 isSearchable
                 allowClear
-                onSelect={submitForm}
+                // onSelect={submitForm}
                 name="participantId"
                 validateStatus={false}
                 submitButton={undefined}
@@ -219,7 +219,7 @@ function FilterForm({ setSelectedRoundId }: { setSelectedRoundId: any }) {
                 showSearch
                 isSearchable
                 allowClear
-                onSelect={submitForm}
+                // onSelect={submitForm}
                 name="microchipNumber"
                 validateStatus={false}
                 submitButton={undefined}
