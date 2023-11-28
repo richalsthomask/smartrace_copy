@@ -12,8 +12,17 @@ import {
   getRoundListByRace,
 } from "../../../store/slices/eventsSlice";
 import { getResultList } from "../../../store/slices/raceResultSlice";
+import _ from "lodash";
 
-function EventRaceRoundSelection() {
+function EventRaceRoundSelection({
+  setSelectedRound,
+  setSelectedEventId,
+  setSelectedRaceId,
+}: {
+  setSelectedRound: any;
+  setSelectedEventId: any;
+  setSelectedRaceId: any;
+}) {
   const { locale } = useRouter();
   const dispatch = useDispatch();
   const { t } = useTranslation();
@@ -39,6 +48,11 @@ function EventRaceRoundSelection() {
         roundId: null,
       }}
       onSubmit={(data) => {
+        setSelectedRound(
+          _.find(roundListByRace, { IdLong: data?.roundId }) || null
+        );
+        setSelectedEventId(data?.eventId);
+        setSelectedRaceId(data?.raceId);
         dispatch(getResultList({ ...data, beginIndex: 0, endIndex: 9 }) as any);
       }}
     >

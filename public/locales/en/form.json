@@ -334,5 +334,19 @@
   "race_quick_registration_label_CamelName": "Camel Name",
   "race_quick_registration_placeholder_CamelName": "Enter camel name",
   "race_quick_registration_label_NeckNumber": "Neck Number",
-  "race_quick_registration_placeholder_NeckNumber": "Enter neck number"
+  "race_quick_registration_placeholder_NeckNumber": "Enter neck number",
+
+  "__comment_race_result_create_update_result": "Create Update Result",
+  "race_result_update_create_result_label_Duration": "Duration",
+  "race_result_update_create_result_placeholder_Duration": "Select duration",
+  "race_result_update_create_result_label_InitialRank": "Rank",
+  "race_result_update_create_result_placeholder_InitialRank": "Enter rank",
+  "race_result_update_create_result_label_MoveToRound": "Move To Round",
+  "race_result_update_create_result_placeholder_MoveToRound": "Select move to round",
+  "race_result_update_create_result_label_MoveFromRound": "Move From Round",
+  "race_result_update_create_result_placeholder_MoveFromRound": "Select move from round",
+  "race_result_update_create_result_label_neckNumber": "Neck Number",
+  "race_result_update_create_result_placeholder_neckNumber": "Enter neck number and press ENTER",
+  "race_result_round_swap_participant": "Participant",
+  "race_result_round_swap_trainer": "Trainer"
 }

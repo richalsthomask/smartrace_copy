@@ -20,15 +20,21 @@ import {
   raceResultColumns,
 } from "../../../lib/columns";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
-import { formModalToggler } from "../../../store/slices/commonSlice";
+import {
+  formModalToggler,
+  formModalTwoToggler,
+} from "../../../store/slices/commonSlice";
 import _ from "lodash";
+import Buttons from "../../Buttons";
 
 function RaceResultList({
   currentPage,
   setCurrentPage,
+  setSelectedRaceResult,
 }: {
   currentPage: number;
   setCurrentPage: any;
+  setSelectedRaceResult: any;
 }) {
   const router = useRouter();
   const { t } = useTranslation();
@@ -37,7 +43,7 @@ function RaceResultList({
   const handleDeleteRaceResult = async (result: any) => {
     console.log("result", result);
     const resultAction = await dispatch(
-      deleteResult({ Id: result?.RegistartionDetails?.Id }) as any
+      deleteResult({ Id: result?.Id }) as any
     );
     if (deleteResult.fulfilled.match(resultAction)) {
       dispatch(
@@ -50,6 +56,7 @@ function RaceResultList({
   };
 
   const handleUpdateResult = async (result: any) => {
+    setSelectedRaceResult(result);
     dispatch(formModalToggler(true));
   };
 
@@ -65,7 +72,7 @@ function RaceResultList({
   const { raceResults, raceResultsStatus, TotalRecords, filters } = useSelector(
     (state: any) => state.raceResult
   );
-
+  console.log("raceResults", raceResults);
   const handleExportClick = () => {
     var date = moment(new Date()).format("YYYYMMDDHHmmss");
     const filteredData = raceResults.map((item: { [x: string]: any }) =>
@@ -129,7 +136,19 @@ function RaceResultList({
           setColumns={setColumns}
           handleExportClick={handleExportClick}
           additionalColumns={raceResultAdditionalColumns(t, router?.locale)}
-          additionalButtons={false}
+          additionalButtons={
+            raceResults?.length > 0 ? (
+              <Buttons.Button
+                onClick={() => {
+                  dispatch(formModalTwoToggler(true));
+                }}
+              >
+                {t("common:btn_text_swap_registration")}
+              </Buttons.Button>
+            ) : (
+              false
+            )
+          }
         />
       }
     >

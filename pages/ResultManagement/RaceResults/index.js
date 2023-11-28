@@ -1,7 +1,7 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import MainLayout from "../../../components/MainLayout";
 import ContentHeader from "../../../components/ContentHeader";
-import { useTranslation } from "react-i18next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import RaceResultsContent from "../../../components/ResultManagement/RaceResults";
 

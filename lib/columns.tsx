@@ -4811,9 +4811,7 @@ export let raceResultColumns = (
     dataIndex: "Rank",
     key: "Rank",
     render: (text: any, record: any, index: any) => (
-      <TableBlackText>
-        {record?.RegistartionDetails?.Rank || "-"}
-      </TableBlackText>
+      <TableBlackText>{record?.InitialRank || "-"}</TableBlackText>
     ),
   },
   {

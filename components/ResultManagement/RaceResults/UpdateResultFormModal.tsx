@@ -5,7 +5,11 @@ import { useDispatch, useSelector } from "react-redux";
 import Modal from "../../../components/CustomModal";
 import UpdateResultForm from "./UpdateResultForm";
 
-function UpdateResultFormModal() {
+function UpdateResultFormModal({
+  selectedRaceResult,
+}: {
+  selectedRaceResult: any;
+}) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { formModalVisible } = useSelector((state: any) => state.common);
@@ -22,7 +26,7 @@ function UpdateResultFormModal() {
       destroyOnClose
       maskClosable={false}
     >
-      <UpdateResultForm />
+      <UpdateResultForm selectedRaceResult={selectedRaceResult} />
     </Modal>
   );
 }

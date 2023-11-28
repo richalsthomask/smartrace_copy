@@ -7,6 +7,8 @@ import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 export interface RaceRegistrationState {
   raceResults: any[];
   raceResultsStatus: string;
+  registrationByNeckNumber: null;
+  registrationByNeckNumberStatus: string;
   TotalRecords: number;
   message: string | null;
   filters: any;
@@ -16,6 +18,8 @@ export interface RaceRegistrationState {
 const initialState: RaceRegistrationState = {
   raceResults: [],
   raceResultsStatus: "idle",
+  registrationByNeckNumber: null,
+  registrationByNeckNumberStatus: "idle",
   TotalRecords: 1,
   message: null,
   filters: {},
@@ -93,12 +97,32 @@ export const createUpdateResult = createAsyncThunk(
   }
 );
 
+export const getRegistrationByNeckNumber = createAsyncThunk(
+  "raceResult/getRegistrationByNeckNumber",
+  async (params: any) => {
+    try {
+      const response = await axiosInstance.get(
+        "Result/getRegistrationByNeckNumber",
+        {
+          params,
+        }
+      );
+      return response?.data;
+    } catch (error: any) {
+      throw error; // Rethrow the error to propagate it to the rejected case
+    }
+  }
+);
+
 const raceResultSlice = createSlice({
   name: "raceResult",
   initialState,
   reducers: {
     setFilters: (state, action) => {
       state.filters = action?.payload;
+    },
+    resetRegistrationByNeckNumber: (state) => {
+      state.registrationByNeckNumber = null;
     },
   },
   extraReducers: (builder) => {
@@ -126,10 +150,7 @@ const raceResultSlice = createSlice({
         (state, action: PayloadAction<any, any, any>) => {
           if (action.payload) {
             const Id = action?.meta?.arg?.Id;
-            _.remove(
-              state.raceResults,
-              (item) => item.RegistartionDetails.Id == Id
-            );
+            _.remove(state.raceResults, (item) => item.Id == Id);
             state.message = action.payload.message;
           }
         }
@@ -155,10 +176,28 @@ const raceResultSlice = createSlice({
           state.error = action?.payload;
           state.message = action?.payload?.Message;
         }
-      );
+      )
+      .addCase(getRegistrationByNeckNumber.pending, (state) => {
+        state.registrationByNeckNumberStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getRegistrationByNeckNumber.fulfilled,
+        (state, action: PayloadAction<any>) => {
+          state.registrationByNeckNumberStatus = "succeeded";
+          if (action.payload) {
+            state.registrationByNeckNumber = action?.payload?.data || null;
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(getRegistrationByNeckNumber.rejected, (state) => {
+        state.registrationByNeckNumberStatus = "failed";
+      });
   },
 });
 
 export default raceResultSlice.reducer;
 
-export const { setFilters } = raceResultSlice.actions;
+export const { setFilters, resetRegistrationByNeckNumber } =
+  raceResultSlice.actions;
