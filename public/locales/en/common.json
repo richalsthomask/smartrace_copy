@@ -658,5 +658,6 @@
   "race_results_table_column_FinanceVerfiedDate": "Finance Verfied Date",
   "race_results_table_column_Rank": "Rank",
   "race_results_update_result_modal_title": "Update Result",
-  "race_results_swap_registration_modal_title": "Round Swap"
+  "race_results_swap_registration_modal_title": "Round Swap",
+  "race_result_round_swap_successfully": "Round Swap Completed Successfully"
 }

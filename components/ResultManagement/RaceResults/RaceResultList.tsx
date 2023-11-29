@@ -92,7 +92,7 @@ function RaceResultList({
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);
   };
-
+  console.log("filters", filters);
   useEffect(() => {
     if (!_.isEmpty(filters)) {
       fetchData();
@@ -163,7 +163,9 @@ function RaceResultList({
           scroll={{ x: 1000 }}
           currentPage={currentPage}
           onChange={handleTableChange}
-          rowKey={(row: { RegistrationId: any }) => row.RegistrationId}
+          rowKey={(row: { RegistrationId: any; RegistartionDetails: any }) =>
+            row.RegistrationId ? row.RegistrationId : row.RegistartionDetails.Id
+          }
           pagination={paginationConfig}
         />
       )}

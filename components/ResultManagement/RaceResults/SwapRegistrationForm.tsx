@@ -18,10 +18,12 @@ import _ from "lodash";
 import {
   getRegistrationByNeckNumber,
   resetRegistrationByNeckNumber,
+  swapRegistration,
 } from "../../../store/slices/raceResultSlice";
 import { DetailItem, Label, Value } from "../../Camel/style";
 import Buttons from "../../Buttons";
 import { formModalTwoToggler } from "../../../store/slices/commonSlice";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
 
 function SwapRegistrationForm({
   selectedRound,
@@ -42,6 +44,30 @@ function SwapRegistrationForm({
   const { registrationByNeckNumber, registrationByNeckNumberStatus } =
     useSelector((state: any) => state.raceResult);
   console.log("registrationByNeckNumber", registrationByNeckNumber);
+
+  const saveData = async (
+    data: any,
+    setErrors: (arg0: any) => void,
+    resetForm: () => void,
+    setSubmitting: (arg0: boolean) => void
+  ) => {
+    const resultAction = await dispatch(swapRegistration(data) as any);
+    setSubmitting(false);
+    if (swapRegistration.fulfilled.match(resultAction)) {
+      resetForm();
+      dispatch(
+        createNotification({
+          message: t("common:race_result_round_swap_successfully"),
+          type: "success",
+        })
+      );
+      dispatch(formModalTwoToggler(false));
+      dispatch(resetRegistrationByNeckNumber());
+    } else {
+      setErrors(resultAction?.payload);
+    }
+  };
+
   return (
     <Formik
       initialValues={{
@@ -52,13 +78,14 @@ function SwapRegistrationForm({
             : selectedRound?.RoundNameE,
       }}
       enableReinitialize={selectedRound}
-      onSubmit={(data) => {
+      onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
         const payload = {
-          CopyFromRegistrationId: "",
+          CopyFromRegistrationId: registrationByNeckNumber?.IdLong,
           EventId: selectedEventId,
           RaceId: selectedRaceId,
           RoundId: selectedRound?.IdLong,
         };
+        saveData(payload, setErrors, resetForm, setSubmitting);
       }}
     >
       {({ submitForm, values, isSubmitting }) => (

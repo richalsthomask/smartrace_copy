@@ -66,6 +66,8 @@ function UpdateResultForm({ selectedRaceResult }: { selectedRaceResult: any }) {
         const payload = {
           ...data,
           Id: selectedRaceResult?.RegistartionDetails?.Id,
+          RegistrationId: "",
+          FinalRank: "",
           Duration: dayjs(data?.Duration).format("mm:ss:SSS"),
         };
         console.log("payload", payload);

@@ -11,7 +11,10 @@ import {
   getRaceListByEvent,
   getRoundListByRace,
 } from "../../../store/slices/eventsSlice";
-import { getResultList } from "../../../store/slices/raceResultSlice";
+import {
+  getResultList,
+  setFilters,
+} from "../../../store/slices/raceResultSlice";
 import _ from "lodash";
 
 function EventRaceRoundSelection({
@@ -53,6 +56,7 @@ function EventRaceRoundSelection({
         );
         setSelectedEventId(data?.eventId);
         setSelectedRaceId(data?.raceId);
+        dispatch(setFilters(data));
         dispatch(getResultList({ ...data, beginIndex: 0, endIndex: 9 }) as any);
       }}
     >
