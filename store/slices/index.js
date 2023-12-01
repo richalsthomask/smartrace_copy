@@ -2,6 +2,7 @@ import camelReducer from "./camelSlice";
 import commonReducer from "./commonSlice";
 import eventsReducer from "./eventsSlice";
 import dashboardReducer from "./dashboardSlice";
+import labResultReducer from "./labResultSlice";
 import localCamelReducer from "./localCamelSlice";
 import raceResultReducer from "./raceResultSlice";
 import { combineReducers } from "@reduxjs/toolkit";
@@ -24,6 +25,7 @@ const rootReducer = combineReducers({
   common: commonReducer,
   events: eventsReducer,
   dashboard: dashboardReducer,
+  labResult: labResultReducer,
   localCamel: localCamelReducer,
   raceResult: raceResultReducer,
   participant: participantReducer,

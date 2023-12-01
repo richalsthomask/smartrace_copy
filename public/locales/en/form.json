@@ -348,5 +348,25 @@
   "race_result_update_create_result_label_neckNumber": "Neck Number",
   "race_result_update_create_result_placeholder_neckNumber": "Enter neck number and press ENTER",
   "race_result_round_swap_participant": "Participant",
-  "race_result_round_swap_trainer": "Trainer"
+  "race_result_round_swap_trainer": "Trainer",
+
+  "__comment_lab_result_filter": "Lab Result Filter",
+  "lab_result_filter_label_sampleSerialNumber": "Sample Serial #",
+  "lab_result_filter_placeholder_sampleSerialNumber": "Enter sample serial number",
+  "lab_result_filter_label_testingDateFrom": "Period From",
+  "lab_result_filter_placeholder_testingDateFrom": "Select period from date",
+  "lab_result_filter_label_testingDateTo": "Period To",
+  "lab_result_filter_placeholder_testingDateTo": "Select period to date",
+
+  "__comment_lab_blood_test_update": "Blood Test Update",
+  "lab_result_update_blood_test_result_label_SampleSerialNumber": "Sample Serial Number",
+  "lab_result_update_blood_test_result_placeholder_SampleSerialNumber": "Enter sample serial number",
+  "lab_result_update_blood_test_result_label_BloodSubstance": "Test Substance",
+  "lab_result_update_blood_test_result_placeholder_BloodSubstance": "Select test substance",
+  "lab_result_update_blood_test_result_label_BloodTestComment": "Test Comment",
+  "lab_result_update_blood_test_result_placeholder_BloodTestComment": "Enter test comment",
+  "lab_result_update_blood_test_result_label_BloodTestResult": "Test Result",
+  "lab_result_update_blood_test_result_placeholder_BloodTestResult": "Select test result",
+  "lab_result_update_blood_test_label_passed_result": "Passed",
+  "lab_result_update_blood_test_label_failed_result": "Failed"
 }

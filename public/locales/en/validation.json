@@ -71,5 +71,11 @@
 
   "__comment_create_update_result": "Create Update Result",
   "create_update_result_Duration_required": "Duration required",
-  "create_update_result_InitialRank_required": "Rank required"
+  "create_update_result_InitialRank_required": "Rank required",
+
+  "__comment_lab_result_blood_test": "Lab Result Blood Test",
+  "lab_result_blood_test_BloodSubstance_required": "Test Substance required",
+  "lab_result_blood_test_BloodSubstance_min_length": "Minimum 1 test substance should be selected",
+  "lab_result_blood_test_BloodTestResult_required": "Test result required",
+  "lab_result_blood_test_BloodTestComment_required": "Test comment required"
 }
