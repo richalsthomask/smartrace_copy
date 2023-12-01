@@ -47,6 +47,7 @@ import CloseFilledIcon from "./CloseFilledIcon";
 import ExclamationSolidIcon from "./ExclamationSolidIcon";
 import ForbiddenCircleIcon from "./ForbiddenCircle";
 import LockLinearIcon from "./LockLinear";
+import FilePDFIcon from "./FilePDF";
 
 const Icons = {
   CPU: CPUIcon,
@@ -102,6 +103,7 @@ const Icons = {
   ExclamationSolid: ExclamationSolidIcon,
   ForbiddenCircle: ForbiddenCircleIcon,
   LockLinear: LockLinearIcon,
+  FilePDF: FilePDFIcon,
 };
 
 export default Icons;

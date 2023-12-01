@@ -16,6 +16,9 @@
   "table_tooltip_view": "View",
   "table_tooltip_register": "Register",
   "table_tooltip_un_register": "Un Register",
+  "table_tooltip_pending": "Pending",
+  "table_tooltip_passed": "Passed",
+  "table_tooltip_failed": "Failed",
   "price_text_with_value": "AED {{price}}",
   "button_text_customize_columns": "Costumize Coloumns",
   "button_text_download": "Download",
@@ -659,5 +662,21 @@
   "race_results_table_column_Rank": "Rank",
   "race_results_update_result_modal_title": "Update Result",
   "race_results_swap_registration_modal_title": "Round Swap",
-  "race_result_round_swap_successfully": "Round Swap Completed Successfully"
+  "race_result_round_swap_successfully": "Round Swap Completed Successfully",
+
+  "__comment_lab_result_page": "Lab Results",
+  "bread_crumb_title_lab_results": "Lab Results",
+  "lab_results_card_title": "Lab Results",
+  "no_lab_results": "No lab results",
+  "lab_result_table_column_TestNumber": "Test #",
+  "lab_result_table_column_BloodTest": "Blood Test",
+  "lab_result_table_column_UrineTest": "Urine Test",
+  "lab_result_table_column_Result": "Result",
+  "lab_result_table_column_TrainerNumber": "Trainer #",
+  "lab_result_table_column_TrainerName": "Trainer",
+  "lab_result_table_column_SampleSerialNumber": "Sample Serial #",
+  "lab_results_blood_test_result_modal_title": "Blood Test",
+  "lab_result_blood_test_update_successfully": "Blood Test Updated Successfully",
+  "lab_results_urine_test_result_modal_title": "Urine Test",
+  "lab_result_urine_test_update_successfully": "Urine Test Updated Successfully"
 }

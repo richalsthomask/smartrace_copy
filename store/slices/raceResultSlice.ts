@@ -41,7 +41,7 @@ export const getResultList = createAsyncThunk(
 );
 
 export const deleteResult = createAsyncThunk(
-  "events/deleteResult",
+  "raceResult/deleteResult",
   async (data: any, { dispatch, rejectWithValue }) => {
     try {
       const response = await axiosInstance.post("Result/deleteResult", data);
@@ -68,7 +68,7 @@ export const deleteResult = createAsyncThunk(
 );
 
 export const createUpdateResult = createAsyncThunk(
-  "events/createUpdateResult",
+  "raceResult/createUpdateResult",
   async (data: any, { dispatch, rejectWithValue }) => {
     try {
       const response = await axiosInstance.post(
@@ -115,7 +115,7 @@ export const getRegistrationByNeckNumber = createAsyncThunk(
 );
 
 export const swapRegistration = createAsyncThunk(
-  "events/swapRegistration",
+  "raceResult/swapRegistration",
   async (data: any, { dispatch, rejectWithValue }) => {
     try {
       const response = await axiosInstance.post(
@@ -143,6 +143,7 @@ export const swapRegistration = createAsyncThunk(
     }
   }
 );
+
 const raceResultSlice = createSlice({
   name: "raceResult",
   initialState,
