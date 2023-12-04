@@ -5006,7 +5006,8 @@ export let labResultColumns = (
   t: any,
   locale: any,
   handleBloodTest: any,
-  handleUrineTest: any
+  handleUrineTest: any,
+  handleTestNoClick: any
 ) => [
   {
     title: t("common:lab_result_table_column_TestNumber"),
@@ -5014,7 +5015,12 @@ export let labResultColumns = (
     key: "TestNumber",
     align: "center",
     render: (text: any, record: any, index: any) => (
-      <Buttons.Ghost onClick={() => {}} style={{ padding: 0 }}>
+      <Buttons.Ghost
+        onClick={() => {
+          handleTestNoClick(record.Id);
+        }}
+        style={{ padding: 0 }}
+      >
         <TableYellowText>{text}</TableYellowText>
       </Buttons.Ghost>
     ),
