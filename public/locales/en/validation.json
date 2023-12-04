@@ -67,5 +67,9 @@
 
   "__comment_round": "Round",
   "rounds_RoundNameA_required": "Round Name Arabic Required",
-  "rounds_RoundNameE_required": "Round Name English Required"
+  "rounds_RoundNameE_required": "Round Name English Required",
+
+  "__comment_create_update_result": "Create Update Result",
+  "create_update_result_Duration_required": "Duration required",
+  "create_update_result_InitialRank_required": "Rank required"
 }
