@@ -11,6 +11,7 @@ import bannedCamelReducer from "./bannedCamelSlice";
 import selfTrainingReducer from "./selfTrainingSlice";
 import qualificationReducer from "./qualificationSlice";
 import ageBreedCheckReducer from "./ageBreedCheckSlice";
+import resultsSummaryReducer from "./resultsSummarySlice";
 import proofingRequestReducer from "./proofingRequestSlice";
 import transferRequestReducer from "./transferRequestSlice";
 import raceRegistrationReducer from "./raceRegistrationSlice";
@@ -33,6 +34,7 @@ const rootReducer = combineReducers({
   selfTraining: selfTrainingReducer,
   qualification: qualificationReducer,
   ageBreedCheck: ageBreedCheckReducer,
+  resultsSummary: resultsSummaryReducer,
   proofinRequest: proofingRequestReducer,
   transferRequest: transferRequestReducer,
   raceRegistrations: raceRegistrationReducer,

@@ -678,5 +678,10 @@
   "lab_results_blood_test_result_modal_title": "Blood Test",
   "lab_result_blood_test_update_successfully": "Blood Test Updated Successfully",
   "lab_results_urine_test_result_modal_title": "Urine Test",
-  "lab_result_urine_test_update_successfully": "Urine Test Updated Successfully"
+  "lab_result_urine_test_update_successfully": "Urine Test Updated Successfully",
+
+  "__comment_results_summary_page": "Results Summary",
+  "bread_crumb_title_results_summary": "Results Summary",
+  "result_summary_card_title": "Race Results Summary",
+  "no_result_summary": "No race results summary"
 }
