@@ -58,8 +58,21 @@ function LabResultsList({
     );
   };
 
+  const handleTestNoClick = (LabResultId: any) => {
+    router.push({
+      pathname: "/ResultManagement/LabResults/[LabResultId]",
+      query: { LabResultId: LabResultId },
+    });
+  };
+
   const [columns, setColumns] = useState(
-    labResultColumns(t, router?.locale, handleBloodTest, handleUrineTest)
+    labResultColumns(
+      t,
+      router?.locale,
+      handleBloodTest,
+      handleUrineTest,
+      handleTestNoClick
+    )
   );
 
   const { labResults, labResultsStatus, TotalRecords, filters } = useSelector(
