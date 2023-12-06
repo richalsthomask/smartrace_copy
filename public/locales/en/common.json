@@ -692,7 +692,11 @@
   "lab_result_blood_test_update_successfully": "Blood Test Updated Successfully",
   "lab_results_urine_test_result_modal_title": "Urine Test",
   "lab_result_urine_test_update_successfully": "Urine Test Updated Successfully",
+<<<<<<< HEAD
   "bread_crumb_title_edit_lab_result": "Edit Lab Test",
   "lab_results_bulk_fine_modal_title": "Bulk Fine Confiramation",
   "lab_results_bulk_fine_confirm_text": "The fine is going to create for all failed results. Do you confirm?"
+=======
+  "bread_crumb_title_edit_lab_result": "Edit Lab Test"
+>>>>>>> e80a45f9c41f0f355603f3625e9249f3d28ad238
 }
