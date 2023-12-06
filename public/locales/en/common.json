@@ -52,6 +52,12 @@
   "btn_text_delete_template": "Delete Template",
   "btn_text_new_template": "New Template",
   "button_text_clear": "Clear",
+  "button_text_download_failed_result": "Download Failed Result",
+  "button_text_pass_all": "Pass All",
+  "button_text_bulk_fine": "Bulk Fine Create",
+  "button_text_print_lab_failed_reports": "Print Lab Failed Reports",
+  "button_fine_all": "Fine All",
+  "button_fine_public_only": "Fine Public Only",
   "btn_text_quick_registration": "Quick Registration",
   "btn_text_swap_registration": "Swap Registration",
   "pagination_next": "Next",
@@ -101,6 +107,13 @@
   "no_banned_camels_found": "No Banned Camels Found",
   "no_banned_participant_found": "No Banned Participant Found",
   "dashboard_banned_participant_card_title": "Banned Participants Registered in Upcoming Race",
+  "dashboard_count_label_camel": "Camels",
+  "dashboard_count_label_participant": "Participants",
+  "dashboard_count_label_registration_for_past_race": "Registration in past {{duration}} Days",
+  "dashboard_count_label_registration_for_upcoming_race": "Registration in coming {{duration}} Days",
+  "dashboard_count_label_lab_test_pending": "Lab Test Pending",
+  "dashboard_count_label_verification_pending": "Verification Pending",
+  "dashboard_count_label_rounds_without_video": "Rounds Without Video",
 
   "__comment_manage_users_page": "Manage Users",
   "manage_users_content_header_title": "Administrator",
@@ -679,5 +692,7 @@
   "lab_result_blood_test_update_successfully": "Blood Test Updated Successfully",
   "lab_results_urine_test_result_modal_title": "Urine Test",
   "lab_result_urine_test_update_successfully": "Urine Test Updated Successfully",
-  "bread_crumb_title_edit_lab_result": "Edit Lab Test"
+  "bread_crumb_title_edit_lab_result": "Edit Lab Test",
+  "lab_results_bulk_fine_modal_title": "Bulk Fine Confiramation",
+  "lab_results_bulk_fine_confirm_text": "The fine is going to create for all failed results. Do you confirm?"
 }

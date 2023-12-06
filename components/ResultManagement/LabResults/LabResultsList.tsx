@@ -21,9 +21,12 @@ import ExtraContent from "../../Camel/ExtraContent";
 import { TableLoader } from "../../Loaders";
 import NotFound from "../../NotFound";
 import {
+  formModalThreeToggler,
   formModalToggler,
   formModalTwoToggler,
 } from "../../../store/slices/commonSlice";
+import { Space } from "antd";
+import Buttons from "../../Buttons";
 
 function LabResultsList({
   currentPage,
@@ -63,6 +66,10 @@ function LabResultsList({
       pathname: "/ResultManagement/LabResults/[LabResultId]",
       query: { LabResultId: LabResultId },
     });
+  };
+
+  const handleBulkFine = () => {
+    dispatch(formModalThreeToggler(true));
   };
 
   const [columns, setColumns] = useState(
@@ -142,7 +149,26 @@ function LabResultsList({
           setColumns={setColumns}
           handleExportClick={handleExportClick}
           additionalColumns={labResultAdditionalColumns(t, router?.locale)}
-          additionalButtons={false}
+          additionalButtons={
+            <Space>
+              <Buttons.Button onClick={() => {}}>
+                {t("common:button_text_print_lab_failed_reports")}
+              </Buttons.Button>
+              {labResults?.length > 0 ? (
+                <Buttons.Button onClick={() => {}}>
+                  {t("common:button_text_pass_all")}
+                </Buttons.Button>
+              ) : null}
+              {labResults?.length > 0 ? (
+                <Buttons.Button onClick={() => handleBulkFine()}>
+                  {t("common:button_text_bulk_fine")}
+                </Buttons.Button>
+              ) : null}
+              <Buttons.Download onClick={() => {}}>
+                {t("common:button_text_download_failed_result")}
+              </Buttons.Download>
+            </Space>
+          }
         />
       }
     >

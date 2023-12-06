@@ -4818,16 +4818,23 @@ export let raceResultColumns = (
     title: t("common:race_results_table_column_LabTest"),
     dataIndex: "LabTest",
     key: "LabTest",
-    render: (text: any, record: any, index: any) => (
-      <TableBlackText>{record?.LabTest || "-"}</TableBlackText>
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.TestResult == 1 ? (
+        <Icons.StatusPaused />
+      ) : record?.TestResult == 2 ? (
+        <Icons.SuccessFilled />
+      ) : record?.TestResult == 3 ? (
+        <Icons.CloseFilled />
+      ) : null,
   },
   {
     title: t("common:age_breed_check_table_column_StatusString"),
     dataIndex: "StatusString",
     key: "StatusString",
     render: (text: any, record: any, index: any) => (
-      <TableBlackText>{record?.StatusString || " - "}</TableBlackText>
+      <TableBlackText>
+        {(record?.TestResult != 0 && record?.TestResultString) || " - "}
+      </TableBlackText>
     ),
   },
   {
@@ -4846,19 +4853,21 @@ export let raceResultColumns = (
             <Icons.EditTwo />
           </Buttons.Ghost>
         </Tooltip>
-        <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
-          <Popconfirm
-            placement="bottom"
-            title={t("common:popup_confirm_alert_text")}
-            description={t("common:race_result_delete_confirm_text")}
-            onConfirm={() => handleDeleteRaceResult(record)}
-            okText={t("common:popup_confirm_ok_text")}
-            cancelText={t("common:popup_confirm_cancel_text")}
-            loading={false}
-          >
-            <Icons.Trash />
-          </Popconfirm>
-        </Tooltip>
+        {record?.InitialRank && record?.TestResult == 0 ? (
+          <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:race_result_delete_confirm_text")}
+              onConfirm={() => handleDeleteRaceResult(record)}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.Trash />
+            </Popconfirm>
+          </Tooltip>
+        ) : null}
       </Space>
     ),
   },
@@ -5245,22 +5254,17 @@ export let labResultColumns = (
     dataIndex: "Result",
     key: "Result",
     align: "center",
-    render: (text: any, record: any, index: any) =>
-      record?.FinalResult == 1 ? (
-        <Tooltip placement="top" title={t("common:table_tooltip_pending")}>
-          <Popconfirm
-            placement="bottom"
-            title={t("common:popup_confirm_alert_text")}
-            description={t("common:races_close_confirm_text")}
-            onConfirm={() => {}}
-            okText={t("common:popup_confirm_ok_text")}
-            cancelText={t("common:popup_confirm_cancel_text")}
-            loading={false}
-          >
-            <Icons.StatusPaused />
-          </Popconfirm>
-        </Tooltip>
-      ) : null,
+    render: (text: any, record: any, index: any) => (
+      <Tooltip placement="top" title={record?.RaceResult?.TestResultString}>
+        {record?.FinalResult == 1 ? (
+          <Icons.StatusPaused />
+        ) : record?.FinalResult == 2 ? (
+          <Icons.SuccessFilled />
+        ) : record?.FinalResult == 3 ? (
+          <Icons.CloseFilled />
+        ) : null}
+      </Tooltip>
+    ),
   },
   {
     title: "",

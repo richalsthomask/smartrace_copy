@@ -12,11 +12,16 @@ import BannedParticipantRegistered from "../../components/Dashboard/BannedPartic
 import DashboardCounts from "../../components/Dashboard/DashboardCounts";
 import Inputs from "../../components/Inputs";
 import { useDispatch } from "react-redux";
-import { getDashBoardFigureDuration } from "../../store/slices/dashboardSlice";
+import { getDashBoardCount } from "../../store/slices/dashboardSlice";
+import { useEffect } from "react";
 
 export default function Home() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(getDashBoardCount({ duration: 1 }));
+  }, [dispatch]);
 
   return (
     <MainLayout>
@@ -26,17 +31,17 @@ export default function Home() {
         buttonSectionChildren={
           <Inputs.Select
             customWidth="150px"
-            defaultValue={2}
+            defaultValue={1}
             onChange={(value) => {
-              dispatch(getDashBoardFigureDuration({ duration: value }));
+              dispatch(getDashBoardCount({ duration: value }));
             }}
           >
             <Select.Option value={1}>Today</Select.Option>
-            <Select.Option value={2}>7 Days</Select.Option>
-            <Select.Option value={3}>1 Month</Select.Option>
-            <Select.Option value={4}>3 Months</Select.Option>
-            <Select.Option value={5}>6 Months</Select.Option>
-            <Select.Option value={6}>1 Year</Select.Option>
+            <Select.Option value={7}>7 Days</Select.Option>
+            <Select.Option value={30}>1 Month</Select.Option>
+            <Select.Option value={90}>3 Months</Select.Option>
+            <Select.Option value={180}>6 Months</Select.Option>
+            <Select.Option value={365}>1 Year</Select.Option>
           </Inputs.Select>
         }
       />

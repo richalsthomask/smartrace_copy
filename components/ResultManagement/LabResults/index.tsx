@@ -4,6 +4,7 @@ import FilterForm from "./FilterForm";
 import LabResultsList from "./LabResultsList";
 import BloodTestResultUpdateFormModal from "./BloodTestResultUpdateFormModal";
 import UrineTestResultUpdateFormModal from "./UrineTestResultUpdateFormModal";
+import BulkFineModal from "./BulkFineModal";
 
 function LabResults() {
   const [currentPage, setCurrentPage] = useState(1);
@@ -25,6 +26,7 @@ function LabResults() {
       </Row>
       <BloodTestResultUpdateFormModal selectedLabResult={selectedLabResult} />
       <UrineTestResultUpdateFormModal selectedLabResult={selectedLabResult} />
+      <BulkFineModal />
     </Fragment>
   );
 }

@@ -9,6 +9,8 @@ export interface LabRegistrationState {
   labResultsStatus: string;
   labSubstanceListByType: any[];
   labSubstanceListByTypeStatus: string;
+  labTestDetails: null;
+  labTestDetailsStatus: string;
   TotalRecords: number;
   message: string | null;
   filters: any;
@@ -20,6 +22,8 @@ const initialState: LabRegistrationState = {
   labResultsStatus: "idle",
   labSubstanceListByType: [],
   labSubstanceListByTypeStatus: "idle",
+  labTestDetails: null,
+  labTestDetailsStatus: "idle",
   TotalRecords: 1,
   message: null,
   filters: {},
@@ -31,6 +35,20 @@ export const getLabResultList = createAsyncThunk(
   async (params: any) => {
     try {
       const response = await axiosInstance.get("Result/getLabResultList", {
+        params,
+      });
+      return response?.data;
+    } catch (error: any) {
+      throw error; // Rethrow the error to propagate it to the rejected case
+    }
+  }
+);
+
+export const getLabTestDetailsById = createAsyncThunk(
+  "labResult/getLabTestDetailsById",
+  async (params: any) => {
+    try {
+      const response = await axiosInstance.get("Result/getLabTestDetailsById", {
         params,
       });
       return response?.data;
@@ -117,6 +135,24 @@ const labResultSlice = createSlice({
       )
       .addCase(getLabResultList.rejected, (state) => {
         state.labResultsStatus = "failed";
+      })
+      .addCase(getLabTestDetailsById.pending, (state) => {
+        state.labTestDetailsStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getLabTestDetailsById.fulfilled,
+        (state, action: PayloadAction<any>) => {
+          state.labTestDetailsStatus = "succeeded";
+          if (action.payload) {
+            state.labTestDetails =
+              action?.payload?.data?.LabTestDetails || null;
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(getLabTestDetailsById.rejected, (state) => {
+        state.labTestDetailsStatus = "failed";
       })
       .addCase(getLabSubstanceListByType.pending, (state) => {
         state.labSubstanceListByTypeStatus = "loading";
