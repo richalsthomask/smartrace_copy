@@ -7,6 +7,7 @@ import {
   labResultColumns,
 } from "../../../lib/columns";
 import {
+  bulkResultPass,
   getLabResultList,
   getLabSubstanceListByType,
 } from "../../../store/slices/labResultSlice";
@@ -27,6 +28,8 @@ import {
 } from "../../../store/slices/commonSlice";
 import { Space } from "antd";
 import Buttons from "../../Buttons";
+import Popconfirm from "../../../components/CustomPopconfirm";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
 
 function LabResultsList({
   currentPage,
@@ -40,6 +43,9 @@ function LabResultsList({
   const router = useRouter();
   const { t } = useTranslation();
   const dispatch = useDispatch();
+
+  const { labResults, labResultsStatus, TotalRecords, filters, buttonLoader } =
+    useSelector((state: any) => state.labResult);
 
   const handleBloodTest = async (result: any) => {
     setSetSelectedLabResult(result);
@@ -72,6 +78,31 @@ function LabResultsList({
     dispatch(formModalThreeToggler(true));
   };
 
+  const handlePassAll = async () => {
+    const data = {
+      EventId: filters?.eventId || "",
+      RaceId: filters?.raceId || "",
+      RoundId: filters?.roundId || "",
+      MicrochipNumber: filters?.microchipNumber || "",
+      ParticipantId: filters?.participantId || "",
+      SampleSerialNumber: filters?.sampleSerialNumber || "",
+      TestingDateFrom: filters?.testingDateFrom || "",
+      TestingDateTo: filters?.testingDateTo || "",
+    };
+    const resultAction = await dispatch(bulkResultPass(data) as any);
+    if (bulkResultPass.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message: t("common:lab_result_bulk_pass_success", {
+            noOfResults: labResults?.length,
+          }),
+          type: "success",
+        })
+      );
+      dispatch(formModalThreeToggler(false));
+    }
+  };
+
   const [columns, setColumns] = useState(
     labResultColumns(
       t,
@@ -80,10 +111,6 @@ function LabResultsList({
       handleUrineTest,
       handleTestNoClick
     )
-  );
-
-  const { labResults, labResultsStatus, TotalRecords, filters } = useSelector(
-    (state: any) => state.labResult
   );
 
   const handleExportClick = () => {
@@ -155,9 +182,19 @@ function LabResultsList({
                 {t("common:button_text_print_lab_failed_reports")}
               </Buttons.Button>
               {labResults?.length > 0 ? (
-                <Buttons.Button onClick={() => {}}>
-                  {t("common:button_text_pass_all")}
-                </Buttons.Button>
+                <Popconfirm
+                  placement="bottom"
+                  title={t("common:popup_confirm_alert_text")}
+                  description={t("common:lab_results_bulk_pass_confirm_text")}
+                  onConfirm={() => handlePassAll()}
+                  okText={t("common:popup_confirm_ok_text")}
+                  cancelText={t("common:popup_confirm_cancel_text")}
+                  loading={buttonLoader === "loading"}
+                >
+                  <Buttons.Button>
+                    {t("common:button_text_pass_all")}
+                  </Buttons.Button>
+                </Popconfirm>
               ) : null}
               {labResults?.length > 0 ? (
                 <Buttons.Button onClick={() => handleBulkFine()}>

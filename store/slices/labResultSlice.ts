@@ -11,10 +11,12 @@ export interface LabRegistrationState {
   labSubstanceListByTypeStatus: string;
   labTestDetails: null;
   labTestDetailsStatus: string;
+  buttonLoader: string;
   TotalRecords: number;
   message: string | null;
   filters: any;
   error: string | null;
+  isPublicOnly: boolean;
 }
 
 const initialState: LabRegistrationState = {
@@ -24,10 +26,12 @@ const initialState: LabRegistrationState = {
   labSubstanceListByTypeStatus: "idle",
   labTestDetails: null,
   labTestDetailsStatus: "idle",
+  buttonLoader: "idle",
   TotalRecords: 1,
   message: null,
   filters: {},
   error: null,
+  isPublicOnly: false,
 };
 
 export const getLabResultList = createAsyncThunk(
@@ -44,11 +48,11 @@ export const getLabResultList = createAsyncThunk(
   }
 );
 
-export const getLabTestDetailsById = createAsyncThunk(
-  "labResult/getLabTestDetailsById",
+export const getLabTestDetailById = createAsyncThunk(
+  "labResult/getLabTestDetailById",
   async (params: any) => {
     try {
-      const response = await axiosInstance.get("Result/getLabTestDetailsById", {
+      const response = await axiosInstance.get("Result/getLabTestDetailById", {
         params,
       });
       return response?.data;
@@ -105,6 +109,123 @@ export const updateLabTestResult = createAsyncThunk(
   }
 );
 
+export const createBulkFineAll = createAsyncThunk(
+  "labResult/createBulkFineAll",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Result/createBulkFineAll",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const createBulkFinePublicOnly = createAsyncThunk(
+  "labResult/createBulkFinePublicOnly",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Result/createBulkFinePublicOnly",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const bulkResultPass = createAsyncThunk(
+  "labResult/bulkResultPass",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post("Result/bulkResultPass", data);
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const updateLabTestDetails = createAsyncThunk(
+  "labResult/updateLabTestDetails",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Result/updateLabTestDetails",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
 const labResultSlice = createSlice({
   name: "labResult",
   initialState,
@@ -136,22 +257,21 @@ const labResultSlice = createSlice({
       .addCase(getLabResultList.rejected, (state) => {
         state.labResultsStatus = "failed";
       })
-      .addCase(getLabTestDetailsById.pending, (state) => {
+      .addCase(getLabTestDetailById.pending, (state) => {
         state.labTestDetailsStatus = "loading";
         state.message = null;
       })
       .addCase(
-        getLabTestDetailsById.fulfilled,
+        getLabTestDetailById.fulfilled,
         (state, action: PayloadAction<any>) => {
           state.labTestDetailsStatus = "succeeded";
           if (action.payload) {
-            state.labTestDetails =
-              action?.payload?.data?.LabTestDetails || null;
+            state.labTestDetails = action?.payload?.data || null;
             state.message = action.payload.message;
           }
         }
       )
-      .addCase(getLabTestDetailsById.rejected, (state) => {
+      .addCase(getLabTestDetailById.rejected, (state) => {
         state.labTestDetailsStatus = "failed";
       })
       .addCase(getLabSubstanceListByType.pending, (state) => {
@@ -185,6 +305,87 @@ const labResultSlice = createSlice({
       )
       .addCase(
         updateLabTestResult.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      )
+      .addCase(createBulkFineAll.pending, (state) => {
+        state.message = null;
+        state.buttonLoader = "loading";
+      })
+      .addCase(
+        createBulkFineAll.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+            state.buttonLoader = "succeeded";
+          }
+        }
+      )
+      .addCase(
+        createBulkFineAll.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+          state.buttonLoader = "failed";
+        }
+      )
+      .addCase(createBulkFinePublicOnly.pending, (state) => {
+        state.message = null;
+        state.buttonLoader = "loading";
+        state.isPublicOnly = true;
+      })
+      .addCase(
+        createBulkFinePublicOnly.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+            state.buttonLoader = "succeeded";
+            state.isPublicOnly = false;
+          }
+        }
+      )
+      .addCase(
+        createBulkFinePublicOnly.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+          state.buttonLoader = "failed";
+          state.isPublicOnly = false;
+        }
+      )
+      .addCase(bulkResultPass.pending, (state) => {
+        state.message = null;
+        state.buttonLoader = "loading";
+      })
+      .addCase(
+        bulkResultPass.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+            state.buttonLoader = "succeeded";
+          }
+        }
+      )
+      .addCase(bulkResultPass.rejected, (state, action: PayloadAction<any>) => {
+        state.error = action?.payload;
+        state.message = action?.payload?.Message;
+        state.buttonLoader = "failed";
+      })
+      .addCase(updateLabTestDetails.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        updateLabTestDetails.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        updateLabTestDetails.rejected,
         (state, action: PayloadAction<any>) => {
           state.error = action?.payload;
           state.message = action?.payload?.Message;

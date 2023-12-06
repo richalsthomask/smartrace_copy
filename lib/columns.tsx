@@ -3003,11 +3003,7 @@ export let bannedCamelDashboardColumns = (t: any, locale: any) => [
     dataIndex: "Event",
     key: "Event",
     render: (text: any, record: any, index: any) => (
-      <TableBlackText>
-        {locale === "ar"
-          ? record?.Events?.EventsNameA
-          : record?.Events?.EventsNameE}
-      </TableBlackText>
+      <TableBlackText>{record?.EventName}</TableBlackText>
     ),
   },
   {
@@ -3015,10 +3011,9 @@ export let bannedCamelDashboardColumns = (t: any, locale: any) => [
     dataIndex: "RaceDate",
     key: "RaceDate",
     render: (text: any, record: any, index: any) =>
-      record?.Race?.RaceExecutiondate ? (
+      record?.RaceDate ? (
         <TableBlackText>
-          {moment(record?.Race?.RaceExecutiondate).format("DD/MM/YYYY") ||
-            " - "}
+          {moment(record?.RaceDate).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -3029,9 +3024,7 @@ export let bannedCamelDashboardColumns = (t: any, locale: any) => [
     dataIndex: "Track",
     key: "Track",
     render: (text: any, record: any, index: any) => (
-      <TableBlackText>
-        {locale === "ar" ? record?.Race?.TrackNameA : record?.Race?.TrackNameE}
-      </TableBlackText>
+      <TableBlackText>{record?.Track}</TableBlackText>
     ),
   },
   {
@@ -3039,11 +3032,7 @@ export let bannedCamelDashboardColumns = (t: any, locale: any) => [
     dataIndex: "RaceDate",
     key: "RaceDate",
     render: (text: any, record: any, index: any) => (
-      <TableBlackText>
-        {locale === "ar"
-          ? record?.Round?.RoundNameA
-          : record?.Round?.RoundNameE}
-      </TableBlackText>
+      <TableBlackText>{record?.RoundName}</TableBlackText>
     ),
   },
   {
@@ -3051,25 +3040,23 @@ export let bannedCamelDashboardColumns = (t: any, locale: any) => [
     dataIndex: "NeckNumber",
     key: "NeckNumber",
     render: (text: any, record: any, index: any) => (
-      <TableBlackText>
-        {record?.RegistartionDetails?.NeckNumber || " - "}
-      </TableBlackText>
+      <TableBlackText>{record?.NeckNumber || " - "}</TableBlackText>
     ),
   },
   {
     title: t("common:dashboard_card_renewal_requests_table_column_camel_name"),
-    dataIndex: "camel_name",
-    key: "camel_name",
+    dataIndex: "CamelName",
+    key: "CamelName",
     render: (text: any, record: any, index: any) => (
-      <TableBlackText>{text}</TableBlackText>
+      <TableBlackText>{text || "-"}</TableBlackText>
     ),
   },
   {
     title: t("common:search_camels_table_column_microchip_number"),
-    dataIndex: "MicrochipNumber",
-    key: "microchip_number",
+    dataIndex: "MicrochipNo",
+    key: "MicrochipNo",
     render: (text: any, record: any, index: any) => (
-      <TableGreyText>{record?.MicrochipNumber}</TableGreyText>
+      <TableGreyText>{record?.MicrochipNo}</TableGreyText>
     ),
   },
 ];

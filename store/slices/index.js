@@ -1,3 +1,4 @@
+import fineReducer from "./fineSlice";
 import camelReducer from "./camelSlice";
 import commonReducer from "./commonSlice";
 import eventsReducer from "./eventsSlice";
@@ -21,6 +22,7 @@ import trophyQualificationReducer from "./trophyQualificationSlice";
 import registrationRenewalReducer from "./registrationRenewalSlice";
 
 const rootReducer = combineReducers({
+  fine: fineReducer,
   camel: camelReducer,
   common: commonReducer,
   events: eventsReducer,

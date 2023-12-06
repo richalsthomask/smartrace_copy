@@ -693,6 +693,13 @@
   "lab_results_urine_test_result_modal_title": "Urine Test",
   "lab_result_urine_test_update_successfully": "Urine Test Updated Successfully",
   "bread_crumb_title_edit_lab_result": "Edit Lab Test",
-  "lab_results_bulk_fine_modal_title": "Bulk Fine Confiramation",
-  "lab_results_bulk_fine_confirm_text": "The fine is going to create for all failed results. Do you confirm?"
+  "lab_results_bulk_fine_modal_title": "Bulk Fine Confirmation",
+  "lab_results_bulk_fine_confirm_text": "The fine is going to create for all failed results. Do you confirm?",
+  "lab_result_bulk_fine_all_success": "Bluk fine for all created successfully",
+  "lab_result_bulk_fine_public_only_success": "Bluk fine for public only created successfully",
+  "lab_results_bulk_pass_confirm_text": "You are going to make pass all pending result. Do you confirm?",
+  "lab_result_bulk_pass_success": "You have doing a bulk passing of {{noOfResults}} results. It will take a while to finish this process. Please refresh the grid after sometime.",
+  "lab_test_update_card_title": "LAB TEST DETAILS - {{testNumber}}",
+  "lab_test_updated_successfully": "Lab test details updated successfully",
+  "lab_test_fine_details_card_title": "Fine Details"
 }

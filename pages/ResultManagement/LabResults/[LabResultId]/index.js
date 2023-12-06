@@ -6,8 +6,8 @@ import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import Link from "next/link";
-import { getLabTestDetailsById } from "../../../../store/slices/labResultSlice";
-
+import { getLabTestDetailById } from "../../../../store/slices/labResultSlice";
+import LabTestDetailsContent from "../../../../components/ResultManagement/LabResults/LabTestDetailsContent";
 function LabResultDetails() {
   const router = useRouter();
   const { t } = useTranslation();
@@ -23,11 +23,10 @@ function LabResultDetails() {
     setFetchDataNow(true);
   }, []);
 
+  console.log("labTestDetails", labTestDetails);
   useEffect(() => {
     if (router.isReady && fetchDataNow) {
-      dispatch(
-        getLabTestDetailsById({ labResultId: router?.query?.LabResultId })
-      );
+      dispatch(getLabTestDetailById({ labTestId: router?.query?.LabResultId }));
     }
   }, [dispatch, router, fetchDataNow]);
 
@@ -55,6 +54,7 @@ function LabResultDetails() {
           },
         ]}
       />
+      <LabTestDetailsContent />
     </MainLayout>
   );
 }
