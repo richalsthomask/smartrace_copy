@@ -9,11 +9,8 @@ export interface LabRegistrationState {
   labResultsStatus: string;
   labSubstanceListByType: any[];
   labSubstanceListByTypeStatus: string;
-<<<<<<< HEAD
   labTestDetails: null;
   labTestDetailsStatus: string;
-=======
->>>>>>> e80a45f9c41f0f355603f3625e9249f3d28ad238
   TotalRecords: number;
   message: string | null;
   filters: any;
@@ -25,11 +22,8 @@ const initialState: LabRegistrationState = {
   labResultsStatus: "idle",
   labSubstanceListByType: [],
   labSubstanceListByTypeStatus: "idle",
-<<<<<<< HEAD
   labTestDetails: null,
   labTestDetailsStatus: "idle",
-=======
->>>>>>> e80a45f9c41f0f355603f3625e9249f3d28ad238
   TotalRecords: 1,
   message: null,
   filters: {},
@@ -50,7 +44,6 @@ export const getLabResultList = createAsyncThunk(
   }
 );
 
-<<<<<<< HEAD
 export const getLabTestDetailsById = createAsyncThunk(
   "labResult/getLabTestDetailsById",
   async (params: any) => {
@@ -65,8 +58,6 @@ export const getLabTestDetailsById = createAsyncThunk(
   }
 );
 
-=======
->>>>>>> e80a45f9c41f0f355603f3625e9249f3d28ad238
 export const getLabSubstanceListByType = createAsyncThunk(
   "labResult/getLabSubstanceListByType",
   async (params: any) => {
@@ -145,7 +136,6 @@ const labResultSlice = createSlice({
       .addCase(getLabResultList.rejected, (state) => {
         state.labResultsStatus = "failed";
       })
-<<<<<<< HEAD
       .addCase(getLabTestDetailsById.pending, (state) => {
         state.labTestDetailsStatus = "loading";
         state.message = null;
@@ -164,8 +154,6 @@ const labResultSlice = createSlice({
       .addCase(getLabTestDetailsById.rejected, (state) => {
         state.labTestDetailsStatus = "failed";
       })
-=======
->>>>>>> e80a45f9c41f0f355603f3625e9249f3d28ad238
       .addCase(getLabSubstanceListByType.pending, (state) => {
         state.labSubstanceListByTypeStatus = "loading";
         state.message = null;

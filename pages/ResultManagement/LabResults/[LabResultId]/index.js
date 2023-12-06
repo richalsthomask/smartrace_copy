@@ -1,28 +1,18 @@
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
-<<<<<<< HEAD
 import React, { useEffect, useState } from "react";
-=======
-import React from "react";
->>>>>>> e80a45f9c41f0f355603f3625e9249f3d28ad238
 import MainLayout from "../../../../components/MainLayout";
 import ContentHeader from "../../../../components/ContentHeader";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
-<<<<<<< HEAD
 import { useDispatch, useSelector } from "react-redux";
 import Link from "next/link";
 import { getLabTestDetailsById } from "../../../../store/slices/labResultSlice";
-=======
-import { useDispatch } from "react-redux";
-import Link from "next/link";
->>>>>>> e80a45f9c41f0f355603f3625e9249f3d28ad238
 
 function LabResultDetails() {
   const router = useRouter();
   const { t } = useTranslation();
   const dispatch = useDispatch();
 
-<<<<<<< HEAD
   const [fetchDataNow, setFetchDataNow] = useState(false);
 
   const { labTestDetails, labTestDetailsStatus } = useSelector(
@@ -41,8 +31,6 @@ function LabResultDetails() {
     }
   }, [dispatch, router, fetchDataNow]);
 
-=======
->>>>>>> e80a45f9c41f0f355603f3625e9249f3d28ad238
   return (
     <MainLayout>
       <ContentHeader

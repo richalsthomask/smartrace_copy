@@ -21,18 +21,12 @@ import ExtraContent from "../../Camel/ExtraContent";
 import { TableLoader } from "../../Loaders";
 import NotFound from "../../NotFound";
 import {
-<<<<<<< HEAD
   formModalThreeToggler,
   formModalToggler,
   formModalTwoToggler,
 } from "../../../store/slices/commonSlice";
 import { Space } from "antd";
 import Buttons from "../../Buttons";
-=======
-  formModalToggler,
-  formModalTwoToggler,
-} from "../../../store/slices/commonSlice";
->>>>>>> e80a45f9c41f0f355603f3625e9249f3d28ad238
 
 function LabResultsList({
   currentPage,
@@ -74,13 +68,10 @@ function LabResultsList({
     });
   };
 
-<<<<<<< HEAD
   const handleBulkFine = () => {
     dispatch(formModalThreeToggler(true));
   };
 
-=======
->>>>>>> e80a45f9c41f0f355603f3625e9249f3d28ad238
   const [columns, setColumns] = useState(
     labResultColumns(
       t,
@@ -158,7 +149,6 @@ function LabResultsList({
           setColumns={setColumns}
           handleExportClick={handleExportClick}
           additionalColumns={labResultAdditionalColumns(t, router?.locale)}
-<<<<<<< HEAD
           additionalButtons={
             <Space>
               <Buttons.Button onClick={() => {}}>
@@ -179,9 +169,6 @@ function LabResultsList({
               </Buttons.Download>
             </Space>
           }
-=======
-          additionalButtons={false}
->>>>>>> e80a45f9c41f0f355603f3625e9249f3d28ad238
         />
       }
     >

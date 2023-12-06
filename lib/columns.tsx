@@ -5254,7 +5254,6 @@ export let labResultColumns = (
     dataIndex: "Result",
     key: "Result",
     align: "center",
-<<<<<<< HEAD
     render: (text: any, record: any, index: any) => (
       <Tooltip placement="top" title={record?.RaceResult?.TestResultString}>
         {record?.FinalResult == 1 ? (
@@ -5266,24 +5265,6 @@ export let labResultColumns = (
         ) : null}
       </Tooltip>
     ),
-=======
-    render: (text: any, record: any, index: any) =>
-      record?.FinalResult == 1 ? (
-        <Tooltip placement="top" title={t("common:table_tooltip_pending")}>
-          <Popconfirm
-            placement="bottom"
-            title={t("common:popup_confirm_alert_text")}
-            description={t("common:races_close_confirm_text")}
-            onConfirm={() => {}}
-            okText={t("common:popup_confirm_ok_text")}
-            cancelText={t("common:popup_confirm_cancel_text")}
-            loading={false}
-          >
-            <Icons.StatusPaused />
-          </Popconfirm>
-        </Tooltip>
-      ) : null,
->>>>>>> e80a45f9c41f0f355603f3625e9249f3d28ad238
   },
   {
     title: "",
