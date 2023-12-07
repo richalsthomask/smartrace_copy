@@ -3003,11 +3003,7 @@ export let bannedCamelDashboardColumns = (t: any, locale: any) => [
     dataIndex: "Event",
     key: "Event",
     render: (text: any, record: any, index: any) => (
-      <TableBlackText>
-        {locale === "ar"
-          ? record?.Events?.EventsNameA
-          : record?.Events?.EventsNameE}
-      </TableBlackText>
+      <TableBlackText>{record?.EventName}</TableBlackText>
     ),
   },
   {
@@ -3015,10 +3011,9 @@ export let bannedCamelDashboardColumns = (t: any, locale: any) => [
     dataIndex: "RaceDate",
     key: "RaceDate",
     render: (text: any, record: any, index: any) =>
-      record?.Race?.RaceExecutiondate ? (
+      record?.RaceDate ? (
         <TableBlackText>
-          {moment(record?.Race?.RaceExecutiondate).format("DD/MM/YYYY") ||
-            " - "}
+          {moment(record?.RaceDate).format("DD/MM/YYYY") || " - "}
         </TableBlackText>
       ) : (
         "-"
@@ -3029,9 +3024,7 @@ export let bannedCamelDashboardColumns = (t: any, locale: any) => [
     dataIndex: "Track",
     key: "Track",
     render: (text: any, record: any, index: any) => (
-      <TableBlackText>
-        {locale === "ar" ? record?.Race?.TrackNameA : record?.Race?.TrackNameE}
-      </TableBlackText>
+      <TableBlackText>{record?.Track}</TableBlackText>
     ),
   },
   {
@@ -3039,11 +3032,7 @@ export let bannedCamelDashboardColumns = (t: any, locale: any) => [
     dataIndex: "RaceDate",
     key: "RaceDate",
     render: (text: any, record: any, index: any) => (
-      <TableBlackText>
-        {locale === "ar"
-          ? record?.Round?.RoundNameA
-          : record?.Round?.RoundNameE}
-      </TableBlackText>
+      <TableBlackText>{record?.RoundName}</TableBlackText>
     ),
   },
   {
@@ -3051,25 +3040,23 @@ export let bannedCamelDashboardColumns = (t: any, locale: any) => [
     dataIndex: "NeckNumber",
     key: "NeckNumber",
     render: (text: any, record: any, index: any) => (
-      <TableBlackText>
-        {record?.RegistartionDetails?.NeckNumber || " - "}
-      </TableBlackText>
+      <TableBlackText>{record?.NeckNumber || " - "}</TableBlackText>
     ),
   },
   {
     title: t("common:dashboard_card_renewal_requests_table_column_camel_name"),
-    dataIndex: "camel_name",
-    key: "camel_name",
+    dataIndex: "CamelName",
+    key: "CamelName",
     render: (text: any, record: any, index: any) => (
-      <TableBlackText>{text}</TableBlackText>
+      <TableBlackText>{text || "-"}</TableBlackText>
     ),
   },
   {
     title: t("common:search_camels_table_column_microchip_number"),
-    dataIndex: "MicrochipNumber",
-    key: "microchip_number",
+    dataIndex: "MicrochipNo",
+    key: "MicrochipNo",
     render: (text: any, record: any, index: any) => (
-      <TableGreyText>{record?.MicrochipNumber}</TableGreyText>
+      <TableGreyText>{record?.MicrochipNo}</TableGreyText>
     ),
   },
 ];
@@ -4818,16 +4805,23 @@ export let raceResultColumns = (
     title: t("common:race_results_table_column_LabTest"),
     dataIndex: "LabTest",
     key: "LabTest",
-    render: (text: any, record: any, index: any) => (
-      <TableBlackText>{record?.LabTest || "-"}</TableBlackText>
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.TestResult == 1 ? (
+        <Icons.StatusPaused />
+      ) : record?.TestResult == 2 ? (
+        <Icons.SuccessFilled />
+      ) : record?.TestResult == 3 ? (
+        <Icons.CloseFilled />
+      ) : null,
   },
   {
     title: t("common:age_breed_check_table_column_StatusString"),
     dataIndex: "StatusString",
     key: "StatusString",
     render: (text: any, record: any, index: any) => (
-      <TableBlackText>{record?.StatusString || " - "}</TableBlackText>
+      <TableBlackText>
+        {(record?.TestResult != 0 && record?.TestResultString) || " - "}
+      </TableBlackText>
     ),
   },
   {
@@ -4846,19 +4840,21 @@ export let raceResultColumns = (
             <Icons.EditTwo />
           </Buttons.Ghost>
         </Tooltip>
-        <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
-          <Popconfirm
-            placement="bottom"
-            title={t("common:popup_confirm_alert_text")}
-            description={t("common:race_result_delete_confirm_text")}
-            onConfirm={() => handleDeleteRaceResult(record)}
-            okText={t("common:popup_confirm_ok_text")}
-            cancelText={t("common:popup_confirm_cancel_text")}
-            loading={false}
-          >
-            <Icons.Trash />
-          </Popconfirm>
-        </Tooltip>
+        {record?.InitialRank && record?.TestResult == 0 ? (
+          <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:race_result_delete_confirm_text")}
+              onConfirm={() => handleDeleteRaceResult(record)}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.Trash />
+            </Popconfirm>
+          </Tooltip>
+        ) : null}
       </Space>
     ),
   },
@@ -5001,3 +4997,273 @@ export let raceResultAdditionalColumns = (t: any, locale: any) => [
     ),
   },
 ];
+
+export let labResultColumns = (
+  t: any,
+  locale: any,
+  handleBloodTest: any,
+  handleUrineTest: any,
+  handleTestNoClick: any
+) => [
+  {
+    title: t("common:lab_result_table_column_TestNumber"),
+    dataIndex: "TestNumber",
+    key: "TestNumber",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Buttons.Ghost
+        onClick={() => {
+          handleTestNoClick(record.Id);
+        }}
+        style={{ padding: 0 }}
+      >
+        <TableYellowText>{text}</TableYellowText>
+      </Buttons.Ghost>
+    ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Event"),
+    dataIndex: "Event",
+    key: "Event",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.RaceResult?.RegistartionDetails?.Event?.EventsNameA
+          : record?.RaceResult?.RegistartionDetails?.Event?.EventsNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Race"),
+    dataIndex: "Race",
+    key: "Race",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.RaceResult?.RegistartionDetails?.Races?.RaceNameA
+          : record?.RaceResult?.RegistartionDetails?.Races?.RaceNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_Round"),
+    dataIndex: "Round",
+    key: "Round",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.RaceResult?.RegistartionDetails?.Round?.RoundNameA
+          : record?.RaceResult?.RegistartionDetails?.Round?.RoundNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Track"),
+    dataIndex: "Track",
+    key: "Track",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.RaceResult?.RegistartionDetails?.Races?.TrackNameA
+          : record?.RaceResult?.RegistartionDetails?.Races?.TrackNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_NeckNumber"),
+    dataIndex: "NeckNumber",
+    key: "NeckNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {record?.RaceResult?.RegistartionDetails?.NeckNumber || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:race_results_table_column_FinalRank"),
+    dataIndex: "FinalRank",
+    key: "FinalRank",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{record?.RaceResult?.FinalRank || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_camel_name"),
+    dataIndex: locale === "ar" ? "CamelNameA" : "CamelNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.RaceResult?.RegistartionDetails?.Camel?.CamelNameA
+          : record?.RaceResult?.RegistartionDetails?.Camel?.CamelNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_microchip_number"),
+    dataIndex: "MicrochipNumber",
+    key: "microchip_number",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>
+        {record?.RaceResult?.RegistartionDetails?.Camel?.MicrochipNumber}
+      </TableGreyText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_ParticipantNumber"),
+    dataIndex: "ParticipantId",
+    key: "ParticipantId",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>
+        {
+          record?.RaceResult?.RegistartionDetails?.Participants
+            ?.DisplayParticipantNumber
+        }
+      </TableYellowText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_ParticipantName"),
+    dataIndex: locale === "ar" ? "ParticipantNameA" : "ParticipantNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.RaceResult?.RegistartionDetails?.Participants
+              ?.ParticipantNameA
+          : record?.RaceResult?.RegistartionDetails?.Participants
+              ?.ParticipantNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_result_table_column_TrainerNumber"),
+    dataIndex: "TrainerNumber",
+    key: "TrainerNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>
+        {record?.RaceResult?.RegistartionDetails?.Trainer
+          ?.DisplayParticipantNumber || "-"}
+      </TableYellowText>
+    ),
+  },
+  {
+    title: t("common:lab_result_table_column_TrainerName"),
+    dataIndex: locale === "ar" ? "TrainerNameA" : "TrainerNameE",
+    key: "TrainerName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.RaceResult?.RegistartionDetails?.Trainer
+              ?.ParticipantNameA || "-"
+          : record?.RaceResult?.RegistartionDetails?.Trainer
+              ?.ParticipantNameE || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_result_table_column_SampleSerialNumber"),
+    dataIndex: "SampleSerialNumber",
+    key: "SampleSerialNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Docs"),
+    dataIndex: "Documents",
+    key: "Action",
+    render: (text: any, record: any, index: any) => (
+      <Space>
+        <Tooltip placement="top" title={t("common:table_tooltip_add_new")}>
+          <Icons.AddGrid />
+        </Tooltip>
+        <Tooltip placement="top" title={t("common:table_tooltip_explore")}>
+          <Icons.ImportDark />
+        </Tooltip>
+      </Space>
+    ),
+  },
+  {
+    title: t("common:lab_result_table_column_BloodTest"),
+    dataIndex: "BloodTest",
+    key: "BloodTest",
+    align: "center",
+    render: (text: any, record: any, index: any) =>
+      record?.BloodTestResult == 1 ? (
+        <Tooltip placement="top" title={t("common:table_tooltip_pending")}>
+          <Buttons.Ghost onClick={() => handleBloodTest(record)}>
+            <Icons.StatusPaused />
+          </Buttons.Ghost>
+        </Tooltip>
+      ) : record?.BloodTestResult == 2 ? (
+        <Tooltip placement="top" title={t("common:table_tooltip_passed")}>
+          <Buttons.Ghost onClick={() => handleBloodTest(record)}>
+            <Icons.SuccessFilled />
+          </Buttons.Ghost>
+        </Tooltip>
+      ) : record?.BloodTestResult == 3 ? (
+        <Tooltip placement="top" title={t("common:table_tooltip_failed")}>
+          <Buttons.Ghost onClick={() => handleBloodTest(record)}>
+            <Icons.CloseFilled />
+          </Buttons.Ghost>
+        </Tooltip>
+      ) : null,
+  },
+  {
+    title: t("common:lab_result_table_column_UrineTest"),
+    dataIndex: "UrineTest",
+    key: "UrineTest",
+    align: "center",
+    render: (text: any, record: any, index: any) =>
+      record?.UrineTestResult == 1 ? (
+        <Tooltip placement="top" title={t("common:table_tooltip_pending")}>
+          <Buttons.Ghost onClick={() => handleUrineTest(record)}>
+            <Icons.StatusPaused />
+          </Buttons.Ghost>
+        </Tooltip>
+      ) : record?.UrineTestResult == 2 ? (
+        <Tooltip placement="top" title={t("common:table_tooltip_passed")}>
+          <Buttons.Ghost onClick={() => handleUrineTest(record)}>
+            <Icons.SuccessFilled />
+          </Buttons.Ghost>
+        </Tooltip>
+      ) : record?.UrineTestResult == 3 ? (
+        <Tooltip placement="top" title={t("common:table_tooltip_failed")}>
+          <Buttons.Ghost onClick={() => handleUrineTest(record)}>
+            <Icons.CloseFilled />
+          </Buttons.Ghost>
+        </Tooltip>
+      ) : null,
+  },
+  {
+    title: t("common:lab_result_table_column_Result"),
+    dataIndex: "Result",
+    key: "Result",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Tooltip placement="top" title={record?.RaceResult?.TestResultString}>
+        {record?.FinalResult == 1 ? (
+          <Icons.StatusPaused />
+        ) : record?.FinalResult == 2 ? (
+          <Icons.SuccessFilled />
+        ) : record?.FinalResult == 3 ? (
+          <Icons.CloseFilled />
+        ) : null}
+      </Tooltip>
+    ),
+  },
+  {
+    title: "",
+    dataIndex: "PDF File Download",
+    key: "PDF File Download",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Tooltip placement="top" title={t("common:table_tooltip_print")}>
+        <Icons.FilePDF />
+      </Tooltip>
+    ),
+  },
+];
+
+export let labResultAdditionalColumns = (t: any, locale: any) => [];

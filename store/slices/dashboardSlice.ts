@@ -58,6 +58,16 @@ export const getDashBoardFigureDuration = createAsyncThunk(
   }
 );
 
+export const getDashBoardCount = createAsyncThunk(
+  "dashboard/getDashBoardCount",
+  async (params: any) => {
+    const response = await axiosInstance.get("Dashboard/getDashBoardCount", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
 const dashboardSlice = createSlice({
   name: "dashboard",
   initialState,
@@ -117,19 +127,34 @@ const dashboardSlice = createSlice({
       .addCase(getParticipantBanList.rejected, (state) => {
         state.bannedParticipantsListStatus = "failed";
       })
-      .addCase(getDashBoardFigureDuration.pending, (state) => {
+      // .addCase(getDashBoardFigureDuration.pending, (state) => {
+      //   state.dashboardCountStatus = "loading";
+      //   state.message = null;
+      // })
+      // .addCase(
+      //   getDashBoardFigureDuration.fulfilled,
+      //   (state, action: PayloadAction<any, any, any>) => {
+      //     state.dashboardCountStatus = "succeeded";
+      //     state.dashboardCount = action?.payload?.data || null;
+      //     state.message = action.payload.message;
+      //   }
+      // )
+      // .addCase(getDashBoardFigureDuration.rejected, (state) => {
+      //   state.dashboardCountStatus = "failed";
+      // })
+      .addCase(getDashBoardCount.pending, (state) => {
         state.dashboardCountStatus = "loading";
         state.message = null;
       })
       .addCase(
-        getDashBoardFigureDuration.fulfilled,
+        getDashBoardCount.fulfilled,
         (state, action: PayloadAction<any, any, any>) => {
           state.dashboardCountStatus = "succeeded";
-          state.dashboardCount = action?.payload?.data || null;
+          state.dashboardCount = action?.payload?.data?.DashBoardCounts || null;
           state.message = action.payload.message;
         }
       )
-      .addCase(getDashBoardFigureDuration.rejected, (state) => {
+      .addCase(getDashBoardCount.rejected, (state) => {
         state.dashboardCountStatus = "failed";
       });
   },

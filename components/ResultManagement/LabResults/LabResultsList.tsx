@@ -1,0 +1,231 @@
+import { useRouter } from "next/router";
+import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  labResultAdditionalColumns,
+  labResultColumns,
+} from "../../../lib/columns";
+import {
+  bulkResultPass,
+  getLabResultList,
+  getLabSubstanceListByType,
+} from "../../../store/slices/labResultSlice";
+import { ITEMS_PER_PAGE } from "../../../lib/constants";
+import { exportTableToExcel } from "../../../lib/exportUtils";
+import moment from "moment";
+import _ from "lodash";
+import Card from "../../../components/CustomCard";
+import Table from "../../../components/CustomTable";
+import CardTitle from "../../CustomCard/CardTitle";
+import ExtraContent from "../../Camel/ExtraContent";
+import { TableLoader } from "../../Loaders";
+import NotFound from "../../NotFound";
+import {
+  formModalThreeToggler,
+  formModalToggler,
+  formModalTwoToggler,
+} from "../../../store/slices/commonSlice";
+import { Space } from "antd";
+import Buttons from "../../Buttons";
+import Popconfirm from "../../../components/CustomPopconfirm";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
+
+function LabResultsList({
+  currentPage,
+  setCurrentPage,
+  setSetSelectedLabResult,
+}: {
+  currentPage: number;
+  setCurrentPage: any;
+  setSetSelectedLabResult: any;
+}) {
+  const router = useRouter();
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
+
+  const { labResults, labResultsStatus, TotalRecords, filters, buttonLoader } =
+    useSelector((state: any) => state.labResult);
+
+  const handleBloodTest = async (result: any) => {
+    setSetSelectedLabResult(result);
+    dispatch(formModalToggler(true));
+    dispatch(
+      getLabSubstanceListByType({
+        labSubstanceType: 1,
+      }) as any
+    );
+  };
+
+  const handleUrineTest = async (result: any) => {
+    setSetSelectedLabResult(result);
+    dispatch(formModalTwoToggler(true));
+    dispatch(
+      getLabSubstanceListByType({
+        labSubstanceType: 2,
+      }) as any
+    );
+  };
+
+  const handleTestNoClick = (LabResultId: any) => {
+    router.push({
+      pathname: "/ResultManagement/LabResults/[LabResultId]",
+      query: { LabResultId: LabResultId },
+    });
+  };
+
+  const handleBulkFine = () => {
+    dispatch(formModalThreeToggler(true));
+  };
+
+  const handlePassAll = async () => {
+    const data = {
+      EventId: filters?.eventId || "",
+      RaceId: filters?.raceId || "",
+      RoundId: filters?.roundId || "",
+      MicrochipNumber: filters?.microchipNumber || "",
+      ParticipantId: filters?.participantId || "",
+      SampleSerialNumber: filters?.sampleSerialNumber || "",
+      TestingDateFrom: filters?.testingDateFrom || "",
+      TestingDateTo: filters?.testingDateTo || "",
+    };
+    const resultAction = await dispatch(bulkResultPass(data) as any);
+    if (bulkResultPass.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message: t("common:lab_result_bulk_pass_success", {
+            noOfResults: labResults?.length,
+          }),
+          type: "success",
+        })
+      );
+      dispatch(formModalThreeToggler(false));
+    }
+  };
+
+  const [columns, setColumns] = useState(
+    labResultColumns(
+      t,
+      router?.locale,
+      handleBloodTest,
+      handleUrineTest,
+      handleTestNoClick
+    )
+  );
+
+  const handleExportClick = () => {
+    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    const filteredData = labResults.map((item: { [x: string]: any }) =>
+      columns.reduce((acc: any, column: any) => {
+        const dataIndex = column.dataIndex;
+        acc[dataIndex] = item[dataIndex];
+        return acc;
+      }, {})
+    );
+    exportTableToExcel(
+      filteredData,
+      `Result-Management-${date}`,
+      `Lab-Result-List-${date}`
+    );
+  };
+
+  const handleTableChange = (pagination: any, filters: any, sorter: any) => {
+    setCurrentPage(pagination.current);
+  };
+  console.log("filters", filters);
+  useEffect(() => {
+    if (!_.isEmpty(filters)) {
+      fetchData();
+    }
+  }, [currentPage]);
+
+  const fetchData = () => {
+    // Calculate the beginIndex and endIndex based on the current page and pageSize
+    const beginIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+    const endIndex = currentPage * ITEMS_PER_PAGE - 1;
+    // Make your API call here with the beginIndex and endIndex
+    // Pass any additional parameters required by your API
+    dispatch(
+      getLabResultList({
+        beginIndex: beginIndex,
+        endIndex: endIndex,
+        ...filters,
+      }) as any
+    );
+  };
+
+  const paginationConfig = {
+    current: currentPage,
+    pageSize: ITEMS_PER_PAGE,
+    total: TotalRecords,
+    onChange: handleTableChange,
+    showSizeChanger: false,
+  };
+
+  return (
+    <Card
+      title={
+        <CardTitle
+          title={t("common:lab_results_card_title")}
+          subTitle={false}
+        />
+      }
+      extra={
+        <ExtraContent
+          columns={columns}
+          setColumns={setColumns}
+          handleExportClick={handleExportClick}
+          additionalColumns={labResultAdditionalColumns(t, router?.locale)}
+          additionalButtons={
+            <Space>
+              <Buttons.Button onClick={() => {}}>
+                {t("common:button_text_print_lab_failed_reports")}
+              </Buttons.Button>
+              {labResults?.length > 0 ? (
+                <Popconfirm
+                  placement="bottom"
+                  title={t("common:popup_confirm_alert_text")}
+                  description={t("common:lab_results_bulk_pass_confirm_text")}
+                  onConfirm={() => handlePassAll()}
+                  okText={t("common:popup_confirm_ok_text")}
+                  cancelText={t("common:popup_confirm_cancel_text")}
+                  loading={buttonLoader === "loading"}
+                >
+                  <Buttons.Button>
+                    {t("common:button_text_pass_all")}
+                  </Buttons.Button>
+                </Popconfirm>
+              ) : null}
+              {labResults?.length > 0 ? (
+                <Buttons.Button onClick={() => handleBulkFine()}>
+                  {t("common:button_text_bulk_fine")}
+                </Buttons.Button>
+              ) : null}
+              <Buttons.Download onClick={() => {}}>
+                {t("common:button_text_download_failed_result")}
+              </Buttons.Download>
+            </Space>
+          }
+        />
+      }
+    >
+      {labResultsStatus === "loading" ? (
+        <TableLoader />
+      ) : labResults?.length < 1 ? (
+        <NotFound description={t("common:no_lab_results")} />
+      ) : (
+        <Table
+          columns={columns}
+          dataSource={labResults}
+          scroll={{ x: 1000 }}
+          currentPage={currentPage}
+          onChange={handleTableChange}
+          rowKey={(row: { Id: any }) => row.Id}
+          pagination={paginationConfig}
+        />
+      )}
+    </Card>
+  );
+}
+
+export default LabResultsList;
