@@ -117,7 +117,7 @@ function FineSection() {
                 : null,
               Comment: "",
               FineAmount: labTestDetails?.FineDetails
-                ? ""
+                ? labTestDetails?.FineDetails?.FineAmount
                 : labTestDetails?.RaceResult?.RegistartionDetails?.Races
                     ?.FineAmount
                 ? labTestDetails?.RaceResult?.RegistartionDetails?.Races
