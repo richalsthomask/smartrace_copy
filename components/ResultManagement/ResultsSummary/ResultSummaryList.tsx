@@ -8,7 +8,7 @@ import {
 } from "../../../lib/columns";
 import { exportTableToExcel } from "../../../lib/exportUtils";
 import moment from "moment";
-import { ITEMS_PER_PAGE } from "../../../lib/constants";
+import { ITEMS_PER_PAGE, colors } from "../../../lib/constants";
 import { getResultSummaryList } from "../../../store/slices/resultsSummarySlice";
 import _ from "lodash";
 import Card from "../../../components/CustomCard";
@@ -17,6 +17,8 @@ import CardTitle from "../../CustomCard/CardTitle";
 import ExtraContent from "../../Camel/ExtraContent";
 import { TableLoader } from "../../Loaders";
 import NotFound from "../../NotFound";
+import { Table as AntdTable } from "antd";
+import Buttons from "../../Buttons";
 
 function ResultSummaryList({
   currentPage,
@@ -33,8 +35,13 @@ function ResultSummaryList({
     resultSummaryColumns(t, router?.locale)
   );
 
-  const { resultSummaryList, resultSummaryListStatus, TotalRecords, filters } =
-    useSelector((state: any) => state.resultsSummary);
+  const {
+    resultSummaryList,
+    resultSummaryListStatus,
+    TotalRecords,
+    filters,
+    pendingRounds,
+  } = useSelector((state: any) => state.resultsSummary);
 
   const handleExportClick = () => {
     var date = moment(new Date()).format("YYYYMMDDHHmmss");
@@ -99,7 +106,13 @@ function ResultSummaryList({
           setColumns={setColumns}
           handleExportClick={handleExportClick}
           additionalColumns={resultSummaryAdditionalColumns(t, router?.locale)}
-          additionalButtons={false}
+          additionalButtons={
+            pendingRounds ? (
+              <Buttons.Button onClick={() => {}}>
+                {t("common:button_text_bulk_verify")}
+              </Buttons.Button>
+            ) : null
+          }
         />
       }
     >
@@ -116,6 +129,148 @@ function ResultSummaryList({
           pagination={paginationConfig}
           dataSource={resultSummaryList}
           rowKey={(row: { Id: any }) => row.Id}
+          summary={(pageData: any) => {
+            let totalNoOfParticipants = 0;
+            let totalPrizeCount = 0;
+            let totalTotalRanks = 0;
+            let totalLabTestCount = 0;
+            let totalSuccessTest = 0;
+            let totalFailedTest = 0;
+            let totalPendingLabTest = 0;
+            let totalCancelled = 0;
+            console.log("pageData", pageData);
+            pageData.forEach(
+              ({
+                NoOfParticipants,
+                PrizeCount,
+                TotalRanks,
+                LabTestCount,
+                SuccessTest,
+                FailedTest,
+                PendingLabTest,
+                Cancelled,
+              }: {
+                NoOfParticipants: any;
+                PrizeCount: any;
+                TotalRanks: any;
+                LabTestCount: any;
+                SuccessTest: any;
+                FailedTest: any;
+                PendingLabTest: any;
+                Cancelled: any;
+              }) => {
+                totalNoOfParticipants += NoOfParticipants;
+                totalPrizeCount += PrizeCount;
+                totalTotalRanks += TotalRanks;
+                totalLabTestCount += LabTestCount;
+                totalSuccessTest += SuccessTest;
+                totalFailedTest += FailedTest;
+                totalPendingLabTest += PendingLabTest;
+                totalCancelled += Cancelled;
+              }
+            );
+
+            return (
+              <AntdTable.Summary.Row
+                style={{
+                  background: colors.SATINWHITE,
+                }}
+              >
+                <AntdTable.Summary.Cell index={0}></AntdTable.Summary.Cell>
+                <AntdTable.Summary.Cell index={1}>
+                  <p
+                    style={{
+                      color: colors?.WHITEASHEAVEN,
+                      fontSize: "16px",
+                      fontWeight: 600,
+                    }}
+                  >
+                    {totalNoOfParticipants}
+                  </p>
+                </AntdTable.Summary.Cell>
+                <AntdTable.Summary.Cell index={2}>
+                  <p
+                    style={{
+                      color: colors?.WHITEASHEAVEN,
+                      fontSize: "16px",
+                      fontWeight: 600,
+                    }}
+                  >
+                    {totalPrizeCount}
+                  </p>
+                </AntdTable.Summary.Cell>
+                <AntdTable.Summary.Cell index={3}>
+                  <p
+                    style={{
+                      color: colors?.WHITEASHEAVEN,
+                      fontSize: "16px",
+                      fontWeight: 600,
+                    }}
+                  >
+                    {totalTotalRanks}
+                  </p>
+                </AntdTable.Summary.Cell>
+                <AntdTable.Summary.Cell index={4}>
+                  <p
+                    style={{
+                      color: colors?.WHITEASHEAVEN,
+                      fontSize: "16px",
+                      fontWeight: 600,
+                    }}
+                  >
+                    {totalLabTestCount}
+                  </p>
+                </AntdTable.Summary.Cell>
+                <AntdTable.Summary.Cell index={5}>
+                  <p
+                    style={{
+                      color: colors?.WHITEASHEAVEN,
+                      fontSize: "16px",
+                      fontWeight: 600,
+                    }}
+                  >
+                    {totalSuccessTest}
+                  </p>
+                </AntdTable.Summary.Cell>
+                <AntdTable.Summary.Cell index={6}>
+                  <p
+                    style={{
+                      color: colors?.WHITEASHEAVEN,
+                      fontSize: "16px",
+                      fontWeight: 600,
+                    }}
+                  >
+                    {totalFailedTest}
+                  </p>
+                </AntdTable.Summary.Cell>
+                <AntdTable.Summary.Cell index={7}>
+                  <p
+                    style={{
+                      color: colors?.WHITEASHEAVEN,
+                      fontSize: "16px",
+                      fontWeight: 600,
+                    }}
+                  >
+                    {totalPendingLabTest}
+                  </p>
+                </AntdTable.Summary.Cell>
+                <AntdTable.Summary.Cell index={8}>
+                  <p
+                    style={{
+                      color: colors?.WHITEASHEAVEN,
+                      fontSize: "16px",
+                      fontWeight: 600,
+                    }}
+                  >
+                    {totalCancelled}
+                  </p>
+                </AntdTable.Summary.Cell>
+                <AntdTable.Summary.Cell index={9}></AntdTable.Summary.Cell>
+                <AntdTable.Summary.Cell index={10}></AntdTable.Summary.Cell>
+                <AntdTable.Summary.Cell index={11}></AntdTable.Summary.Cell>
+              </AntdTable.Summary.Row>
+            );
+          }}
         />
       )}
     </Card>

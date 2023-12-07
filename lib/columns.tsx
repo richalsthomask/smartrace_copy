@@ -5345,18 +5345,32 @@ export let resultSummaryColumns = (t: any, locale: any) => [
   },
   {
     title: t("common:result_summary_table_column_RaceResultStatus"),
-    dataIndex: "RaceResultStatus",
-    key: "RaceResultStatus",
+    dataIndex: "StatusString",
+    key: "StatusString",
     render: (text: any, record: any, index: any) => (
-      <TableBlackText>{text || 0}</TableBlackText>
+      <TableBlackText>{text || "-"}</TableBlackText>
     ),
   },
   {
     title: t("common:result_summary_table_column_IsFinanceVerfied"),
-    dataIndex: "IsFinanceVerfied",
-    key: "IsFinanceVerfied",
+    dataIndex: "FinanceVerificationString",
+    key: "FinanceVerificationString",
     render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IsFinanceVerfied} />
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Docs"),
+    dataIndex: "Documents",
+    key: "Action",
+    render: (text: any, record: any, index: any) => (
+      <Space>
+        <Tooltip placement="top" title={t("common:table_tooltip_verify")}>
+          <Buttons.Ghost onClick={() => {}}>
+            <Icons.CircleTick />
+          </Buttons.Ghost>
+        </Tooltip>
+      </Space>
     ),
   },
 ];

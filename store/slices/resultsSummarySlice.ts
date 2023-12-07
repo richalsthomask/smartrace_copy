@@ -7,6 +7,7 @@ import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 export interface LabRegistrationState {
   resultSummaryList: any[];
   resultSummaryListStatus: string;
+  pendingRounds: any;
   TotalRecords: number;
   message: string | null;
   filters: any;
@@ -16,6 +17,7 @@ export interface LabRegistrationState {
 const initialState: LabRegistrationState = {
   resultSummaryList: [],
   resultSummaryListStatus: "idle",
+  pendingRounds: null,
   TotalRecords: 1,
   message: null,
   filters: {},
@@ -32,6 +34,63 @@ export const getResultSummaryList = createAsyncThunk(
       return response?.data;
     } catch (error: any) {
       throw error; // Rethrow the error to propagate it to the rejected case
+    }
+  }
+);
+
+export const verifyResult = createAsyncThunk(
+  "resultsSummary/verifyResult",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post("Result/verifyResult", data);
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const bulkVerifyResult = createAsyncThunk(
+  "resultsSummary/bulkVerifyResult",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Result/bulkVerifyResult",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
     }
   }
 );
@@ -61,13 +120,47 @@ const resultsSummarySlice = createSlice({
             state.resultSummaryList =
               action?.payload?.data?.ResultSummary || [];
             state.TotalRecords = action?.payload?.data?.TotalRecord || 10;
+            state.pendingRounds = action?.payload?.data?.PendingRounds || null;
             state.message = action.payload.message;
           }
         }
       )
       .addCase(getResultSummaryList.rejected, (state) => {
         state.resultSummaryListStatus = "failed";
-      });
+      })
+      .addCase(verifyResult.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        verifyResult.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(verifyResult.rejected, (state, action: PayloadAction<any>) => {
+        state.error = action?.payload;
+        state.message = action?.payload?.Message;
+      })
+      .addCase(bulkVerifyResult.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        bulkVerifyResult.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        bulkVerifyResult.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      );
   },
 });
 
