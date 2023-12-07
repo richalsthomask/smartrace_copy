@@ -85,12 +85,36 @@ function FineSection() {
         ) : (
           <Formik
             initialValues={{
-              HoldResult: "False",
-              IscamelBanned: "False",
-              IsOwnerBanned: "False",
-              BanPeriodFrom: null,
-              BanPeriodTo: null,
-              AppointmentDate: null,
+              HoldResult: labTestDetails?.FineDetails
+                ? labTestDetails?.FineDetails?.HoldResult
+                  ? "True"
+                  : "False"
+                : "False",
+              IscamelBanned: labTestDetails?.FineDetails
+                ? labTestDetails?.FineDetails?.IscamelBanned
+                  ? "True"
+                  : "False"
+                : "False",
+              IsOwnerBanned: labTestDetails?.FineDetails
+                ? labTestDetails?.FineDetails?.IsOwnerBanned
+                  ? "True"
+                  : "False"
+                : "False",
+              BanPeriodFrom: labTestDetails?.FineDetails
+                ? labTestDetails?.FineDetails?.BanPeriodFrom
+                  ? dayjs(labTestDetails?.FineDetails?.BanPeriodFrom)
+                  : null
+                : null,
+              BanPeriodTo: labTestDetails?.FineDetails
+                ? labTestDetails?.FineDetails?.BanPeriodTo
+                  ? dayjs(labTestDetails?.FineDetails?.BanPeriodTo)
+                  : null
+                : null,
+              AppointmentDate: labTestDetails?.FineDetails
+                ? labTestDetails?.FineDetails?.AppointmentDate
+                  ? dayjs(labTestDetails?.FineDetails?.AppointmentDate)
+                  : null
+                : null,
               Comment: "",
               FineAmount: labTestDetails?.FineDetails
                 ? ""
