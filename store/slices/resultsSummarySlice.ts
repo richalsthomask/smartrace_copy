@@ -4,7 +4,7 @@ import { createNotification } from "./toastNotificationSlice";
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 // Define a type for the slice state
-export interface LabRegistrationState {
+export interface ResultSummaryState {
   resultSummaryList: any[];
   resultSummaryListStatus: string;
   pendingRounds: any;
@@ -15,7 +15,7 @@ export interface LabRegistrationState {
   error: string | null;
 }
 
-const initialState: LabRegistrationState = {
+const initialState: ResultSummaryState = {
   resultSummaryList: [],
   resultSummaryListStatus: "idle",
   pendingRounds: null,

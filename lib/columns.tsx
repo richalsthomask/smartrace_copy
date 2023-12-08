@@ -5390,3 +5390,243 @@ export let resultSummaryColumns = (
 ];
 
 export let resultSummaryAdditionalColumns = (t: any, locale: any) => [];
+
+export let prizeSearchColumns = (t: any, locale: any) => [
+  {
+    title: t("common:trophy_qualification_table_column_Event"),
+    dataIndex: "Event",
+    key: "Event",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.RaceResult?.RegistartionDetails?.Event?.EventsNameA
+          : record?.RaceResult?.RegistartionDetails?.Event?.EventsNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Race"),
+    dataIndex: "Race",
+    key: "Race",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.RaceResult?.RegistartionDetails?.Races?.RaceNameA
+          : record?.RaceResult?.RegistartionDetails?.Races?.RaceNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Track"),
+    dataIndex: "Track",
+    key: "Track",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.RaceResult?.RegistartionDetails?.Races?.TrackNameA
+          : record?.RaceResult?.RegistartionDetails?.Races?.TrackNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_DisplayRaceExecutionDate"),
+    dataIndex: "DisplayRaceExecutionDate",
+    key: "DisplayRaceExecutionDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {record?.RaceResult?.RegistartionDetails?.Races
+          ?.DisplayRaceExecutionDate || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:prize_search_table_column_SerailNumber"),
+    dataIndex: "SerailNumber",
+    key: "SerailNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {record?.RaceResult?.RegistartionDetails?.Round?.SerailNumber || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:race_results_table_column_Rank"),
+    dataIndex: "Rank",
+    key: "Rank",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{record?.RaceResult?.InitialRank || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_camel_name"),
+    dataIndex: locale === "ar" ? "CamelNameA" : "CamelNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.RaceResult?.RegistartionDetails?.Camel?.CamelNameA
+          : record?.RaceResult?.RegistartionDetails?.Camel?.CamelNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_ParticipantNumber"),
+    dataIndex: "ParticipantId",
+    key: "ParticipantId",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {
+          record?.RaceResult?.RegistartionDetails?.Participants
+            ?.ParticipantNumber
+        }
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_ParticipantName"),
+    dataIndex: locale === "ar" ? "ParticipantNameA" : "ParticipantNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.RaceResult?.RegistartionDetails?.Participants
+              ?.ParticipantNameA
+          : record?.RaceResult?.RegistartionDetails?.Participants
+              ?.ParticipantNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:prize_search_table_column_COR"),
+    dataIndex: "ParticipantId",
+    key: "ParticipantId",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {
+          record?.RaceResult?.RegistartionDetails?.Participants
+            ?.DisplayCountryOfRegistration
+        }
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_result_table_column_TrainerName"),
+    dataIndex: locale === "ar" ? "TrainerNameA" : "TrainerNameE",
+    key: "TrainerName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar"
+          ? record?.RaceResult?.RegistartionDetails?.Trainer
+              ?.ParticipantNameA || "-"
+          : record?.RaceResult?.RegistartionDetails?.Trainer
+              ?.ParticipantNameE || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_trainer_number"),
+    dataIndex: "TrainerId",
+    key: "TrainerId",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>
+        {record?.RaceResult?.RegistartionDetails?.Trainer?.ParticipantNumber ||
+          "-"}
+      </TableYellowText>
+    ),
+  },
+  {
+    title: t("common:prize_search_table_column_Cash"),
+    dataIndex: "ParticipantId",
+    key: "ParticipantId",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{record?.PrizeDetail?.CashAmount || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:prize_search_table_column_SettlementAmount"),
+    dataIndex: "SettlementAmount",
+    key: "SettlementAmount",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {record?.RaceResult?.PrizeSheet?.SettlementAmount || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:prize_search_table_column_ClaimSettlmentAmount"),
+    dataIndex: "ClaimSettlmentAmount",
+    key: "ClaimSettlmentAmount",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {record?.RaceResult?.PrizeSheet?.ClaimSettlmentAmount || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:prize_search_table_column_PayableAmount"),
+    dataIndex: "PayableAmount",
+    key: "PayableAmount",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {record?.RaceResult?.PrizeSheet?.PayableAmount || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:prize_search_table_column_PaidAmount"),
+    dataIndex: "PaidAmount",
+    key: "PaidAmount",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {record?.RaceResult?.PrizeSheet?.PaidAmount || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:prize_search_table_column_ClaimCreditAmount"),
+    dataIndex: "ClaimCreditAmount",
+    key: "ClaimCreditAmount",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {record?.RaceResult?.PrizeSheet?.ClaimCreditAmount || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:prize_search_table_column_ClaimCreditPaid"),
+    dataIndex: "ClaimCreditPaid",
+    key: "ClaimCreditPaid",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{record?.ClaimPaidAmount || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:prize_search_table_column_ClaimDebit/Adjustment"),
+    dataIndex: "ClaimDebit/Adjustment",
+    key: "ClaimDebit/Adjustment",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{record?.ClaimDebitAdjustAmount || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:prize_search_table_column_CashStatusString"),
+    dataIndex: "CashStatusString",
+    key: "CashStatusString",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {record?.RaceResult?.CashStatusString || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:prize_search_table_column_FineReason"),
+    dataIndex: "FineReason",
+    key: "FineReason",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{record?.RaceResult?.FineReason || "-"}</TableBlackText>
+    ),
+  },
+];
+
+export let prizeSearchAdditionalColumns = (t: any, locale: any) => [];

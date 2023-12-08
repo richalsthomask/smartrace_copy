@@ -720,5 +720,22 @@
   "result_summary_table_column_IsFinanceVerfied": "Finance Verfied",
   "result_summary_verify_confirm_text": "You are going to verify all the result for the selected round. Do you confirm?",
   "result_summary_verified_successfully": "Result verified successfully",
-  "result_summary_bulk_verified_successfully": "Results verified successfully"
+  "result_summary_bulk_verified_successfully": "Results verified successfully",
+
+  "__comment_prize_search_page": "Prize Search",
+  "bread_crumb_title_prize_search": "Prize Search",
+  "prize_search_card_title": "Prize Seach",
+  "no_prize_search": "No prize search data",
+  "prize_search_table_column_SerailNumber": "Round",
+  "prize_search_table_column_COR": "COR",
+  "prize_search_table_column_Cash": "Cash",
+  "prize_search_table_column_SettlementAmount": "Settlement",
+  "prize_search_table_column_ClaimSettlmentAmount": "Claim Settlement",
+  "prize_search_table_column_PayableAmount": "Payable",
+  "prize_search_table_column_PaidAmount": "Paid",
+  "prize_search_table_column_ClaimCreditAmount": "Claim credit amount",
+  "prize_search_table_column_ClaimCreditPaid": "Claim Credit Paid",
+  "prize_search_table_column_ClaimDebit/Adjustment": "Claim Debit/Adjustment",
+  "prize_search_table_column_CashStatusString": "Cash Status",
+  "prize_search_table_column_FineReason": "Fine Reason"
 }
