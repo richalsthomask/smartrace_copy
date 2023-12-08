@@ -9,6 +9,7 @@ import raceResultReducer from "./raceResultSlice";
 import { combineReducers } from "@reduxjs/toolkit";
 import participantReducer from "./participantSlice";
 import bannedCamelReducer from "./bannedCamelSlice";
+import prizeSearchReducer from "./prizeSearchSlice";
 import selfTrainingReducer from "./selfTrainingSlice";
 import qualificationReducer from "./qualificationSlice";
 import ageBreedCheckReducer from "./ageBreedCheckSlice";
@@ -32,6 +33,7 @@ const rootReducer = combineReducers({
   localCamel: localCamelReducer,
   raceResult: raceResultReducer,
   participant: participantReducer,
+  prizeSearch: prizeSearchReducer,
   bannedCamel: bannedCamelReducer,
   selfTraining: selfTrainingReducer,
   qualification: qualificationReducer,
