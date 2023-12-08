@@ -717,5 +717,8 @@
   "result_summary_table_column_PendingLabTest": "Pending Test",
   "result_summary_table_column_Cancelled": "Cancelled Rank",
   "result_summary_table_column_RaceResultStatus": "Result Status",
-  "result_summary_table_column_IsFinanceVerfied": "Finance Verfied"
+  "result_summary_table_column_IsFinanceVerfied": "Finance Verfied",
+  "result_summary_verify_confirm_text": "You are going to verify all the result for the selected round. Do you confirm?",
+  "result_summary_verified_successfully": "Result verified successfully",
+  "result_summary_bulk_verified_successfully": "Results verified successfully"
 }

@@ -5268,7 +5268,12 @@ export let labResultColumns = (
 
 export let labResultAdditionalColumns = (t: any, locale: any) => [];
 
-export let resultSummaryColumns = (t: any, locale: any) => [
+export let resultSummaryColumns = (
+  t: any,
+  locale: any,
+  handleResultVerify: any,
+  loading: boolean
+) => [
   {
     title: t("common:trophy_qualification_table_column_Round"),
     dataIndex: "RaceDate",
@@ -5360,18 +5365,27 @@ export let resultSummaryColumns = (t: any, locale: any) => [
     ),
   },
   {
-    title: t("common:trophy_qualification_table_column_Docs"),
+    title: "",
     dataIndex: "Documents",
     key: "Action",
-    render: (text: any, record: any, index: any) => (
-      <Space>
+    render: (text: any, record: any, index: any) =>
+      record?.RaceResultStatus == 1 ? (
         <Tooltip placement="top" title={t("common:table_tooltip_verify")}>
-          <Buttons.Ghost onClick={() => {}}>
-            <Icons.CircleTick />
-          </Buttons.Ghost>
+          <Popconfirm
+            placement="bottom"
+            title={t("common:popup_confirm_alert_text")}
+            description={t("common:result_summary_verify_confirm_text")}
+            onConfirm={() => handleResultVerify(record?.RoundId)}
+            okText={t("common:popup_confirm_ok_text")}
+            cancelText={t("common:popup_confirm_cancel_text")}
+            loading={loading}
+          >
+            <Buttons.Ghost>
+              <Icons.CircleTick />
+            </Buttons.Ghost>
+          </Popconfirm>
         </Tooltip>
-      </Space>
-    ),
+      ) : null,
   },
 ];
 

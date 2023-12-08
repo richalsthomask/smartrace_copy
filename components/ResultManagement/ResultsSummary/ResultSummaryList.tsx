@@ -9,7 +9,11 @@ import {
 import { exportTableToExcel } from "../../../lib/exportUtils";
 import moment from "moment";
 import { ITEMS_PER_PAGE, colors } from "../../../lib/constants";
-import { getResultSummaryList } from "../../../store/slices/resultsSummarySlice";
+import {
+  bulkVerifyResult,
+  getResultSummaryList,
+  verifyResult,
+} from "../../../store/slices/resultsSummarySlice";
 import _ from "lodash";
 import Card from "../../../components/CustomCard";
 import Table from "../../../components/CustomTable";
@@ -19,6 +23,7 @@ import { TableLoader } from "../../Loaders";
 import NotFound from "../../NotFound";
 import { Table as AntdTable } from "antd";
 import Buttons from "../../Buttons";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
 
 function ResultSummaryList({
   currentPage,
@@ -31,17 +36,52 @@ function ResultSummaryList({
   const { t } = useTranslation();
   const dispatch = useDispatch();
 
-  const [columns, setColumns] = useState(
-    resultSummaryColumns(t, router?.locale)
-  );
-
   const {
     resultSummaryList,
     resultSummaryListStatus,
     TotalRecords,
     filters,
     pendingRounds,
+    buttonLoader,
   } = useSelector((state: any) => state.resultsSummary);
+
+  const handleResultVerify = async (resultId: any) => {
+    const resultAction = await dispatch(
+      verifyResult({ SelectedRoundId: resultId }) as any
+    );
+    if (verifyResult.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message: t("common:result_summary_verified_successfully"),
+          type: "success",
+        })
+      );
+    }
+  };
+
+  const handleResultBulkVerify = async () => {
+    const resultAction = await dispatch(
+      bulkVerifyResult({ SelectedRoundIds: pendingRounds }) as any
+    );
+    if (bulkVerifyResult.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message: t("common:result_summary_bulk_verified_successfully"),
+          type: "success",
+        })
+      );
+      fetchData();
+    }
+  };
+
+  const [columns, setColumns] = useState(
+    resultSummaryColumns(
+      t,
+      router?.locale,
+      handleResultVerify,
+      buttonLoader === "loading"
+    )
+  );
 
   const handleExportClick = () => {
     var date = moment(new Date()).format("YYYYMMDDHHmmss");
@@ -108,7 +148,12 @@ function ResultSummaryList({
           additionalColumns={resultSummaryAdditionalColumns(t, router?.locale)}
           additionalButtons={
             pendingRounds ? (
-              <Buttons.Button onClick={() => {}}>
+              <Buttons.Button
+                loading={buttonLoader === "loading"}
+                onClick={() => {
+                  handleResultBulkVerify();
+                }}
+              >
                 {t("common:button_text_bulk_verify")}
               </Buttons.Button>
             ) : null
