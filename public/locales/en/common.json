@@ -19,6 +19,8 @@
   "table_tooltip_pending": "Pending",
   "table_tooltip_passed": "Passed",
   "table_tooltip_failed": "Failed",
+  "table_tooltip_active": "Active",
+  "table_tooltip_inactive": "Inactive",
   "price_text_with_value": "AED {{price}}",
   "button_text_customize_columns": "Costumize Coloumns",
   "button_text_download": "Download",
@@ -737,5 +739,16 @@
   "prize_search_table_column_ClaimCreditPaid": "Claim Credit Paid",
   "prize_search_table_column_ClaimDebit/Adjustment": "Claim Debit/Adjustment",
   "prize_search_table_column_CashStatusString": "Cash Status",
-  "prize_search_table_column_FineReason": "Fine Reason"
+  "prize_search_table_column_FineReason": "Fine Reason",
+
+  "__comment_news_management_page": "News Management",
+  "media_management_content_header_title": "Media Management",
+  "bread_crumb_title_media_management": "Media Management",
+  "bread_crumb_title_news": "News",
+  "news_table_column_NewsTitle": "Title",
+  "news_table_column_NewsDescription": "News",
+  "news_table_column_ImagePath": "Image",
+  "news_table_column_Race": "Race",
+  "news_table_column_IsActive": "Is Active",
+  "news_card_title": "News"
 }

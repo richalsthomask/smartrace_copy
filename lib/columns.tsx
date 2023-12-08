@@ -5630,3 +5630,126 @@ export let prizeSearchColumns = (t: any, locale: any) => [
 ];
 
 export let prizeSearchAdditionalColumns = (t: any, locale: any) => [];
+
+export let newsColumns = (t: any, locale: any) => [
+  {
+    title: t("common:news_table_column_NewsTitle"),
+    dataIndex: "NewsTitle",
+    key: "NewsTitle",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:news_table_column_NewsDescription"),
+    dataIndex: "NewsDescription",
+    key: "NewsDescription",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:news_table_column_ImagePath"),
+    dataIndex: "ImagePath",
+    key: "ImagePath",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:news_table_column_Race"),
+    dataIndex: "Race",
+    key: "Race",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar" ? record?.RaceNameA || "-" : record?.RaceNameE || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:news_table_column_IsActive"),
+    dataIndex: "IsActive",
+    key: "IsActive",
+    render: (text: any, record: any, index: any) =>
+      record?.IsActive ? (
+        <Tooltip placement="top" title={t("common:table_tooltip_active")}>
+          <Popconfirm
+            placement="bottom"
+            title={t("common:popup_confirm_alert_text")}
+            description={t("common:races_close_confirm_text")}
+            onConfirm={() => {}}
+            okText={t("common:popup_confirm_ok_text")}
+            cancelText={t("common:popup_confirm_cancel_text")}
+            loading={false}
+          >
+            <Icons.SuccessFilled />
+          </Popconfirm>
+        </Tooltip>
+      ) : (
+        <Tooltip placement="top" title={t("common:table_tooltip_inactive")}>
+          <Popconfirm
+            placement="bottom"
+            title={t("common:popup_confirm_alert_text")}
+            description={t("common:races_close_confirm_text")}
+            onConfirm={() => {}}
+            okText={t("common:popup_confirm_ok_text")}
+            cancelText={t("common:popup_confirm_cancel_text")}
+            loading={false}
+          >
+            <Icons.CloseFilled />
+          </Popconfirm>
+        </Tooltip>
+      ),
+  },
+  {
+    title: "",
+    dataIndex: "DeleteQualification",
+    key: "Action",
+    render: (text: any, record: any, index: any) => (
+      <Tooltip placement="top" title={t("common:table_tooltip_edit")}>
+        <Buttons.Ghost onClick={() => {}}>
+          <Icons.EditTwo />
+        </Buttons.Ghost>
+      </Tooltip>
+    ),
+  },
+];
+
+export let newsAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:search_camels_table_column_created_by"),
+    dataIndex: "CreatedBy",
+    key: "CreatedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_created_date"),
+    dataIndex: "CreatedDate",
+    key: "CreatedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD/MM/YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_by"),
+    dataIndex: "ModifiedBy",
+    key: "ModifiedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_date"),
+    dataIndex: "ModifiedDate",
+    key: "ModifiedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {moment(text).format("DD/MM/YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+];
