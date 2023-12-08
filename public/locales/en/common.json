@@ -58,6 +58,7 @@
   "button_text_print_lab_failed_reports": "Print Lab Failed Reports",
   "button_fine_all": "Fine All",
   "button_fine_public_only": "Fine Public Only",
+  "button_text_bulk_verify": "Bulk Verify",
   "btn_text_quick_registration": "Quick Registration",
   "btn_text_swap_registration": "Swap Registration",
   "pagination_next": "Next",
@@ -701,5 +702,23 @@
   "lab_result_bulk_pass_success": "You have doing a bulk passing of {{noOfResults}} results. It will take a while to finish this process. Please refresh the grid after sometime.",
   "lab_test_update_card_title": "LAB TEST DETAILS - {{testNumber}}",
   "lab_test_updated_successfully": "Lab test details updated successfully",
-  "lab_test_fine_details_card_title": "Fine Details"
+  "lab_test_fine_details_card_title": "Fine Details",
+
+  "__comment_results_summary_page": "Results Summary",
+  "bread_crumb_title_results_summary": "Results Summary",
+  "result_summary_card_title": "Race Results Summary",
+  "no_result_summary": "No race results summary",
+  "result_summary_table_column_NoOfParticipants": "Registration Count",
+  "result_summary_table_column_PrizeCount": "Prize Count",
+  "result_summary_table_column_TotalRanks": "Rank Count",
+  "result_summary_table_column_LabTestCount": "Lab Request Count",
+  "result_summary_table_column_SuccessTest": "Passed",
+  "result_summary_table_column_FailedTest": "Failed",
+  "result_summary_table_column_PendingLabTest": "Pending Test",
+  "result_summary_table_column_Cancelled": "Cancelled Rank",
+  "result_summary_table_column_RaceResultStatus": "Result Status",
+  "result_summary_table_column_IsFinanceVerfied": "Finance Verfied",
+  "result_summary_verify_confirm_text": "You are going to verify all the result for the selected round. Do you confirm?",
+  "result_summary_verified_successfully": "Result verified successfully",
+  "result_summary_bulk_verified_successfully": "Results verified successfully"
 }

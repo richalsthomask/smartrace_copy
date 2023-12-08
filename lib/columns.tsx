@@ -5267,3 +5267,126 @@ export let labResultColumns = (
 ];
 
 export let labResultAdditionalColumns = (t: any, locale: any) => [];
+
+export let resultSummaryColumns = (
+  t: any,
+  locale: any,
+  handleResultVerify: any,
+  loading: boolean
+) => [
+  {
+    title: t("common:trophy_qualification_table_column_Round"),
+    dataIndex: "RaceDate",
+    key: "RaceDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>
+        {locale === "ar" ? record?.RoundNameA : record?.RoundNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:result_summary_table_column_NoOfParticipants"),
+    dataIndex: "NoOfParticipants",
+    key: "NoOfParticipants",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || 0}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:result_summary_table_column_PrizeCount"),
+    dataIndex: "PrizeCount",
+    key: "PrizeCount",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || 0}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:result_summary_table_column_TotalRanks"),
+    dataIndex: "TotalRanks",
+    key: "TotalRanks",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>{text || 0}</TableYellowText>
+    ),
+  },
+  {
+    title: t("common:result_summary_table_column_LabTestCount"),
+    dataIndex: "LabTestCount",
+    key: "LabTestCount",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || 0}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:result_summary_table_column_SuccessTest"),
+    dataIndex: "SuccessTest",
+    key: "SuccessTest",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || 0}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:result_summary_table_column_FailedTest"),
+    dataIndex: "FailedTest",
+    key: "FailedTest",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || 0}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:result_summary_table_column_PendingLabTest"),
+    dataIndex: "PendingLabTest",
+    key: "PendingLabTest",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || 0}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:result_summary_table_column_Cancelled"),
+    dataIndex: "Cancelled",
+    key: "Cancelled",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || 0}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:result_summary_table_column_RaceResultStatus"),
+    dataIndex: "StatusString",
+    key: "StatusString",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:result_summary_table_column_IsFinanceVerfied"),
+    dataIndex: "FinanceVerificationString",
+    key: "FinanceVerificationString",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: "",
+    dataIndex: "Documents",
+    key: "Action",
+    render: (text: any, record: any, index: any) =>
+      record?.RaceResultStatus == 1 ? (
+        <Tooltip placement="top" title={t("common:table_tooltip_verify")}>
+          <Popconfirm
+            placement="bottom"
+            title={t("common:popup_confirm_alert_text")}
+            description={t("common:result_summary_verify_confirm_text")}
+            onConfirm={() => handleResultVerify(record?.RoundId)}
+            okText={t("common:popup_confirm_ok_text")}
+            cancelText={t("common:popup_confirm_cancel_text")}
+            loading={loading}
+          >
+            <Buttons.Ghost>
+              <Icons.CircleTick />
+            </Buttons.Ghost>
+          </Popconfirm>
+        </Tooltip>
+      ) : null,
+  },
+];
+
+export let resultSummaryAdditionalColumns = (t: any, locale: any) => [];
