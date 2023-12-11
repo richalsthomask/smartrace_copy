@@ -6,10 +6,6 @@ import { newsAdditionalColumns, newsColumns } from "../../../lib/columns";
 import moment from "moment";
 import { exportTableToExcel } from "../../../lib/exportUtils";
 import { ITEMS_PER_PAGE } from "../../../lib/constants";
-import {
-  activateInActivateNews,
-  getNewsList,
-} from "../../../store/slices/newsSlice";
 import Card from "../../../components/CustomCard";
 import Table from "../../../components/CustomTable";
 import CardTitle from "../../CustomCard/CardTitle";
@@ -19,6 +15,10 @@ import NotFound from "../../NotFound";
 import AddNewsFormModal from "./AddNewsFormModal";
 import { formModalToggler } from "../../../store/slices/commonSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
+import {
+  activateInActivateNews,
+  getNewsList,
+} from "../../../store/slices/newsSlice";
 
 function NewsManagement() {
   const router = useRouter();
@@ -33,7 +33,7 @@ function NewsManagement() {
   const [fetchDataNow, setFetchDataNow] = useState(false);
   const [selectedNews, setSelectedNews] = useState<any>(null);
 
-  const { newsList, newsListStatus, TotalRecords } = useSelector(
+  const { videoList, videoListStatus, TotalRecords } = useSelector(
     (state: any) => state.news
   );
 
@@ -68,7 +68,7 @@ function NewsManagement() {
 
   const handleExportClick = () => {
     var date = moment(new Date()).format("YYYYMMDDHHmmss");
-    const filteredData = newsList.map((item: { [x: string]: any }) =>
+    const filteredData = videoList.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
         acc[dataIndex] = item[dataIndex];
@@ -127,14 +127,14 @@ function NewsManagement() {
           />
         }
       >
-        {newsListStatus === "loading" ? (
+        {videoListStatus === "loading" ? (
           <TableLoader />
-        ) : newsList?.length < 1 ? (
+        ) : videoList?.length < 1 ? (
           <NotFound description={t("common:no_news")} />
         ) : (
           <Table
             columns={columns}
-            dataSource={newsList}
+            dataSource={videoList}
             scroll={{ x: 1000 }}
             currentPage={currentPage}
             onChange={handleTableChange}

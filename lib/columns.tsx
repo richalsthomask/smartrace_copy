@@ -5820,3 +5820,175 @@ export let newsAdditionalColumns = (t: any, locale: any) => [
     ),
   },
 ];
+
+export let videoColumns = (
+  t: any,
+  locale: any,
+  handleEditVideo: any,
+  handleActiveInactiveVideo: any
+) => [
+  {
+    title: t("common:age_breed_check_table_column_Event"),
+    dataIndex: "Event",
+    key: "Event",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar" ? record?.EventNameA : record?.EventNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Race"),
+    dataIndex: "Race",
+    key: "Race",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar" ? record?.RaceNameA : record?.RaceNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Round"),
+    dataIndex: "RaceDate",
+    key: "RaceDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar" ? record?.RoundNameA : record?.RoundNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:video_table_column_VideoURL"),
+    dataIndex: "VideoURL",
+    key: "VideoURL",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:video_table_column_VideoDecsription"),
+    dataIndex: "VideoDecsription",
+    key: "VideoDecsription",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:video_table_column_Winner"),
+    dataIndex: "Winner",
+    key: "Winner",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:video_table_column_Winningcamel"),
+    dataIndex: "Winningcamel",
+    key: "Winningcamel",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:video_table_column_Duration"),
+    dataIndex: "Duration",
+    key: "Duration",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:news_table_column_IsActive"),
+    dataIndex: "IsActive",
+    key: "IsActive",
+    render: (text: any, record: any, index: any) =>
+      record?.IsActive ? (
+        <Tooltip placement="top" title={t("common:table_tooltip_active")}>
+          <Popconfirm
+            placement="bottom"
+            title={t("common:popup_confirm_alert_text")}
+            description={t("common:video_inactive_confirm_text")}
+            onConfirm={() => {
+              handleActiveInactiveVideo(record);
+            }}
+            okText={t("common:popup_confirm_ok_text")}
+            cancelText={t("common:popup_confirm_cancel_text")}
+            loading={false}
+          >
+            <Icons.SuccessFilled />
+          </Popconfirm>
+        </Tooltip>
+      ) : (
+        <Tooltip placement="top" title={t("common:table_tooltip_inactive")}>
+          <Popconfirm
+            placement="bottom"
+            title={t("common:popup_confirm_alert_text")}
+            description={t("common:video_active_confirm_text")}
+            onConfirm={() => {
+              handleActiveInactiveVideo(record);
+            }}
+            okText={t("common:popup_confirm_ok_text")}
+            cancelText={t("common:popup_confirm_cancel_text")}
+            loading={false}
+          >
+            <Icons.CloseFilled />
+          </Popconfirm>
+        </Tooltip>
+      ),
+  },
+  {
+    title: "",
+    dataIndex: "DeleteQualification",
+    key: "Action",
+    render: (text: any, record: any, index: any) => (
+      <Tooltip placement="top" title={t("common:table_tooltip_edit")}>
+        <Buttons.Ghost
+          onClick={() => {
+            handleEditVideo(record);
+          }}
+        >
+          <Icons.EditTwo />
+        </Buttons.Ghost>
+      </Tooltip>
+    ),
+  },
+];
+
+export let videoAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:search_camels_table_column_created_by"),
+    dataIndex: "CreatedBy",
+    key: "CreatedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_created_date"),
+    dataIndex: "CreatedDate",
+    key: "CreatedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {moment(text).format("DD/MM/YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_by"),
+    dataIndex: "ModifiedBy",
+    key: "ModifiedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_date"),
+    dataIndex: "ModifiedDate",
+    key: "ModifiedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {moment(text).format("DD/MM/YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+];

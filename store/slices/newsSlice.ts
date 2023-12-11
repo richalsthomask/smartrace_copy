@@ -8,6 +8,7 @@ export interface NewsState {
   newsList: any[];
   newsListStatus: string;
   TotalRecords: number;
+  selectedNews: any | null;
   message: string | null;
   error: string | null;
 }
@@ -16,6 +17,7 @@ const initialState: NewsState = {
   newsList: [],
   newsListStatus: "idle",
   TotalRecords: 1,
+  selectedNews: null,
   message: null,
   error: null,
 };
@@ -121,7 +123,11 @@ export const activateInActivateNews = createAsyncThunk(
 const newsSlice = createSlice({
   name: "news",
   initialState,
-  reducers: {},
+  reducers: {
+    setSelectedNews: (state, action) => {
+      state.selectedNews = action?.payload;
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(getNewsList.pending, (state) => {
@@ -200,3 +206,5 @@ const newsSlice = createSlice({
 });
 
 export default newsSlice.reducer;
+
+export const { setSelectedNews } = newsSlice.actions;

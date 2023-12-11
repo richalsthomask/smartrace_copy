@@ -758,5 +758,24 @@
   "news_management_inactive_confirm_text": "You are going to inactivate the news. Do you confirm?",
   "news_management_active_confirm_text": "You are going to activate the news. Do you confirm?",
   "news_management_active_success": "News activated successfully",
-  "news_management_inactive_success": "News inactivated successfully"
+  "news_management_inactive_success": "News inactivated successfully",
+  "no_news": "No news",
+
+  "__comment_gallery_management_page": "Gallery Management",
+  "bread_crumb_title_gallery": "Gallery",
+  "btn_text_add_video": "Add Video",
+  "gallery_card_title": "Video",
+  "no_video": "No videos",
+  "video_table_column_VideoURL": "Video ID",
+  "video_table_column_VideoDecsription": "Description",
+  "video_table_column_Winner": "Winner",
+  "video_table_column_Winningcamel": "Winning Camel",
+  "video_table_column_Duration": "Duration",
+  "video_inactive_confirm_text": "You are going to inactivate the video. Do you confirm?",
+  "video_active_confirm_text": "You are going to activate the video. Do you confirm?",
+  "video_inactive_success": "Video inactivated successfully",
+  "video_active_success": "video activated successfully",
+  "video_management_modal_title": "Add/Edit Video",
+  "video_created_successfully": "Video created successfully",
+  "video_updated_successfully": "Video updated successfully"
 }

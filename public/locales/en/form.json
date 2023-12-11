@@ -414,5 +414,15 @@
   "news_management_add_label_NewsTitle": "Title",
   "news_management_add_placeholder_NewsTitle": "Enter title",
   "news_management_add_label_NewsDescription": "Description",
-  "news_management_add_placeholder_NewsDescription": "Enter description"
+  "news_management_add_placeholder_NewsDescription": "Enter description",
+
+  "__comment_video": "Video",
+  "video_add_label_VideoURL": "YouTube Video ID",
+  "video_add_placeholder_VideoURL": "Enter youtube video id",
+  "video_add_label_VideoDecsription": "Video Description",
+  "video_add_placeholder_VideoDecsription": "Enter video description",
+  "video_add_label_Winner": "Winner",
+  "video_add_placeholder_Winner": "Enter winner",
+  "video_add_label_Winningcamel": "Winning Camel",
+  "video_add_placeholder_Winningcamel": "Enter winning camel"
 }

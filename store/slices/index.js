@@ -1,6 +1,7 @@
 import fineReducer from "./fineSlice";
 import newsReducer from "./newsSlice";
 import camelReducer from "./camelSlice";
+import videoReducer from "./videoSlice";
 import commonReducer from "./commonSlice";
 import eventsReducer from "./eventsSlice";
 import dashboardReducer from "./dashboardSlice";
@@ -27,6 +28,7 @@ import registrationRenewalReducer from "./registrationRenewalSlice";
 const rootReducer = combineReducers({
   news: newsReducer,
   fine: fineReducer,
+  video: videoReducer,
   camel: camelReducer,
   common: commonReducer,
   events: eventsReducer,
