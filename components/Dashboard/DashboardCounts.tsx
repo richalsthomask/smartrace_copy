@@ -16,7 +16,7 @@ function DashboardCounts({ placeToShow }: { placeToShow: string }) {
   const { dashboardCountStatus, dashboardCount } = useSelector(
     (state: any) => state.dashboard
   );
-  console.log("dashboardCount", dashboardCount);
+
   return dashboardCountStatus === "loading" ? (
     <CountContentContainer noPadding>
       <Skeleton.Button

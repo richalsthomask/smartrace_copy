@@ -5,7 +5,7 @@ import MainLayout from "../../../components/MainLayout";
 import ContentHeader from "../../../components/ContentHeader";
 import PrizeSearchContent from "../../../components/ResultManagement/PrizeSearch";
 
-function ResultsSummary() {
+function PrizeSearch() {
   const { t } = useTranslation();
   return (
     <MainLayout>
@@ -27,7 +27,7 @@ function ResultsSummary() {
   );
 }
 
-export default ResultsSummary;
+export default PrizeSearch;
 
 export async function getStaticProps({ locale }) {
   return {

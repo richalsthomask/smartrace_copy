@@ -102,7 +102,7 @@ function ResultSummaryList({
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);
   };
-  console.log("filters", filters);
+
   useEffect(() => {
     if (!_.isEmpty(filters)) {
       fetchData();
@@ -183,7 +183,6 @@ function ResultSummaryList({
             let totalFailedTest = 0;
             let totalPendingLabTest = 0;
             let totalCancelled = 0;
-            console.log("pageData", pageData);
             pageData.forEach(
               ({
                 NoOfParticipants,

@@ -38,12 +38,9 @@ function SwapRegistrationForm({
   const { t } = useTranslation();
   const { locale } = useRouter();
 
-  console.log("selectedRound", selectedRound);
-
   const { roundListByRace } = useSelector((state: any) => state.events);
   const { registrationByNeckNumber, registrationByNeckNumberStatus } =
     useSelector((state: any) => state.raceResult);
-  console.log("registrationByNeckNumber", registrationByNeckNumber);
 
   const saveData = async (
     data: any,

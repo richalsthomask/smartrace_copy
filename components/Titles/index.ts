@@ -29,12 +29,20 @@ export const TabTitle = styled.h2<TabTitleProps>`
         `}
 `;
 
-export const TableBlackText = styled.p`
+export const TableBlackText = styled.p<TableBlackTextProps>`
   margin: 0;
   font-size: 14px;
   font-weight: 400;
   color: ${(props) => props.theme.colors.BLACK};
-  white-space: nowrap;
+  ${(props) =>
+    props.noWrap
+      ? css`
+          /* white-space: normal; */
+          max-width: 500px;
+        `
+      : css`
+          white-space: nowrap;
+        `}
 `;
 
 export const TableYellowText = styled.p`
@@ -55,4 +63,7 @@ export const TableGreyText = styled.p`
 
 interface TabTitleProps {
   readonly active: boolean;
+}
+interface TableBlackTextProps {
+  readonly noWrap: boolean;
 }

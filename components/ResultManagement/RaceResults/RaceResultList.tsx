@@ -41,7 +41,6 @@ function RaceResultList({
   const dispatch = useDispatch();
 
   const handleDeleteRaceResult = async (result: any) => {
-    console.log("result", result);
     const resultAction = await dispatch(
       deleteResult({ Id: result?.Id }) as any
     );
@@ -72,7 +71,7 @@ function RaceResultList({
   const { raceResults, raceResultsStatus, TotalRecords, filters } = useSelector(
     (state: any) => state.raceResult
   );
-  console.log("raceResults", raceResults);
+
   const handleExportClick = () => {
     var date = moment(new Date()).format("YYYYMMDDHHmmss");
     const filteredData = raceResults.map((item: { [x: string]: any }) =>
@@ -92,7 +91,7 @@ function RaceResultList({
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);
   };
-  console.log("filters", filters);
+
   useEffect(() => {
     if (!_.isEmpty(filters)) {
       fetchData();
@@ -121,7 +120,7 @@ function RaceResultList({
     onChange: handleTableChange,
     showSizeChanger: false,
   };
-  console.log("raceResults", raceResults);
+
   return (
     <Card
       title={

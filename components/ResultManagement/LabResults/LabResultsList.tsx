@@ -132,7 +132,7 @@ function LabResultsList({
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);
   };
-  console.log("filters", filters);
+
   useEffect(() => {
     if (!_.isEmpty(filters)) {
       fetchData();

@@ -63,7 +63,7 @@ function BloodTestResultUpdateForm({
       setErrors(resultAction?.payload);
     }
   };
-  console.log("selectedLabResult", selectedLabResult);
+
   return (
     <Formik
       initialValues={{
@@ -87,14 +87,12 @@ function BloodTestResultUpdateForm({
       enableReinitialize={selectedLabResult}
       validationSchema={bloodTestSchema}
       onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
-        console.log("data", data);
         delete data.SampleSerialNumber;
         const bloodSubstances = _.filter(
           labSubstanceListByType,
           (labSubstanceItem) =>
             _.includes(data?.BloodSubstanceId, labSubstanceItem?.Id)
         );
-        console.log("bloodSubstances", bloodSubstances);
         const payload = {
           ...data,
           TestType: 1,
@@ -109,9 +107,6 @@ function BloodTestResultUpdateForm({
           UrineTestComment: "",
           UrineTestResult: "",
         };
-        console.log("payload", payload);
-        // setSubmitting(false);
-        // return;
         saveData(payload, setErrors, resetForm, setSubmitting);
       }}
     >
