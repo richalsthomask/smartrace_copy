@@ -53,6 +53,7 @@
   "btn_text_new_round": "Add Round",
   "btn_text_delete_template": "Delete Template",
   "btn_text_new_template": "New Template",
+  "btn_text_add_news": "Add News",
   "button_text_clear": "Clear",
   "button_text_download_failed_result": "Download Failed Result",
   "button_text_pass_all": "Pass All",
@@ -750,5 +751,12 @@
   "news_table_column_ImagePath": "Image",
   "news_table_column_Race": "Race",
   "news_table_column_IsActive": "Is Active",
-  "news_card_title": "News"
+  "news_card_title": "News",
+  "news_management_modal_title": "Add/Edit News",
+  "news_management_news_created_successfully": "News created successfully",
+  "news_management_news_updated_successfully": "News updated successfully",
+  "news_management_inactive_confirm_text": "You are going to inactivate the news. Do you confirm?",
+  "news_management_active_confirm_text": "You are going to activate the news. Do you confirm?",
+  "news_management_active_success": "News activated successfully",
+  "news_management_inactive_success": "News inactivated successfully"
 }

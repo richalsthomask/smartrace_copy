@@ -4,9 +4,14 @@ import { useTranslation } from "react-i18next";
 import MainLayout from "../../../components/MainLayout";
 import ContentHeader from "../../../components/ContentHeader";
 import NewsManagementContent from "../../../components/Media/NewsManagement";
+import Buttons from "../../../components/Buttons";
+import { useDispatch } from "react-redux";
+import { formModalToggler } from "../../../store/slices/commonSlice";
 
 function NewsManagement() {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
+
   return (
     <MainLayout>
       <ContentHeader
@@ -20,7 +25,15 @@ function NewsManagement() {
             title: t("common:bread_crumb_title_news"),
           },
         ]}
-        buttonSectionChildren={false}
+        buttonSectionChildren={
+          <Buttons.Button
+            onClick={() => {
+              dispatch(formModalToggler(true));
+            }}
+          >
+            {t("common:btn_text_add_news")}
+          </Buttons.Button>
+        }
       />
       <NewsManagementContent />
     </MainLayout>
