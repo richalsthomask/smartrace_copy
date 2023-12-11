@@ -5,7 +5,7 @@ import { formModalToggler } from "../../../store/slices/commonSlice";
 import Modal from "../../../components/CustomModal";
 import AddVideoForm from "./AddVideoForm";
 
-function AddVideoFormModal({ selectedVideo }: { selectedVideo: any }) {
+function AddVideoFormModal() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { formModalVisible } = useSelector((state: any) => state.common);
@@ -22,7 +22,7 @@ function AddVideoFormModal({ selectedVideo }: { selectedVideo: any }) {
       destroyOnClose
       maskClosable={false}
     >
-      <AddVideoForm selectedVideo={selectedVideo} />
+      <AddVideoForm />
     </Modal>
   );
 }

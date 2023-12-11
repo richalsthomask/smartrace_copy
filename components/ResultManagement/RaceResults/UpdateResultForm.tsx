@@ -62,7 +62,6 @@ function UpdateResultForm({ selectedRaceResult }: { selectedRaceResult: any }) {
       enableReinitialize={selectedRaceResult}
       validationSchema={createUpdateResultSchema}
       onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
-        console.log("data", data);
         const payload = {
           ...data,
           Id: selectedRaceResult?.RegistartionDetails?.Id,
@@ -70,8 +69,6 @@ function UpdateResultForm({ selectedRaceResult }: { selectedRaceResult: any }) {
           FinalRank: data?.InitialRank,
           Duration: dayjs(data?.Duration).format("mm:ss:SSS"),
         };
-        console.log("payload", payload);
-        // return;
         saveData(payload, setErrors, resetForm, setSubmitting);
       }}
     >

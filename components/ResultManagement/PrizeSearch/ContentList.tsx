@@ -125,7 +125,6 @@ function ContentList({
             let totalClaimCreditAmount = 0;
             let totalClaimPaidAmount = 0;
             let totalClaimDebitAdjustAmount = 0;
-            console.log("pageData", pageData);
             pageData.forEach(
               ({
                 PrizeDetail,

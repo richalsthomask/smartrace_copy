@@ -6,6 +6,7 @@ import { formModalToggler } from "../../../store/slices/commonSlice";
 import {
   activateInActivateVideo,
   getVideoList,
+  setSelectedVideo,
 } from "../../../store/slices/videoSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import moment from "moment";
@@ -35,14 +36,13 @@ function Gallery() {
 
   const [currentPage, setCurrentPage] = useState(1);
   const [fetchDataNow, setFetchDataNow] = useState(false);
-  const [selectedVideo, setSelectedVideo] = useState<any>(null);
 
   const { videoList, videoListStatus, TotalRecords } = useSelector(
     (state: any) => state.video
   );
 
   const handleEditVideo = (video: any) => {
-    setSelectedVideo(video);
+    dispatch(setSelectedVideo(video));
     dispatch(formModalToggler(true));
   };
 
@@ -147,7 +147,7 @@ function Gallery() {
           />
         )}
       </Card>
-      <AddVideoFormModal selectedVideo={selectedVideo} />
+      <AddVideoFormModal />
     </Fragment>
   );
 }

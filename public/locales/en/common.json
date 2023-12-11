@@ -706,6 +706,8 @@
   "lab_test_update_card_title": "LAB TEST DETAILS - {{testNumber}}",
   "lab_test_updated_successfully": "Lab test details updated successfully",
   "lab_test_fine_details_card_title": "Fine Details",
+  "lab_test_fine_created_successfully": "Fine details created successfully",
+  "lab_test_fine_updated_successfully": "Fine details updated successfully",
 
   "__comment_results_summary_page": "Results Summary",
   "bread_crumb_title_results_summary": "Results Summary",

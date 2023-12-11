@@ -7,6 +7,7 @@ import NewsManagementContent from "../../../components/Media/NewsManagement";
 import Buttons from "../../../components/Buttons";
 import { useDispatch } from "react-redux";
 import { formModalToggler } from "../../../store/slices/commonSlice";
+import { setSelectedNews } from "../../../store/slices/newsSlice";
 
 function NewsManagement() {
   const { t } = useTranslation();
@@ -29,6 +30,7 @@ function NewsManagement() {
           <Buttons.Button
             onClick={() => {
               dispatch(formModalToggler(true));
+              dispatch(setSelectedNews(null));
             }}
           >
             {t("common:btn_text_add_news")}

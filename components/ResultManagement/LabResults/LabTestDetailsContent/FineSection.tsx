@@ -126,26 +126,50 @@ function FineSection() {
             }}
             enableReinitialize
             onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
-              const payload = {
-                ...data,
-                FineType: 1,
-                Team: 1,
-                Category: 1,
-                Reason: 2,
-                AppointmentDate: dayjs(data.AppointmentDate).format(
-                  "YYYY-MM-DD"
-                ),
-                BanPeriodFrom: dayjs(data.BanPeriodFrom).format("YYYY-MM-DD"),
-                BanPeriodTo: dayjs(data.BanPeriodTo).format("YYYY-MM-DD"),
-                LabResultId: labTestDetails?.Id,
-                CamelId:
-                  labTestDetails?.RaceResult?.RegistartionDetails?.Camel?.Id,
-                ParticipantId:
-                  labTestDetails?.RaceResult?.RegistartionDetails?.Participants
-                    ?.Id,
-              };
-              console.log("payload", payload);
-              //   return;
+              const payload = labTestDetails?.FineDetails
+                ? {
+                    ...data,
+                    Id: labTestDetails?.FineDetails?.Id,
+                    FineType: 1,
+                    Team: 1,
+                    Category: 1,
+                    Reason: 2,
+                    AppointmentDate: dayjs(data.AppointmentDate).format(
+                      "YYYY-MM-DD"
+                    ),
+                    BanPeriodFrom: dayjs(data.BanPeriodFrom).format(
+                      "YYYY-MM-DD"
+                    ),
+                    BanPeriodTo: dayjs(data.BanPeriodTo).format("YYYY-MM-DD"),
+                    LabResultId: labTestDetails?.Id,
+                    CamelId:
+                      labTestDetails?.RaceResult?.RegistartionDetails?.Camel
+                        ?.Id,
+                    ParticipantId:
+                      labTestDetails?.RaceResult?.RegistartionDetails
+                        ?.Participants?.Id,
+                  }
+                : {
+                    ...data,
+                    FineType: 1,
+                    Team: 1,
+                    Category: 1,
+                    Reason: 2,
+                    AppointmentDate: dayjs(data.AppointmentDate).format(
+                      "YYYY-MM-DD"
+                    ),
+                    BanPeriodFrom: dayjs(data.BanPeriodFrom).format(
+                      "YYYY-MM-DD"
+                    ),
+                    BanPeriodTo: dayjs(data.BanPeriodTo).format("YYYY-MM-DD"),
+                    LabResultId: labTestDetails?.Id,
+                    CamelId:
+                      labTestDetails?.RaceResult?.RegistartionDetails?.Camel
+                        ?.Id,
+                    ParticipantId:
+                      labTestDetails?.RaceResult?.RegistartionDetails
+                        ?.Participants?.Id,
+                  };
               labTestDetails?.FineDetails
                 ? updateData(payload, setErrors, resetForm, setSubmitting)
                 : saveData(payload, setErrors, resetForm, setSubmitting);

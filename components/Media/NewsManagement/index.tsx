@@ -18,6 +18,7 @@ import { createNotification } from "../../../store/slices/toastNotificationSlice
 import {
   activateInActivateNews,
   getNewsList,
+  setSelectedNews,
 } from "../../../store/slices/newsSlice";
 
 function NewsManagement() {
@@ -31,14 +32,13 @@ function NewsManagement() {
 
   const [currentPage, setCurrentPage] = useState(1);
   const [fetchDataNow, setFetchDataNow] = useState(false);
-  const [selectedNews, setSelectedNews] = useState<any>(null);
 
-  const { videoList, videoListStatus, TotalRecords } = useSelector(
+  const { newsList, newsListStatus, TotalRecords } = useSelector(
     (state: any) => state.news
   );
 
   const handleEditNews = (news: any) => {
-    setSelectedNews(news);
+    dispatch(setSelectedNews(news));
     dispatch(formModalToggler(true));
   };
 
@@ -68,7 +68,7 @@ function NewsManagement() {
 
   const handleExportClick = () => {
     var date = moment(new Date()).format("YYYYMMDDHHmmss");
-    const filteredData = videoList.map((item: { [x: string]: any }) =>
+    const filteredData = newsList.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
         acc[dataIndex] = item[dataIndex];
@@ -127,14 +127,14 @@ function NewsManagement() {
           />
         }
       >
-        {videoListStatus === "loading" ? (
+        {newsListStatus === "loading" ? (
           <TableLoader />
-        ) : videoList?.length < 1 ? (
+        ) : newsList?.length < 1 ? (
           <NotFound description={t("common:no_news")} />
         ) : (
           <Table
             columns={columns}
-            dataSource={videoList}
+            dataSource={newsList}
             scroll={{ x: 1000 }}
             currentPage={currentPage}
             onChange={handleTableChange}
@@ -143,7 +143,7 @@ function NewsManagement() {
           />
         )}
       </Card>
-      <AddNewsFormModal selectedNews={selectedNews} />
+      <AddNewsFormModal />
     </Fragment>
   );
 }

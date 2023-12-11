@@ -19,10 +19,12 @@ import {
 } from "../../../store/slices/newsSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 
-function AddNewsForm({ selectedNews }: { selectedNews: any }) {
+function AddNewsForm() {
   const { locale } = useRouter();
   const dispatch = useDispatch();
   const { t } = useTranslation();
+
+  const { selectedNews } = useSelector((state: any) => state.news);
 
   useEffect(() => {
     dispatch(getEventsListForRace({}) as any);

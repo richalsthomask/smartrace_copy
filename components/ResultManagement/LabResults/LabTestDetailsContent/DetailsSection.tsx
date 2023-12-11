@@ -100,7 +100,6 @@ function DetailsSection() {
                 ...data,
                 Id: labTestDetails?.Id,
               };
-              console.log("payload", payload);
               saveData(payload, setErrors, resetForm, setSubmitting);
             }}
           >

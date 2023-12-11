@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { formModalToggler } from "../../../store/slices/commonSlice";
 import Modal from "../../../components/CustomModal";
 
-function AddNewsFormModal({ selectedNews }: { selectedNews: any }) {
+function AddNewsFormModal() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { formModalVisible } = useSelector((state: any) => state.common);
@@ -22,7 +22,7 @@ function AddNewsFormModal({ selectedNews }: { selectedNews: any }) {
       destroyOnClose
       maskClosable={false}
     >
-      <AddNewsForm selectedNews={selectedNews} />
+      <AddNewsForm />
     </Modal>
   );
 }

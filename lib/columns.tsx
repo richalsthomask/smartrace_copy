@@ -4761,7 +4761,6 @@ export let raceResultColumns = (
     key: "NeckNumber",
     render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>
-        {console.log("recors", record)}
         {record?.RegistartionDetails?.NeckNumber || " - "}
       </TableBlackText>
     ),

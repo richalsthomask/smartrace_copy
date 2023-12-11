@@ -23,10 +23,12 @@ import Buttons from "../../Buttons";
 import dayjs from "dayjs";
 import moment from "moment";
 
-function AddVideoForm({ selectedVideo }: { selectedVideo: any }) {
+function AddVideoForm() {
   const { locale } = useRouter();
   const dispatch = useDispatch();
   const { t } = useTranslation();
+
+  const { selectedVideo } = useSelector((state: any) => state.video);
 
   useEffect(() => {
     dispatch(getEventsListForRace({}) as any);
@@ -104,11 +106,7 @@ function AddVideoForm({ selectedVideo }: { selectedVideo: any }) {
       setErrors(resultAction?.payload);
     }
   };
-  console.log("selectedVideo", selectedVideo);
-  console.log(
-    "duration",
-    dayjs(moment().format("YYYY-MM-DD") + " " + selectedVideo?.Duration)
-  );
+
   return (
     <Formik
       initialValues={{
