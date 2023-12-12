@@ -1,0 +1,151 @@
+import { useRouter } from "next/router";
+import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useDispatch, useSelector } from "react-redux";
+import { reRankAdditionalColumns, reRankColumns } from "../../../lib/columns";
+import moment from "moment";
+import { exportTableToExcel } from "../../../lib/exportUtils";
+import _ from "lodash";
+import { ITEMS_PER_PAGE } from "../../../lib/constants";
+import { getResultListForRerank } from "../../../store/slices/reRankingSlice";
+import Card from "../../../components/CustomCard";
+import Table from "../../../components/CustomTable";
+import CardTitle from "../../CustomCard/CardTitle";
+import ExtraContent from "../../Camel/ExtraContent";
+import { TableLoader } from "../../Loaders";
+import NotFound from "../../NotFound";
+import {
+  formModalToggler,
+  formModalTwoToggler,
+} from "../../../store/slices/commonSlice";
+import Buttons from "../../Buttons";
+
+function ReRankList({
+  currentPage,
+  setCurrentPage,
+  setSelectedReRankResult,
+}: {
+  currentPage: number;
+  setCurrentPage: any;
+  setSelectedReRankResult: any;
+}) {
+  const router = useRouter();
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
+
+  const handelReRank = (result: any) => {
+    setSelectedReRankResult(result);
+    dispatch(formModalToggler(true));
+  };
+
+  const handleBulkReRank = () => {
+    dispatch(formModalTwoToggler(true));
+  };
+
+  const [columns, setColumns] = useState(
+    reRankColumns(t, router?.locale, handelReRank)
+  );
+
+  const {
+    resultListForReRank,
+    resultListForReRankStatus,
+    TotalRecords,
+    filters,
+  } = useSelector((state: any) => state.reRank);
+
+  const handleExportClick = () => {
+    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    const filteredData = resultListForReRank.map((item: { [x: string]: any }) =>
+      columns.reduce((acc: any, column: any) => {
+        const dataIndex = column.dataIndex;
+        acc[dataIndex] = item[dataIndex];
+        return acc;
+      }, {})
+    );
+    exportTableToExcel(
+      filteredData,
+      `Result-Management-${date}`,
+      `Re-Rank-Race-Result-List-${date}`
+    );
+  };
+
+  const handleTableChange = (pagination: any, filters: any, sorter: any) => {
+    setCurrentPage(pagination.current);
+  };
+
+  useEffect(() => {
+    if (!_.isEmpty(filters)) {
+      fetchData();
+    }
+  }, [currentPage]);
+
+  const fetchData = () => {
+    // Calculate the beginIndex and endIndex based on the current page and pageSize
+    const beginIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+    const endIndex = currentPage * ITEMS_PER_PAGE - 1;
+    // Make your API call here with the beginIndex and endIndex
+    // Pass any additional parameters required by your API
+    dispatch(
+      getResultListForRerank({
+        beginIndex: beginIndex,
+        endIndex: endIndex,
+        ...filters,
+      }) as any
+    );
+  };
+
+  const paginationConfig = {
+    current: currentPage,
+    pageSize: ITEMS_PER_PAGE,
+    total: TotalRecords,
+    onChange: handleTableChange,
+    showSizeChanger: false,
+  };
+
+  return (
+    <Card
+      title={
+        <CardTitle title={t("common:re_ranking_card_title")} subTitle={false} />
+      }
+      extra={
+        <ExtraContent
+          columns={columns}
+          setColumns={setColumns}
+          handleExportClick={handleExportClick}
+          additionalColumns={reRankAdditionalColumns(t, router?.locale)}
+          additionalButtons={
+            resultListForReRank?.length > 0 ? (
+              <Buttons.Button
+                onClick={() => {
+                  handleBulkReRank();
+                }}
+              >
+                {t("common:button_text_bulk_re_rank")}
+              </Buttons.Button>
+            ) : null
+          }
+        />
+      }
+    >
+      {resultListForReRankStatus === "loading" ? (
+        <TableLoader />
+      ) : resultListForReRank?.length < 1 ? (
+        <NotFound description={t("common:no_re_rank")} />
+      ) : (
+        <Table
+          columns={columns}
+          dataSource={resultListForReRank}
+          scroll={{ x: 1000 }}
+          currentPage={currentPage}
+          onChange={handleTableChange}
+          rowKey={(row: { RegistrationId: any; RegistartionDetails: any }) =>
+            row.RegistrationId ? row.RegistrationId : row.RegistartionDetails.Id
+          }
+          pagination={paginationConfig}
+        />
+      )}
+    </Card>
+  );
+}
+
+export default ReRankList;

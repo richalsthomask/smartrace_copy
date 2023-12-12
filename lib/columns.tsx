@@ -5991,3 +5991,229 @@ export let videoAdditionalColumns = (t: any, locale: any) => [
     ),
   },
 ];
+
+export let reRankColumns = (t: any, locale: any, handelReRank: any) => [
+  {
+    title: t("common:age_breed_check_table_column_Races"),
+    dataIndex: "Races",
+    key: "Races",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar"
+          ? record?.RegistartionDetails?.Races?.RaceNameA
+          : record?.RegistartionDetails?.Races?.RaceNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:prize_search_table_column_SerailNumber"),
+    dataIndex: "SerailNumber",
+    key: "SerailNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.RegistartionDetails?.Round?.SerailNumber || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_camel_name"),
+    dataIndex: locale === "ar" ? "CamelNameA" : "CamelNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar"
+          ? record?.RegistartionDetails?.Camel?.CamelNameA
+          : record?.RegistartionDetails?.Camel?.CamelNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_microchip_number"),
+    dataIndex: "MicrochipNumber",
+    key: "microchip_number",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>
+        {record?.RegistartionDetails?.Camel?.MicrochipNumber}
+      </TableGreyText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_CamelCategoryName"),
+    dataIndex: "CamelCategoryName",
+    key: "CamelCategoryName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.RegistartionDetails?.Camel?.CamelCategoryName || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_gender"),
+    dataIndex: "GenderName",
+    key: "GenderName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.RegistartionDetails?.Camel?.GenderName || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_ParticipantName"),
+    dataIndex: locale === "ar" ? "ParticipantNameA" : "ParticipantNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar"
+          ? record?.RegistartionDetails?.Participants?.ParticipantNameA
+          : record?.RegistartionDetails?.Participants?.ParticipantNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:renewal_request_table_column_ParticipantNumber"),
+    dataIndex: "ParticipantNumber",
+    key: "ParticipantNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.RegistartionDetails?.Participants?.ParticipantNumber}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_CountryOfregistrationName"),
+    dataIndex: "CountryOfregistrationName",
+    key: "CountryOfregistrationName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.RegistartionDetails?.Participants?.CountryOfregistrationName ||
+          "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_NeckNumber"),
+    dataIndex: "NeckNumber",
+    key: "NeckNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.RegistartionDetails?.NeckNumber || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:re_rank_table_column_AgeCheckPending"),
+    dataIndex: "AgeCheckPending",
+    key: "AgeCheckPending",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.RegistartionDetails?.Camel?.AgeCheckPending} />
+    ),
+  },
+  {
+    title: t("common:re_rank_table_column_BreedCheckPending"),
+    dataIndex: "BreedCheckPending",
+    key: "BreedCheckPending",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox
+        checked={record?.RegistartionDetails?.Camel?.BreedCheckPending}
+      />
+    ),
+  },
+  {
+    title: t("common:re_rank_table_column_InitialRank"),
+    dataIndex: "Rank",
+    key: "Rank",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.InitialRank || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:re_rank_table_column_NewRank"),
+    dataIndex: "NewRank",
+    key: "NewRank",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{record?.NewRank || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:re_rank_table_column_FinalRank"),
+    dataIndex: "FinalRank",
+    key: "FinalRank",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.FinalRank || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:race_results_table_column_LabTest"),
+    dataIndex: "LabTest",
+    key: "LabTest",
+    render: (text: any, record: any, index: any) =>
+      record?.TestResult == 1 ? (
+        <Icons.StatusPaused />
+      ) : record?.TestResult == 2 ? (
+        <Icons.SuccessFilled />
+      ) : record?.TestResult == 3 ? (
+        <Icons.CloseFilled />
+      ) : null,
+  },
+  {
+    title: "",
+    dataIndex: "DeleteQualification",
+    key: "Action",
+    render: (text: any, record: any, index: any) => (
+      <Tooltip placement="top" title={t("common:table_tooltip_re_rank")}>
+        <Buttons.Ghost
+          onClick={() => {
+            handelReRank(record);
+          }}
+        >
+          <Icons.ReRank />
+        </Buttons.Ghost>
+      </Tooltip>
+    ),
+  },
+];
+
+export let reRankAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:search_camels_table_column_created_by"),
+    dataIndex: "CreatedBy",
+    key: "CreatedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_created_date"),
+    dataIndex: "CreatedDate",
+    key: "CreatedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {moment(text).format("DD/MM/YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_by"),
+    dataIndex: "ModifiedBy",
+    key: "ModifiedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_date"),
+    dataIndex: "ModifiedDate",
+    key: "ModifiedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {moment(text).format("DD/MM/YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+];

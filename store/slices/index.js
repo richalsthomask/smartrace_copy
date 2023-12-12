@@ -4,6 +4,7 @@ import camelReducer from "./camelSlice";
 import videoReducer from "./videoSlice";
 import commonReducer from "./commonSlice";
 import eventsReducer from "./eventsSlice";
+import reRankReducer from "./reRankingSlice";
 import dashboardReducer from "./dashboardSlice";
 import labResultReducer from "./labResultSlice";
 import localCamelReducer from "./localCamelSlice";
@@ -32,6 +33,7 @@ const rootReducer = combineReducers({
   camel: camelReducer,
   common: commonReducer,
   events: eventsReducer,
+  reRank: reRankReducer,
   dashboard: dashboardReducer,
   labResult: labResultReducer,
   localCamel: localCamelReducer,
