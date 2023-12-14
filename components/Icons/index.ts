@@ -50,6 +50,7 @@ import LockLinearIcon from "./LockLinear";
 import FilePDFIcon from "./FilePDF";
 import ReRankIcon from "./ReRankIcon";
 import RevertIcon from "./RevertIcon";
+import RecieptIcon from "./RecieptIcon";
 
 const Icons = {
   CPU: CPUIcon,
@@ -108,6 +109,7 @@ const Icons = {
   FilePDF: FilePDFIcon,
   ReRank: ReRankIcon,
   Revert: RevertIcon,
+  Reciept: RecieptIcon,
 };
 
 export default Icons;
