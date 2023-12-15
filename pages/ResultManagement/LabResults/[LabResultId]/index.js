@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from "react-redux";
 import Link from "next/link";
 import { getLabTestDetailById } from "../../../../store/slices/labResultSlice";
 import LabTestDetailsContent from "../../../../components/ResultManagement/LabResults/LabTestDetailsContent";
+
 function LabResultDetails() {
   const router = useRouter();
   const { t } = useTranslation();
@@ -15,9 +16,7 @@ function LabResultDetails() {
 
   const [fetchDataNow, setFetchDataNow] = useState(false);
 
-  const { labTestDetails, labTestDetailsStatus } = useSelector(
-    (state) => state.labResult
-  );
+  const { labTestDetails } = useSelector((state) => state.labResult);
 
   useEffect(() => {
     setFetchDataNow(true);

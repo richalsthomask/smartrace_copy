@@ -48,6 +48,9 @@ import ExclamationSolidIcon from "./ExclamationSolidIcon";
 import ForbiddenCircleIcon from "./ForbiddenCircle";
 import LockLinearIcon from "./LockLinear";
 import FilePDFIcon from "./FilePDF";
+import ReRankIcon from "./ReRankIcon";
+import RevertIcon from "./RevertIcon";
+import RecieptIcon from "./RecieptIcon";
 
 const Icons = {
   CPU: CPUIcon,
@@ -104,6 +107,9 @@ const Icons = {
   ForbiddenCircle: ForbiddenCircleIcon,
   LockLinear: LockLinearIcon,
   FilePDF: FilePDFIcon,
+  ReRank: ReRankIcon,
+  Revert: RevertIcon,
+  Reciept: RecieptIcon,
 };
 
 export default Icons;

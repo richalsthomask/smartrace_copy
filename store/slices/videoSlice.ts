@@ -4,7 +4,7 @@ import { createNotification } from "./toastNotificationSlice";
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 // Define a type for the slice state
-export interface NewsState {
+export interface VideoState {
   videoList: any[];
   videoListStatus: string;
   TotalRecords: number;
@@ -13,7 +13,7 @@ export interface NewsState {
   error: string | null;
 }
 
-const initialState: NewsState = {
+const initialState: VideoState = {
   videoList: [],
   videoListStatus: "idle",
   TotalRecords: 1,

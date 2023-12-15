@@ -424,5 +424,25 @@
   "video_add_label_Winner": "Winner",
   "video_add_placeholder_Winner": "Enter winner",
   "video_add_label_Winningcamel": "Winning Camel",
-  "video_add_placeholder_Winningcamel": "Enter winning camel"
+  "video_add_placeholder_Winningcamel": "Enter winning camel",
+
+  "__comment_fine": "Fine",
+  "fine_filter_label_teamId": "Team",
+  "fine_filter_placeholder_teamId": "Select team",
+  "fine_payment_label_PayCategory": "Payment Category",
+  "fine_payment_placeholder_PayCategory": "Select payment category",
+  "fine_payment_label_PayType": "Payment Type",
+  "fine_payment_placeholder_PayType": "Select payment type",
+  "fine_payment_label_PaidAmount": "Paid Amount",
+  "fine_payment_placeholder_PaidAmount": "Enter paid amount",
+  "fine_payment_label_PaidDate": "Paid Date",
+  "fine_payment_placeholder_PaidDate": "Select paid date",
+  "fine_payment_label_PaidBy": "Paid By",
+  "fine_payment_placeholder_PaidBy": "Enter paid by",
+  "fine_payment_label_MobileNumber": "Mobile Number",
+  "fine_payment_placeholder_MobileNumber": "Enter mobile number",
+  "fine_payment_label_TransactionRef": "Transaction Reference",
+  "fine_payment_placeholder_TransactionRef": "Enter transaction reference",
+  "fine_payment_label_Remarks": "Remarks",
+  "fine_payment_placeholder_Remarks": "Enter remarks"
 }

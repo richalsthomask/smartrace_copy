@@ -45,6 +45,16 @@ export interface CommonState {
   raceCategoryListStatus: string;
   raceTimingList: any[];
   raceTimingListStatus: string;
+  fineTeamsList: any[];
+  fineTeamsListStatus: string;
+  fineCategoryList: any[];
+  fineCategoryListStatus: string;
+  fineReasonList: any[];
+  fineReasonListStatus: string;
+  finePaymentCategoryList: any[];
+  finePaymentCategoryListStatus: string;
+  finePaymentTypeList: any[];
+  finePaymentTypeListStatus: string;
   message: string | null;
   formModalVisible: boolean;
   formModalTwoVisible: boolean;
@@ -99,6 +109,16 @@ const initialState: CommonState = {
   raceCategoryListStatus: "idle",
   raceTimingList: [],
   raceTimingListStatus: "idle",
+  fineTeamsList: [],
+  fineTeamsListStatus: "idle",
+  fineCategoryList: [],
+  fineCategoryListStatus: "idle",
+  fineReasonList: [],
+  fineReasonListStatus: "idle",
+  finePaymentCategoryList: [],
+  finePaymentCategoryListStatus: "idle",
+  finePaymentTypeList: [],
+  finePaymentTypeListStatus: "idle",
   message: null,
   formModalVisible: false,
   formModalTwoVisible: false,
@@ -320,6 +340,56 @@ export const getRaceTiming = createAsyncThunk(
   "common/getRaceTiming",
   async (params: any) => {
     const response = await axiosInstance.get("Common/getRaceTiming", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
+export const getFineTeams = createAsyncThunk(
+  "common/getFineTeams",
+  async (params: any) => {
+    const response = await axiosInstance.get("Common/getFineTeams", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
+export const getFineCategory = createAsyncThunk(
+  "common/getFineCategory",
+  async (params: any) => {
+    const response = await axiosInstance.get("Common/getFineCategory", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
+export const getFineReason = createAsyncThunk(
+  "common/getFineReason",
+  async (params: any) => {
+    const response = await axiosInstance.get("Common/getFineReason", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
+export const getFinePaymentCategory = createAsyncThunk(
+  "common/getFinePaymentCategory",
+  async (params: any) => {
+    const response = await axiosInstance.get("Common/getFinePaymentCategory", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
+export const getFinePaymentType = createAsyncThunk(
+  "common/getFinePaymentType",
+  async (params: any) => {
+    const response = await axiosInstance.get("Common/getFinePaymentType", {
       params,
     });
     return response?.data;
@@ -729,6 +799,91 @@ const commonSlice = createSlice({
       )
       .addCase(getRaceTiming.rejected, (state) => {
         state.raceTimingListStatus = "failed";
+      })
+      .addCase(getFineTeams.pending, (state) => {
+        state.fineTeamsListStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getFineTeams.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.fineTeamsListStatus = "succeeded";
+          if (action.payload.data) {
+            state.fineTeamsList = action.payload.data;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getFineTeams.rejected, (state) => {
+        state.fineTeamsListStatus = "failed";
+      })
+      .addCase(getFineCategory.pending, (state) => {
+        state.fineCategoryListStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getFineCategory.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.fineCategoryListStatus = "succeeded";
+          if (action.payload.data) {
+            state.fineCategoryList = action.payload.data;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getFineCategory.rejected, (state) => {
+        state.fineCategoryListStatus = "failed";
+      })
+      .addCase(getFineReason.pending, (state) => {
+        state.fineReasonListStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getFineReason.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.fineReasonListStatus = "succeeded";
+          if (action.payload.data) {
+            state.fineReasonList = action.payload.data;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getFineReason.rejected, (state) => {
+        state.fineReasonListStatus = "failed";
+      })
+      .addCase(getFinePaymentCategory.pending, (state) => {
+        state.finePaymentCategoryListStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getFinePaymentCategory.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.finePaymentCategoryListStatus = "succeeded";
+          if (action.payload.data) {
+            state.finePaymentCategoryList = action.payload.data;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getFinePaymentCategory.rejected, (state) => {
+        state.finePaymentCategoryListStatus = "failed";
+      })
+      .addCase(getFinePaymentType.pending, (state) => {
+        state.finePaymentTypeListStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getFinePaymentType.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.finePaymentTypeListStatus = "succeeded";
+          if (action.payload.data) {
+            state.finePaymentTypeList = action.payload.data;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getFinePaymentType.rejected, (state) => {
+        state.finePaymentTypeListStatus = "failed";
       });
   },
 });
