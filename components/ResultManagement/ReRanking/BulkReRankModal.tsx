@@ -5,19 +5,60 @@ import { useDispatch, useSelector } from "react-redux";
 import Modal from "../../../components/CustomModal";
 import { Col, Row, Space } from "antd";
 import Buttons from "../../Buttons";
+import {
+  bulkReRank,
+  getAsynchReRankProcessStatus,
+} from "../../../store/slices/reRankingSlice";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
 
 function BulkReRankModal() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { formModalTwoVisible } = useSelector((state: any) => state.common);
 
-  const { reRankButtonLoader, cancelRankButtonLoader } = useSelector(
+  const { reRankButtonLoader, cancelRankButtonLoader, filters } = useSelector(
     (state: any) => state.reRank
   );
 
-  const submitBulkReRankAll = async () => {};
+  const submitBulkReRankAll = async () => {
+    const data = {
+      EventId: filters?.eventId || "",
+      RaceId: filters?.raceId || "",
+      RoundId: filters?.roundId || "",
+      IsRerankPublic: "False",
+    };
+    const resultAction = await dispatch(bulkReRank(data) as any);
+    if (bulkReRank.fulfilled.match(resultAction)) {
+      dispatch(getAsynchReRankProcessStatus({}) as any);
+      dispatch(
+        createNotification({
+          message: t("common:lab_result_bulk_re_rank_all_success"),
+          type: "success",
+        })
+      );
+      dispatch(formModalTwoToggler(false));
+    }
+  };
 
-  const submitBulkReRankPublicOnly = async () => {};
+  const submitBulkReRankPublicOnly = async () => {
+    const data = {
+      EventId: filters?.eventId || "",
+      RaceId: filters?.raceId || "",
+      RoundId: filters?.roundId || "",
+      IsRerankPublic: "True",
+    };
+    const resultAction = await dispatch(bulkReRank(data) as any);
+    if (bulkReRank.fulfilled.match(resultAction)) {
+      dispatch(getAsynchReRankProcessStatus({}) as any);
+      dispatch(
+        createNotification({
+          message: t("common:lab_result_bulk_re_rank_public_only_success"),
+          type: "success",
+        })
+      );
+      dispatch(formModalTwoToggler(false));
+    }
+  };
 
   return (
     <Modal

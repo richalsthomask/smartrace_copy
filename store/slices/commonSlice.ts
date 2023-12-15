@@ -404,7 +404,6 @@ const commonSlice = createSlice({
       state.formModalVisible = action.payload;
     },
     formModalTwoToggler: (state, action) => {
-      console.log("action", action);
       state.formModalTwoVisible = action.payload;
     },
     formModalThreeToggler: (state, action) => {

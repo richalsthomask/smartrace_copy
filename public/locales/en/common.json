@@ -840,5 +840,13 @@
   "fine_detail_appointment_modal_title": "Add / Edit Appointment",
   "fine_detail_appointment_create_success": "Fine appointment created successfully",
   "fine_detail_new_appointment_modal_title": "New Payment",
-  "fine_detail_fine_payment_create_success": "Fine payment created successfully"
+  "fine_detail_fine_payment_create_success": "Fine payment created successfully",
+  "fine_detail_fine_appointment_delete_success": "Appointment deleted successfully",
+  "fine_detail_fine_appointment_delete_confirm_text": "You are going to delete the selected appointment. Do you confirm?",
+  "fine_detail_fine_payment_delete_confirm_text": "You are going to delete a payment. The total fine payment details will be updated. Do you confirm?",
+  "fine_detail_fine_payment_delete_success": "Payment deleted successfully",
+  "lab_result_bulk_re_rank_all_success": "Bulk re rank for all submitted successfully",
+  "lab_result_bulk_re_rank_public_only_success": "Bulk re rank for public only submitted successfully",
+  "re_rank_revert_confirm_text": "You are going to cancel all re ranking. The round result will reset to initial state. Do you confirm?",
+  "re_rank_revert_success": "Re rank revert successfully"
 }

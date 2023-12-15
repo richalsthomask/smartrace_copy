@@ -7,7 +7,10 @@ import moment from "moment";
 import { exportTableToExcel } from "../../../lib/exportUtils";
 import _ from "lodash";
 import { ITEMS_PER_PAGE } from "../../../lib/constants";
-import { getResultListForRerank } from "../../../store/slices/reRankingSlice";
+import {
+  getResultListForRerank,
+  revertReRank,
+} from "../../../store/slices/reRankingSlice";
 import Card from "../../../components/CustomCard";
 import Table from "../../../components/CustomTable";
 import CardTitle from "../../CustomCard/CardTitle";
@@ -19,6 +22,7 @@ import {
   formModalTwoToggler,
 } from "../../../store/slices/commonSlice";
 import Buttons from "../../Buttons";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
 
 function ReRankList({
   currentPage,
@@ -42,8 +46,22 @@ function ReRankList({
     dispatch(formModalTwoToggler(true));
   };
 
+  const handelReRankRevert = async (payment: any) => {
+    const resultAction = await dispatch(
+      revertReRank({ Id: payment?.Id }) as any
+    );
+    if (revertReRank.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message: t("common:re_rank_revert_success"),
+          type: "success",
+        })
+      );
+    }
+  };
+
   const [columns, setColumns] = useState(
-    reRankColumns(t, router?.locale, handelReRank)
+    reRankColumns(t, router?.locale, handelReRank, handelReRankRevert)
   );
 
   const {
@@ -51,6 +69,7 @@ function ReRankList({
     resultListForReRankStatus,
     TotalRecords,
     filters,
+    reRankProcessStatus,
   } = useSelector((state: any) => state.reRank);
 
   const handleExportClick = () => {
@@ -114,7 +133,8 @@ function ReRankList({
           handleExportClick={handleExportClick}
           additionalColumns={reRankAdditionalColumns(t, router?.locale)}
           additionalButtons={
-            resultListForReRank?.length > 0 ? (
+            resultListForReRank?.length > 0 &&
+            !reRankProcessStatus?.IsRunning ? (
               <Buttons.Button
                 onClick={() => {
                   handleBulkReRank();

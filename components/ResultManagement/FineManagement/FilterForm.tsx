@@ -86,12 +86,6 @@ function FilterForm() {
         teamId: 1,
       }}
       onSubmit={(data) => {
-        console.log(
-          "data",
-          data,
-          data?.periodFrom,
-          dayjs(data?.periodFrom).format("YYYY-MM-DD")
-        );
         const payload = {
           participantId: data?.participantId || "",
           teamId: data?.teamId || "",

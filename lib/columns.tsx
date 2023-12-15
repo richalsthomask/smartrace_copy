@@ -5983,7 +5983,12 @@ export let videoAdditionalColumns = (t: any, locale: any) => [
   },
 ];
 
-export let reRankColumns = (t: any, locale: any, handelReRank: any) => [
+export let reRankColumns = (
+  t: any,
+  locale: any,
+  handelReRank: any,
+  handelReRankRevert: any
+) => [
   {
     title: t("common:age_breed_check_table_column_Races"),
     dataIndex: "Races",
@@ -6156,17 +6161,32 @@ export let reRankColumns = (t: any, locale: any, handelReRank: any) => [
     title: "",
     dataIndex: "DeleteQualification",
     key: "Action",
-    render: (text: any, record: any, index: any) => (
-      <Tooltip placement="top" title={t("common:table_tooltip_re_rank")}>
-        <Buttons.Ghost
-          onClick={() => {
-            handelReRank(record);
-          }}
-        >
-          <Icons.ReRank />
-        </Buttons.Ghost>
-      </Tooltip>
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.FinalRank ? (
+        <Tooltip placement="top" title={t("common:table_tooltip_re_rank")}>
+          <Buttons.Ghost
+            onClick={() => {
+              handelReRank(record);
+            }}
+          >
+            <Icons.ReRank />
+          </Buttons.Ghost>
+        </Tooltip>
+      ) : (
+        <Tooltip placement="top" title={t("common:table_tooltip_revert")}>
+          <Popconfirm
+            placement="bottom"
+            title={t("common:popup_confirm_alert_text")}
+            description={t("common:re_rank_revert_confirm_text")}
+            onConfirm={() => handelReRankRevert(record)}
+            okText={t("common:popup_confirm_ok_text")}
+            cancelText={t("common:popup_confirm_cancel_text")}
+            loading={false}
+          >
+            <Icons.Revert />
+          </Popconfirm>
+        </Tooltip>
+      ),
   },
 ];
 
@@ -6446,7 +6466,11 @@ export let fineListAdditionalColumns = (t: any, locale: any) => [
   },
 ];
 
-export let fineDetailPaymentDetailsColumns = (t: any, locale: any) => [
+export let fineDetailPaymentDetailsColumns = (
+  t: any,
+  locale: any,
+  handlePaymentDelete: any
+) => [
   {
     title: t("common:fine_detail_payment_detail_table_column_PayCategoryName"),
     dataIndex: "PayCategoryName",
@@ -6579,9 +6603,23 @@ export let fineDetailPaymentDetailsColumns = (t: any, locale: any) => [
     align: "center",
     render: (text: any, record: any, index: any) => (
       <Space size={"middle"}>
-        <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
-          <Icons.Trash />
-        </Tooltip>
+        {record?.IsDeleted ? null : (
+          <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t(
+                "common:fine_detail_fine_payment_delete_confirm_text"
+              )}
+              onConfirm={() => handlePaymentDelete(record)}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.Trash />
+            </Popconfirm>
+          </Tooltip>
+        )}
         <Tooltip placement="top" title={t("common:table_tooltip_reciept")}>
           <Icons.Reciept />
         </Tooltip>
@@ -6590,7 +6628,11 @@ export let fineDetailPaymentDetailsColumns = (t: any, locale: any) => [
   },
 ];
 
-export let fineDetailAppointmentColumns = (t: any, locale: any) => [
+export let fineDetailAppointmentColumns = (
+  t: any,
+  locale: any,
+  handleAppointmentDelete: any
+) => [
   {
     title: t("common:fine_detail_appointments_table_column_ContcatPerson"),
     dataIndex: "ContcatPerson",
@@ -6684,10 +6726,23 @@ export let fineDetailAppointmentColumns = (t: any, locale: any) => [
     dataIndex: "action",
     key: "action",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
-        <Icons.Trash />
-      </Tooltip>
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.IsDeleted ? null : (
+        <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+          <Popconfirm
+            placement="bottom"
+            title={t("common:popup_confirm_alert_text")}
+            description={t(
+              "common:fine_detail_fine_appointment_delete_confirm_text"
+            )}
+            onConfirm={() => handleAppointmentDelete(record)}
+            okText={t("common:popup_confirm_ok_text")}
+            cancelText={t("common:popup_confirm_cancel_text")}
+            loading={false}
+          >
+            <Icons.Trash />
+          </Popconfirm>
+        </Tooltip>
+      ),
   },
 ];

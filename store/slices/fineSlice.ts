@@ -7,7 +7,7 @@ import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 export interface FineState {
   fineList: any[];
   fineListStatus: string;
-  fineSummaryDetails: null;
+  fineSummaryDetails: null | any;
   fineSummaryDetailsStatus: string;
   TotalRecords: number;
   message: string | null;
@@ -172,6 +172,66 @@ export const createFinePayment = createAsyncThunk(
   }
 );
 
+export const deleteFineAppointments = createAsyncThunk(
+  "fine/deleteFineAppointments",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Fine/deleteFineAppointments",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const deleteFinePayments = createAsyncThunk(
+  "fine/deleteFinePayments",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Fine/deleteFinePayments",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
 const fineSlice = createSlice({
   name: "fine",
   initialState,
@@ -275,6 +335,42 @@ const fineSlice = createSlice({
       )
       .addCase(
         createFinePayment.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      )
+      .addCase(deleteFineAppointments.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        deleteFineAppointments.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        deleteFineAppointments.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      )
+      .addCase(deleteFinePayments.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        deleteFinePayments.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        deleteFinePayments.rejected,
         (state, action: PayloadAction<any>) => {
           state.error = action?.payload;
           state.message = action?.payload?.Message;

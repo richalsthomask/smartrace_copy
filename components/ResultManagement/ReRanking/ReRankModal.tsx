@@ -5,7 +5,11 @@ import Modal from "../../../components/CustomModal";
 import { formModalToggler } from "../../../store/slices/commonSlice";
 import { Col, Row, Space } from "antd";
 import Buttons from "../../Buttons";
-import { cancelRank, reRankRound } from "../../../store/slices/reRankingSlice";
+import {
+  cancelRank,
+  getAsynchReRankProcessStatus,
+  reRankRound,
+} from "../../../store/slices/reRankingSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 
 function ReRankModal({ selectedReRankResult }: { selectedReRankResult: any }) {
@@ -23,6 +27,7 @@ function ReRankModal({ selectedReRankResult }: { selectedReRankResult: any }) {
     };
     const resultAction = await dispatch(reRankRound(data) as any);
     if (reRankRound.fulfilled.match(resultAction)) {
+      dispatch(getAsynchReRankProcessStatus({}) as any);
       dispatch(
         createNotification({
           message: t("common:re_rank_re_rank_round_success"),
@@ -39,6 +44,7 @@ function ReRankModal({ selectedReRankResult }: { selectedReRankResult: any }) {
     };
     const resultAction = await dispatch(cancelRank(data) as any);
     if (cancelRank.fulfilled.match(resultAction)) {
+      dispatch(getAsynchReRankProcessStatus({}) as any);
       dispatch(
         createNotification({
           message: t("common:re_rank_cancel_rank_round_success"),

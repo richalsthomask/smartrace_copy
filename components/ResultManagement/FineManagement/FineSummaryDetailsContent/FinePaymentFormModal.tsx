@@ -9,7 +9,7 @@ function FinePaymentFormModal() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { formModalTwoVisible } = useSelector((state: any) => state.common);
-  console.log("formModalTwoVisible", formModalTwoVisible);
+
   return (
     <Modal
       title={t("common:fine_detail_new_appointment_modal_title")}

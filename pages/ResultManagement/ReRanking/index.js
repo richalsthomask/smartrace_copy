@@ -1,12 +1,19 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import MainLayout from "../../../components/MainLayout";
 import ContentHeader from "../../../components/ContentHeader";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import ReRankingContent from "../../../components/ResultManagement/ReRanking";
+import { useDispatch } from "react-redux";
+import { getAsynchReRankProcessStatus } from "../../../store/slices/reRankingSlice";
 
 function ReRanking() {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(getAsynchReRankProcessStatus({}));
+  }, [dispatch]);
 
   return (
     <MainLayout>
