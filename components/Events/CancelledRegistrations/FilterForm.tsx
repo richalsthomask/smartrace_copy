@@ -23,6 +23,7 @@ import {
   setFilters,
 } from "../../../store/slices/raceRegistrationSlice";
 import moment from "moment";
+import dayjs from "dayjs";
 
 function FilterForm() {
   const { locale } = useRouter();
@@ -155,10 +156,10 @@ function FilterForm() {
           raceId: data?.raceId || "",
           roundId: data?.roundId || "",
           raceDateFrom: data?.raceDateFrom
-            ? moment(data?.raceDateFrom).format("YYYY-MM-DD")
+            ? dayjs(data?.raceDateFrom).format("YYYY-MM-DD")
             : "",
           raceDateTo: data?.raceDateTo
-            ? moment(data?.raceDateTo).format("YYYY-MM-DD")
+            ? dayjs(data?.raceDateTo).format("YYYY-MM-DD")
             : "",
         };
         dispatch(

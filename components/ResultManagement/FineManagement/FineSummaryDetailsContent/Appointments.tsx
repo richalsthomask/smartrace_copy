@@ -22,7 +22,7 @@ function Appointments() {
   const dispatch = useDispatch();
   const { locale, query } = useRouter();
 
-  const { fineSummaryDetails, fineSummaryDetailStatus } = useSelector(
+  const { fineSummaryDetails, fineSummaryDetailsStatus } = useSelector(
     (state: any) => state.fine
   );
 
@@ -64,7 +64,7 @@ function Appointments() {
           </Buttons.Button>
         }
       >
-        {fineSummaryDetailStatus === "loading" ? (
+        {fineSummaryDetailsStatus === "loading" ? (
           <TableLoader />
         ) : fineSummaryDetails?.Appointments?.length < 1 ? (
           <NotFound description={t("common:no_appointments")} />

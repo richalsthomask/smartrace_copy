@@ -12,6 +12,7 @@ import * as Yup from "yup";
 import _ from "lodash";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import { bulkQualificationStatusUpdate } from "../../../store/slices/qualificationSlice";
+import dayjs from "dayjs";
 
 function UpdateStatusForm({ selectedRowKeys }: { selectedRowKeys: any[] }) {
   const dispatch = useDispatch();
@@ -68,8 +69,8 @@ function UpdateStatusForm({ selectedRowKeys }: { selectedRowKeys: any[] }) {
       validationSchema={updateStatusSchema}
       onSubmit={(data, { setErrors, setSubmitting, resetForm }) => {
         const payload = {
-          periodFrom: moment(data?.periodFrom).format("DD/MM/YYYY"),
-          periodTo: moment(data?.periodTo).format("DD/MM/YYYY"),
+          periodFrom: dayjs(data?.periodFrom).format("DD/MM/YYYY"),
+          periodTo: dayjs(data?.periodTo).format("DD/MM/YYYY"),
           //   Ids: _.join(selectedRowKeys, ","),
         };
         updateStatus(payload, setErrors, resetForm, setSubmitting);

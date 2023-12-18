@@ -57,6 +57,7 @@
   "btn_text_new_template": "New Template",
   "btn_text_add_news": "Add News",
   "btn_text_new_fine_payment": "New Fine Payment",
+  "btn_text_new_fine": "New Fine",
   "button_text_clear": "Clear",
   "button_text_download_failed_result": "Download Failed Result",
   "button_text_pass_all": "Pass All",
@@ -848,5 +849,9 @@
   "lab_result_bulk_re_rank_all_success": "Bulk re rank for all submitted successfully",
   "lab_result_bulk_re_rank_public_only_success": "Bulk re rank for public only submitted successfully",
   "re_rank_revert_confirm_text": "You are going to cancel all re ranking. The round result will reset to initial state. Do you confirm?",
-  "re_rank_revert_success": "Re rank revert successfully"
+  "re_rank_revert_success": "Re rank revert successfully",
+  "no_payment_details": "No payment details",
+  "fine_create_modal_title": "Create Fine",
+  "create_fine_label_participant": "Participant",
+  "create_fine_placeholder_participant": "Select participant"
 }

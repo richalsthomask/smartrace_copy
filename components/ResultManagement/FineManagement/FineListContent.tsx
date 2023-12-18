@@ -102,7 +102,7 @@ function FineListContent({
     <Card
       title={
         <CardTitle
-          title={t("common:lab_results_card_title")}
+          title={t("common:fine_detail_payment_details_card_title")}
           subTitle={false}
         />
       }

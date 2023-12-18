@@ -16,6 +16,7 @@ import {
 } from "../../../store/slices/prizeSearchSlice";
 import { getEventsListForRace } from "../../../store/slices/eventsSlice";
 import moment from "moment";
+import dayjs from "dayjs";
 
 function FilterForm() {
   const dispatch = useDispatch();
@@ -92,10 +93,10 @@ function FilterForm() {
           eventId: data?.eventId || "",
           participantId: data?.participantId || "",
           periodFrom: data?.periodFrom
-            ? moment(data?.periodFrom).format("YYYY-MM-DD")
+            ? dayjs(data?.periodFrom).format("YYYY-MM-DD")
             : "",
           periodTo: data?.periodTo
-            ? moment(data?.periodTo).format("YYYY-MM-DD")
+            ? dayjs(data?.periodTo).format("YYYY-MM-DD")
             : "",
           asTrainer: data?.asTrainer ? "True" : "False",
         };

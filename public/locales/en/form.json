@@ -444,5 +444,9 @@
   "fine_payment_label_TransactionRef": "Transaction Reference",
   "fine_payment_placeholder_TransactionRef": "Enter transaction reference",
   "fine_payment_label_Remarks": "Remarks",
-  "fine_payment_placeholder_Remarks": "Enter remarks"
+  "fine_payment_placeholder_Remarks": "Enter remarks",
+  "fine_payment_label_Reason": "Fine Reason",
+  "fine_payment_placeholder_Reason": "Select fine reason",
+  "fine_payment_label_Category": "Fine Category",
+  "fine_payment_placeholder_Category": "Select fine category"
 }

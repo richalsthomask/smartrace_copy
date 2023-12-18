@@ -19,6 +19,7 @@ import {
   updateTarsisSchedule,
 } from "../../../store/slices/tarsisAppointmentSlice";
 import { FormLoaderTwo } from "../../Loaders";
+import dayjs from "dayjs";
 
 function ScheduleForm() {
   const { locale } = useRouter();
@@ -112,21 +113,17 @@ function ScheduleForm() {
   ) : (
     <Formik
       initialValues={{
-        ScheduleDate: tarsisSchedule
-          ? moment(tarsisSchedule?.ScheduleDate)
-          : "",
+        ScheduleDate: tarsisSchedule ? dayjs(tarsisSchedule?.ScheduleDate) : "",
         ScheduleDescription: tarsisSchedule
           ? tarsisSchedule?.ScheduleDescription
           : "",
         StartTime: tarsisSchedule
-          ? moment(
+          ? dayjs(
               moment().format("YYYY-MM-DD") + " " + tarsisSchedule?.StartTime
             )
           : "",
         EndTime: tarsisSchedule
-          ? moment(
-              moment().format("YYYY-MM-DD") + " " + tarsisSchedule?.EndTime
-            )
+          ? dayjs(moment().format("YYYY-MM-DD") + " " + tarsisSchedule?.EndTime)
           : "",
         Amount: tarsisSchedule ? tarsisSchedule?.Amount : "",
         LocationId: tarsisSchedule ? tarsisSchedule?.Location?.Id : null,
@@ -137,9 +134,9 @@ function ScheduleForm() {
       onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
         const payload = {
           ...data,
-          ScheduleDate: moment(data?.ScheduleDate).format("YYYY-MM-DD"),
-          StartTime: moment(data?.StartTime).format("HH:mm:ss"),
-          EndTime: moment(data?.EndTime).format("HH:mm:ss"),
+          ScheduleDate: dayjs(data?.ScheduleDate).format("YYYY-MM-DD"),
+          StartTime: dayjs(data?.StartTime).format("HH:mm:ss"),
+          EndTime: dayjs(data?.EndTime).format("HH:mm:ss"),
           AllowedAges: _.join(selectedAllowedAges, ";"),
         };
         tarsisSchedule

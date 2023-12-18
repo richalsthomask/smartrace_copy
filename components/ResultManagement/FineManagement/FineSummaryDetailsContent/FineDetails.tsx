@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import React from "react";
+import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import Card from "../../../../components/CustomCard";
@@ -12,7 +12,15 @@ import {
   FormContainer,
 } from "../../style";
 import { Formik } from "formik";
-import { Checkbox, Col, Divider, Form, Row, Space } from "antd";
+import {
+  Checkbox,
+  Col,
+  Divider,
+  Form,
+  Row,
+  Space,
+  Select as SelectOption,
+} from "antd";
 import { StyledCheckbox } from "../../../Camel/AgeCheck/style";
 import FormField from "../../../FormField";
 import Inputs from "../../../Inputs";
@@ -20,13 +28,29 @@ import Buttons from "../../../Buttons";
 import dayjs from "dayjs";
 import { createFine, updateFine } from "../../../../store/slices/fineSlice";
 import { createNotification } from "../../../../store/slices/toastNotificationSlice";
+import {
+  getFineCategory,
+  getFineReason,
+} from "../../../../store/slices/commonSlice";
 
 function FineDetails() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { locale, back } = useRouter();
 
-  const { fineSummaryDetails, fineSummaryDetailStatus } = useSelector(
+  useEffect(() => {
+    dispatch(getFineCategory({}) as any);
+    dispatch(getFineReason({}) as any);
+  }, [dispatch]);
+
+  const {
+    fineCategoryList,
+    fineCategoryListStatus,
+    fineReasonList,
+    fineReasonListStatus,
+  } = useSelector((state: any) => state.common);
+
+  const { fineSummaryDetails, fineSummaryDetailsStatus } = useSelector(
     (state: any) => state.fine
   );
 
@@ -69,7 +93,7 @@ function FineDetails() {
       setErrors(resultAction?.payload);
     }
   };
-
+  console.log("fineSummaryDetailsStatus", fineSummaryDetailsStatus);
   return (
     <Card
       title={
@@ -80,69 +104,56 @@ function FineDetails() {
       }
     >
       <FormContainer>
-        {fineSummaryDetailStatus === "loading" ? (
+        {fineSummaryDetailsStatus === "loading" ? (
           <FormLoaderTwo />
         ) : (
           <Formik
             initialValues={{
-              HoldResult: fineSummaryDetails?.LabResultDetails?.FineDetails
-                ? fineSummaryDetails?.LabResultDetails?.FineDetails?.HoldResult
+              HoldResult: fineSummaryDetails
+                ? fineSummaryDetails?.HoldResult
                   ? "True"
                   : "False"
                 : "False",
-              IscamelBanned: fineSummaryDetails?.LabResultDetails?.FineDetails
-                ? fineSummaryDetails?.LabResultDetails?.FineDetails
-                    ?.IscamelBanned
+              IscamelBanned: fineSummaryDetails
+                ? fineSummaryDetails?.IscamelBanned
                   ? "True"
                   : "False"
                 : "False",
-              IsOwnerBanned: fineSummaryDetails?.LabResultDetails?.FineDetails
-                ? fineSummaryDetails?.LabResultDetails?.FineDetails
-                    ?.IsOwnerBanned
+              IsOwnerBanned: fineSummaryDetails
+                ? fineSummaryDetails?.IsOwnerBanned
                   ? "True"
                   : "False"
                 : "False",
-              BanPeriodFrom: fineSummaryDetails?.LabResultDetails?.FineDetails
-                ? fineSummaryDetails?.LabResultDetails?.FineDetails
-                    ?.BanPeriodFrom
-                  ? dayjs(
-                      fineSummaryDetails?.LabResultDetails?.FineDetails
-                        ?.BanPeriodFrom
-                    )
+              BanPeriodFrom: fineSummaryDetails
+                ? fineSummaryDetails?.BanPeriodFrom
+                  ? dayjs(fineSummaryDetails?.BanPeriodFrom)
                   : null
                 : null,
-              BanPeriodTo: fineSummaryDetails?.LabResultDetails?.FineDetails
-                ? fineSummaryDetails?.LabResultDetails?.FineDetails?.BanPeriodTo
-                  ? dayjs(
-                      fineSummaryDetails?.LabResultDetails?.FineDetails
-                        ?.BanPeriodTo
-                    )
+              BanPeriodTo: fineSummaryDetails
+                ? fineSummaryDetails?.BanPeriodTo
+                  ? dayjs(fineSummaryDetails?.BanPeriodTo)
                   : null
                 : null,
-              AppointmentDate: fineSummaryDetails?.LabResultDetails?.FineDetails
-                ? fineSummaryDetails?.LabResultDetails?.FineDetails
-                    ?.AppointmentDate
-                  ? dayjs(
-                      fineSummaryDetails?.LabResultDetails?.FineDetails
-                        ?.AppointmentDate
-                    )
+              AppointmentDate: fineSummaryDetails
+                ? fineSummaryDetails?.AppointmentDate
+                  ? dayjs(fineSummaryDetails?.AppointmentDate)
                   : null
                 : null,
-              Comment: "",
-              FineAmount: fineSummaryDetails?.LabResultDetails?.FineDetails
-                ? fineSummaryDetails?.LabResultDetails?.FineDetails?.FineAmount
-                : fineSummaryDetails?.LabResultDetails?.RaceResult
-                    ?.RegistartionDetails?.Races?.FineAmount
-                ? fineSummaryDetails?.LabResultDetails?.RaceResult
-                    ?.RegistartionDetails?.Races?.FineAmount
+              Category: fineSummaryDetails
+                ? fineSummaryDetails?.Category
+                : null,
+              Reason: fineSummaryDetails ? fineSummaryDetails?.Reason : null,
+              Comment: fineSummaryDetails ? fineSummaryDetails?.Comment : "",
+              FineAmount: fineSummaryDetails
+                ? fineSummaryDetails?.FineAmount
                 : "",
             }}
             enableReinitialize
             onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
-              const payload = fineSummaryDetails?.LabResultDetails?.FineDetails
+              const payload = fineSummaryDetails
                 ? {
                     ...data,
-                    Id: fineSummaryDetails?.LabResultDetails?.FineDetails?.Id,
+                    Id: fineSummaryDetails?.Id,
                     FineType: 1,
                     Team: 1,
                     Category: 1,
@@ -155,12 +166,8 @@ function FineDetails() {
                     ),
                     BanPeriodTo: dayjs(data.BanPeriodTo).format("YYYY-MM-DD"),
                     LabResultId: fineSummaryDetails?.LabResultDetails?.Id,
-                    CamelId:
-                      fineSummaryDetails?.LabResultDetails?.RaceResult
-                        ?.RegistartionDetails?.Camel?.Id,
-                    ParticipantId:
-                      fineSummaryDetails?.LabResultDetails?.RaceResult
-                        ?.RegistartionDetails?.Participants?.Id,
+                    CamelId: fineSummaryDetails?.CamelDetails?.Id,
+                    ParticipantId: fineSummaryDetails?.ParticipantDetails?.Id,
                   }
                 : {
                     ...data,
@@ -176,14 +183,10 @@ function FineDetails() {
                     ),
                     BanPeriodTo: dayjs(data.BanPeriodTo).format("YYYY-MM-DD"),
                     LabResultId: fineSummaryDetails?.LabResultDetails?.Id,
-                    CamelId:
-                      fineSummaryDetails?.LabResultDetails?.RaceResult
-                        ?.RegistartionDetails?.Camel?.Id,
-                    ParticipantId:
-                      fineSummaryDetails?.LabResultDetails?.RaceResult
-                        ?.RegistartionDetails?.Participants?.Id,
+                    CamelId: fineSummaryDetails?.CamelDetails?.Id,
+                    ParticipantId: fineSummaryDetails?.ParticipantDetails?.Id,
                   };
-              fineSummaryDetails?.LabResultDetails?.FineDetails
+              fineSummaryDetails
                 ? updateData(payload, setErrors, resetForm, setSubmitting)
                 : saveData(payload, setErrors, resetForm, setSubmitting);
             }}
@@ -198,10 +201,8 @@ function FineDetails() {
                       </DetailLabel>
                       <DetailValue>
                         {locale === "ar"
-                          ? fineSummaryDetails?.LabResultDetails?.RaceResult
-                              ?.RegistartionDetails?.Camel?.CamelNameA
-                          : fineSummaryDetails?.LabResultDetails?.RaceResult
-                              ?.RegistartionDetails?.Camel?.CamelNameE}
+                          ? fineSummaryDetails?.CamelDetails?.CamelNameA
+                          : fineSummaryDetails?.CamelDetails?.CamelNameE}
                       </DetailValue>
                     </DetailItem>
                   </Col>
@@ -211,10 +212,7 @@ function FineDetails() {
                         {t("form:lab_test_update_label_MicrochipNumber")}
                       </DetailLabel>
                       <DetailValue>
-                        {
-                          fineSummaryDetails?.LabResultDetails?.RaceResult
-                            ?.RegistartionDetails?.Camel?.MicrochipNumber
-                        }
+                        {fineSummaryDetails?.CamelDetails?.MicroChipNo}
                       </DetailValue>
                     </DetailItem>
                   </Col>
@@ -225,11 +223,9 @@ function FineDetails() {
                       </DetailLabel>
                       <DetailValue>
                         {locale === "ar"
-                          ? fineSummaryDetails?.LabResultDetails?.RaceResult
-                              ?.RegistartionDetails?.Participants
+                          ? fineSummaryDetails?.ParticipantDetails
                               ?.ParticipantNameA
-                          : fineSummaryDetails?.LabResultDetails?.RaceResult
-                              ?.RegistartionDetails?.Participants
+                          : fineSummaryDetails?.ParticipantDetails
                               ?.ParticipantNameE}
                       </DetailValue>
                     </DetailItem>
@@ -241,8 +237,7 @@ function FineDetails() {
                       </DetailLabel>
                       <DetailValue>
                         {
-                          fineSummaryDetails?.LabResultDetails?.RaceResult
-                            ?.RegistartionDetails?.Participants
+                          fineSummaryDetails?.ParticipantDetails
                             ?.ParticipantNumber
                         }
                       </DetailValue>
@@ -327,6 +322,56 @@ function FineDetails() {
                   </Col>
                 </Row>
                 <Row gutter={[16, 8]}>
+                  <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                    <FormField
+                      showSearch
+                      name="Category"
+                      validateStatus={false}
+                      submitButton={undefined}
+                      component={Inputs.Select}
+                      optionFilterProp="children"
+                      allowClear
+                      loading={fineCategoryListStatus === "loading"}
+                      label={t("form:fine_payment_label_Category")}
+                      placeholder={t("form:fine_payment_placeholder_Category")}
+                    >
+                      {fineCategoryList?.map((item: any, index: any) => (
+                        <SelectOption.Option
+                          key={`fine-payment-category-list-item-${
+                            item?.id + "-" + item?.name + index
+                          }`}
+                          value={item?.id}
+                        >
+                          {item?.name}
+                        </SelectOption.Option>
+                      ))}
+                    </FormField>
+                  </Col>
+                  <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                    <FormField
+                      showSearch
+                      name="Reason"
+                      validateStatus={false}
+                      submitButton={undefined}
+                      component={Inputs.Select}
+                      optionFilterProp="children"
+                      allowClear
+                      loading={fineReasonListStatus === "loading"}
+                      label={t("form:fine_payment_label_Reason")}
+                      placeholder={t("form:fine_payment_placeholder_Reason")}
+                    >
+                      {fineReasonList?.map((item: any, index: any) => (
+                        <SelectOption.Option
+                          key={`fine-payment-category-list-item-${
+                            item?.id + "-" + item?.name + index
+                          }`}
+                          value={item?.id}
+                        >
+                          {item?.name}
+                        </SelectOption.Option>
+                      ))}
+                    </FormField>
+                  </Col>
                   <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                     <FormField
                       format="DD/MM/YYYY"

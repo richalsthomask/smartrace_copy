@@ -18,6 +18,7 @@ import {
   updateParticipant,
 } from "../../../store/slices/participantSlice";
 import { useRouter } from "next/router";
+import dayjs from "dayjs";
 
 function ParticipantForm() {
   const { t } = useTranslation();
@@ -128,15 +129,15 @@ function ParticipantForm() {
         CountryOfRegistration: participant
           ? participant?.CountryOfRegistration
           : null,
-        DOB: participant ? moment(participant?.DOB) : null,
+        DOB: participant ? dayjs(participant?.DOB) : null,
         Email: participant ? participant?.Email : "",
         IdIssuedCountry: participant ? participant?.IdIssuedCountry : null,
         MobileNumber: participant ? participant?.MobileNumber : "",
         Nation: participant ? participant?.Nation : null,
         RegistrationDate: participant
-          ? moment(participant?.RegistrationDate)
+          ? dayjs(participant?.RegistrationDate)
           : null,
-        ExpiryDate: participant ? moment(participant?.ExpiryDate) : null,
+        ExpiryDate: participant ? dayjs(participant?.ExpiryDate) : null,
         Remarks: participant ? participant?.Remarks : "",
         IsTaligUser: participant ? participant?.IsTaligUser : false,
         TaligNeckNumber: participant ? participant?.TaligNeckNumber : "",
@@ -147,12 +148,12 @@ function ParticipantForm() {
         const payload = {
           ...data,
           RegistrationDate: data?.RegistrationDate
-            ? moment(data?.RegistrationDate).format("YYYY-MM-DD")
+            ? dayjs(data?.RegistrationDate).format("YYYY-MM-DD")
             : null,
           ExpiryDate: data?.ExpiryDate
-            ? moment(data?.ExpiryDate).format("YYYY-MM-DD")
+            ? dayjs(data?.ExpiryDate).format("YYYY-MM-DD")
             : null,
-          DOB: data?.DOB ? moment(data?.DOB).format("YYYY-MM-DD") : null,
+          DOB: data?.DOB ? dayjs(data?.DOB).format("YYYY-MM-DD") : null,
         };
         // return;
         participant

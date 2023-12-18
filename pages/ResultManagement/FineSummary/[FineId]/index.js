@@ -8,16 +8,13 @@ import FineSummaryDetailsContent from "../../../../components/ResultManagement/F
 import { getFineDetailById } from "../../../../store/slices/fineSlice";
 import Link from "next/link";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+
 function FineSummaryDetails() {
   const router = useRouter();
   const { t } = useTranslation();
   const dispatch = useDispatch();
 
   const [fetchDataNow, setFetchDataNow] = useState(false);
-
-  const { fineSummaryDetails, fineSummaryDetailsStatus } = useSelector(
-    (state) => state.fine
-  );
 
   useEffect(() => {
     setFetchDataNow(true);

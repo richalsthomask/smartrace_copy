@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { Col, Form, Row, Select as SelectOption } from "antd";
 import { getTrophyQualifiedCamelList } from "../../../store/slices/trophyQualificationSlice";
+import dayjs from "dayjs";
 
 function FilterForm() {
   const dispatch = useDispatch();
@@ -48,8 +49,8 @@ function FilterForm() {
       validationSchema={trophyQualificationFilterSchema}
       onSubmit={(data, { setErrors, setSubmitting, resetForm }) => {
         const payload = {
-          raceDateFrom: moment(data?.raceDateFrom).format("YYYY-MM-DD"),
-          raceDateTo: moment(data?.raceDateTo).format("YYYY-MM-DD"),
+          raceDateFrom: dayjs(data?.raceDateFrom).format("YYYY-MM-DD"),
+          raceDateTo: dayjs(data?.raceDateTo).format("YYYY-MM-DD"),
           ageId: data?.ageId ? data?.ageId : "",
           beginIndex: 0,
           endIndex: 100,

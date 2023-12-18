@@ -22,7 +22,7 @@ function PaymentDetails() {
   const dispatch = useDispatch();
   const { locale, query } = useRouter();
 
-  const { fineSummaryDetails, fineSummaryDetailStatus } = useSelector(
+  const { fineSummaryDetails, fineSummaryDetailsStatus } = useSelector(
     (state: any) => state.fine
   );
 
@@ -64,7 +64,7 @@ function PaymentDetails() {
           </Buttons.Button>
         }
       >
-        {fineSummaryDetailStatus === "loading" ? (
+        {fineSummaryDetailsStatus === "loading" ? (
           <TableLoader />
         ) : fineSummaryDetails?.PaymentDetails?.length < 1 ? (
           <NotFound description={t("common:no_payment_details")} />

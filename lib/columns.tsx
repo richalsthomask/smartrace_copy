@@ -6746,3 +6746,232 @@ export let fineDetailAppointmentColumns = (
       ),
   },
 ];
+
+export let camelFineListColumns = (
+  t: any,
+  locale: any,
+  handleRefNoClick: any
+) => [
+  {
+    title: t("common:fine_list_table_column_FineReferenceNumber"),
+    dataIndex: "FineReferenceNumber",
+    key: "FineReferenceNumber",
+    render: (text: any, record: any, index: any) => (
+      <Buttons.Ghost onClick={() => handleRefNoClick(record?.Id)}>
+        <TableYellowText>{text}</TableYellowText>
+      </Buttons.Ghost>
+    ),
+  },
+  {
+    title: t("common:fine_list_table_column_FineTypeName"),
+    dataIndex: "FineTypeName",
+    key: "FineTypeName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:fine_list_table_column_TeamName"),
+    dataIndex: "TeamName",
+    key: "TeamName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:fine_list_table_column_CategoryName"),
+    dataIndex: "CategoryName",
+    key: "CategoryName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:fine_list_table_column_ReasonName"),
+    dataIndex: "ReasonName",
+    key: "ReasonName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_Event"),
+    dataIndex: "Event",
+    key: "Event",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar" ? record?.EventNameA : record?.EventNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_Races"),
+    dataIndex: "Races",
+    key: "Races",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar" ? record?.RaceNameA : record?.RaceNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_DisplayRaceExecutionDate"),
+    dataIndex: "DisplayRaceExecutionDate",
+    key: "DisplayRaceExecutionDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.DisplayRaceExecutionDate || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_Round"),
+    dataIndex: "RoundSerialNumber",
+    key: "RoundSerialNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:participant_table_column_ParticipantNumber"),
+    dataIndex: "DisplayParticipantNumber",
+    key: "DisplayParticipantNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>
+        {record?.ParticipantDetails?.DisplayParticipantNumber}
+      </TableYellowText>
+    ),
+  },
+  {
+    title: t("common:participant_table_column_CountryOfregistrationName"),
+    dataIndex: "CountryOfregistrationName",
+    key: "CountryOfregistrationName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.ParticipantDetails?.CountryOfregistrationName}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:participant_table_column_ParticipantName"),
+    dataIndex: locale === "ar" ? "ParticipantNameA" : "ParticipantNameE",
+    key: "ParticipantName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar"
+          ? record?.ParticipantDetails?.ParticipantNameA
+          : record?.ParticipantDetails?.ParticipantNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_camel_name"),
+    dataIndex: locale === "ar" ? "CamelNameA" : "CamelNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar"
+          ? record?.CamelDetails?.CamelNameA
+          : record?.CamelDetails?.CamelNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_microchip_number"),
+    dataIndex: "MicrochipNo",
+    key: "MicrochipNo",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>{record?.CamelDetails?.MicroChipNo}</TableGreyText>
+    ),
+  },
+  {
+    title: t("common:fine_list_table_column_CommentToolTip"),
+    dataIndex: "CommentToolTip",
+    key: "CommentToolTip",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:fine_list_table_column_FineAmount"),
+    dataIndex: "FineAmount",
+    key: "FineAmount",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:fine_list_table_column_PaidAmount"),
+    dataIndex: "PaidAmount",
+    key: "PaidAmount",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_camel_banned"),
+    dataIndex: "IsCamelBanned",
+    key: "camel_banned",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.IscamelBanned} />
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_owner_banned"),
+    dataIndex: "IsOwnerBanned",
+    key: "owner_banned",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.IsOwnerBanned} />
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_HoldResult"),
+    dataIndex: "HoldResult",
+    key: "HoldResult",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Checkbox checked={record?.HoldResult} />
+    ),
+  },
+];
+
+export let camelFineListAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:search_camels_table_column_created_by"),
+    dataIndex: "CreatedBy",
+    key: "CreatedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_created_date"),
+    dataIndex: "CreatedDate",
+    key: "CreatedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {moment(text).format("DD/MM/YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_by"),
+    dataIndex: "ModifiedBy",
+    key: "ModifiedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_date"),
+    dataIndex: "ModifiedDate",
+    key: "ModifiedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {moment(text).format("DD/MM/YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+];

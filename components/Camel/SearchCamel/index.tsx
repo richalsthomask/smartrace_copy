@@ -28,6 +28,7 @@ import {
   getCamelGender,
   getCamelStatus,
 } from "../../../store/slices/commonSlice";
+import _ from "lodash";
 
 function SearchCamel() {
   const router = useRouter();
@@ -61,7 +62,9 @@ function SearchCamel() {
   } = useSelector((state: any) => state.camel);
 
   useEffect(() => {
-    fetchData();
+    if (!_.isEmpty(camelFilters)) {
+      fetchData();
+    }
   }, [currentPage]);
 
   const fetchData = () => {
@@ -142,8 +145,8 @@ function SearchCamel() {
             pagination={paginationConfig}
           />
         )}
-        <SearchCamelFormModal />
       </Card>
+      <SearchCamelFormModal />
     </Fragment>
   );
 }

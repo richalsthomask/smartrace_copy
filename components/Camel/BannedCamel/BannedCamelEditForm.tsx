@@ -17,6 +17,7 @@ import {
   resetCamel,
   updateBanTransaction,
 } from "../../../store/slices/bannedCamelSlice";
+import dayjs from "dayjs";
 
 function BannedCamelEditForm() {
   const { locale } = useRouter();
@@ -145,8 +146,8 @@ function BannedCamelEditForm() {
       {bannedCamel ? (
         <Formik
           initialValues={{
-            PeriodFrom: bannedCamel ? moment(bannedCamel?.PeriodFrom) : "",
-            PeriodTo: bannedCamel ? moment(bannedCamel?.PeriodTo) : "",
+            PeriodFrom: bannedCamel ? dayjs(bannedCamel?.PeriodFrom) : "",
+            PeriodTo: bannedCamel ? dayjs(bannedCamel?.PeriodTo) : "",
             BanReasonDescription: bannedCamel
               ? bannedCamel?.BanReasonDescription
               : "",
@@ -159,8 +160,8 @@ function BannedCamelEditForm() {
               ...data,
               CamelId: bannedCamel?.CamelId,
               Id: bannedCamel?.Id,
-              PeriodFrom: moment(data?.PeriodFrom).format("DD/MM/YYYY"),
-              PeriodTo: moment(data?.PeriodTo).format("DD/MM/YYYY"),
+              PeriodFrom: dayjs(data?.PeriodFrom).format("DD/MM/YYYY"),
+              PeriodTo: dayjs(data?.PeriodTo).format("DD/MM/YYYY"),
             };
             updateData(payload, setErrors, resetForm, setSubmitting);
           }}

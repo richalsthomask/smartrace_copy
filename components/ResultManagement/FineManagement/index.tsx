@@ -1,23 +1,27 @@
 import { Col, Row } from "antd";
-import React, { useState } from "react";
+import React, { Fragment, useState } from "react";
 import FilterForm from "./FilterForm";
 import FineListContent from "./FineListContent";
+import CreateFineFormModal from "./CreateFineFormModal";
 
 function FineManagement() {
   const [currentPage, setCurrentPage] = useState(1);
 
   return (
-    <Row gutter={[16, 8]}>
-      <Col span={24}>
-        <FilterForm />
-      </Col>
-      <Col span={24}>
-        <FineListContent
-          currentPage={currentPage}
-          setCurrentPage={setCurrentPage}
-        />
-      </Col>
-    </Row>
+    <Fragment>
+      <Row gutter={[16, 8]}>
+        <Col span={24}>
+          <FilterForm />
+        </Col>
+        <Col span={24}>
+          <FineListContent
+            currentPage={currentPage}
+            setCurrentPage={setCurrentPage}
+          />
+        </Col>
+      </Row>
+      <CreateFineFormModal />
+    </Fragment>
   );
 }
 

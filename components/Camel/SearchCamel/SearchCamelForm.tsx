@@ -18,6 +18,7 @@ import {
 } from "../../../store/slices/commonSlice";
 import _ from "lodash";
 import { resetCamel } from "../../../store/slices/camelSlice";
+import dayjs from "dayjs";
 
 function SearchCamelForm() {
   const { t } = useTranslation();
@@ -125,18 +126,18 @@ function SearchCamelForm() {
         CamelAgeId: camel ? camel?.CamelAgeId : null,
         Gender: camel ? camel?.Gender : null,
         CamelStatus: camel ? camel?.CamelStatus : null,
-        RegistrationDate: camel ? moment(camel?.RegistrationDate) : null,
+        RegistrationDate: camel ? dayjs(camel?.RegistrationDate) : null,
         IsActive: camel ? camel?.IsActive : true,
-        IsTrainerBanned: camel ? camel?.IsTrainerBanned : true,
-        IsOwnerBanned: camel ? camel?.IsOwnerBanned : true,
-        IsCamelBanned: camel ? camel?.IsCamelBanned : true,
+        IsTrainerBanned: camel ? camel?.IsTrainerBanned : false,
+        IsOwnerBanned: camel ? camel?.IsOwnerBanned : false,
+        IsCamelBanned: camel ? camel?.IsCamelBanned : false,
       }}
       enableReinitialize={camel}
       validationSchema={searchCamelSchema}
       onSubmit={(data, { setErrors, setSubmitting }) => {
         const payload = {
           ...data,
-          RegistrationDate: moment(data?.RegistrationDate).format("DD/MM/YYYY"),
+          RegistrationDate: dayjs(data?.RegistrationDate).format("DD/MM/YYYY"),
           ParticipantNumber: _.split(data?.ParticipantNumber, "-")[1] || "",
         };
       }}

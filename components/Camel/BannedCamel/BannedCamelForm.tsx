@@ -23,6 +23,7 @@ import {
   getBanTransactionReason,
   getCamelSearchList,
 } from "../../../store/slices/commonSlice";
+import dayjs from "dayjs";
 
 function BannedCamelForm() {
   const { locale } = useRouter();
@@ -262,8 +263,8 @@ function BannedCamelForm() {
             const payload = {
               ...data,
               CamelId: camel?.Id,
-              PeriodFrom: moment(data?.PeriodFrom).format("DD/MM/YYYY"),
-              PeriodTo: moment(data?.PeriodTo).format("DD/MM/YYYY"),
+              PeriodFrom: dayjs(data?.PeriodFrom).format("DD/MM/YYYY"),
+              PeriodTo: dayjs(data?.PeriodTo).format("DD/MM/YYYY"),
             };
             saveData(payload, setErrors, resetForm, setSubmitting);
           }}

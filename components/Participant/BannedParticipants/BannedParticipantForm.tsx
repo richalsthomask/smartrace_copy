@@ -23,6 +23,7 @@ import * as Yup from "yup";
 import moment from "moment";
 import { createBanParticipant } from "../../../store/slices/bannedParticipantSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
+import dayjs from "dayjs";
 
 function BannedParticipantForm() {
   const { locale } = useRouter();
@@ -228,8 +229,8 @@ function BannedParticipantForm() {
             const payload = {
               ...data,
               ParticipantId: participant?.Id,
-              PeriodFrom: moment(data?.PeriodFrom).format("DD/MM/YYYY"),
-              PeriodTo: moment(data?.PeriodTo).format("DD/MM/YYYY"),
+              PeriodFrom: dayjs(data?.PeriodFrom).format("DD/MM/YYYY"),
+              PeriodTo: dayjs(data?.PeriodTo).format("DD/MM/YYYY"),
             };
             saveData(payload, setErrors, resetForm, setSubmitting);
           }}

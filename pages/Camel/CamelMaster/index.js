@@ -5,9 +5,13 @@ import MainLayout from "../../../components/MainLayout";
 import ContentHeader from "../../../components/ContentHeader";
 import SearchCamelContent from "../../../components/Camel/SearchCamel";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import { useDispatch } from "react-redux";
+import { formModalToggler } from "../../../store/slices/commonSlice";
+import { resetCamel } from "../../../store/slices/camelSlice";
 
 function CamelMaster() {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
 
   return (
     <MainLayout>
@@ -23,7 +27,14 @@ function CamelMaster() {
           },
         ]}
         buttonSectionChildren={
-          <Buttons.Add>{t("common:btn_text_new_camel")}</Buttons.Add>
+          <Buttons.Add
+            onClick={() => {
+              dispatch(formModalToggler(true));
+              dispatch(resetCamel());
+            }}
+          >
+            {t("common:btn_text_new_camel")}
+          </Buttons.Add>
         }
       />
       <SearchCamelContent />
