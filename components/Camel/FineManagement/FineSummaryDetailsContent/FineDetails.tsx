@@ -53,7 +53,7 @@ function FineDetails() {
   const { fineSummaryDetails, fineSummaryDetailsStatus } = useSelector(
     (state: any) => state.fine
   );
-  console.log("fineSummaryDetails", fineSummaryDetails);
+
   const saveData = async (
     data: any,
     setErrors: (arg0: any) => void,
