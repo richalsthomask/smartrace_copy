@@ -4,7 +4,7 @@ import { Formik } from "formik";
 import Inputs from "../../Inputs";
 import Buttons from "../../Buttons";
 import FormField from "../../FormField";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FormLoader } from "../../Loaders";
 import { useTranslation } from "react-i18next";
 import { Label, SwitchWrapper } from "../style";
@@ -14,15 +14,32 @@ import { useDispatch, useSelector } from "react-redux";
 import { Col, Divider, Form, Row, Select as SelectOption, Space } from "antd";
 import {
   formModalToggler,
+  getCamelAgeList,
+  getCamelCategory,
+  getCamelGender,
+  getCamelStatus,
   getParticipantSearchList,
 } from "../../../store/slices/commonSlice";
 import _ from "lodash";
-import { resetCamel } from "../../../store/slices/camelSlice";
+import {
+  createUpdateCamel,
+  resetCamel,
+} from "../../../store/slices/camelSlice";
 import dayjs from "dayjs";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
+import { useRouter } from "next/router";
 
 function SearchCamelForm() {
   const { t } = useTranslation();
+  const { locale } = useRouter();
   const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(getCamelStatus({}) as any);
+    dispatch(getCamelGender({}) as any);
+    dispatch(getCamelAgeList({}) as any);
+    dispatch(getCamelCategory({}) as any);
+  }, [dispatch]);
 
   const [searchText, setSearchText] = useState<string | null>(null);
 
@@ -46,6 +63,9 @@ function SearchCamelForm() {
     CamelNameE: Yup.string().required(() =>
       t("validation:smart_race_configuration_CamelNameE_required")
     ),
+    CamelNameA: Yup.string().required(() =>
+      t("validation:smart_race_configuration_CamelNameA_required")
+    ),
   });
 
   const handleParticipantPopupScroll = async (
@@ -58,7 +78,7 @@ function SearchCamelForm() {
     if (isEndOfList) {
       await dispatch(
         getParticipantSearchList({
-          searchText: searchText,
+          searchText: searchText || "",
           beginIndex: participantsList?.length, // Update with appropriate values
           endIndex: participantsList?.length + ENDINDEX, // Update with appropriate values
         }) as any
@@ -92,24 +112,28 @@ function SearchCamelForm() {
     );
   };
 
-  const setParticipantValue = (type: string) => {
-    let participant: any = null;
-    if (type === "participant") {
-      const participantId = camel?.ParticipantId;
-      participant = _.find(participantsList, {
-        ParticipantId: participantId,
-      });
+  const saveData = async (
+    data: any,
+    setErrors: (arg0: any) => void,
+    resetForm: () => void,
+    setSubmitting: (arg0: boolean) => void
+  ) => {
+    const resultAction = await dispatch(createUpdateCamel(data) as any);
+    setSubmitting(false);
+    if (createUpdateCamel.fulfilled.match(resultAction)) {
+      resetForm();
+      dispatch(
+        createNotification({
+          message: camel
+            ? t("common:camel_master_update_success")
+            : t("common:camel_master_create_success"),
+          type: "success",
+        })
+      );
+      dispatch(formModalToggler(false));
     } else {
-      const trainertId = camel?.TrainerId;
-      participant = _.find(participantsList, {
-        ParticipantId: trainertId,
-      });
+      setErrors(resultAction?.payload);
     }
-    return participant
-      ? participant?.CountryOfRegistrationCode +
-          "-" +
-          participant?.ParticipantNumber
-      : null;
   };
 
   return camelFetchingStatus === "loading" ? (
@@ -119,27 +143,70 @@ function SearchCamelForm() {
       initialValues={{
         CamelNameE: camel ? camel?.CamelNameE : "",
         CamelNameA: camel ? camel?.CamelNameA : "",
-        ParticipantNumber: camel ? setParticipantValue("participant") : null,
-        TrainerNumber: camel ? setParticipantValue("trainer") : null,
         MicrochipNumber: camel ? camel?.MicrochipNumber : "",
-        CategoryId: camel ? camel?.CategoryId : null,
-        CamelAgeId: camel ? camel?.CamelAgeId : null,
+        Category: camel ? (camel?.Category > 0 ? camel?.Category : null) : null,
+        CamelAge: camel ? camel?.CamelAge : null,
         Gender: camel ? camel?.Gender : null,
         CamelStatus: camel ? camel?.CamelStatus : null,
         RegistrationDate: camel ? dayjs(camel?.RegistrationDate) : null,
-        IsActive: camel ? camel?.IsActive : true,
-        IsTrainerBanned: camel ? camel?.IsTrainerBanned : false,
-        IsOwnerBanned: camel ? camel?.IsOwnerBanned : false,
-        IsCamelBanned: camel ? camel?.IsCamelBanned : false,
+        IsActive: camel ? (camel?.IsActive ? "True" : "False") : "True",
+        IsTrainerBanned: camel
+          ? camel?.IsTrainerBanned
+            ? "True"
+            : "False"
+          : "False",
+        IsOwnerBanned: camel
+          ? camel?.IsOwnerBanned
+            ? "True"
+            : "False"
+          : "False",
+        IsCamelBanned: camel
+          ? camel?.IsCamelBanned
+            ? "True"
+            : "False"
+          : "False",
+        Id: camel ? camel?.Id : "",
+        ParticipantId: camel
+          ? camel?.ParticipantNumber +
+            "-" +
+            (locale === "ar" ? camel?.ParticipantA : camel?.ParticipantE)
+          : null,
+        TrainerId: camel
+          ? camel?.TrainerNumber +
+            "-" +
+            (locale === "ar" ? camel?.TrainerNameA : camel?.TrainerNameE)
+          : null,
       }}
       enableReinitialize={camel}
       validationSchema={searchCamelSchema}
-      onSubmit={(data, { setErrors, setSubmitting }) => {
-        const payload = {
-          ...data,
-          RegistrationDate: dayjs(data?.RegistrationDate).format("DD/MM/YYYY"),
-          ParticipantNumber: _.split(data?.ParticipantNumber, "-")[1] || "",
-        };
+      onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
+        const payload = camel
+          ? {
+              ...data,
+              RegistrationDate: dayjs(data?.RegistrationDate).format(
+                "YYYY-MM-DD"
+              ),
+              ParticipantId:
+                typeof data?.ParticipantId === "string"
+                  ? data?.ParticipantId?.includes(camel?.ParticipantNumber)
+                    ? camel?.ParticipantId
+                    : data?.ParticipantId
+                  : data?.ParticipantId,
+              TrainerId:
+                typeof data?.TrainerId === "string"
+                  ? data?.TrainerId?.includes(camel?.TrainerNumber)
+                    ? camel?.TrainerId
+                    : data?.TrainerId
+                  : data?.TrainerId,
+            }
+          : {
+              ...data,
+              Id: camel?.Id,
+              RegistrationDate: dayjs(data?.RegistrationDate).format(
+                "YYYY-MM-DD"
+              ),
+            };
+        saveData(payload, setErrors, resetForm, setSubmitting);
       }}
     >
       {({ isSubmitting, errors, submitForm, values, setFieldValue }) => (
@@ -170,7 +237,7 @@ function SearchCamelForm() {
               <FormField
                 showSearch
                 isSearchable
-                name="ParticipantNumber"
+                name="ParticipantId"
                 validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
@@ -189,11 +256,7 @@ function SearchCamelForm() {
                     key={`participant-list-item-${
                       item?.ParticipantId + "-" + index
                     }`}
-                    value={
-                      item?.CountryOfRegistrationCode +
-                      "-" +
-                      item?.ParticipantNumber
-                    }
+                    value={item?.ParticipantId}
                   >
                     {item?.CountryOfRegistrationCode +
                       " - " +
@@ -208,7 +271,7 @@ function SearchCamelForm() {
               <FormField
                 showSearch
                 isSearchable
-                name="TrainerNumber"
+                name="TrainerId"
                 validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
@@ -225,11 +288,7 @@ function SearchCamelForm() {
                     key={`participant-list-item-${
                       item?.ParticipantId + "-" + index
                     }`}
-                    value={
-                      item?.CountryOfRegistrationCode +
-                      "-" +
-                      item?.ParticipantNumber
-                    }
+                    value={item?.ParticipantId}
                   >
                     {item?.CountryOfRegistrationCode +
                       " - " +
@@ -253,7 +312,7 @@ function SearchCamelForm() {
             <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
               <FormField
                 showSearch
-                name="CategoryId"
+                name="Category"
                 validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
@@ -277,7 +336,7 @@ function SearchCamelForm() {
             <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
               <FormField
                 showSearch
-                name="CamelAgeId"
+                name="CamelAge"
                 validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
@@ -365,9 +424,15 @@ function SearchCamelForm() {
                 <Switch
                   checkedChildren={t("form:switch_checked_active")}
                   unCheckedChildren={t("form:switch_unchecked_inactive")}
-                  defaultChecked={values?.IsActive}
-                  checked={values?.IsActive}
-                  onChange={() => setFieldValue("IsActive", !values?.IsActive)}
+                  defaultChecked={values?.IsActive === "True"}
+                  checked={values?.IsActive === "True"}
+                  onChange={() => {
+                    if (values?.IsActive === "True") {
+                      setFieldValue("IsActive", "False");
+                    } else {
+                      setFieldValue("IsActive", "True");
+                    }
+                  }}
                 />
               </SwitchWrapper>
             </Col>
@@ -377,11 +442,15 @@ function SearchCamelForm() {
                 <Switch
                   checkedChildren={t("form:switch_checked_yes")}
                   unCheckedChildren={t("form:switch_unchecked_no")}
-                  defaultChecked={values?.IsCamelBanned}
-                  checked={values?.IsCamelBanned}
-                  onChange={() =>
-                    setFieldValue("IsCamelBanned", !values?.IsCamelBanned)
-                  }
+                  defaultChecked={values?.IsCamelBanned === "True"}
+                  checked={values?.IsCamelBanned === "True"}
+                  onChange={() => {
+                    if (values?.IsCamelBanned === "True") {
+                      setFieldValue("IsCamelBanned", "False");
+                    } else {
+                      setFieldValue("IsCamelBanned", "True");
+                    }
+                  }}
                 />
               </SwitchWrapper>
             </Col>
@@ -391,11 +460,15 @@ function SearchCamelForm() {
                 <Switch
                   checkedChildren={t("form:switch_checked_yes")}
                   unCheckedChildren={t("form:switch_unchecked_no")}
-                  defaultChecked={values?.IsOwnerBanned}
-                  checked={values?.IsOwnerBanned}
-                  onChange={() =>
-                    setFieldValue("IsOwnerBanned", !values?.IsOwnerBanned)
-                  }
+                  defaultChecked={values?.IsOwnerBanned === "True"}
+                  checked={values?.IsOwnerBanned === "True"}
+                  onChange={() => {
+                    if (values?.IsOwnerBanned === "True") {
+                      setFieldValue("IsOwnerBanned", "False");
+                    } else {
+                      setFieldValue("IsOwnerBanned", "True");
+                    }
+                  }}
                 />
               </SwitchWrapper>
             </Col>
@@ -405,11 +478,15 @@ function SearchCamelForm() {
                 <Switch
                   checkedChildren={t("form:switch_checked_yes")}
                   unCheckedChildren={t("form:switch_unchecked_no")}
-                  defaultChecked={values?.IsTrainerBanned}
-                  checked={values?.IsTrainerBanned}
-                  onChange={() =>
-                    setFieldValue("IsTrainerBanned", !values?.IsTrainerBanned)
-                  }
+                  defaultChecked={values?.IsTrainerBanned === "True"}
+                  checked={values?.IsTrainerBanned === "True"}
+                  onChange={() => {
+                    if (values?.IsTrainerBanned === "True") {
+                      setFieldValue("IsTrainerBanned", "False");
+                    } else {
+                      setFieldValue("IsTrainerBanned", "True");
+                    }
+                  }}
                 />
               </SwitchWrapper>
             </Col>
@@ -427,7 +504,7 @@ function SearchCamelForm() {
                 >
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
-                <Buttons.Button onClick={submitForm}>
+                <Buttons.Button onClick={submitForm} loading={isSubmitting}>
                   {t("common:button_text_save")}
                 </Buttons.Button>
               </Space>

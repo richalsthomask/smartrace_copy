@@ -44,10 +44,6 @@ function SearchCamel() {
       }) as any
     );
     dispatch(formModalToggler(true));
-    dispatch(getCamelStatus({}) as any);
-    dispatch(getCamelGender({}) as any);
-    dispatch(getCamelAgeList({}) as any);
-    dispatch(getCamelCategory({}) as any);
   };
 
   const [columns, setColumns] = useState(

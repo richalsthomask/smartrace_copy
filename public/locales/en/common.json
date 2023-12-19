@@ -206,6 +206,8 @@
   "search_camels_modal_title_camel_details": "Camel Details",
   "search_camels_modal_title_add_camel": "Add Camel",
   "search_camels_table_column_IsDeleted": "Is Deleted",
+  "camel_master_create_success": "Camel created successfully",
+  "camel_master_update_success": "Camel updated successfully",
 
   "__comment_age_check_page": "Age Check",
   "bread_crumb_title_age_check": "Age Check",

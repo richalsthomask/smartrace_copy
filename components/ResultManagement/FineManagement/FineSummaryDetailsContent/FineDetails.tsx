@@ -93,7 +93,7 @@ function FineDetails() {
       setErrors(resultAction?.payload);
     }
   };
-  console.log("fineSummaryDetailsStatus", fineSummaryDetailsStatus);
+
   return (
     <Card
       title={

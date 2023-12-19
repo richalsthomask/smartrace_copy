@@ -1,5 +1,6 @@
 import axiosInstance from "../../apis";
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { createNotification } from "./toastNotificationSlice";
 
 // Define a type for the slice state
 export interface CamelState {
@@ -10,6 +11,7 @@ export interface CamelState {
   message: string | null;
   TotalRecords: number;
   filters: any;
+  error: string | null;
 }
 
 const initialState: CamelState = {
@@ -20,6 +22,7 @@ const initialState: CamelState = {
   camelFetchingStatus: "idle",
   message: null,
   filters: {},
+  error: null,
 };
 
 export const getCamels = createAsyncThunk(
@@ -46,6 +49,36 @@ export const getCamelDetailById = createAsyncThunk(
       return response?.data;
     } catch (error: any) {
       throw error; // Rethrow the error to propagate it to the rejected case
+    }
+  }
+);
+
+export const createUpdateCamel = createAsyncThunk(
+  "camel/createUpdateCamel",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Camel/createUpdateCamel",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
     }
   }
 );
@@ -94,7 +127,25 @@ const camelSlice = createSlice({
       )
       .addCase(getCamelDetailById.rejected, (state) => {
         state.camelFetchingStatus = "failed";
-      });
+      })
+      .addCase(createUpdateCamel.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        createUpdateCamel.fulfilled,
+        (state, action: PayloadAction<any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        createUpdateCamel.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      );
   },
 });
 
