@@ -45,7 +45,7 @@ function BannedParticipantRegistered() {
 
   const paginationConfig = {
     current: currentPage,
-    pageSize: ITEMS_PER_PAGE,
+    pageSize: 5,
     total: TotalRecords,
     onChange: handleTableChange,
     showSizeChanger: false,
