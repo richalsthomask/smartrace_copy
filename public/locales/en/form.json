@@ -448,5 +448,14 @@
   "fine_payment_label_Reason": "Fine Reason",
   "fine_payment_placeholder_Reason": "Select fine reason",
   "fine_payment_label_Category": "Fine Category",
-  "fine_payment_placeholder_Category": "Select fine category"
+  "fine_payment_placeholder_Category": "Select fine category",
+
+  "__comment_document_upload": "Document Upload",
+  "document_upload_label_DocType": "Document Type",
+  "document_upload_placeholder_DocType": "Select document type",
+  "document_upload_label_DocumentName": "Document Name",
+  "document_upload_placeholder_DocumentName": "Enter document name",
+  "document_upload_label_Description": "Description",
+  "document_upload_placeholder_Description": "Enter description",
+  "document_upload_label_UploadFile": "Choose File"
 }

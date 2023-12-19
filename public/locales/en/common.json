@@ -875,5 +875,6 @@
   "no_payment_details": "No payment details",
   "fine_create_modal_title": "Create Fine",
   "create_fine_label_participant": "Participant",
-  "create_fine_placeholder_participant": "Select participant"
+  "create_fine_placeholder_participant": "Select participant",
+  "document_upload_modal_title": "New Document"
 }

@@ -85,11 +85,10 @@ const dashboardSlice = createSlice({
       .addCase(
         getCamelBanList.fulfilled,
         (state, action: PayloadAction<any, any, any>) => {
-          const isSearch = action?.meta?.arg?.isSearch;
           state.bannedCamelsListStatus = "succeeded";
           if (action.payload.data) {
             state.bannedCamelsList = action?.payload?.data?.BanList || [];
-            state.TotalRecords = action.payload.data.TotalRecord || 10;
+            state.TotalRecords = action.payload.data.TotalRecord || 5;
           }
           state.message = action.payload.message;
         }
@@ -108,7 +107,7 @@ const dashboardSlice = createSlice({
           state.bannedParticipantsListStatus = "succeeded";
           if (action.payload.data) {
             state.bannedParticipantsList = action?.payload?.data?.BanList || [];
-            state.PTotalRecords = action.payload.data.TotalRecord || 10;
+            state.PTotalRecords = action.payload.data.TotalRecord || 5;
           }
           state.message = action.payload.message;
         }
