@@ -48,9 +48,9 @@ function ManageTarsisAppointment({
   const [countItems, setcountItems] = useState([]);
 
   const {
-    tarsisAppointments,
-    fetchingStatus,
     TotalRecords,
+    fetchingStatus,
+    tarsisAppointments,
     tarsisDashboardCounts,
     tarsisDashboardCountsFetchingStatus,
   } = useSelector((state: any) => state.tarsisAppointment);
@@ -190,13 +190,7 @@ function ManageTarsisAppointment({
           columns={columns}
           scroll={{ x: 1000 }}
           pagination={paginationConfig}
-          rowKey={(row: any) =>
-            row.Id +
-            "-" +
-            row.AppointmentReference +
-            "-" +
-            row.Participant.DisplayParticipantNumber
-          }
+          rowKey={(row: any) => row?.Id}
           dataSource={tarsisAppointments}
         />
       )}

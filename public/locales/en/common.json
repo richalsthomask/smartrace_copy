@@ -397,6 +397,7 @@
   "proofing_count_label_bairaqalnamusgeneral": "Bairaq Al Namus General",
   "proofing_count_label_bairaqalnamusselftrain": "Bairaq Al Namus Self Train",
   "proofing_configuration": "Proofing Configuration",
+  "proofing_request_configuration_update_success": "Proofing configuration updated successfully",
   "transfer_request_table_column_RequestReferenceNumber": "Request Reference #",
   "transfer_request_table_column_TransferTypeName": "Transfer Type",
   "transfer_request_table_column_RequestTypeName": "Request Type",

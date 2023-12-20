@@ -10,7 +10,10 @@ import { useTranslation } from "react-i18next";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { formModalFiveToggler } from "../../../store/slices/commonSlice";
-import { getProofingConfigDetails } from "../../../store/slices/proofingRequestSlice";
+import {
+  getProofingConfigDetails,
+  updateProofingConfig,
+} from "../../../store/slices/proofingRequestSlice";
 import {
   formatDateWithDayJs,
   generateTimeArray,
@@ -27,19 +30,20 @@ import {
   Skeleton,
   Space,
 } from "antd";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
 
 function ProofingConfigurationForm() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
 
   const [initialValues, setInitialValues] = useState<any>({
-    proofingType: 1,
-    noOfBookingPerSlot: 0,
-    noOfBookingDays: 0,
-    weekdays: [],
-    availableTimes: [],
-    StopDay: null,
-    sendAutomaticReport: "False",
+    ProofingType: 1,
+    Key1: 0,
+    Key2: [],
+    Key3: [],
+    Key4: 0,
+    Key5: null,
+    Key6: "False",
   });
 
   const { proofingType, proofingTypeStatus } = useSelector(
@@ -89,26 +93,26 @@ function ProofingConfigurationForm() {
        * * Updating the initial values
        */
       setInitialValues({
-        proofingType: availableTimes?.ProofingType,
-        weekdays: availableDaysTemp,
-        availableTimes: availableTimesTemp,
-        noOfBookingPerSlot: noOfBookingPerSlot,
-        noOfBookingDays: noOfBookingDays,
-        StopDay: dayjs(formatDateWithDayJs(StopDay)),
-        sendAutomaticReport: sendAutomaticReport,
+        ProofingType: availableTimes?.ProofingType,
+        Key1: noOfBookingPerSlot,
+        Key2: availableTimesTemp,
+        Key3: availableDaysTemp,
+        Key4: noOfBookingDays,
+        Key5: dayjs(formatDateWithDayJs(StopDay)),
+        Key6: sendAutomaticReport,
       });
     }
   }, [proofingConfigDetailsStatus, proofingConfigDetails]);
 
   const proofinConfigurationSchema = Yup.object().shape({
-    noOfBookingPerSlot: Yup.string()
+    Key1: Yup.string()
       .matches(/^[0-9]+$/, () =>
         t("validation:proofing_configuration_noOfBookingPerSlot_validNumber")
       )
       .required(() =>
         t("validation:proofing_configuration_noOfBookingPerSlot_required")
       ),
-    noOfBookingDays: Yup.string()
+    Key4: Yup.string()
       .matches(/^[0-9]+$/, () =>
         t("validation:proofing_configuration_noOfBookingDays_validNumber")
       )
@@ -116,6 +120,28 @@ function ProofingConfigurationForm() {
         t("validation:proofing_configuration_noOfBookingDays_required")
       ),
   });
+
+  const saveData = async (
+    data: any,
+    setErrors: (arg0: any) => void,
+    resetForm: () => void,
+    setSubmitting: (arg0: boolean) => void
+  ) => {
+    const resultAction = await dispatch(updateProofingConfig(data) as any);
+    setSubmitting(false);
+    if (updateProofingConfig.fulfilled.match(resultAction)) {
+      resetForm();
+      dispatch(
+        createNotification({
+          message: t("common:proofing_request_configuration_update_success"),
+          type: "success",
+        })
+      );
+      dispatch(formModalFiveToggler(false));
+    } else {
+      setErrors(resultAction?.payload);
+    }
+  };
 
   return (
     <FormWrapper>
@@ -126,8 +152,11 @@ function ProofingConfigurationForm() {
         onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
           const payload = {
             ...data,
-            StopDay: dayjs(data.StopDay).format("DD/MM/YYYY"),
+            Key5: dayjs(data.Key5).format("DD/MM/YYYY"),
+            Key2: _.join(data?.Key2, ";"),
+            Key3: _.join(data?.Key3, ";"),
           };
+          saveData(payload, setErrors, resetForm, setSubmitting);
         }}
       >
         {({
@@ -155,9 +184,9 @@ function ProofingConfigurationForm() {
                     <Radio.Group
                       optionType="button"
                       buttonStyle="solid"
-                      value={values.proofingType}
+                      value={values.ProofingType}
                       onChange={({ target: { value } }: RadioChangeEvent) => {
-                        setFieldValue("proofingType", value);
+                        setFieldValue("ProofingType", value);
                         dispatch(
                           getProofingConfigDetails({
                             proofingType: value,
@@ -178,7 +207,7 @@ function ProofingConfigurationForm() {
                 ) : (
                   <FormField
                     component={Inputs.Input}
-                    name="noOfBookingPerSlot"
+                    name="Key1"
                     label={t(
                       "form:proofing_configuration_label_No_Of_booking_per_slot"
                     )}
@@ -223,15 +252,15 @@ function ProofingConfigurationForm() {
                                 justifyContent: "center",
                                 alignItems: "center",
                               }}
-                              filled={_.includes(values?.availableTimes, time)}
+                              filled={_.includes(values?.Key2, time)}
                               onClick={() => {
-                                if (_.includes(values?.availableTimes, time)) {
-                                  const temp = [...values?.availableTimes];
+                                if (_.includes(values?.Key2, time)) {
+                                  const temp = [...values?.Key2];
                                   _.remove(temp, (item) => item == time);
-                                  setFieldValue("availableTimes", temp);
+                                  setFieldValue("Key2", temp);
                                 } else {
-                                  setFieldValue("availableTimes", [
-                                    ...values?.availableTimes,
+                                  setFieldValue("Key2", [
+                                    ...values?.Key2,
                                     time,
                                   ]);
                                 }
@@ -271,17 +300,17 @@ function ProofingConfigurationForm() {
                         <Col span={3}>
                           <Checkbox
                             key={`weekdays-item-${index}`}
-                            checked={_.includes(values?.weekdays, item?.value)}
+                            checked={_.includes(values?.Key3, item?.value)}
                             onChange={(e) => {
                               if (e.target.checked) {
-                                setFieldValue("weekdays", [
-                                  ...values?.weekdays,
+                                setFieldValue("Key3", [
+                                  ...values?.Key3,
                                   item?.value,
                                 ]);
                               } else {
-                                const temp = [...values?.weekdays];
+                                const temp = [...values?.Key3];
                                 setFieldValue(
-                                  "weekdays",
+                                  "Key3",
                                   _.filter(temp, (i) => i !== item?.value)
                                 );
                               }
@@ -301,7 +330,7 @@ function ProofingConfigurationForm() {
                 ) : (
                   <FormField
                     component={Inputs.Input}
-                    name="noOfBookingDays"
+                    name="Key4"
                     label={t(
                       "form:proofing_configuration_label_No_Of_booking_days"
                     )}
@@ -319,7 +348,7 @@ function ProofingConfigurationForm() {
                 ) : (
                   <FormField
                     format="DD/MM/YYYY"
-                    name="StopDay"
+                    name="Key5"
                     component={Inputs.Datepicker}
                     label={t("form:proofing_configuration_label_StopDay")}
                     placeholder={t(
@@ -332,12 +361,12 @@ function ProofingConfigurationForm() {
               </Col>
               <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
                 <Checkbox
-                  checked={values?.sendAutomaticReport === "True"}
+                  checked={values?.Key6 === "True"}
                   onChange={(e) => {
                     if (e.target.checked) {
-                      setFieldValue("sendAutomaticReport", "True");
+                      setFieldValue("Key6", "True");
                     } else {
-                      setFieldValue("sendAutomaticReport", "False");
+                      setFieldValue("Key6", "False");
                     }
                   }}
                 >
