@@ -9,6 +9,7 @@ import { ThemeProvider } from "styled-components";
 import { DEFAULT_EN_TITLE, colors } from "../../lib/constants";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import SessionTimeout from "../SessionTimeout";
 
 function App({ component }: { component: React.ReactNode }) {
   const router = useRouter();
@@ -27,10 +28,12 @@ function App({ component }: { component: React.ReactNode }) {
         direction={router.locale === "en" ? "ltr" : "rtl"}
       >
         <ToastContainer />
-        <Head>
-          <title>{title + " | Dubai Camel Racing Club"}</title>
-        </Head>
-        {component}
+        <SessionTimeout timeoutInMinutes={15} redirectPath="/login">
+          <Head>
+            <title>{title + " | Dubai Camel Racing Club"}</title>
+          </Head>
+          {component}
+        </SessionTimeout>
       </ConfigProvider>
     </ThemeProvider>
   );

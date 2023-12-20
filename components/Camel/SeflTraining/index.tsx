@@ -18,6 +18,7 @@ import {
   selfTrainingCamelsAdditionalColumns,
   selfTrainingCamelsColumns,
 } from "../../../lib/columns";
+import _ from "lodash";
 
 function SelfTraining() {
   const router = useRouter();
@@ -25,6 +26,7 @@ function SelfTraining() {
   const dispatch = useDispatch();
 
   const [currentPage, setCurrentPage] = useState(1);
+  const [fetchDataNow, setFetchDataNow] = useState(false);
   const [columns, setColumns] = useState(
     selfTrainingCamelsColumns(t, router?.locale)
   );
@@ -37,8 +39,14 @@ function SelfTraining() {
   } = useSelector((state: any) => state.selfTraining);
 
   useEffect(() => {
-    fetchData();
-  }, [currentPage]);
+    setFetchDataNow(true);
+  }, []);
+
+  useEffect(() => {
+    if (fetchDataNow && !_.isEmpty(selfTrainFilters)) {
+      fetchData();
+    }
+  }, [currentPage, fetchDataNow]);
 
   const fetchData = () => {
     // Calculate the beginIndex and endIndex based on the current page and pageSize

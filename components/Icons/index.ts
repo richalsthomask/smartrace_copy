@@ -25,7 +25,7 @@ import ArrowSwapActiveIcon, { ArrowSwapIcon } from "./ArrowSwap";
 import ProfileCircleIcon from "./ProfileCircle";
 import CalendarIcon from "./Calendar";
 import EditTwoIcon from "./EditTwo";
-import TrashIcon from "./Trash";
+import TrashIcon, { TrashRedIcon } from "./Trash";
 import MoreIcon from "./More";
 import ClipboardTextIcon from "./ClipboardText";
 import NoteIcon from "./Note";
@@ -51,6 +51,8 @@ import FilePDFIcon from "./FilePDF";
 import ReRankIcon from "./ReRankIcon";
 import RevertIcon from "./RevertIcon";
 import RecieptIcon from "./RecieptIcon";
+import TickCircleIcon from "./TickCircle";
+import MinusSquareIcon from "./MinusSquare";
 
 const Icons = {
   CPU: CPUIcon,
@@ -62,6 +64,7 @@ const Icons = {
   Note: NoteIcon,
   Flag: FalgIcon,
   Trash: TrashIcon,
+  TrashRed: TrashRedIcon,
   Arabic: ArabicIcon,
   Import: ImportIcon,
   EditTwo: EditTwoIcon,
@@ -110,6 +113,8 @@ const Icons = {
   ReRank: ReRankIcon,
   Revert: RevertIcon,
   Reciept: RecieptIcon,
+  TickCircle: TickCircleIcon,
+  MinusSquare: MinusSquareIcon,
 };
 
 export default Icons;

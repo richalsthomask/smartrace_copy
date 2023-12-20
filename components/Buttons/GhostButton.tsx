@@ -15,6 +15,7 @@ function GhostButton({
       ghost
       style={{
         padding: 0,
+        border: "none",
       }}
     >
       {children}

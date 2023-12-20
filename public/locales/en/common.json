@@ -31,6 +31,7 @@
   "button_text_search": "Search",
   "btn_text_new_camel": "New Camel",
   "button_text_save": "Save",
+  "button_text_submit": "Submit",
   "btn_text_new_self_train": "New Self Train",
   "btn_text_bulk_delete": "Bulk Delete",
   "btn_text_new_qualification": "New Qualification",
@@ -86,11 +87,26 @@
   "week_days_label_friday": "Friday",
   "week_days_label_saturday": "Saturday",
 
+  "__comment_statuses": "Footer",
+  "statuses_text_active": "Active",
+  "statuses_text_inactive": "Inactive",
+  "statuses_text_deleted": "Deleted",
+  "statuses_text_yes": "Yes",
+  "statuses_text_no": "No",
+  "statuses_text_available": "Available",
+
   "__comment_footer": "Footer",
   "copyright_text": "DCRC ©2023 Created by Soulxes",
 
   "__comment_profile_dropdown": "Profile",
   "profile_dropdown_menu_label_layout_change": "Change Layout",
+
+  "__comment_forgot_password": "Forgot Password",
+  "forgot_password_modal_title": "Forgot Password",
+  "forgot_password_content": "Please provide your Email registered with Smart Race. Your credentials will send to the registered Email.",
+  "forgot_password_label_username": "Email",
+  "forgot_password_placeholder_username": "Enter email",
+  "forgot_password_success": "Your credentials will send to the registered Email.",
 
   "__comment_dashboard_page": "Dashboard Page",
   "dashboard_content_header_title": "Dashboard",

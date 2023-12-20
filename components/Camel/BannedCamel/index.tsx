@@ -26,6 +26,7 @@ import {
 } from "../../../store/slices/commonSlice";
 import moment from "moment";
 import { exportTableToExcel } from "../../../lib/exportUtils";
+import _ from "lodash";
 
 function BannedCamel() {
   const router = useRouter();
@@ -55,7 +56,9 @@ function BannedCamel() {
   } = useSelector((state: any) => state.bannedCamel);
 
   useEffect(() => {
-    fetchData();
+    if (!_.isEmpty(bannedCamelFilters)) {
+      fetchData();
+    }
   }, [currentPage]);
 
   const fetchData = () => {

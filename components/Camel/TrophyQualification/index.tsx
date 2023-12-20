@@ -64,7 +64,9 @@ function TrophyQualification() {
   } = useSelector((state: any) => state.trophyQualification);
 
   useEffect(() => {
-    fetchData();
+    if (!_.isEmpty(trophyQualifiedCamelFilters)) {
+      fetchData();
+    }
   }, [currentPage]);
 
   const fetchData = () => {
