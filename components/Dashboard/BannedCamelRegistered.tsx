@@ -11,24 +11,32 @@ import Table from "../../components/CustomTable";
 import Card from "../../components/CustomCard";
 import CardTitle from "../CustomCard/CardTitle";
 
-function BannedCamelRegistered() {
+function BannedCamelRegistered({
+  currentPage,
+  setCurrentPage,
+  fetchDataNow,
+}: {
+  currentPage: any;
+  setCurrentPage: any;
+  fetchDataNow: boolean;
+}) {
   const router = useRouter();
   const { t } = useTranslation();
   const dispatch = useDispatch();
-
-  const [currentPage, setCurrentPage] = useState(1);
 
   const { bannedCamelsList, bannedCamelsListStatus, TotalRecords } =
     useSelector((state: any) => state.dashboard);
 
   useEffect(() => {
-    fetchData();
-  }, [currentPage]);
+    if (fetchDataNow) {
+      fetchData();
+    }
+  }, [currentPage, fetchDataNow]);
 
   const fetchData = () => {
     // Calculate the beginIndex and endIndex based on the current page and pageSize
-    const beginIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-    const endIndex = currentPage * ITEMS_PER_PAGE - 1;
+    const beginIndex = (currentPage - 1) * 5;
+    const endIndex = currentPage * 5 - 1;
     // Make your API call here with the beginIndex and endIndex
     // Pass any additional parameters required by your API
     dispatch(

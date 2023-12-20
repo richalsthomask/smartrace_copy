@@ -17,6 +17,14 @@ import {
   replaceSemicolonAndRemoveLastComma,
 } from "./utils";
 import { Fragment } from "react";
+import {
+  Active,
+  Available,
+  Deleted,
+  Inactive,
+  No,
+  Yes,
+} from "../components/Statuses";
 
 export const cardRenewalRequestsColumns = (t: any) => [
   {
@@ -293,36 +301,32 @@ export let searchCamelsColumns = (
     dataIndex: "IsActive",
     key: "is_active",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IsActive} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.IsActive ? <Active /> : <Inactive />,
   },
   {
     title: t("common:search_camels_table_column_camel_banned"),
     dataIndex: "IsCamelBanned",
     key: "camel_banned",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IsCamelBanned} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.IsCamelBanned ? <Active /> : <Inactive />,
   },
   {
     title: t("common:search_camels_table_column_owner_banned"),
     dataIndex: "IsOwnerBanned",
     key: "owner_banned",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IsOwnerBanned} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.IsOwnerBanned ? <Active /> : <Inactive />,
   },
   {
     title: t("common:search_camels_table_column_trainer_banned"),
     dataIndex: "IsTrainerBanned",
     key: "trainer_banned",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IsTrainerBanned} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.IsTrainerBanned ? <Active /> : <Inactive />,
   },
   {
     title: t("common:search_camels_table_column_source"),
@@ -491,9 +495,8 @@ export let selfTrainingCamelsColumns = (t: any, locale: any) => [
     dataIndex: "Lock",
     key: "trainer_banned",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.Lock} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.Lock ? <Active /> : <Inactive />,
   },
   {
     title: t("common:self_training__table_column_source"),
@@ -627,11 +630,10 @@ export let qualificationCamelsColumns = (
   },
   {
     title: t("common:self_training__table_table_StatusName"),
-    dataIndex: "StatusName",
-    key: "StatusName",
-    render: (text: any, record: any, index: any) => (
-      <TableBlackText noWrap={false}>{text}</TableBlackText>
-    ),
+    dataIndex: "Status",
+    key: "Status",
+    render: (text: any, record: any, index: any) =>
+      text == 1 ? <Active /> : <Inactive />,
   },
   {
     title: t("common:self_training__table_column_source"),
@@ -811,18 +813,16 @@ export let bannedCamelsColumns = (
     dataIndex: "IsCamelBanned",
     key: "camel_banned",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IsCamelBanned} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.IsCamelBanned ? <Yes /> : <No />,
   },
   {
     title: t("common:banned_camels_table_column_camel_deleted"),
     dataIndex: "IsDeleted",
     key: "camel_banned",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IsDeleted} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      !record?.IsDeleted ? <Deleted /> : <Available />,
   },
   {
     title: t("common:search_camels_table_column_created_date"),
@@ -847,9 +847,8 @@ export let bannedCamelsColumns = (
     dataIndex: "IsActive",
     key: "camel_banned",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IsActive} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.IsActive ? <Active /> : <Inactive />,
   },
 ];
 
@@ -925,11 +924,10 @@ export let localCamelsColumns = (
   },
   {
     title: t("common:self_training__table_table_StatusName"),
-    dataIndex: "StatusName",
-    key: "StatusName",
-    render: (text: any, record: any, index: any) => (
-      <TableBlackText noWrap={false}>{text}</TableBlackText>
-    ),
+    dataIndex: "Status",
+    key: "Status",
+    render: (text: any, record: any, index: any) =>
+      text == 1 ? <Active /> : <Inactive />,
   },
   {
     title: t("common:search_camels_table_column_created_date"),
@@ -1102,11 +1100,10 @@ export let trophyQualificationColumns = (
   },
   {
     title: t("common:trophy_qualification_table_column_Status"),
-    dataIndex: "RaceDate",
-    key: "RaceDate",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.Camel?.IsActive} />
-    ),
+    dataIndex: "IsActive",
+    key: "IsActive",
+    render: (text: any, record: any, index: any) =>
+      record?.IsActive ? <Active /> : <Inactive />,
   },
   {
     title: t("common:search_camels_table_column_created_date"),
@@ -1433,9 +1430,8 @@ export let bannedParticipantsColumns = (t: any, locale: any) => [
     dataIndex: "IsDeleted",
     key: "camel_banned",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IsDeleted} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.IsDeleted ? <Deleted /> : <Available />,
   },
   {
     title: t("common:search_camels_table_column_created_date"),
@@ -1460,9 +1456,8 @@ export let bannedParticipantsColumns = (t: any, locale: any) => [
     dataIndex: "IsActive",
     key: "camel_banned",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IsActive} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.IsActive ? <Active /> : <Inactive />,
   },
 ];
 
@@ -2416,9 +2411,8 @@ export let camelAgeBreedCheckColumns = (
     dataIndex: "IsAppointmentRequired",
     key: "IsAppointmentRequired",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IsAppointmentRequired} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.IsAppointmentRequired ? <Active /> : <Inactive />,
   },
   {
     title: t("common:age_breed_check_table_column_CamelStatusName"),
@@ -2433,9 +2427,8 @@ export let camelAgeBreedCheckColumns = (
     dataIndex: "HoldResult",
     key: "HoldResult",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.HoldResult} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.HoldResult ? <Active /> : <Inactive />,
   },
   {
     title: t("common:age_breed_check_table_column_InProgressResultsCount"),
@@ -3132,9 +3125,8 @@ export let eventsColumns = (
     dataIndex: "IsMultiRegistration",
     key: "IsMultiRegistration",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IsMultiRegistration} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.IsMultiRegistration ? <Yes /> : <No />,
   },
   {
     title: t("common:events_table_column_AccountCode"),
@@ -3149,18 +3141,16 @@ export let eventsColumns = (
     dataIndex: "LocalRegistrationOnly",
     key: "LocalRegistrationOnly",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.LocalRegistrationOnly} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.LocalRegistrationOnly ? <Yes /> : <No />,
   },
   {
     title: t("common:events_table_column_TransferVerificationRequired"),
     dataIndex: "TransferVerificationRequired",
     key: "TransferVerificationRequired",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.TransferVerificationRequired} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.TransferVerificationRequired ? <Yes /> : <No />,
   },
   {
     title: t("common:events_table_column_NumberOfRaces"),
@@ -3414,9 +3404,8 @@ export let racesColumns = (
     dataIndex: "MobRegStatus",
     key: "MobRegStatus",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.MobRegStatus} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.MobRegStatus ? <Yes /> : <No />,
   },
   {
     title: t("common:races_table_column_IsHidden"),
@@ -3636,18 +3625,16 @@ export let roundsColumns = (
     dataIndex: "IsSelfTrained",
     key: "IsSelfTrained",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IsSelfTrained} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.IsSelfTrained ? <Yes /> : <No />,
   },
   {
     title: t("common:rounds_table_column_IsLocalCamel"),
     dataIndex: "IsLocalCamel",
     key: "IsLocalCamel",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IsLocalCamel} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.IsLocalCamel ? <Yes /> : <No />,
   },
   {
     title: t("common:rounds_table_column_Status"),
@@ -3723,9 +3710,8 @@ export let roundsColumns = (
     dataIndex: "MobRegStatus",
     key: "MobRegStatus",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.MobRegStatus} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.MobRegStatus ? <Yes /> : <No />,
   },
   {
     title: t("common:rounds_table_column_IsHidden"),
@@ -3782,9 +3768,8 @@ export let roundsColumns = (
     dataIndex: "TrophyQualificationRequired",
     key: "TrophyQualificationRequired",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.TrophyQualificationRequired} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.TrophyQualificationRequired ? <Yes /> : <No />,
   },
   {
     title: "",
@@ -3895,9 +3880,8 @@ export let roundsAdditionalColumns = (t: any, locale: any) => [
     dataIndex: "PublicOnly",
     key: "PublicOnly",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.PublicOnly} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.PublicOnly ? <Yes /> : <No />,
   },
   {
     title: t("common:events_table_column_modified_by"),
@@ -3970,27 +3954,24 @@ export let roundsTemplateColumns = (
     dataIndex: "IsSelfTrained",
     key: "IsSelfTrained",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IsSelfTrained} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.IsSelfTrained ? <Yes /> : <No />,
   },
   {
     title: t("common:rounds_table_column_IsLocalCamel"),
     dataIndex: "IsLocalCamel",
     key: "IsLocalCamel",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IsLocalCamel} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.IsLocalCamel ? <Yes /> : <No />,
   },
   {
     title: t("common:rounds_table_column_IsPublicOnly"),
     dataIndex: "IsPublicOnly",
     key: "IsPublicOnly",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IsPublicOnly} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.IsPublicOnly ? <Yes /> : <No />,
   },
   {
     title: "",
@@ -4171,9 +4152,8 @@ export let raceRegistrationColumns = (t: any, locale: any) => [
     dataIndex: "IsDeleted",
     key: "IsDeleted",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IsDeleted} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.IsDeleted ? <Deleted /> : <Available />,
   },
 ];
 
@@ -4388,9 +4368,8 @@ export let cancelledRaceRegistrationColumns = (t: any, locale: any) => [
     dataIndex: "IsPublished",
     key: "IsPublished",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IsPublished} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.IsPublished ? <Yes /> : <No />,
   },
   {
     title: t("common:cancelled_race_registration_table_column_deletedBy"),
@@ -4591,18 +4570,16 @@ export let newRegistrarionRoundColumns = (t: any, locale: any) => [
     dataIndex: "IsSelfTrained",
     key: "IsSelfTrained",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IsSelfTrained} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.IsSelfTrained ? <Yes /> : <No />,
   },
   {
     title: t("common:rounds_table_column_IsLocalCamel"),
     dataIndex: "IsLocalCamel",
     key: "IsLocalCamel",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IsLocalCamel} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.IsLocalCamel ? <Yes /> : <No />,
   },
   {
     title: t("common:events_table_column_TotalNumberOfRegistration"),
@@ -6101,20 +6078,16 @@ export let reRankColumns = (
     dataIndex: "AgeCheckPending",
     key: "AgeCheckPending",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.RegistartionDetails?.Camel?.AgeCheckPending} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.RegistartionDetails?.Camel?.AgeCheckPending ? <Yes /> : <No />,
   },
   {
     title: t("common:re_rank_table_column_BreedCheckPending"),
     dataIndex: "BreedCheckPending",
     key: "BreedCheckPending",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox
-        checked={record?.RegistartionDetails?.Camel?.BreedCheckPending}
-      />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.RegistartionDetails?.Camel?.BreedCheckPending ? <Yes /> : <No />,
   },
   {
     title: t("common:re_rank_table_column_InitialRank"),
@@ -6403,27 +6376,24 @@ export let fineListColumns = (t: any, locale: any, handleRefNoClick: any) => [
     dataIndex: "IsCamelBanned",
     key: "camel_banned",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IscamelBanned} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.IscamelBanned ? <Yes /> : <No />,
   },
   {
     title: t("common:search_camels_table_column_owner_banned"),
     dataIndex: "IsOwnerBanned",
     key: "owner_banned",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IsOwnerBanned} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.IsOwnerBanned ? <Yes /> : <No />,
   },
   {
     title: t("common:age_breed_check_table_column_HoldResult"),
     dataIndex: "HoldResult",
     key: "HoldResult",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.HoldResult} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.HoldResult ? <Yes /> : <No />,
   },
 ];
 
@@ -6571,9 +6541,8 @@ export let fineDetailPaymentDetailsColumns = (
     dataIndex: "IsDeleted",
     key: "camel_banned",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IsDeleted} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.IsDeleted ? <Deleted /> : <Available />,
   },
   {
     title: t("common:fine_detail_payment_detail_table_column_DeletedBy"),
@@ -6696,9 +6665,8 @@ export let fineDetailAppointmentColumns = (
     dataIndex: "IsDeleted",
     key: "camel_banned",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IsDeleted} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.IsDeleted ? <Deleted /> : <Available />,
   },
   {
     title: t("common:fine_detail_payment_detail_table_column_DeletedBy"),
@@ -6913,27 +6881,24 @@ export let camelFineListColumns = (
     dataIndex: "IsCamelBanned",
     key: "camel_banned",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IscamelBanned} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.IscamelBanned ? <Yes /> : <No />,
   },
   {
     title: t("common:search_camels_table_column_owner_banned"),
     dataIndex: "IsOwnerBanned",
     key: "owner_banned",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.IsOwnerBanned} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.IsOwnerBanned ? <Yes /> : <No />,
   },
   {
     title: t("common:age_breed_check_table_column_HoldResult"),
     dataIndex: "HoldResult",
     key: "HoldResult",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Checkbox checked={record?.HoldResult} />
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.HoldResult ? <Yes /> : <No />,
   },
 ];
 

@@ -22,6 +22,7 @@ import {
 } from "../../../store/slices/localCamelSlice";
 import moment from "moment";
 import { exportTableToExcel } from "../../../lib/exportUtils";
+import _ from "lodash";
 
 function LocalCamel() {
   const router = useRouter();
@@ -54,7 +55,9 @@ function LocalCamel() {
   } = useSelector((state: any) => state.localCamel);
 
   useEffect(() => {
-    fetchData();
+    if (!_.isEmpty(localCamelFilters)) {
+      fetchData();
+    }
   }, [currentPage]);
 
   const fetchData = () => {

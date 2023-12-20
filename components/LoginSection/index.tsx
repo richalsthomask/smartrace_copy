@@ -10,7 +10,7 @@ import axiosInstance from "../../apis";
 import { useRouter } from "next/router";
 import { Alert, Col, Form, Row } from "antd";
 import { useTranslation } from "react-i18next";
-import React, { useEffect, useState } from "react";
+import React, { Fragment, useEffect, useState } from "react";
 import {
   ForgotPasswordContainer,
   FormContainer,
@@ -18,10 +18,14 @@ import {
   LoginSectionStyled,
   RightBlock,
 } from "./style";
+import { useDispatch } from "react-redux";
+import { formModalToggler } from "../../store/slices/commonSlice";
+import ForgotPasswordModal from "./ForgotPasswordModal";
 
 function LoginSection() {
   const router = useRouter();
   const { t } = useTranslation();
+  const dispatch = useDispatch();
 
   const [isReady, setIsReady] = useState(false);
   const [showUserNotExistError, setShowUserNotExistError] = useState(false);
@@ -86,84 +90,95 @@ function LoginSection() {
     setSubmitting(false);
   };
 
-  return isReady ? (
-    <LoginSectionStyled>
-      <LeftBlock>
-        <Image
-          src="https://www.dubaicrc.ae/img/home/dcrc_banner.png"
-          width={1300}
-          height={90}
-          alt={"dcrc-banner"}
-        />
-      </LeftBlock>
-      <RightBlock>
-        <FormContainer>
-          {showUserNotExistError ? (
-            <Alert
-              message={t(`common:user_not_exist_error`)}
-              type="error"
-              showIcon
-              closable
-              style={{ width: "100%", marginBottom: "10px" }}
+  return (
+    <Fragment>
+      {isReady ? (
+        <LoginSectionStyled>
+          <LeftBlock>
+            <Image
+              src="https://www.dubaicrc.ae/img/home/dcrc_banner.png"
+              width={1300}
+              height={90}
+              alt={"dcrc-banner"}
             />
-          ) : null}
-          <Formik
-            initialValues={{ userName: "", password: "" }}
-            validationSchema={loginSchema}
-            onSubmit={(data, { setErrors, setSubmitting }) => {
-              submitLogin(data, { setErrors, setSubmitting });
-            }}
-          >
-            {({ isSubmitting, errors, submitForm }) => (
-              <Form layout="vertical" autoComplete="off">
-                <Row gutter={24}>
-                  <Col span={24}>
-                    <FormField
-                      component={Inputs.Input}
-                      name="userName"
-                      label={t("form:login_label_username")}
-                      placeholder={t("form:login_placeholder_username")}
-                      children={undefined}
-                      submitButton={undefined}
-                      prefix={<Icons.SMS />}
-                    />
-                  </Col>
-                  <Col span={24}>
-                    <FormField
-                      component={Inputs.Password}
-                      name="password"
-                      type="password"
-                      password
-                      label={t("form:login_label_password")}
-                      placeholder={t("form:login_placeholder_password")}
-                      children={undefined}
-                      submitButton={undefined}
-                      prefix={<Icons.Lock />}
-                    />
-                  </Col>
-                  <Col span={24}>
-                    <Buttons.Button
-                      fullWidth
-                      htmlType="submit"
-                      onClick={submitForm}
-                      loading={isSubmitting}
-                    >
-                      {t("form:login_btn_submit")}
-                    </Buttons.Button>
-                  </Col>
-                </Row>
-              </Form>
-            )}
-          </Formik>
-          <ForgotPasswordContainer>
-            <Link href="#" legacyBehavior>
-              <a>{t("form:login_btn_forgot_password")}</a>
-            </Link>
-          </ForgotPasswordContainer>
-        </FormContainer>
-      </RightBlock>
-    </LoginSectionStyled>
-  ) : null;
+          </LeftBlock>
+          <RightBlock>
+            <FormContainer>
+              {showUserNotExistError ? (
+                <Alert
+                  message={t(`common:user_not_exist_error`)}
+                  type="error"
+                  showIcon
+                  closable
+                  style={{ width: "100%", marginBottom: "10px" }}
+                />
+              ) : null}
+              <Formik
+                initialValues={{ userName: "", password: "" }}
+                validationSchema={loginSchema}
+                onSubmit={(data, { setErrors, setSubmitting }) => {
+                  submitLogin(data, { setErrors, setSubmitting });
+                }}
+              >
+                {({ isSubmitting, errors, submitForm }) => (
+                  <Form layout="vertical" autoComplete="off">
+                    <Row gutter={24}>
+                      <Col span={24}>
+                        <FormField
+                          component={Inputs.Input}
+                          name="userName"
+                          label={t("form:login_label_username")}
+                          placeholder={t("form:login_placeholder_username")}
+                          children={undefined}
+                          submitButton={undefined}
+                          prefix={<Icons.SMS />}
+                        />
+                      </Col>
+                      <Col span={24}>
+                        <FormField
+                          component={Inputs.Password}
+                          name="password"
+                          type="password"
+                          password
+                          label={t("form:login_label_password")}
+                          placeholder={t("form:login_placeholder_password")}
+                          children={undefined}
+                          submitButton={undefined}
+                          prefix={<Icons.Lock />}
+                        />
+                      </Col>
+                      <Col span={24}>
+                        <Buttons.Button
+                          fullWidth
+                          htmlType="submit"
+                          onClick={submitForm}
+                          loading={isSubmitting}
+                        >
+                          {t("form:login_btn_submit")}
+                        </Buttons.Button>
+                      </Col>
+                    </Row>
+                  </Form>
+                )}
+              </Formik>
+              <ForgotPasswordContainer>
+                <Buttons.Ghost
+                  onClick={() => {
+                    dispatch(formModalToggler(true));
+                  }}
+                >
+                  <Link href="#" legacyBehavior>
+                    <a>{t("form:login_btn_forgot_password")}</a>
+                  </Link>
+                </Buttons.Ghost>
+              </ForgotPasswordContainer>
+            </FormContainer>
+          </RightBlock>
+        </LoginSectionStyled>
+      ) : null}
+      <ForgotPasswordModal />
+    </Fragment>
+  );
 }
 
 export default LoginSection;

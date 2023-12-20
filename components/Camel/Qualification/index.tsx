@@ -61,7 +61,9 @@ function Qualification() {
   } = useSelector((state: any) => state.qualification);
 
   useEffect(() => {
-    fetchData();
+    if (!_.isEmpty(qualificationFilters)) {
+      fetchData();
+    }
   }, [currentPage]);
 
   const fetchData = () => {

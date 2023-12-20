@@ -86,6 +86,7 @@ function FilterForm() {
                 )}
                 children={undefined}
                 submitButton={undefined}
+                validateStatus={false}
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={12} xl={8} xxl={6}>

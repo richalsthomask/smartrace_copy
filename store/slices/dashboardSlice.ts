@@ -10,6 +10,8 @@ export interface CommonState {
   dashboardCount: null;
   dashboardCountStatus: string;
   message: string | null;
+  TotalRecords: number;
+  PTotalRecords: number;
 }
 
 const initialState: CommonState = {
@@ -20,6 +22,8 @@ const initialState: CommonState = {
   dashboardCount: null,
   dashboardCountStatus: "idle",
   message: null,
+  TotalRecords: 10,
+  PTotalRecords: 10,
 };
 
 export const getCamelBanList = createAsyncThunk(
@@ -84,15 +88,8 @@ const dashboardSlice = createSlice({
           const isSearch = action?.meta?.arg?.isSearch;
           state.bannedCamelsListStatus = "succeeded";
           if (action.payload.data) {
-            if (isSearch) {
-              state.bannedCamelsList = action?.payload?.data?.BanList || [];
-            } else {
-              state.bannedCamelsList =
-                [
-                  ...state.bannedCamelsList,
-                  ...action?.payload?.data?.BanList,
-                ] || [];
-            }
+            state.bannedCamelsList = action?.payload?.data?.BanList || [];
+            state.TotalRecords = action.payload.data.TotalRecord || 10;
           }
           state.message = action.payload.message;
         }
@@ -110,16 +107,8 @@ const dashboardSlice = createSlice({
           const isSearch = action?.meta?.arg?.isSearch;
           state.bannedParticipantsListStatus = "succeeded";
           if (action.payload.data) {
-            if (isSearch) {
-              state.bannedParticipantsList =
-                action?.payload?.data?.BanList || [];
-            } else {
-              state.bannedParticipantsList =
-                [
-                  ...state.bannedParticipantsList,
-                  ...action?.payload?.data?.BanList,
-                ] || [];
-            }
+            state.bannedParticipantsList = action?.payload?.data?.BanList || [];
+            state.PTotalRecords = action.payload.data.TotalRecord || 10;
           }
           state.message = action.payload.message;
         }
