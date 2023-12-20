@@ -52,6 +52,7 @@ function BreedCheckForm() {
     breedCheckDecisionTypeStatus,
     decisionModes,
   } = useSelector((state: any) => state.common);
+
   const { camel, camelFetchingStatus } = useSelector(
     (state: any) => state.camel
   );
