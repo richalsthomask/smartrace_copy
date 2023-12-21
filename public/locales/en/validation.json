@@ -11,6 +11,18 @@
   "smart_race_configuration_reg_email_cc_valid_email": "Smartrace Registration Email CC Should be valid",
   "smart_race_configuration_news_image_repo_required": "News Image Repository Rrequired",
 
+  "__comment_create_camel": "Create Camel",
+  "search_camel_CamelNameE_required": "Camel name required",
+  "search_camel_CamelNameA_required": "Camel name required",
+  "search_camel_MicrochipNumber_required": "Microchip number required",
+  "search_camel_Category_required": "Category required",
+  "search_camel_CamelAge_required": "Age required",
+  "search_camel_Gender_required": "Gender required",
+  "search_camel_CamelStatus_required": "Type required",
+  "search_camel_RegistrationDate_required": "Registration date required",
+  "search_camel_ParticipantId_required": "Participant required",
+  "search_camel_TrainerId_required": "Trainer required",
+
   "__comment_qualification": "Qualification",
   "qualification_update_status_periodFrom_required": "Period From Required",
   "qualification_update_status_periodTo_required": "Period To Required",

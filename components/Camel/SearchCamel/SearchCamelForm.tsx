@@ -61,10 +61,34 @@ function SearchCamelForm() {
 
   const searchCamelSchema = Yup.object().shape({
     CamelNameE: Yup.string().required(() =>
-      t("validation:smart_race_configuration_CamelNameE_required")
+      t("validation:search_camel_CamelNameE_required")
     ),
     CamelNameA: Yup.string().required(() =>
-      t("validation:smart_race_configuration_CamelNameA_required")
+      t("validation:search_camel_CamelNameA_required")
+    ),
+    MicrochipNumber: Yup.string().required(() =>
+      t("validation:search_camel_MicrochipNumber_required")
+    ),
+    Category: Yup.string().required(() =>
+      t("validation:search_camel_Category_required")
+    ),
+    CamelAge: Yup.string().required(() =>
+      t("validation:search_camel_CamelAge_required")
+    ),
+    Gender: Yup.string().required(() =>
+      t("validation:search_camel_Gender_required")
+    ),
+    CamelStatus: Yup.string().required(() =>
+      t("validation:search_camel_CamelStatus_required")
+    ),
+    RegistrationDate: Yup.string().required(() =>
+      t("validation:search_camel_RegistrationDate_required")
+    ),
+    ParticipantId: Yup.string().required(() =>
+      t("validation:search_camel_ParticipantId_required")
+    ),
+    TrainerId: Yup.string().required(() =>
+      t("validation:search_camel_TrainerId_required")
     ),
   });
 
@@ -238,7 +262,6 @@ function SearchCamelForm() {
                 showSearch
                 isSearchable
                 name="ParticipantId"
-                validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
@@ -272,7 +295,6 @@ function SearchCamelForm() {
                 showSearch
                 isSearchable
                 name="TrainerId"
-                validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
@@ -313,7 +335,6 @@ function SearchCamelForm() {
               <FormField
                 showSearch
                 name="Category"
-                validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
@@ -337,7 +358,6 @@ function SearchCamelForm() {
               <FormField
                 showSearch
                 name="CamelAge"
-                validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
@@ -361,7 +381,6 @@ function SearchCamelForm() {
               <FormField
                 showSearch
                 name="Gender"
-                validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
@@ -398,7 +417,6 @@ function SearchCamelForm() {
               <FormField
                 showSearch
                 name="CamelStatus"
-                validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"

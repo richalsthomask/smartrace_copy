@@ -86,6 +86,7 @@
   "week_days_label_thursday": "Thursday",
   "week_days_label_friday": "Friday",
   "week_days_label_saturday": "Saturday",
+  "pagination_label_items": "Items",
 
   "__comment_statuses": "Footer",
   "statuses_text_active": "Active",

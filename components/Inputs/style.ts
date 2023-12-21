@@ -34,6 +34,9 @@ export const SelectStyled = styled.div`
     display: flex !important;
     align-items: center !important;
   }
+  .ant-select-status-error {
+    border-color: ${(props) => props.theme.colors.RED} !important;
+  }
   .ant-select:hover .ant-select-selector {
     border-color: ${(props) => props.theme.colors.NOTYOCHEESE} !important;
   }
