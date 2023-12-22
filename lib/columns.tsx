@@ -442,8 +442,8 @@ export let selfTrainingCamelsColumns = (t: any, locale: any) => [
   },
   {
     title: t("common:self_training__table_column_ParticipantNumber"),
-    dataIndex: "ParticipantNumber",
-    key: "ParticipantNumber",
+    dataIndex: "DisplayParticipantNumber",
+    key: "DisplayParticipantNumber",
     render: (text: any, record: any, index: any) => (
       <TableYellowText>{text}</TableYellowText>
     ),
@@ -594,14 +594,14 @@ export let qualificationCamelsColumns = (
       <TableGreyText>{text}</TableGreyText>
     ),
   },
-  // {
-  //   title: t("common:self_training__table_column_ParticipantNumber"),
-  //   dataIndex: "ParticipantNumber",
-  //   key: "ParticipantNumber",
-  //   render: (text: any, record: any, index: any) => (
-  //     <TableYellowText>{text}</TableYellowText>
-  //   ),
-  // },
+  {
+    title: t("common:self_training__table_column_ParticipantNumber"),
+    dataIndex: "DisplayParticipantNumber",
+    key: "DisplayParticipantNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>{text}</TableYellowText>
+    ),
+  },
   {
     title: t("common:self_training__table_column_Owner"),
     dataIndex: locale === "ar" ? "ParticipantNameA" : "ParticipantNameE",
@@ -857,7 +857,7 @@ export let bannedCamelsColumns = (
     dataIndex: "DeleteQualification",
     key: "Action",
     render: (text: any, record: any, index: any) =>
-      record?.IsDeleted ? null : (
+      record?.Source === "DXB" && !record?.IsDeleted ? (
         <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
           <Popconfirm
             placement="bottom"
@@ -871,7 +871,7 @@ export let bannedCamelsColumns = (
             <Icons.Trash />
           </Popconfirm>
         </Tooltip>
-      ),
+      ) : null,
   },
 ];
 
