@@ -7107,7 +7107,7 @@ export let camelTransferColumns = (
     key: "Action",
     render: (text: any, record: any, index: any) => (
       <Space>
-        {record?.Camel?.IsTransferVerificationPending ? (
+        {!record?.Camel?.IsTransferVerificationPending ? (
           <Tooltip placement="top" title={t("common:table_tooltip_verify")}>
             <Buttons.Ghost
               onClick={() => {

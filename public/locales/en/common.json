@@ -364,6 +364,7 @@
   "bread_crumb_title_camel_transfer": "Camel Transfer",
   "camel_transfer_verify_confirm_text": "The Selected camel transfer is going to verify. Please confirm.",
   "camel_transfer_verify_success": "Camel transfer verified successfully",
+  "camel_transfer_verify": "Camel Transfer Verify",
 
   "__comment_banned_participants_page": "Banned Participants",
   "bread_crumb_title_banned_participants": "Banned Participants",

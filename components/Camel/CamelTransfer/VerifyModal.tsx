@@ -22,7 +22,7 @@ function VerifyModal({
   const { formModalVisible } = useSelector((state: any) => state.common);
 
   const transferVerificationSchema = Yup.object().shape({
-    Comment: Yup.string()
+    Comments: Yup.string()
       .required(() => t("validation:camel_transfer_Comment_required"))
       .nullable(),
   });
@@ -51,7 +51,7 @@ function VerifyModal({
 
   return (
     <Modal
-      title={t("common:transfer_request_verify")}
+      title={t("common:camel_transfer_verify")}
       footer={false}
       open={formModalVisible}
       onCancel={() => {
@@ -63,7 +63,7 @@ function VerifyModal({
     >
       <p>{t("common:camel_transfer_verify_confirm_text")}</p>
       <Formik
-        initialValues={{ Comment: "", Id: selectedCamelTransferId }}
+        initialValues={{ Comments: "", TransferId: selectedCamelTransferId }}
         validationSchema={transferVerificationSchema}
         onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
           saveData(data, setErrors, resetForm, setSubmitting);
@@ -75,21 +75,12 @@ function VerifyModal({
               <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
                 <FormField
                   component={Inputs.TextArea}
-                  name="Comment"
+                  name="Comments"
                   label={t("form:camel_transfer_label_Comment")}
                   placeholder={t("form:camel_transfer_placeholder_Comment")}
                   children={undefined}
                   submitButton={undefined}
                 />
-                <p
-                  style={{
-                    fontSize: "12px",
-                    fontWeight: "400",
-                    marginTop: "-15px",
-                  }}
-                >
-                  {t("common:transfer_request_verification_confirm")}
-                </p>
               </Col>
             </Row>
             <Divider />
