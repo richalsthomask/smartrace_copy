@@ -63,6 +63,7 @@ export interface CommonState {
   formModalFiveVisible: boolean;
   formModalSixVisible: boolean;
   formModalSevenVisible: boolean;
+  documentUploadFormVisible: boolean;
   activeTabKey: number;
 }
 
@@ -127,6 +128,7 @@ const initialState: CommonState = {
   formModalFiveVisible: false,
   formModalSixVisible: false,
   formModalSevenVisible: false,
+  documentUploadFormVisible: false,
   activeTabKey: 1,
 };
 
@@ -423,6 +425,9 @@ const commonSlice = createSlice({
     },
     tabSwitcher: (state, action) => {
       state.activeTabKey = action.payload;
+    },
+    documentUploadFormToggler: (state, action) => {
+      state.documentUploadFormVisible = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -898,4 +903,5 @@ export const {
   formModalSixToggler,
   formModalSevenToggler,
   tabSwitcher,
+  documentUploadFormToggler,
 } = commonSlice.actions;

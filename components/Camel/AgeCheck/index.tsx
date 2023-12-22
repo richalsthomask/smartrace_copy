@@ -21,6 +21,7 @@ import NotFound from "../../NotFound";
 import Table from "../../CustomTable";
 import CardTitle from "../../CustomCard/CardTitle";
 import {
+  documentUploadFormToggler,
   formModalFourToggler,
   formModalThreeToggler,
   formModalToggler,
@@ -32,6 +33,7 @@ import HoldUnholdAgeCheckFormModal from "./HoldUnholdAgeCheckFormModal";
 import _ from "lodash";
 import SendPendingAgeCheckMessageFormModal from "./SendPendingAgeCheckMessageFormModal";
 import Buttons from "../../Buttons";
+import DocumentUpload from "../../DocumentUpload";
 
 function AgeCheckContent() {
   const router = useRouter();
@@ -75,6 +77,11 @@ function AgeCheckContent() {
     });
   };
 
+  const handleDocumentAddClick = (id: any) => {
+    setSelectedAgeBreedCheckId(id);
+    dispatch(documentUploadFormToggler(true));
+  };
+
   const [columns, setColumns] = useState(
     camelAgeBreedCheckColumns(
       t,
@@ -83,7 +90,8 @@ function AgeCheckContent() {
       cancelAgeBreedCheckRequest,
       blockUnblockAgeBreedCheckRequest,
       holdUnHoldAgeBreedCheckRequest,
-      handleApplicationNoClick
+      handleApplicationNoClick,
+      handleDocumentAddClick
     )
   );
 
@@ -207,6 +215,7 @@ function AgeCheckContent() {
         setFetchDataNow={setFetchDataNow}
       />
       <SendPendingAgeCheckMessageFormModal />
+      <DocumentUpload />
     </Fragment>
   );
 }

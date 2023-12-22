@@ -2365,7 +2365,8 @@ export let camelAgeBreedCheckColumns = (
   cancelAgeBreedCheckRequest: any,
   blockUnblockAgeBreedCheckRequest: any,
   holdUnHoldAgeBreedCheckRequest: any,
-  handleApplicationNoClick: any
+  handleApplicationNoClick: any,
+  handleDocumentAddClick: any
 ) => [
   {
     title: t("common:age_breed_check_table_column_ApplicationNo"),
@@ -2475,7 +2476,9 @@ export let camelAgeBreedCheckColumns = (
     render: (text: any, record: any, index: any) => (
       <Space>
         <Tooltip placement="top" title={t("common:table_tooltip_add_new")}>
-          <Icons.AddGrid />
+          <Buttons.Ghost onClick={() => handleDocumentAddClick(record?.Id)}>
+            <Icons.AddGrid />
+          </Buttons.Ghost>
         </Tooltip>
         <Tooltip placement="top" title={t("common:table_tooltip_explore")}>
           <Icons.ImportDark />
