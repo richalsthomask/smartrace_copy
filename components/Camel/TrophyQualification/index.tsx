@@ -24,6 +24,7 @@ import {
   bulkDeleteTrophyQualification,
   deleteTrophyQualification,
   getTrophyQualifiedCamelList,
+  trophyQualificationStatusUpdate,
 } from "../../../store/slices/trophyQualificationSlice";
 
 function TrophyQualification() {
@@ -34,6 +35,14 @@ function TrophyQualification() {
   useEffect(() => {
     dispatch(getCamelAgeList({}) as any);
   }, [dispatch]);
+
+  const {
+    trophyQualifiedCamels,
+    fetchingStatus,
+    TotalRecords,
+    filters: trophyQualifiedCamelFilters,
+    statusUpdateLoader,
+  } = useSelector((state: any) => state.trophyQualification);
 
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
@@ -52,16 +61,32 @@ function TrophyQualification() {
     }
   };
 
-  const [columns, setColumns] = useState(
-    trophyQualificationColumns(t, router?.locale, deleteTrophyQualificationById)
-  );
+  const handleTrophyQualifiedCamelStatus = async (camel: any) => {
+    const resultAction = await dispatch(
+      trophyQualificationStatusUpdate({ Id: camel?.IdLong }) as any
+    );
+    if (trophyQualificationStatusUpdate.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message:
+            camel?.Status === 1
+              ? t("common:trophy_qualified_deactivate_success")
+              : t("common:trophy_qualified_activate_success"),
+          type: "success",
+        })
+      );
+    }
+  };
 
-  const {
-    trophyQualifiedCamels,
-    fetchingStatus,
-    TotalRecords,
-    filters: trophyQualifiedCamelFilters,
-  } = useSelector((state: any) => state.trophyQualification);
+  const [columns, setColumns] = useState(
+    trophyQualificationColumns(
+      t,
+      router?.locale,
+      deleteTrophyQualificationById,
+      handleTrophyQualifiedCamelStatus,
+      statusUpdateLoader
+    )
+  );
 
   useEffect(() => {
     if (!_.isEmpty(trophyQualifiedCamelFilters)) {

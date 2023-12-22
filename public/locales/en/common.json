@@ -258,6 +258,7 @@
   "self_training__table_column_LockDate": "Lock Date",
   "self_training__table_column_modified_by": "Modified By",
   "self_training__table_column_modified_date": "Modified Date",
+  "self_training__table_column_Owner": "Owner",
 
   "__comment_qualification_page": "Qualification",
   "bread_crumb_title_qualifications": "Qualifications",
@@ -317,6 +318,10 @@
   "trophy_qualification_single_delete_confirm_text": "Are you sure to delete the selected trophy qualified camel?",
   "trophy_qualification_bulk_delete_confirm_text": "Are you sure to delete the selected trophy qualified camels?",
   "trophy_qualification_new_trophy_qualification_created_successfully": "Trophy Qualified Camel Created Successfully",
+  "trophy_qualified_deactivate_confirm_text": "You are going to deactivate the selected qualification. Do you confirm?",
+  "trophy_qualified_activate_confirm_text": "You are going to activate the selected qualification. Do you confirm?",
+  "trophy_qualified_deactivate_success": "Selected qualification deactivated successfully",
+  "trophy_qualified_activate_success": "Selected qualification activated successfully",
 
   "__comment_participants_page": "Participants",
   "participants_content_header_title": "Participants",
@@ -548,6 +553,7 @@
   "age_breed_check_new_age_check_updated_successfully": "{{type}} Check Updated Successfully",
   "bread_crumb_title_edit_breed_check": "Edit Breed Check",
   "breed_check_send_pending_message_modal_title": "Send Pending Tahjeen Message",
+  "age_check_form_modal_title": "New Age Check Request",
 
   "__comment_race_management_page": "Race Management Page",
   "race_management_content_header_title": "Race Management",

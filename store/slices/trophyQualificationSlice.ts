@@ -7,6 +7,7 @@ import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 export interface BannedCamelState {
   trophyQualifiedCamels: any[];
   fetchingStatus: string;
+  statusUpdateLoader: string;
   message: string | null;
   TotalRecords: number;
   filters: any;
@@ -17,6 +18,7 @@ const initialState: BannedCamelState = {
   trophyQualifiedCamels: [],
   TotalRecords: 1,
   fetchingStatus: "idle",
+  statusUpdateLoader: "idle",
   message: null,
   filters: {},
   error: null,
@@ -105,6 +107,36 @@ export const deleteTrophyQualification = createAsyncThunk(
     try {
       const response = await axiosInstance.post(
         "Camel/deleteTrophyQualification",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const trophyQualificationStatusUpdate = createAsyncThunk(
+  "trophyQualification/trophyQualificationStatusUpdate",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Camel/trophyQualificationStatusUpdate",
         data
       );
       if (response?.data?.success) {
@@ -219,6 +251,51 @@ const trophyQualificationSlice = createSlice({
       .addCase(
         deleteTrophyQualification.rejected,
         (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      )
+      .addCase(trophyQualificationStatusUpdate.pending, (state) => {
+        state.message = null;
+        state.statusUpdateLoader = "loading";
+      })
+      .addCase(
+        trophyQualificationStatusUpdate.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.statusUpdateLoader = "succeeded";
+          if (action.payload) {
+            const id = action?.meta?.arg?.Id;
+            const existingTrophyQualifiedCamelsIndex = _.findIndex(
+              state.trophyQualifiedCamels,
+              {
+                IdLong: id,
+              }
+            );
+            if (existingTrophyQualifiedCamelsIndex > -1) {
+              const tempTrophyQualifiedCamels = [
+                ...state.trophyQualifiedCamels,
+              ];
+              const updatedObj = {
+                ...tempTrophyQualifiedCamels[
+                  existingTrophyQualifiedCamelsIndex
+                ],
+                Status:
+                  tempTrophyQualifiedCamels[existingTrophyQualifiedCamelsIndex]
+                    ?.Status === 1
+                    ? 0
+                    : 1,
+              };
+              state.trophyQualifiedCamels[existingTrophyQualifiedCamelsIndex] =
+                updatedObj;
+            }
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        trophyQualificationStatusUpdate.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.statusUpdateLoader = "failed";
           state.error = action?.payload;
           state.message = action?.payload?.Message;
         }

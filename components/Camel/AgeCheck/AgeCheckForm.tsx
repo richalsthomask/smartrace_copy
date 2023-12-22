@@ -20,6 +20,7 @@ import FormField from "../../FormField";
 import * as Yup from "yup";
 import Inputs from "../../Inputs";
 import {
+  formModalFiveToggler,
   getAgeCheckDecisionType,
   getCamelSearchList,
   getDecisionMode,
@@ -36,7 +37,7 @@ import _ from "lodash";
 import { RadioGroupWrapper, StyledCheckbox } from "./style";
 import Buttons from "../../Buttons";
 
-function AgeCheckForm() {
+function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
   const { locale, back } = useRouter();
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -126,7 +127,8 @@ function AgeCheckForm() {
         })
       );
       dispatch(resetAgeBreedCheckDetails());
-      back();
+      dispatch(formModalFiveToggler(false));
+      setCurrentPage(1);
     } else {
       setErrors(resultAction?.payload);
     }
@@ -152,7 +154,7 @@ function AgeCheckForm() {
         {({ submitForm, resetForm, setFieldValue, values }) => (
           <Form layout="vertical" autoComplete="off">
             <Row gutter={[16, 8]}>
-              <Col xs={24} sm={24} md={24} lg={12} xl={8} xxl={8}>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                 <FormField
                   showSearch
                   isSearchable

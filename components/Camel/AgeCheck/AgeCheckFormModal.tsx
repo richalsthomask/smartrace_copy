@@ -1,0 +1,29 @@
+import React from "react";
+import { formModalFiveToggler } from "../../../store/slices/commonSlice";
+import AgeCheckForm from "./AgeCheckForm";
+import { useTranslation } from "react-i18next";
+import { useDispatch, useSelector } from "react-redux";
+import Modal from "../../../components/CustomModal";
+
+function AgeCheckFormModal({ setCurrentPage }: { setCurrentPage: any }) {
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const { formModalFiveVisible } = useSelector((state: any) => state.common);
+  return (
+    <Modal
+      title={t("common:age_check_form_modal_title")}
+      footer={false}
+      open={formModalFiveVisible}
+      onCancel={() => {
+        dispatch(formModalFiveToggler(false));
+      }}
+      width={950}
+      destroyOnClose
+      maskClosable={false}
+    >
+      <AgeCheckForm setCurrentPage={setCurrentPage} />
+    </Modal>
+  );
+}
+
+export default AgeCheckFormModal;

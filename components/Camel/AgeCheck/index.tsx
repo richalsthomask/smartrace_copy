@@ -34,6 +34,7 @@ import _ from "lodash";
 import SendPendingAgeCheckMessageFormModal from "./SendPendingAgeCheckMessageFormModal";
 import Buttons from "../../Buttons";
 import DocumentUpload from "../../DocumentUpload";
+import AgeCheckFormModal from "./AgeCheckFormModal";
 
 function AgeCheckContent() {
   const router = useRouter();
@@ -216,6 +217,7 @@ function AgeCheckContent() {
       />
       <SendPendingAgeCheckMessageFormModal />
       <DocumentUpload />
+      <AgeCheckFormModal setCurrentPage={setCurrentPage} />
     </Fragment>
   );
 }

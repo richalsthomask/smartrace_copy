@@ -594,16 +594,16 @@ export let qualificationCamelsColumns = (
       <TableGreyText>{text}</TableGreyText>
     ),
   },
+  // {
+  //   title: t("common:self_training__table_column_ParticipantNumber"),
+  //   dataIndex: "ParticipantNumber",
+  //   key: "ParticipantNumber",
+  //   render: (text: any, record: any, index: any) => (
+  //     <TableYellowText>{text}</TableYellowText>
+  //   ),
+  // },
   {
-    title: t("common:self_training__table_column_ParticipantNumber"),
-    dataIndex: "ParticipantNumber",
-    key: "ParticipantNumber",
-    render: (text: any, record: any, index: any) => (
-      <TableYellowText>{text}</TableYellowText>
-    ),
-  },
-  {
-    title: t("common:self_training__table_column_ParticipantName"),
+    title: t("common:self_training__table_column_Owner"),
     dataIndex: locale === "ar" ? "ParticipantNameA" : "ParticipantNameE",
     key: "camel_name",
     render: (text: any, record: any, index: any) => (
@@ -612,14 +612,14 @@ export let qualificationCamelsColumns = (
       </TableBlackText>
     ),
   },
-  {
-    title: t("common:sself_training__table_table_column_age"),
-    dataIndex: "CamelAgeName",
-    key: "CamelAgeName",
-    render: (text: any, record: any, index: any) => (
-      <TableGreyText>{text || "-"}</TableGreyText>
-    ),
-  },
+  // {
+  //   title: t("common:sself_training__table_table_column_age"),
+  //   dataIndex: "CamelAgeName",
+  //   key: "CamelAgeName",
+  //   render: (text: any, record: any, index: any) => (
+  //     <TableGreyText>{text || "-"}</TableGreyText>
+  //   ),
+  // },
   {
     title: t("common:self_training__table_table_Season"),
     dataIndex: "Season",
@@ -660,21 +660,22 @@ export let qualificationCamelsColumns = (
     title: "",
     dataIndex: "DeleteQualification",
     key: "Action",
-    render: (text: any, record: any, index: any) => (
-      <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
-        <Popconfirm
-          placement="bottom"
-          title={t("common:popup_confirm_alert_text")}
-          description={t("common:qualification_single_delete_confirm_text")}
-          onConfirm={() => deleteQualificationById(record?.Id)}
-          okText={t("common:popup_confirm_ok_text")}
-          cancelText={t("common:popup_confirm_cancel_text")}
-          loading={false}
-        >
-          <Icons.Trash />
-        </Popconfirm>
-      </Tooltip>
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.Source === "DXB" ? (
+        <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+          <Popconfirm
+            placement="bottom"
+            title={t("common:popup_confirm_alert_text")}
+            description={t("common:qualification_single_delete_confirm_text")}
+            onConfirm={() => deleteQualificationById(record?.Id)}
+            okText={t("common:popup_confirm_ok_text")}
+            cancelText={t("common:popup_confirm_cancel_text")}
+            loading={false}
+          >
+            <Icons.Trash />
+          </Popconfirm>
+        </Tooltip>
+      ) : null,
   },
 ];
 
@@ -1015,7 +1016,9 @@ export let localCamelsAdditionalColumns = (t: any, locale: any) => [
 export let trophyQualificationColumns = (
   t: any,
   locale: any,
-  deleteTrophyQualificationById: any
+  deleteTrophyQualificationById: any,
+  handleTrophyQualifiedCamelStatus: any,
+  statusUpdateLoader: string
 ) => [
   {
     title: t("common:trophy_qualification_table_column_camelId"),
@@ -1125,7 +1128,35 @@ export let trophyQualificationColumns = (
     dataIndex: "IsActive",
     key: "IsActive",
     render: (text: any, record: any, index: any) =>
-      record?.IsActive ? <Active /> : <Inactive />,
+      record?.Status === 1 ? (
+        <Tooltip placement="top" title={record?.StatusName}>
+          <Popconfirm
+            placement="bottom"
+            title={t("common:popup_confirm_alert_text")}
+            description={t("common:trophy_qualified_deactivate_confirm_text")}
+            onConfirm={() => handleTrophyQualifiedCamelStatus(record)}
+            okText={t("common:popup_confirm_ok_text")}
+            cancelText={t("common:popup_confirm_cancel_text")}
+            loading={statusUpdateLoader === "loading"}
+          >
+            <Icons.SuccessFilled />
+          </Popconfirm>
+        </Tooltip>
+      ) : (
+        <Tooltip placement="top" title={record?.StatusName}>
+          <Popconfirm
+            placement="bottom"
+            title={t("common:popup_confirm_alert_text")}
+            description={t("common:trophy_qualified_activate_confirm_text")}
+            onConfirm={() => handleTrophyQualifiedCamelStatus(record)}
+            okText={t("common:popup_confirm_ok_text")}
+            cancelText={t("common:popup_confirm_cancel_text")}
+            loading={statusUpdateLoader === "loading"}
+          >
+            <Icons.CloseFilled />
+          </Popconfirm>
+        </Tooltip>
+      ),
   },
   {
     title: t("common:search_camels_table_column_created_date"),
@@ -2435,7 +2466,7 @@ export let camelAgeBreedCheckColumns = (
     key: "IsAppointmentRequired",
     align: "center",
     render: (text: any, record: any, index: any) =>
-      record?.IsAppointmentRequired ? <Active /> : <Inactive />,
+      record?.IsAppointmentRequired ? <Yes /> : <No />,
   },
   {
     title: t("common:age_breed_check_table_column_CamelStatusName"),
@@ -2451,7 +2482,7 @@ export let camelAgeBreedCheckColumns = (
     key: "HoldResult",
     align: "center",
     render: (text: any, record: any, index: any) =>
-      record?.HoldResult ? <Active /> : <Inactive />,
+      record?.HoldResult ? <Yes /> : <No />,
   },
   {
     title: t("common:age_breed_check_table_column_InProgressResultsCount"),

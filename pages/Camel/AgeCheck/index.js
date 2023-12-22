@@ -8,7 +8,10 @@ import Buttons from "../../../components/Buttons";
 import { resetAgeBreedCheckDetails } from "../../../store/slices/ageBreedCheckSlice";
 import { useDispatch } from "react-redux";
 import { useRouter } from "next/router";
-import { formModalFourToggler } from "../../../store/slices/commonSlice";
+import {
+  formModalFiveToggler,
+  formModalFourToggler,
+} from "../../../store/slices/commonSlice";
 
 function AgeCheck() {
   const { t } = useTranslation();
@@ -31,10 +34,11 @@ function AgeCheck() {
         buttonSectionChildren={
           <Buttons.Add
             onClick={() => {
-              dispatch(resetAgeBreedCheckDetails());
-              router.push({
-                pathname: "/Camel/AgeCheck/NewAgeCheck",
-              });
+              dispatch(formModalFiveToggler(true));
+              // dispatch(resetAgeBreedCheckDetails());
+              // router.push({
+              //   pathname: "/Camel/AgeCheck/NewAgeCheck",
+              // });
             }}
           >
             {t("common:btn_text_new_age_check")}
