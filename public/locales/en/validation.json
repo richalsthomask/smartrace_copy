@@ -24,9 +24,12 @@
   "search_camel_TrainerId_required": "Trainer required",
 
   "__comment_qualification": "Qualification",
-  "qualification_update_status_periodFrom_required": "Period From Required",
   "qualification_update_status_periodTo_required": "Period To Required",
+  "qualification_update_status_periodFrom_required": "Period From Required",
   "qualification_update_status_raceDateTo_after_raceDateFrom": "Race Date To must be after Race Date From",
+
+  "__comment_camel_transfer": "Camel Transfer",
+  "camel_transfer_Comment_required": "Comment required",
 
   "__comment_banned_camel": "Banned Camel",
   "banned_camel_PeriodFrom_required": "Period From Required",

@@ -250,8 +250,8 @@ export let searchCamelsColumns = (
   },
   {
     title: t("common:search_camels_table_column_participant_number"),
-    dataIndex: "ParticipantNumber",
-    key: "ParticipantNumber",
+    dataIndex: "DisplayParticipantNumber",
+    key: "DisplayParticipantNumber",
     align: "center",
     render: (text: any, record: any, index: any) => (
       <TableYellowText>{text || "-"}</TableYellowText>
@@ -269,8 +269,8 @@ export let searchCamelsColumns = (
   },
   {
     title: t("common:search_camels_table_column_trainer_number"),
-    dataIndex: "TrainerId",
-    key: "TrainerId",
+    dataIndex: "DisplayTrainerNumber",
+    key: "DisplayTrainerNumber",
     align: "center",
     render: (text: any, record: any, index: any) => (
       <TableYellowText>{text || "-"}</TableYellowText>
@@ -6994,5 +6994,162 @@ export let camelFineListAdditionalColumns = (t: any, locale: any) => [
         {moment(text).format("DD/MM/YYYY") || " - "}
       </TableBlackText>
     ),
+  },
+];
+
+export let camelTransferColumns = (
+  t: any,
+  locale: any,
+  handleVerificationClick: any
+) => [
+  {
+    title: t("common:camels_transfer_table_column_TransferTypeString"),
+    dataIndex: "TransferTypeString",
+    key: "TransferTypeString",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_microchip_number"),
+    dataIndex: "MicrochipNumber",
+    key: "microchip_number",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.Camel?.MicrochipNumber}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_camel_name"),
+    dataIndex: locale === "ar" ? "CamelNameA" : "CamelNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar"
+          ? record?.Camel?.CamelNameA
+          : record?.Camel?.CamelNameE || record?.Camel?.CamelNameA || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:camels_transfer_table_column_FromOwner"),
+    dataIndex: "FromOwner",
+    key: "FromOwner",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar"
+          ? record?.FromOwner?.ParticipantNameA
+          : record?.FromOwner?.ParticipantNameE ||
+            record?.FromOwner?.ParticipantNameA ||
+            "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:camels_transfer_table_column_FromOwnerNo"),
+    dataIndex: "FromOwnerNo",
+    key: "FromOwnerNo",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.FromOwner?.DisplayParticipantNumber || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:camels_transfer_table_column_ToOwner"),
+    dataIndex: "ToOwner",
+    key: "ToOwner",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar"
+          ? record?.ToOwner?.ParticipantNameA
+          : record?.ToOwner?.ParticipantNameE ||
+            record?.ToOwner?.ParticipantNameA ||
+            "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:camels_transfer_table_column_ToOwnerNo"),
+    dataIndex: "ToOwnerNo",
+    key: "ToOwnerNo",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.ToOwner?.DisplayParticipantNumber || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:camels_transfer_table_column_TransferDate"),
+    dataIndex: "TransferDate",
+    key: "TransferDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText noWrap={false}>
+          {moment(text).format("DD/MM/YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:camels_transfer_table_column_CamelBlocked"),
+    dataIndex: "CamelBlocked",
+    key: "CamelBlocked",
+    align: "center",
+    render: (text: any, record: any, index: any) =>
+      record?.Camel?.IsBanned ? <Yes /> : <No />,
+  },
+  {
+    title: "",
+    dataIndex: "Action",
+    key: "Action",
+    render: (text: any, record: any, index: any) => (
+      <Space>
+        {record?.Camel?.IsTransferVerificationPending ? (
+          <Tooltip placement="top" title={t("common:table_tooltip_verify")}>
+            <Buttons.Ghost
+              onClick={() => {
+                handleVerificationClick(record?.TransferId);
+              }}
+            >
+              <Icons.CircleTick />
+            </Buttons.Ghost>
+          </Tooltip>
+        ) : null}
+      </Space>
+    ),
+  },
+];
+export let camelTransferAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:renewal_request_table_column_Comments"),
+    dataIndex: "Comments",
+    key: "Comments",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:renewal_request_table_column_VerifiedBy"),
+    dataIndex: "VerifiedBy",
+    key: "VerifiedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:transfer_request_table_column_VerifiedDate"),
+    dataIndex: "VerifiedDate",
+    key: "VerifiedDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText noWrap={false}>
+          {moment(text).format("DD/MM/YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
   },
 ];

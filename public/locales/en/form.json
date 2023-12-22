@@ -457,5 +457,11 @@
   "document_upload_placeholder_DocumentName": "Enter document name",
   "document_upload_label_Description": "Description",
   "document_upload_placeholder_Description": "Enter description",
-  "document_upload_label_UploadFile": "Choose File"
+  "document_upload_label_UploadFile": "Choose File",
+
+  "__comment_camel_transfer": "Camel Transfer",
+  "camel_transfer_label_transferType": "Transfer Type",
+  "camel_transfer_placeholder_transferType": "Select transfer type",
+  "camel_transfer_label_Comment": "Comment",
+  "camel_transfer_placeholder_Comment": "Enter comment"
 }

@@ -55,6 +55,8 @@ export interface CommonState {
   finePaymentCategoryListStatus: string;
   finePaymentTypeList: any[];
   finePaymentTypeListStatus: string;
+  camelTransferTypeList: any[];
+  camelTransferTypeListStatus: string;
   message: string | null;
   formModalVisible: boolean;
   formModalTwoVisible: boolean;
@@ -120,6 +122,8 @@ const initialState: CommonState = {
   finePaymentCategoryListStatus: "idle",
   finePaymentTypeList: [],
   finePaymentTypeListStatus: "idle",
+  camelTransferTypeList: [],
+  camelTransferTypeListStatus: "idle",
   message: null,
   formModalVisible: false,
   formModalTwoVisible: false,
@@ -392,6 +396,16 @@ export const getFinePaymentType = createAsyncThunk(
   "common/getFinePaymentType",
   async (params: any) => {
     const response = await axiosInstance.get("Common/getFinePaymentType", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
+export const getCamelTransferType = createAsyncThunk(
+  "common/getCamelTransferType",
+  async (params: any) => {
+    const response = await axiosInstance.get("Common/getCamelTransferType", {
       params,
     });
     return response?.data;
@@ -889,6 +903,23 @@ const commonSlice = createSlice({
       )
       .addCase(getFinePaymentType.rejected, (state) => {
         state.finePaymentTypeListStatus = "failed";
+      })
+      .addCase(getCamelTransferType.pending, (state) => {
+        state.camelTransferTypeListStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getCamelTransferType.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.camelTransferTypeListStatus = "succeeded";
+          if (action.payload.data) {
+            state.camelTransferTypeList = action.payload.data;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getCamelTransferType.rejected, (state) => {
+        state.camelTransferTypeListStatus = "failed";
       });
   },
 });

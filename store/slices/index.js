@@ -26,6 +26,7 @@ import bannedParticipantReducer from "./bannedParticipantSlice";
 import tarsisAppointmentReducer from "./tarsisAppointmentSlice";
 import trophyQualificationReducer from "./trophyQualificationSlice";
 import registrationRenewalReducer from "./registrationRenewalSlice";
+import camelTransferReducer from "./camelTransferSlice";
 
 const rootReducer = combineReducers({
   news: newsReducer,
@@ -55,6 +56,7 @@ const rootReducer = combineReducers({
   bannedParticipant: bannedParticipantReducer,
   trophyQualification: trophyQualificationReducer,
   registrationRenewal: registrationRenewalReducer,
+  camelTransfer: camelTransferReducer,
 });
 
 export default rootReducer;
