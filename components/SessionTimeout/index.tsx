@@ -49,7 +49,8 @@ const SessionTimeout = ({
   useEffect(() => {
     if (sessionExpired) {
       // Redirect to the login page or any specified path
-      router.push(redirectPath || "/login");
+      // router.push(redirectPath || "/login");
+      window.location = redirectPath;
     }
   }, [sessionExpired, router, redirectPath]);
 
