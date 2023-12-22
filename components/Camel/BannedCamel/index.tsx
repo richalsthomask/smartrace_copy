@@ -17,6 +17,7 @@ import {
   bannedCamelsColumns,
 } from "../../../lib/columns";
 import {
+  deleteBanTransaction,
   getBanTransactionById,
   getBannedCamels,
 } from "../../../store/slices/bannedCamelSlice";
@@ -27,6 +28,7 @@ import {
 import moment from "moment";
 import { exportTableToExcel } from "../../../lib/exportUtils";
 import _ from "lodash";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
 
 function BannedCamel() {
   const router = useRouter();
@@ -43,9 +45,28 @@ function BannedCamel() {
     dispatch(formModalTwoToggler(true));
   };
 
+  const handleDeleteBannedCamel = async (id: any) => {
+    const resultAction = await dispatch(
+      deleteBanTransaction({ Id: id }) as any
+    );
+    if (deleteBanTransaction.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message: t("common:banned_camel_delete_success"),
+          type: "success",
+        })
+      );
+    }
+  };
+
   const [currentPage, setCurrentPage] = useState(1);
   const [columns, setColumns] = useState(
-    bannedCamelsColumns(t, router?.locale, handleBannedCamelIdClick)
+    bannedCamelsColumns(
+      t,
+      router?.locale,
+      handleBannedCamelIdClick,
+      handleDeleteBannedCamel
+    )
   );
 
   const {

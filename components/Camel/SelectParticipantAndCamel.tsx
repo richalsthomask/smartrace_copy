@@ -138,12 +138,12 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
     <Wrapper>
       <Formik
         initialValues={{
-          participantNumber: null,
+          participantId: null,
           microchipNumber: null,
         }}
         onSubmit={(data) => {
           const payload = {
-            participantNumber: _.split(data?.participantNumber, "-")[1] || "",
+            participantId: data?.participantId || "",
             microchipNumber: data?.microchipNumber || "",
             beginIndex: 0,
             endIndex: 9,
@@ -152,14 +152,13 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
             dispatch(getCamels(payload) as any);
             dispatch(
               setFilters({
-                participantNumber:
-                  _.split(data?.participantNumber, "-")[1] || "",
+                participantId: data?.participantId || "",
                 microchipNumber: data?.microchipNumber || "",
               })
             );
           } else if (type === "selfTrains") {
             const payload = {
-              participantId: _.split(data?.participantNumber, "-")[1] || "",
+              participantId: data?.participantId || "",
               microchipNumber: data?.microchipNumber || "",
               beginIndex: 0,
               endIndex: 9,
@@ -167,13 +166,13 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
             dispatch(getSelfTrainList(payload) as any);
             dispatch(
               setSelfTrainFilters({
-                participantId: _.split(data?.participantNumber, "-")[1] || "",
+                participantId: data?.participantId || "",
                 microchipNumber: data?.microchipNumber || "",
               })
             );
           } else if (type === "qualification") {
             const payload = {
-              participantId: _.split(data?.participantNumber, "-")[1] || "",
+              participantId: data?.participantId || "",
               microchipNumber: data?.microchipNumber || "",
               beginIndex: 0,
               endIndex: 9,
@@ -181,13 +180,13 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
             dispatch(getQualifiedCamelList(payload) as any);
             dispatch(
               setQualificationFilters({
-                participantId: _.split(data?.participantNumber, "-")[1] || "",
+                participantId: data?.participantId || "",
                 microchipNumber: data?.microchipNumber || "",
               })
             );
           } else if (type === "bannedcamel") {
             const payload = {
-              participantId: _.split(data?.participantNumber, "-")[1] || "",
+              participantId: data?.participantId || "",
               microchipNumber: data?.microchipNumber || "",
               beginIndex: 0,
               endIndex: 9,
@@ -195,13 +194,13 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
             dispatch(getBannedCamels(payload) as any);
             dispatch(
               setBannedCamelFilters({
-                participantId: _.split(data?.participantNumber, "-")[1] || "",
+                participantId: data?.participantId || "",
                 microchipNumber: data?.microchipNumber || "",
               })
             );
           } else if (type === "localcamel") {
             const payload = {
-              participantId: _.split(data?.participantNumber, "-")[1] || "",
+              participantId: data?.participantId || "",
               microchipNumber: data?.microchipNumber || "",
               beginIndex: 0,
               endIndex: 9,
@@ -209,13 +208,13 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
             dispatch(getLocalCamels(payload) as any);
             dispatch(
               setLocalCamelFilters({
-                participantId: _.split(data?.participantNumber, "-")[1] || "",
+                participantId: data?.participantId || "",
                 microchipNumber: data?.microchipNumber || "",
               })
             );
           } else if (type === "ageCkeck") {
             const payload = {
-              participantId: _.split(data?.participantNumber, "-")[1] || "",
+              participantId: data?.participantId || "",
               microchipNumber: data?.microchipNumber || "",
               beginIndex: 0,
               endIndex: 9,
@@ -223,7 +222,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
             };
             dispatch(
               setAgeBreedCheckFilters({
-                participantId: _.split(data?.participantNumber, "-")[1] || "",
+                participantId: data?.participantId || "",
                 microchipNumber: data?.microchipNumber || "",
                 checkType: 1,
               })
@@ -231,7 +230,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
             dispatch(getAgeBreedCheckCamels(payload) as any);
           } else if (type === "breedCkeck") {
             const payload = {
-              participantId: _.split(data?.participantNumber, "-")[1] || "",
+              participantId: data?.participantId || "",
               microchipNumber: data?.microchipNumber || "",
               beginIndex: 0,
               endIndex: 9,
@@ -239,7 +238,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
             };
             dispatch(
               setAgeBreedCheckFilters({
-                participantId: _.split(data?.participantNumber, "-")[1] || "",
+                participantId: data?.participantId || "",
                 microchipNumber: data?.microchipNumber || "",
                 checkType: 2,
               })
@@ -257,7 +256,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                   isSearchable
                   allowClear
                   onSelect={submitForm}
-                  name="participantNumber"
+                  name="participantId"
                   validateStatus={false}
                   submitButton={undefined}
                   component={Inputs.Select}
@@ -278,11 +277,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                       key={`participant-list-item-${
                         item?.ParticipantId + "-" + index
                       }`}
-                      value={
-                        item?.CountryOfRegistrationCode +
-                        "-" +
-                        item?.ParticipantNumber
-                      }
+                      value={item?.ParticipantId}
                     >
                       {item?.CountryOfRegistrationCode +
                         " - " +

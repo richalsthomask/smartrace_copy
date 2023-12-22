@@ -1,3 +1,4 @@
+import _ from "lodash";
 import axiosInstance from "../../apis";
 import { createNotification } from "./toastNotificationSlice";
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
@@ -113,6 +114,36 @@ export const updateBanTransaction = createAsyncThunk(
   }
 );
 
+export const deleteBanTransaction = createAsyncThunk(
+  "bannedCamel/deleteBanTransaction",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Camel/deleteBanTransaction",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
 const bannedCamelSlice = createSlice({
   name: "bannedCamel",
   initialState,
@@ -193,6 +224,26 @@ const bannedCamelSlice = createSlice({
       )
       .addCase(
         updateBanTransaction.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      )
+      .addCase(deleteBanTransaction.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        deleteBanTransaction.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+            const id = action?.meta?.arg?.Id;
+            _.remove(state.bannedCamels, (camel) => camel.Id == id);
+          }
+        }
+      )
+      .addCase(
+        deleteBanTransaction.rejected,
         (state, action: PayloadAction<any>) => {
           state.error = action?.payload;
           state.message = action?.payload?.Message;

@@ -19,6 +19,7 @@ import Table from "../../CustomTable";
 import { ITEMS_PER_PAGE } from "../../../lib/constants";
 import CancelBreedCheckFormModal from "./CancelBreedCheckFormModal";
 import {
+  documentUploadFormToggler,
   formModalFourToggler,
   formModalThreeToggler,
   formModalToggler,
@@ -106,6 +107,11 @@ function BreedCheck() {
     });
   };
 
+  const handleDocumentAddClick = (id: any) => {
+    setSelectedAgeBreedCheckId(id);
+    dispatch(documentUploadFormToggler(true));
+  };
+
   const [columns, setColumns] = useState(
     camelAgeBreedCheckColumns(
       t,
@@ -114,7 +120,8 @@ function BreedCheck() {
       cancelAgeBreedCheckRequest,
       blockUnblockAgeBreedCheckRequest,
       holdUnHoldAgeBreedCheckRequest,
-      handleApplicationNoClick
+      handleApplicationNoClick,
+      handleDocumentAddClick
     )
   );
 

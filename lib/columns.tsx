@@ -250,8 +250,8 @@ export let searchCamelsColumns = (
   },
   {
     title: t("common:search_camels_table_column_participant_number"),
-    dataIndex: "ParticipantId",
-    key: "ParticipantId",
+    dataIndex: "ParticipantNumber",
+    key: "ParticipantNumber",
     align: "center",
     render: (text: any, record: any, index: any) => (
       <TableYellowText>{text || "-"}</TableYellowText>
@@ -442,8 +442,8 @@ export let selfTrainingCamelsColumns = (t: any, locale: any) => [
   },
   {
     title: t("common:self_training__table_column_ParticipantNumber"),
-    dataIndex: "ParticipantId",
-    key: "ParticipantId",
+    dataIndex: "ParticipantNumber",
+    key: "ParticipantNumber",
     render: (text: any, record: any, index: any) => (
       <TableYellowText>{text}</TableYellowText>
     ),
@@ -596,8 +596,8 @@ export let qualificationCamelsColumns = (
   },
   {
     title: t("common:self_training__table_column_ParticipantNumber"),
-    dataIndex: "ParticipantId",
-    key: "ParticipantId",
+    dataIndex: "ParticipantNumber",
+    key: "ParticipantNumber",
     render: (text: any, record: any, index: any) => (
       <TableYellowText>{text}</TableYellowText>
     ),
@@ -716,7 +716,8 @@ export let qualificationCamelsAdditionalColumns = (t: any, locale: any) => [
 export let bannedCamelsColumns = (
   t: any,
   locale: any,
-  handleBannedCamelIdClick: any
+  handleBannedCamelIdClick: any,
+  handleDeleteBannedCamel: any
 ) => [
   {
     title: t("common:banned_camels_table_column_id"),
@@ -822,7 +823,7 @@ export let bannedCamelsColumns = (
     key: "camel_banned",
     align: "center",
     render: (text: any, record: any, index: any) =>
-      !record?.IsDeleted ? <Deleted /> : <Available />,
+      record?.IsDeleted ? <Deleted /> : <Available />,
   },
   {
     title: t("common:search_camels_table_column_created_date"),
@@ -849,6 +850,27 @@ export let bannedCamelsColumns = (
     align: "center",
     render: (text: any, record: any, index: any) =>
       record?.IsActive ? <Active /> : <Inactive />,
+  },
+  {
+    title: "",
+    dataIndex: "DeleteQualification",
+    key: "Action",
+    render: (text: any, record: any, index: any) =>
+      record?.IsDeleted ? null : (
+        <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+          <Popconfirm
+            placement="bottom"
+            title={t("common:popup_confirm_alert_text")}
+            description={t("common:banned_camel_delete_confirm_text")}
+            onConfirm={() => handleDeleteBannedCamel(record?.Id)}
+            okText={t("common:popup_confirm_ok_text")}
+            cancelText={t("common:popup_confirm_cancel_text")}
+            loading={false}
+          >
+            <Icons.Trash />
+          </Popconfirm>
+        </Tooltip>
+      ),
   },
 ];
 
@@ -906,8 +928,8 @@ export let localCamelsColumns = (
   },
   {
     title: t("common:self_training__table_column_ParticipantNumber"),
-    dataIndex: "ParticipantId",
-    key: "ParticipantId",
+    dataIndex: "ParticipantNumber",
+    key: "ParticipantNumber",
     render: (text: any, record: any, index: any) => (
       <TableYellowText>{text}</TableYellowText>
     ),
@@ -1493,8 +1515,8 @@ export let bannedParticipantsAdditionalColumns = (t: any, locale: any) => [
   },
   {
     title: t("common:participant_table_column_Id"),
-    dataIndex: "ParticipantId",
-    key: "ParticipantId",
+    dataIndex: "ParticipantNumber",
+    key: "ParticipantNumber",
     align: "center",
     render: (text: any, record: any, index: any) => (
       <TableYellowText>{text || "-"}</TableYellowText>
@@ -4044,8 +4066,8 @@ export let raceRegistrationColumns = (t: any, locale: any) => [
   },
   {
     title: t("common:search_camels_table_column_participant_number"),
-    dataIndex: "ParticipantId",
-    key: "ParticipantId",
+    dataIndex: "DisplayParticipantNumber",
+    key: "DisplayParticipantNumber",
     align: "center",
     render: (text: any, record: any, index: any) => (
       <TableYellowText>
@@ -4260,8 +4282,8 @@ export let cancelledRaceRegistrationColumns = (t: any, locale: any) => [
   },
   {
     title: t("common:search_camels_table_column_participant_number"),
-    dataIndex: "ParticipantId",
-    key: "ParticipantId",
+    dataIndex: "DisplayParticipantNumber",
+    key: "DisplayParticipantNumber",
     align: "center",
     render: (text: any, record: any, index: any) => (
       <TableYellowText>
@@ -4757,8 +4779,8 @@ export let raceResultColumns = (
   },
   {
     title: t("common:self_training__table_column_ParticipantNumber"),
-    dataIndex: "ParticipantId",
-    key: "ParticipantId",
+    dataIndex: "DisplayParticipantNumber",
+    key: "DisplayParticipantNumber",
     render: (text: any, record: any, index: any) => (
       <TableYellowText>
         {record?.RegistartionDetails?.Participants?.DisplayParticipantNumber}
@@ -5122,8 +5144,8 @@ export let labResultColumns = (
   },
   {
     title: t("common:self_training__table_column_ParticipantNumber"),
-    dataIndex: "ParticipantId",
-    key: "ParticipantId",
+    dataIndex: "DisplayParticipantNumber",
+    key: "DisplayParticipantNumber",
     render: (text: any, record: any, index: any) => (
       <TableYellowText>
         {
@@ -5484,8 +5506,8 @@ export let prizeSearchColumns = (t: any, locale: any) => [
   },
   {
     title: t("common:self_training__table_column_ParticipantNumber"),
-    dataIndex: "ParticipantId",
-    key: "ParticipantId",
+    dataIndex: "ParticipantNumber",
+    key: "ParticipantNumber",
     render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>
         {
@@ -5511,8 +5533,8 @@ export let prizeSearchColumns = (t: any, locale: any) => [
   },
   {
     title: t("common:prize_search_table_column_COR"),
-    dataIndex: "ParticipantId",
-    key: "ParticipantId",
+    dataIndex: "CountryOfRegistration",
+    key: "CountryOfRegistration",
     render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>
         {
@@ -5550,8 +5572,8 @@ export let prizeSearchColumns = (t: any, locale: any) => [
   },
   {
     title: t("common:prize_search_table_column_Cash"),
-    dataIndex: "ParticipantId",
-    key: "ParticipantId",
+    dataIndex: "CashAmount",
+    key: "CashAmount",
     render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>
         {record?.PrizeDetail?.CashAmount || "-"}
