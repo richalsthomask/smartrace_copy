@@ -74,7 +74,7 @@ function FineListContent({
     if (fetchDataNow) {
       fetchData();
     }
-  }, [fetchDataNow]);
+  }, [fetchDataNow, currentPage]);
 
   const fetchData = () => {
     // Calculate the beginIndex and endIndex based on the current page and pageSize

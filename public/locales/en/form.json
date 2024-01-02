@@ -311,9 +311,9 @@
   "round_template_edit_placeholder_SerailNumber": "Enter number of rounds",
 
   "__comment_registration_summary_filter": "Registration Summary Filter",
-  "registration_summary_filter_label_participant": "PARTICIPANT NO.",
+  "registration_summary_filter_label_participant": "Participant #",
   "registration_summary_filter_placeholder_participant": "Select participant",
-  "registration_summary_filter_label_microchip": "MICROCHIP NO.",
+  "registration_summary_filter_label_microchip": "Microchip #",
   "registration_summary_filter_placeholder_microchip": "Select microchip",
   "registration_summary_filter_label_raceDateFrom": "Race Date From",
   "registration_summary_filter_placeholder_raceDateFrom": "Select race date from",

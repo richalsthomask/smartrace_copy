@@ -29,9 +29,9 @@ function SideMenuLayout({ children }: { children: React.ReactNode }) {
             alignItems: "center",
           }}
         >
-          <SearchBox />
+          {/* <SearchBox /> */}
           <RightBlock>
-            <NotificationIcon />
+            {/* <NotificationIcon /> */}
             <ProfileSection />
           </RightBlock>
         </Header>

@@ -7,13 +7,18 @@ export const UploadContainer = styled.div<{
 }>`
   width: ${(props) => props.width}px;
   height: ${(props) => props.height}px;
-  margin-top: ${(props) => props.top}px;
-  background: ${(props) => props.theme.colors.BILLOWINGCLOUDS};
-  border-radius: 12px;
-  display: flex;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  padding-left: 5px;
+  padding-right: 5px;
+  background: #edeae3;
+  border-radius: 14px;
+  border: 1px #616569 dotted;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  transition: all 1s;
+  gap: 32;
+  display: inline-flex;
 
   svg {
     width: 80px;
@@ -36,10 +41,6 @@ export const UploadContainer = styled.div<{
     z-index: 99999;
     width: 145px;
     height: 145px;
-  }
-  &:hover {
-    transition: all 1s;
-    box-shadow: 0px 0px 6px 2px ${(props) => props.theme.colors.SURFGREEN};
   }
 `;
 

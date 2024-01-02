@@ -22,7 +22,6 @@ function LabResultDetails() {
     setFetchDataNow(true);
   }, []);
 
-  console.log("labTestDetails", labTestDetails);
   useEffect(() => {
     if (router.isReady && fetchDataNow) {
       dispatch(getLabTestDetailById({ labTestId: router?.query?.LabResultId }));

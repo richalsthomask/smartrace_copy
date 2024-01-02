@@ -1018,7 +1018,9 @@ export let trophyQualificationColumns = (
   locale: any,
   deleteTrophyQualificationById: any,
   handleTrophyQualifiedCamelStatus: any,
-  statusUpdateLoader: string
+  statusUpdateLoader: string,
+  handleDocumentAddClick: any,
+  handleDocumentViewerClick: any
 ) => [
   {
     title: t("common:trophy_qualification_table_column_camelId"),
@@ -1175,10 +1177,14 @@ export let trophyQualificationColumns = (
     render: (text: any, record: any, index: any) => (
       <Space>
         <Tooltip placement="top" title={t("common:table_tooltip_add_new")}>
-          <Icons.AddGrid />
+          <Buttons.Ghost onClick={() => handleDocumentAddClick(record?.Id)}>
+            <Icons.AddGrid />
+          </Buttons.Ghost>
         </Tooltip>
         <Tooltip placement="top" title={t("common:table_tooltip_explore")}>
-          <Icons.ImportDark />
+          <Buttons.Ghost onClick={() => handleDocumentViewerClick(record?.Id)}>
+            <Icons.ImportDark />
+          </Buttons.Ghost>
         </Tooltip>
       </Space>
     ),
@@ -2397,7 +2403,8 @@ export let camelAgeBreedCheckColumns = (
   blockUnblockAgeBreedCheckRequest: any,
   holdUnHoldAgeBreedCheckRequest: any,
   handleApplicationNoClick: any,
-  handleDocumentAddClick: any
+  handleDocumentAddClick: any,
+  handleDocumentViewerClick: any
 ) => [
   {
     title: t("common:age_breed_check_table_column_ApplicationNo"),
@@ -2512,7 +2519,9 @@ export let camelAgeBreedCheckColumns = (
           </Buttons.Ghost>
         </Tooltip>
         <Tooltip placement="top" title={t("common:table_tooltip_explore")}>
-          <Icons.ImportDark />
+          <Buttons.Ghost onClick={() => handleDocumentViewerClick(record?.Id)}>
+            <Icons.ImportDark />
+          </Buttons.Ghost>
         </Tooltip>
       </Space>
     ),
@@ -5068,7 +5077,9 @@ export let labResultColumns = (
   locale: any,
   handleBloodTest: any,
   handleUrineTest: any,
-  handleTestNoClick: any
+  handleTestNoClick: any,
+  handleDocumentAddClick: any,
+  handleDocumentViewerClick: any
 ) => [
   {
     title: t("common:lab_result_table_column_TestNumber"),
@@ -5243,10 +5254,14 @@ export let labResultColumns = (
     render: (text: any, record: any, index: any) => (
       <Space>
         <Tooltip placement="top" title={t("common:table_tooltip_add_new")}>
-          <Icons.AddGrid />
+          <Buttons.Ghost onClick={() => handleDocumentAddClick(record)}>
+            <Icons.AddGrid />
+          </Buttons.Ghost>
         </Tooltip>
         <Tooltip placement="top" title={t("common:table_tooltip_explore")}>
-          <Icons.ImportDark />
+          <Buttons.Ghost onClick={() => handleDocumentViewerClick(record)}>
+            <Icons.ImportDark />
+          </Buttons.Ghost>
         </Tooltip>
       </Space>
     ),
@@ -5333,7 +5348,703 @@ export let labResultColumns = (
   },
 ];
 
-export let labResultAdditionalColumns = (t: any, locale: any) => [];
+export let labResultAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:search_camels_table_column_age"),
+    dataIndex: "AgeName",
+    key: "AgeName",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>
+        {record?.RaceResult?.RegistartionDetails?.Camel?.AgeName || "-"}
+      </TableGreyText>
+    ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_BloodSampleCollected"),
+    dataIndex: "BloodSampleCollected",
+    key: "BloodSampleCollected",
+    align: "center",
+    render: (text: any, record: any, index: any) =>
+      record?.BloodSampleCollected ? <Yes /> : <No />,
+  },
+  {
+    title: t("common:lab_test_results_table_column_BloodSubstance"),
+    dataIndex: "BloodSubstance",
+    key: "BloodSubstance",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_BloodTestComment"),
+    dataIndex: "BloodTestComment",
+    key: "BloodTestComment",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_BloodTestedBy"),
+    dataIndex: "BloodTestedBy",
+    key: "BloodTestedBy",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_BloodTestedTime"),
+    dataIndex: "BloodTestedTime",
+    key: "BloodTestedTime",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText noWrap={false}>
+          {moment(text).format("DD/MM/YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_SmapleCollectedBy"),
+    dataIndex: "SmapleCollectedBy",
+    key: "SmapleCollectedBy",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_SampleCollcetdTime"),
+    dataIndex: "SampleCollcetdTime",
+    key: "SampleCollcetdTime",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText noWrap={false}>
+          {moment(text).format("DD/MM/YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_CamelCategoryName"),
+    dataIndex: "CamelCategoryName",
+    key: "CamelCategoryName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.RaceResult?.RegistartionDetails?.Camel?.CamelCategoryName ||
+          "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_RaceCategoryName"),
+    dataIndex: "RaceCategoryName",
+    key: "RaceCategoryName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.RaceResult?.RegistartionDetails?.Races?.CategoryName || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_NationalityName"),
+    dataIndex: "NationalityName",
+    key: "NationalityName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.RaceResult?.RegistartionDetails?.Participants
+          ?.NationalityName || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_DcrcNumber"),
+    dataIndex: "DcrcNumber",
+    key: "DcrcNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_SerialNumber"),
+    dataIndex: "SerialNumber",
+    key: "SerialNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_UrineSampleCollected"),
+    dataIndex: "UrineSampleCollected",
+    key: "UrineSampleCollected",
+    align: "center",
+    render: (text: any, record: any, index: any) =>
+      record?.UrineSampleCollected ? <Yes /> : <No />,
+  },
+  {
+    title: t("common:lab_test_results_table_column_UrineSubstance"),
+    dataIndex: "UrineSubstance",
+    key: "UrineSubstance",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_UrineTestComment"),
+    dataIndex: "UrineTestComment",
+    key: "UrineTestComment",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_UrineTestedBy"),
+    dataIndex: "UrineTestedBy",
+    key: "UrineTestedBy",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_UrineTestedTime"),
+    dataIndex: "UrineTestedTime",
+    key: "UrineTestedTime",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText noWrap={false}>
+          {moment(text).format("DD/MM/YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:search_camels_table_column_created_by"),
+    dataIndex: "CreatedBy",
+    key: "CreatedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_created_date"),
+    dataIndex: "CreatedDate",
+    key: "CreatedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {moment(text).format("DD/MM/YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_by"),
+    dataIndex: "ModifiedBy",
+    key: "ModifiedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_date"),
+    dataIndex: "ModifiedDate",
+    key: "ModifiedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {moment(text).format("DD/MM/YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+];
+
+export let preTestResultColumns = (
+  t: any,
+  locale: any,
+  handleBloodTest: any,
+  handleUrineTest: any,
+  handleTestNoClick: any,
+  handleDocumentAddClick: any,
+  handleDocumentViewerClick: any
+) => [
+  {
+    title: t("common:lab_result_table_column_TestNumber"),
+    dataIndex: "TestNumber",
+    key: "TestNumber",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Buttons.Ghost
+        onClick={() => {
+          handleTestNoClick(record.Id);
+        }}
+        style={{ padding: 0 }}
+      >
+        <TableYellowText>{text}</TableYellowText>
+      </Buttons.Ghost>
+    ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Event"),
+    dataIndex: "Event",
+    key: "Event",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar"
+          ? record?.RaceResult?.RegistartionDetails?.Event?.EventsNameA
+          : record?.RaceResult?.RegistartionDetails?.Event?.EventsNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Race"),
+    dataIndex: "Race",
+    key: "Race",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar"
+          ? record?.RaceResult?.RegistartionDetails?.Races?.RaceNameA
+          : record?.RaceResult?.RegistartionDetails?.Races?.RaceNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_Round"),
+    dataIndex: "Round",
+    key: "Round",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar"
+          ? record?.RaceResult?.RegistartionDetails?.Round?.RoundNameA
+          : record?.RaceResult?.RegistartionDetails?.Round?.RoundNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Track"),
+    dataIndex: "Track",
+    key: "Track",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar"
+          ? record?.RaceResult?.RegistartionDetails?.Races?.TrackNameA
+          : record?.RaceResult?.RegistartionDetails?.Races?.TrackNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_NeckNumber"),
+    dataIndex: "NeckNumber",
+    key: "NeckNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.RaceResult?.RegistartionDetails?.NeckNumber || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:race_results_table_column_FinalRank"),
+    dataIndex: "FinalRank",
+    key: "FinalRank",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.RaceResult?.FinalRank || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_camel_name"),
+    dataIndex: locale === "ar" ? "CamelNameA" : "CamelNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar"
+          ? record?.RaceResult?.RegistartionDetails?.Camel?.CamelNameA
+          : record?.RaceResult?.RegistartionDetails?.Camel?.CamelNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_microchip_number"),
+    dataIndex: "MicrochipNumber",
+    key: "microchip_number",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>
+        {record?.RaceResult?.RegistartionDetails?.Camel?.MicrochipNumber}
+      </TableGreyText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_ParticipantNumber"),
+    dataIndex: "DisplayParticipantNumber",
+    key: "DisplayParticipantNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>
+        {
+          record?.RaceResult?.RegistartionDetails?.Participants
+            ?.DisplayParticipantNumber
+        }
+      </TableYellowText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_ParticipantName"),
+    dataIndex: locale === "ar" ? "ParticipantNameA" : "ParticipantNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar"
+          ? record?.RaceResult?.RegistartionDetails?.Participants
+              ?.ParticipantNameA
+          : record?.RaceResult?.RegistartionDetails?.Participants
+              ?.ParticipantNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_result_table_column_TrainerNumber"),
+    dataIndex: "TrainerNumber",
+    key: "TrainerNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableYellowText>
+        {record?.RaceResult?.RegistartionDetails?.Trainer
+          ?.DisplayParticipantNumber || "-"}
+      </TableYellowText>
+    ),
+  },
+  {
+    title: t("common:lab_result_table_column_TrainerName"),
+    dataIndex: locale === "ar" ? "TrainerNameA" : "TrainerNameE",
+    key: "TrainerName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar"
+          ? record?.RaceResult?.RegistartionDetails?.Trainer
+              ?.ParticipantNameA || "-"
+          : record?.RaceResult?.RegistartionDetails?.Trainer
+              ?.ParticipantNameE || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_result_table_column_SampleSerialNumber"),
+    dataIndex: "SampleSerialNumber",
+    key: "SampleSerialNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:trophy_qualification_table_column_Docs"),
+    dataIndex: "Documents",
+    key: "Action",
+    render: (text: any, record: any, index: any) => (
+      <Space>
+        <Tooltip placement="top" title={t("common:table_tooltip_add_new")}>
+          <Buttons.Ghost onClick={() => handleDocumentAddClick(record)}>
+            <Icons.AddGrid />
+          </Buttons.Ghost>
+        </Tooltip>
+        <Tooltip placement="top" title={t("common:table_tooltip_explore")}>
+          <Buttons.Ghost onClick={() => handleDocumentViewerClick(record)}>
+            <Icons.ImportDark />
+          </Buttons.Ghost>
+        </Tooltip>
+      </Space>
+    ),
+  },
+  {
+    title: t("common:lab_result_table_column_BloodTest"),
+    dataIndex: "BloodTest",
+    key: "BloodTest",
+    align: "center",
+    render: (text: any, record: any, index: any) =>
+      record?.BloodTestResult == 1 ? (
+        <Tooltip placement="top" title={t("common:table_tooltip_pending")}>
+          <Buttons.Ghost onClick={() => handleBloodTest(record)}>
+            <Icons.StatusPaused />
+          </Buttons.Ghost>
+        </Tooltip>
+      ) : record?.BloodTestResult == 2 ? (
+        <Tooltip placement="top" title={t("common:table_tooltip_passed")}>
+          <Buttons.Ghost onClick={() => handleBloodTest(record)}>
+            <Icons.SuccessFilled />
+          </Buttons.Ghost>
+        </Tooltip>
+      ) : record?.BloodTestResult == 3 ? (
+        <Tooltip placement="top" title={t("common:table_tooltip_failed")}>
+          <Buttons.Ghost onClick={() => handleBloodTest(record)}>
+            <Icons.CloseFilled />
+          </Buttons.Ghost>
+        </Tooltip>
+      ) : null,
+  },
+  {
+    title: t("common:lab_result_table_column_UrineTest"),
+    dataIndex: "UrineTest",
+    key: "UrineTest",
+    align: "center",
+    render: (text: any, record: any, index: any) =>
+      record?.UrineTestResult == 1 ? (
+        <Tooltip placement="top" title={t("common:table_tooltip_pending")}>
+          <Buttons.Ghost onClick={() => handleUrineTest(record)}>
+            <Icons.StatusPaused />
+          </Buttons.Ghost>
+        </Tooltip>
+      ) : record?.UrineTestResult == 2 ? (
+        <Tooltip placement="top" title={t("common:table_tooltip_passed")}>
+          <Buttons.Ghost onClick={() => handleUrineTest(record)}>
+            <Icons.SuccessFilled />
+          </Buttons.Ghost>
+        </Tooltip>
+      ) : record?.UrineTestResult == 3 ? (
+        <Tooltip placement="top" title={t("common:table_tooltip_failed")}>
+          <Buttons.Ghost onClick={() => handleUrineTest(record)}>
+            <Icons.CloseFilled />
+          </Buttons.Ghost>
+        </Tooltip>
+      ) : null,
+  },
+  {
+    title: t("common:lab_result_table_column_Result"),
+    dataIndex: "Result",
+    key: "Result",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Tooltip placement="top" title={record?.RaceResult?.TestResultString}>
+        {record?.FinalResult == 1 ? (
+          <Icons.StatusPaused />
+        ) : record?.FinalResult == 2 ? (
+          <Icons.SuccessFilled />
+        ) : record?.FinalResult == 3 ? (
+          <Icons.CloseFilled />
+        ) : null}
+      </Tooltip>
+    ),
+  },
+  {
+    title: "",
+    dataIndex: "PDF File Download",
+    key: "PDF File Download",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Tooltip placement="top" title={t("common:table_tooltip_print")}>
+        <Icons.FilePDF />
+      </Tooltip>
+    ),
+  },
+];
+
+export let preTestResultAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:search_camels_table_column_age"),
+    dataIndex: "AgeName",
+    key: "AgeName",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>
+        {record?.RaceResult?.RegistartionDetails?.Camel?.AgeName || "-"}
+      </TableGreyText>
+    ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_BloodSampleCollected"),
+    dataIndex: "BloodSampleCollected",
+    key: "BloodSampleCollected",
+    align: "center",
+    render: (text: any, record: any, index: any) =>
+      record?.BloodSampleCollected ? <Yes /> : <No />,
+  },
+  {
+    title: t("common:lab_test_results_table_column_BloodSubstance"),
+    dataIndex: "BloodSubstance",
+    key: "BloodSubstance",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_BloodTestComment"),
+    dataIndex: "BloodTestComment",
+    key: "BloodTestComment",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_BloodTestedBy"),
+    dataIndex: "BloodTestedBy",
+    key: "BloodTestedBy",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_BloodTestedTime"),
+    dataIndex: "BloodTestedTime",
+    key: "BloodTestedTime",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText noWrap={false}>
+          {moment(text).format("DD/MM/YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_SmapleCollectedBy"),
+    dataIndex: "SmapleCollectedBy",
+    key: "SmapleCollectedBy",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_SampleCollcetdTime"),
+    dataIndex: "SampleCollcetdTime",
+    key: "SampleCollcetdTime",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText noWrap={false}>
+          {moment(text).format("DD/MM/YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_CamelCategoryName"),
+    dataIndex: "CamelCategoryName",
+    key: "CamelCategoryName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.RaceResult?.RegistartionDetails?.Camel?.CamelCategoryName ||
+          "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_RaceCategoryName"),
+    dataIndex: "RaceCategoryName",
+    key: "RaceCategoryName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.RaceResult?.RegistartionDetails?.Races?.CategoryName || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_NationalityName"),
+    dataIndex: "NationalityName",
+    key: "NationalityName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.RaceResult?.RegistartionDetails?.Participants
+          ?.NationalityName || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_DcrcNumber"),
+    dataIndex: "DcrcNumber",
+    key: "DcrcNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_SerialNumber"),
+    dataIndex: "SerialNumber",
+    key: "SerialNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_UrineSampleCollected"),
+    dataIndex: "UrineSampleCollected",
+    key: "UrineSampleCollected",
+    align: "center",
+    render: (text: any, record: any, index: any) =>
+      record?.UrineSampleCollected ? <Yes /> : <No />,
+  },
+  {
+    title: t("common:lab_test_results_table_column_UrineSubstance"),
+    dataIndex: "UrineSubstance",
+    key: "UrineSubstance",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_UrineTestComment"),
+    dataIndex: "UrineTestComment",
+    key: "UrineTestComment",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_UrineTestedBy"),
+    dataIndex: "UrineTestedBy",
+    key: "UrineTestedBy",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:lab_test_results_table_column_UrineTestedTime"),
+    dataIndex: "UrineTestedTime",
+    key: "UrineTestedTime",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText noWrap={false}>
+          {moment(text).format("DD/MM/YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:search_camels_table_column_created_by"),
+    dataIndex: "CreatedBy",
+    key: "CreatedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_created_date"),
+    dataIndex: "CreatedDate",
+    key: "CreatedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {moment(text).format("DD/MM/YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_by"),
+    dataIndex: "ModifiedBy",
+    key: "ModifiedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || " - "}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_modified_date"),
+    dataIndex: "ModifiedDate",
+    key: "ModifiedDate",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {moment(text).format("DD/MM/YYYY") || " - "}
+      </TableBlackText>
+    ),
+  },
+];
 
 export let resultSummaryColumns = (
   t: any,
@@ -5456,7 +6167,27 @@ export let resultSummaryColumns = (
   },
 ];
 
-export let resultSummaryAdditionalColumns = (t: any, locale: any) => [];
+export let resultSummaryAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:lab_test_results_table_column_HasDuplicate"),
+    dataIndex: "HasDuplicate",
+    key: "HasDuplicate",
+    align: "center",
+    render: (text: any, record: any, index: any) =>
+      record?.HasDuplicate ? <Yes /> : <No />,
+  },
+  {
+    title: t("common:result_summary_table_column_RaceExecutiondate"),
+    dataIndex: "RaceExecutiondate",
+    key: "RaceExecutiondate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText noWrap={false}>
+          {moment(text).format("DD/MM/YYYY") || " - "}
+        </TableBlackText>
+      ) : null,
+  },
+];
 
 export let prizeSearchColumns = (t: any, locale: any) => [
   {
@@ -5706,7 +6437,148 @@ export let prizeSearchColumns = (t: any, locale: any) => [
   },
 ];
 
-export let prizeSearchAdditionalColumns = (t: any, locale: any) => [];
+export let prizeSearchAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:prize_search_table_column_BankTransferRef"),
+    dataIndex: "BankTransferRef",
+    key: "BankTransferRef",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.RaceResult?.PrizeSheet?.BankTransferRef || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:prize_search_table_column_BikePrize"),
+    dataIndex: "BikePrize",
+    key: "BikePrize",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.PrizeDetail?.BikePrize || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:prize_search_table_column_CarPrize"),
+    dataIndex: "CarPrize",
+    key: "CarPrize",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.PrizeDetail?.CarPrize || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:prize_search_table_column_OtherPrize"),
+    dataIndex: "OtherPrize",
+    key: "OtherPrize",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.PrizeDetail?.OtherPrize || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:prize_search_table_column_ChequeRef"),
+    dataIndex: "ChequeRef",
+    key: "ChequeRef",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.RaceResult?.PrizeSheet?.ChequeRef || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:prize_search_table_column_DeliveredBy"),
+    dataIndex: "DeliveredBy",
+    key: "DeliveredBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.RaceResult?.PrizeSheet?.DeliveredBy || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:prize_search_table_column_RecievedBy"),
+    dataIndex: "RecievedBy",
+    key: "RecievedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.RaceResult?.PrizeSheet?.RecievedBy || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:prize_search_table_column_DeliveryDate"),
+    dataIndex: "DeliveryDate",
+    key: "DeliveryDate",
+    render: (text: any, record: any, index: any) =>
+      record?.RaceResult?.PrizeSheet?.DeliveryDate ? (
+        <TableBlackText noWrap={false}>
+          {moment(record?.RaceResult?.PrizeSheet?.DeliveryDate).format(
+            "DD/MM/YYYY"
+          )}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:prize_search_table_column_DeliveryNoteNumber"),
+    dataIndex: "DeliveryNoteNumber",
+    key: "DeliveryNoteNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.RaceResult?.PrizeSheet?.DeliveryNoteNumber || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:prize_search_table_column_InvoiceNumber"),
+    dataIndex: "InvoiceNumber",
+    key: "InvoiceNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.RaceResult?.PrizeSheet?.InvoiceNumber || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_NeckNumber"),
+    dataIndex: "NeckNumber",
+    key: "NeckNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.RaceResult?.RegistartionDetails?.NeckNumber || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:prize_search_table_column_NonCashStatusString"),
+    dataIndex: "NonCashStatusString",
+    key: "NonCashStatusString",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.RaceResult?.NonCashStatusString || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:prize_search_table_column_PaymentDate"),
+    dataIndex: "PaymentDate",
+    key: "PaymentDate",
+    render: (text: any, record: any, index: any) =>
+      record?.RaceResult?.PrizeSheet?.PaymentDate ? (
+        <TableBlackText noWrap={false}>
+          {moment(record?.RaceResult?.PrizeSheet?.PaymentDate).format(
+            "DD/MM/YYYY"
+          )}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+];
 
 export let newsColumns = (
   t: any,
@@ -6258,7 +7130,12 @@ export let reRankAdditionalColumns = (t: any, locale: any) => [
   },
 ];
 
-export let fineListColumns = (t: any, locale: any, handleRefNoClick: any) => [
+export let fineListColumns = (
+  t: any,
+  locale: any,
+  handleRefNoClick: any,
+  handleDocumentViewerClick: any
+) => [
   {
     title: t("common:fine_list_table_column_FineReferenceNumber"),
     dataIndex: "FineReferenceNumber",
@@ -6308,7 +7185,9 @@ export let fineListColumns = (t: any, locale: any, handleRefNoClick: any) => [
     render: (text: any, record: any, index: any) => (
       <Space>
         <Tooltip placement="top" title={t("common:table_tooltip_explore")}>
-          <Icons.ImportDark />
+          <Buttons.Ghost onClick={() => handleDocumentViewerClick(record?.Id)}>
+            <Icons.ImportDark />
+          </Buttons.Ghost>
         </Tooltip>
       </Space>
     ),
@@ -7151,5 +8030,109 @@ export let camelTransferAdditionalColumns = (t: any, locale: any) => [
       ) : (
         "-"
       ),
+  },
+];
+
+export let documentListColumns = (
+  t: any,
+  locale: any,
+  handleDeleteDocument: any,
+  handleDownloadDocument: any,
+  documentDownloading: boolean,
+  downloadingDocumentId: any
+) => [
+  {
+    title: t("common:document_list_table_column_DocTypeName"),
+    dataIndex: "DocTypeName",
+    key: "DocTypeName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:document_list_table_column_DisplayDocumentName"),
+    dataIndex: "DisplayDocumentName",
+    key: "DisplayDocumentName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:document_list_table_column_Description"),
+    dataIndex: "Description",
+    key: "Description",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:document_list_table_column_fileSize"),
+    dataIndex: "fileSize",
+    key: "fileSize",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:document_list_table_column_CreatedBy"),
+    dataIndex: "CreatedBy",
+    key: "CreatedBy",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:document_list_table_column_CreatedDate"),
+    dataIndex: "CreatedDate",
+    key: "CreatedDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText noWrap={false}>
+          {moment(text).format("DD/MM/YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:document_list_table_column_Download"),
+    dataIndex: "Download",
+    key: "Download",
+    render: (text: any, record: any, index: any) => (
+      <Space>
+        {documentDownloading && downloadingDocumentId === record?.Id ? (
+          <Icons.Downloading />
+        ) : (
+          <Tooltip placement="top" title={t("common:table_tooltip_explore")}>
+            <Buttons.Ghost onClick={() => handleDownloadDocument(record)}>
+              <Icons.ImportDark />
+            </Buttons.Ghost>
+          </Tooltip>
+        )}
+      </Space>
+    ),
+  },
+  {
+    title: "",
+    dataIndex: "action",
+    key: "action",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Space size={"middle"}>
+        <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+          <Popconfirm
+            placement="bottom"
+            title={t("common:popup_confirm_alert_text")}
+            description={t("common:document_delete_confirm_text")}
+            onConfirm={() => handleDeleteDocument(record?.Id)}
+            okText={t("common:popup_confirm_ok_text")}
+            cancelText={t("common:popup_confirm_cancel_text")}
+            loading={false}
+          >
+            <Icons.Trash />
+          </Popconfirm>
+        </Tooltip>
+      </Space>
+    ),
   },
 ];

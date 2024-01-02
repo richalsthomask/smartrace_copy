@@ -16,17 +16,23 @@ import { createNotification } from "../../store/slices/toastNotificationSlice";
 import Buttons from "../Buttons";
 import { ButtonContainer, UploadContainer, UploadSection } from "./style";
 import Icons from "../Icons";
+import _ from "lodash";
 
-function DocumentUpload() {
+function DocumentUpload({
+  keyValue,
+  docSource,
+}: {
+  keyValue: any;
+  docSource: string;
+}) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
 
-  const [file, setFile] = useState<string>();
+  const [file, setFile] = useState<any>();
   const [imagePreview, setImagePreview] = useState<any>("");
   const [base64, setBase64] = useState<string>();
   const [name, setName] = useState<string>();
   const [size, setSize] = useState<string>();
-  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   useEffect(() => {
     dispatch(getDocumentType({}) as any);
@@ -40,8 +46,8 @@ function DocumentUpload() {
   );
 
   const finePaymentSchema = Yup.object().shape({
-    PaidDate: Yup.string()
-      .required(() => t("validation:fine_payment_PaidDate_required"))
+    DocumentName: Yup.string()
+      .required(() => t("validation:fine_payment_DocumentName_required"))
       .nullable(),
   });
 
@@ -49,17 +55,56 @@ function DocumentUpload() {
     e.preventDefault();
     const reader = new FileReader();
     const file = e.target.files[0];
-    console.log("reader", reader);
-    console.log("file", file);
     if (reader !== undefined && file !== undefined) {
       reader.onloadend = () => {
         setFile(file);
-        setSize(file.size);
         setName(file.name);
-        setImagePreview(reader.result);
+        setSize(file.size);
+
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = _handleReaderLoaded;
+          reader.readAsBinaryString(file);
+        }
+        // Check file type and handle accordingly
+        if (file.type.startsWith("image")) {
+          // Handle image file
+          setImagePreview(reader.result);
+          // setBase64("");
+        } else if (file.type === "application/pdf") {
+          // Handle PDF file
+          // No preview for PDF, you can customize this part
+          setImagePreview(reader.result);
+          // setBase64(reader.result as string);
+        } else if (
+          file.type === "application/msword" ||
+          file.type ===
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        ) {
+          // Handle Word file
+          setImagePreview(reader.result); // No preview for Word, you can customize this part
+          // setBase64(reader.result as string);
+        } else if (
+          file.type === "application/vnd.ms-excel" ||
+          file.type ===
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        ) {
+          // Handle Excel file
+          setImagePreview(reader.result); // No preview for Excel, you can customize this part
+          // setBase64(reader.result as string);
+        } else {
+          // Handle other file types (non-image, non-PDF, non-Word, non-Excel)
+          setImagePreview(reader.result);
+          // setBase64(reader.result as string);
+        }
       };
       reader.readAsDataURL(file);
     }
+  };
+
+  const _handleReaderLoaded = (readerEvt: any) => {
+    let binaryString = readerEvt.target.result;
+    setBase64(btoa(binaryString));
   };
 
   const remove = () => {
@@ -82,7 +127,7 @@ function DocumentUpload() {
       resetForm();
       dispatch(
         createNotification({
-          message: t("common:fine_detail_fine_payment_create_success"),
+          message: t("common:document_uploaded_success"),
           type: "success",
         })
       );
@@ -109,10 +154,20 @@ function DocumentUpload() {
           DocumentName: "",
           DocType: null,
           DocSource: "",
+          Description: "",
         }}
         validationSchema={finePaymentSchema}
         onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
-          const payload = {};
+          const payload = {
+            ...data,
+            Id: "",
+            FileByteStream: base64,
+            fileSize: size,
+            FileExtension:
+              "." + name?.slice(((name?.lastIndexOf(".") - 1) >>> 0) + 2),
+            KeyValue: keyValue,
+            DocSource: docSource,
+          };
           saveData(payload, setErrors, resetForm, setSubmitting);
         }}
       >
@@ -132,7 +187,14 @@ function DocumentUpload() {
                   label={t("form:document_upload_label_DocType")}
                   placeholder={t("form:document_upload_placeholder_DocType")}
                 >
-                  {documentTypeList?.map((item: any, index: any) => (
+                  {_.filter(documentTypeList, (item) =>
+                    docSource === "AGC" ||
+                    docSource === "BRC" ||
+                    docSource === "CTQ" ||
+                    docSource === "LBT"
+                      ? item.name === "Other"
+                      : item
+                  )?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`fine-payment-type-list-item-${
                         item?.id + "-" + item?.name + index
@@ -165,15 +227,67 @@ function DocumentUpload() {
                     height={imagePreview === "" ? 120 : 145}
                   >
                     {imagePreview === "" ? (
-                      <Icons.Upload />
+                      <div
+                        style={{
+                          width: "100%",
+                          height: "30%",
+                          paddingLeft: 16,
+                          paddingRight: 16,
+                          paddingTop: 9,
+                          paddingBottom: 9,
+                          background: "#616569",
+                          borderRadius: "16px",
+                          justifyContent: "center",
+                          alignItems: "center",
+                          gap: 10,
+                          display: "inline-flex",
+                        }}
+                      >
+                        <div
+                          style={{
+                            color: "white",
+                            fontSize: 12,
+                            fontWeight: "400",
+                            lineHeight: 12,
+                            wordWrap: "break-word",
+                          }}
+                        >
+                          Browse File
+                        </div>
+                      </div>
+                    ) : file.type === "application/pdf" ||
+                      file.name.endsWith(".pdf") ? (
+                      <img
+                        src="https://cdn4.iconfinder.com/data/icons/file-extensions-1/64/pdfs-512.png"
+                        alt="PDF Preview"
+                      />
+                    ) : file.type === "application/msword" ||
+                      file.type ===
+                        "application/vnd.openxmlformats-officedocument.wordprocessingml.document" ||
+                      file.name.endsWith(".doc") ||
+                      file.name.endsWith(".docx") ? (
+                      <img
+                        src="https://cdn.icon-icons.com/icons2/3053/PNG/512/microsoft_word_alt_macos_bigsur_icon_189946.png"
+                        alt="Word Document Preview"
+                      />
+                    ) : file.type === "application/vnd.ms-excel" ||
+                      file.type ===
+                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" ||
+                      file.name.endsWith(".xls") ||
+                      file.name.endsWith(".xlsx") ? (
+                      <img
+                        src="https://cdn.icon-icons.com/icons2/3053/PNG/512/microsoft_excel_alt_macos_bigsur_icon_189978.png"
+                        alt="Excel Preview"
+                      />
                     ) : (
                       <img src={imagePreview} alt="Icone adicionar" />
                     )}
+
                     <input
                       type="file"
                       name="avatar"
                       id="file"
-                      accept=".jpef, .png, .jpg, .pdf"
+                      accept=".jpef, .png, .jpg, .pdf, .doc, .docx, .xls, .xlsx"
                       onChange={photoUpload}
                       src={imagePreview}
                     />

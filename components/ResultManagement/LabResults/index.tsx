@@ -21,6 +21,7 @@ function LabResults() {
             currentPage={currentPage}
             setCurrentPage={setCurrentPage}
             setSetSelectedLabResult={setSetSelectedLabResult}
+            selectedLabResult={selectedLabResult}
           />
         </Col>
       </Row>

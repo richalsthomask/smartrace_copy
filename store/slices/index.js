@@ -27,6 +27,7 @@ import tarsisAppointmentReducer from "./tarsisAppointmentSlice";
 import trophyQualificationReducer from "./trophyQualificationSlice";
 import registrationRenewalReducer from "./registrationRenewalSlice";
 import camelTransferReducer from "./camelTransferSlice";
+import preTestResultReducer from "./preTestResultSlice";
 
 const rootReducer = combineReducers({
   news: newsReducer,
@@ -57,6 +58,7 @@ const rootReducer = combineReducers({
   trophyQualification: trophyQualificationReducer,
   registrationRenewal: registrationRenewalReducer,
   camelTransfer: camelTransferReducer,
+  preTestResult: preTestResultReducer,
 });
 
 export default rootReducer;

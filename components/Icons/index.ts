@@ -54,6 +54,7 @@ import RecieptIcon from "./RecieptIcon";
 import TickCircleIcon from "./TickCircle";
 import MinusSquareIcon from "./MinusSquare";
 import UploadIcon from "./UploadIcon";
+import DownloadingIcon from "./DownloadingIcon";
 
 const Icons = {
   CPU: CPUIcon,
@@ -117,6 +118,7 @@ const Icons = {
   TickCircle: TickCircleIcon,
   MinusSquare: MinusSquareIcon,
   Upload: UploadIcon,
+  Downloading: DownloadingIcon,
 };
 
 export default Icons;

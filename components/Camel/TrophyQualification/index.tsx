@@ -13,7 +13,11 @@ import { useDispatch, useSelector } from "react-redux";
 import { ITEMS_PER_PAGE } from "../../../lib/constants";
 import React, { Fragment, useEffect, useState } from "react";
 import Popconfirm from "../../../components/CustomPopconfirm";
-import { getCamelAgeList } from "../../../store/slices/commonSlice";
+import {
+  documentUploadFormToggler,
+  documentViewerToggler,
+  getCamelAgeList,
+} from "../../../store/slices/commonSlice";
 import TrophyQualificationFormModal from "./TrophyQualificationFormModal";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import {
@@ -26,6 +30,8 @@ import {
   getTrophyQualifiedCamelList,
   trophyQualificationStatusUpdate,
 } from "../../../store/slices/trophyQualificationSlice";
+import DocumentUpload from "../../DocumentUpload";
+import DocumentViewer from "../../DocumentViewer";
 
 function TrophyQualification() {
   const router = useRouter();
@@ -46,6 +52,8 @@ function TrophyQualification() {
 
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
+  const [selectedTrophyQualificationId, setSelectedTrophyQualificationId] =
+    useState<any>(null);
 
   const deleteTrophyQualificationById = async (id: any) => {
     const resultAction = await dispatch(
@@ -78,13 +86,25 @@ function TrophyQualification() {
     }
   };
 
+  const handleDocumentAddClick = (id: any) => {
+    setSelectedTrophyQualificationId(id);
+    dispatch(documentUploadFormToggler(true));
+  };
+
+  const handleDocumentViewerClick = (id: any) => {
+    setSelectedTrophyQualificationId(id);
+    dispatch(documentViewerToggler(true));
+  };
+
   const [columns, setColumns] = useState(
     trophyQualificationColumns(
       t,
       router?.locale,
       deleteTrophyQualificationById,
       handleTrophyQualifiedCamelStatus,
-      statusUpdateLoader
+      statusUpdateLoader,
+      handleDocumentAddClick,
+      handleDocumentViewerClick
     )
   );
 
@@ -205,6 +225,14 @@ function TrophyQualification() {
         )}
       </Card>
       <TrophyQualificationFormModal />
+      <DocumentUpload
+        keyValue={selectedTrophyQualificationId}
+        docSource="CTQ"
+      />
+      <DocumentViewer
+        keyValue={selectedTrophyQualificationId}
+        docSource="AGC"
+      />
     </Fragment>
   );
 }

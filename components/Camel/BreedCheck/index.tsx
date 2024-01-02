@@ -20,6 +20,7 @@ import { ITEMS_PER_PAGE } from "../../../lib/constants";
 import CancelBreedCheckFormModal from "./CancelBreedCheckFormModal";
 import {
   documentUploadFormToggler,
+  documentViewerToggler,
   formModalFourToggler,
   formModalThreeToggler,
   formModalToggler,
@@ -33,6 +34,8 @@ import _ from "lodash";
 import BlockUnblockBreedCheckFormModal from "./BlockUnblockBreedCheckFormModal";
 import HoldUnholdBreedCheckFormModal from "./HoldUnholdBreedCheckFormModal";
 import SendPendingBreedCheckMessageFormModal from "./SendPendingBreedCheckMessageFormModal";
+import DocumentUpload from "../../DocumentUpload";
+import DocumentViewer from "../../DocumentViewer";
 
 function BreedCheck() {
   const router = useRouter();
@@ -112,6 +115,11 @@ function BreedCheck() {
     dispatch(documentUploadFormToggler(true));
   };
 
+  const handleDocumentViewerClick = (id: any) => {
+    setSelectedAgeBreedCheckId(id);
+    dispatch(documentViewerToggler(true));
+  };
+
   const [columns, setColumns] = useState(
     camelAgeBreedCheckColumns(
       t,
@@ -121,7 +129,8 @@ function BreedCheck() {
       blockUnblockAgeBreedCheckRequest,
       holdUnHoldAgeBreedCheckRequest,
       handleApplicationNoClick,
-      handleDocumentAddClick
+      handleDocumentAddClick,
+      handleDocumentViewerClick
     )
   );
 
@@ -213,6 +222,8 @@ function BreedCheck() {
         selectedAgeBreedCheckId={selectedAgeBreedCheckId}
         setFetchDataNow={setFetchDataNow}
       />
+      <DocumentUpload keyValue={selectedAgeBreedCheckId} docSource="BRC" />
+      <DocumentViewer keyValue={selectedAgeBreedCheckId} docSource="BRC" />
       <SendPendingBreedCheckMessageFormModal />
     </Fragment>
   );

@@ -16,6 +16,7 @@ import {
   deleteFinePayments,
   getFineDetailById,
 } from "../../../../store/slices/fineSlice";
+import { Space } from "antd";
 
 function PaymentDetails() {
   const { t } = useTranslation();
@@ -55,13 +56,18 @@ function PaymentDetails() {
           />
         }
         extra={
-          <Buttons.Button
-            onClick={() => {
-              dispatch(formModalTwoToggler(true));
-            }}
-          >
-            {t("common:btn_text_new_fine_payment")}
-          </Buttons.Button>
+          <Space>
+            <Buttons.Button onClick={() => {}} filled={false}>
+              {t("common:btn_text_new_attachment")}
+            </Buttons.Button>
+            <Buttons.Button
+              onClick={() => {
+                dispatch(formModalTwoToggler(true));
+              }}
+            >
+              {t("common:btn_text_new_fine_payment")}
+            </Buttons.Button>
+          </Space>
         }
       >
         {fineSummaryDetailsStatus === "loading" ? (

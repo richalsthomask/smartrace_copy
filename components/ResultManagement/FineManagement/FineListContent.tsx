@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import React, { useEffect, useState } from "react";
+import React, { Fragment, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -17,6 +17,8 @@ import { TableLoader } from "../../Loaders";
 import NotFound from "../../NotFound";
 import Card from "../../../components/CustomCard";
 import Table from "../../../components/CustomTable";
+import DocumentViewer from "../../DocumentViewer";
+import { documentViewerToggler } from "../../../store/slices/commonSlice";
 
 function FineListContent({
   currentPage,
@@ -37,6 +39,7 @@ function FineListContent({
     (state: any) => state.fine
   );
   const [fetchDataNow, setFetchDataNow] = useState(false);
+  const [selectedFineId, setSelectedFineId] = useState<any>(null);
 
   const handleRefNoClick = (FineId: any) => {
     router.push({
@@ -45,8 +48,18 @@ function FineListContent({
     });
   };
 
+  const handleDocumentViewerClick = (id: any) => {
+    setSelectedFineId(id);
+    dispatch(documentViewerToggler(true));
+  };
+
   const [columns, setColumns] = useState(
-    fineListColumns(t, router?.locale, handleRefNoClick)
+    fineListColumns(
+      t,
+      router?.locale,
+      handleRefNoClick,
+      handleDocumentViewerClick
+    )
   );
 
   const handleExportClick = () => {
@@ -99,39 +112,42 @@ function FineListContent({
   };
 
   return (
-    <Card
-      title={
-        <CardTitle
-          title={t("common:fine_detail_payment_details_card_title")}
-          subTitle={false}
-        />
-      }
-      extra={
-        <ExtraContent
-          columns={columns}
-          setColumns={setColumns}
-          handleExportClick={handleExportClick}
-          additionalColumns={fineListAdditionalColumns(t, router?.locale)}
-          additionalButtons={false}
-        />
-      }
-    >
-      {fineListStatus === "loading" ? (
-        <TableLoader />
-      ) : fineList?.length < 1 ? (
-        <NotFound description={t("common:no_fine_list")} />
-      ) : (
-        <Table
-          columns={columns}
-          dataSource={fineList}
-          scroll={{ x: 1000 }}
-          currentPage={currentPage}
-          onChange={handleTableChange}
-          rowKey={(row: { Id: any }) => row.Id}
-          pagination={paginationConfig}
-        />
-      )}
-    </Card>
+    <Fragment>
+      <Card
+        title={
+          <CardTitle
+            title={t("common:fine_detail_payment_details_card_title")}
+            subTitle={false}
+          />
+        }
+        extra={
+          <ExtraContent
+            columns={columns}
+            setColumns={setColumns}
+            handleExportClick={handleExportClick}
+            additionalColumns={fineListAdditionalColumns(t, router?.locale)}
+            additionalButtons={false}
+          />
+        }
+      >
+        {fineListStatus === "loading" ? (
+          <TableLoader />
+        ) : fineList?.length < 1 ? (
+          <NotFound description={t("common:no_fine_list")} />
+        ) : (
+          <Table
+            columns={columns}
+            dataSource={fineList}
+            scroll={{ x: 1000 }}
+            currentPage={currentPage}
+            onChange={handleTableChange}
+            rowKey={(row: { Id: any }) => row.Id}
+            pagination={paginationConfig}
+          />
+        )}
+      </Card>
+      <DocumentViewer keyValue={selectedFineId} docSource="FNM" />
+    </Fragment>
   );
 }
 

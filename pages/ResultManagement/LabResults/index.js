@@ -5,7 +5,7 @@ import ContentHeader from "../../../components/ContentHeader";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import LabResultsContent from "../../../components/ResultManagement/LabResults";
 
-function RaceResults() {
+function LabResults() {
   const { t } = useTranslation();
 
   return (
@@ -28,7 +28,7 @@ function RaceResults() {
   );
 }
 
-export default RaceResults;
+export default LabResults;
 
 export async function getStaticProps({ locale }) {
   return {
