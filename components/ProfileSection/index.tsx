@@ -92,15 +92,23 @@ function ProfileSection() {
     {
       key: 3,
       label: (
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          href="https://www.luohanacademy.com"
+        <Menu.Item
+          onClick={() => {
+            sessionStorage.removeItem("smart_race_admin_access_token");
+            sessionStorage.removeItem("smart_race_admin_roles");
+            sessionStorage.removeItem("smart_race_admin_details");
+            (window.location as any).href = "/login";
+          }}
+          style={{
+            fontFamily: "Inter",
+          }}
         >
-          3rd menu item (disabled)
-        </a>
+          <Space>
+            <Icons.Logout />
+            {t("common:profile_dropdown_menu_label_logout")}
+          </Space>
+        </Menu.Item>
       ),
-      disabled: true,
     },
   ];
 

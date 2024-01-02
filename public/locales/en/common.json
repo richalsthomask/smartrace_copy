@@ -102,6 +102,7 @@
 
   "__comment_profile_dropdown": "Profile",
   "profile_dropdown_menu_label_layout_change": "Change Layout",
+  "profile_dropdown_menu_label_logout": "Logout",
 
   "__comment_forgot_password": "Forgot Password",
   "forgot_password_modal_title": "Forgot Password",

@@ -40,6 +40,9 @@ axiosInstance.interceptors.request.use(
     if (accessToken) {
       request.headers.token = `${accessToken}`;
     }
+
+    request.headers.culture = Router.locale === "ar" ? "ar-AE" : "en-GB";
+
     return request;
   },
   (error) => Promise.reject(error)
