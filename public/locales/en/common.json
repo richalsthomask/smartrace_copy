@@ -949,5 +949,6 @@
   "document_delete_confirm_text": "You are going to delete the selected document. Do you confirm?",
   "document_delete_success": "Document deleted successfully",
   "document_download_error": "Document download is not completed. Please try again later.",
-  "no_documents": "No documents"
+  "no_documents": "No documents",
+  "document_upload_label_browsw_files": "Browse Files"
 }

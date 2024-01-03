@@ -14,7 +14,12 @@ import {
 } from "../../store/slices/documentSlice";
 import { createNotification } from "../../store/slices/toastNotificationSlice";
 import Buttons from "../Buttons";
-import { ButtonContainer, UploadContainer, UploadSection } from "./style";
+import {
+  ButtonContainer,
+  PreviewWrap,
+  UploadContainer,
+  UploadSection,
+} from "./style";
 import Icons from "../Icons";
 import _ from "lodash";
 
@@ -47,8 +52,11 @@ function DocumentUpload({
 
   const finePaymentSchema = Yup.object().shape({
     DocumentName: Yup.string()
-      .required(() => t("validation:fine_payment_DocumentName_required"))
+      .required(() => t("validation:document_upload_DocumentName_required"))
       .nullable(),
+    DocType: Yup.string().required(() =>
+      t("validation:document_upload_DocType_required")
+    ),
   });
 
   const photoUpload = (e: any) => {
@@ -178,7 +186,6 @@ function DocumentUpload({
                 <FormField
                   showSearch
                   name="DocType"
-                  validateStatus={false}
                   submitButton={undefined}
                   component={Inputs.Select}
                   optionFilterProp="children"
@@ -219,34 +226,31 @@ function DocumentUpload({
                 />
               </Col>
               <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
-                <UploadSection width={imagePreview === "" ? 120 : 145}>
+                <UploadSection>
                   <p>{t("form:document_upload_label_UploadFile")}</p>
-                  <UploadContainer
-                    top={imagePreview === "" ? 0 : 0}
-                    width={imagePreview === "" ? 120 : 145}
-                    height={imagePreview === "" ? 120 : 145}
-                  >
-                    {imagePreview === "" ? (
+                  {imagePreview === "" ? (
+                    <UploadContainer>
+                      <Icons.Upload />
                       <div
                         style={{
-                          width: "100%",
-                          height: "30%",
                           paddingLeft: 16,
                           paddingRight: 16,
                           paddingTop: 9,
                           paddingBottom: 9,
                           background: "#616569",
-                          borderRadius: "16px",
+                          borderRadius: 100,
                           justifyContent: "center",
                           alignItems: "center",
                           gap: 10,
                           display: "inline-flex",
+                          height: "30px",
                         }}
                       >
                         <div
                           style={{
                             color: "white",
                             fontSize: 12,
+                            fontFamily: "Inter",
                             fontWeight: "400",
                             lineHeight: 12,
                             wordWrap: "break-word",
@@ -254,48 +258,56 @@ function DocumentUpload({
                         >
                           Browse File
                         </div>
+                        <input
+                          type="file"
+                          name="avatar"
+                          id="file"
+                          accept=".jpef, .png, .jpg, .pdf, .doc, .docx, .xls, .xlsx"
+                          onChange={photoUpload}
+                          src={imagePreview}
+                        />
                       </div>
-                    ) : file.type === "application/pdf" ||
-                      file.name.endsWith(".pdf") ? (
+                    </UploadContainer>
+                  ) : file.type === "application/pdf" ||
+                    file.name.endsWith(".pdf") ? (
+                    <PreviewWrap>
                       <img
                         src="https://cdn4.iconfinder.com/data/icons/file-extensions-1/64/pdfs-512.png"
                         alt="PDF Preview"
                       />
-                    ) : file.type === "application/msword" ||
-                      file.type ===
-                        "application/vnd.openxmlformats-officedocument.wordprocessingml.document" ||
-                      file.name.endsWith(".doc") ||
-                      file.name.endsWith(".docx") ? (
+                    </PreviewWrap>
+                  ) : file.type === "application/msword" ||
+                    file.type ===
+                      "application/vnd.openxmlformats-officedocument.wordprocessingml.document" ||
+                    file.name.endsWith(".doc") ||
+                    file.name.endsWith(".docx") ? (
+                    <PreviewWrap>
                       <img
                         src="https://cdn.icon-icons.com/icons2/3053/PNG/512/microsoft_word_alt_macos_bigsur_icon_189946.png"
                         alt="Word Document Preview"
                       />
-                    ) : file.type === "application/vnd.ms-excel" ||
-                      file.type ===
-                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" ||
-                      file.name.endsWith(".xls") ||
-                      file.name.endsWith(".xlsx") ? (
+                    </PreviewWrap>
+                  ) : file.type === "application/vnd.ms-excel" ||
+                    file.type ===
+                      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" ||
+                    file.name.endsWith(".xls") ||
+                    file.name.endsWith(".xlsx") ? (
+                    <PreviewWrap>
                       <img
                         src="https://cdn.icon-icons.com/icons2/3053/PNG/512/microsoft_excel_alt_macos_bigsur_icon_189978.png"
                         alt="Excel Preview"
                       />
-                    ) : (
+                    </PreviewWrap>
+                  ) : (
+                    <PreviewWrap>
                       <img src={imagePreview} alt="Icone adicionar" />
-                    )}
+                    </PreviewWrap>
+                  )}
 
-                    <input
-                      type="file"
-                      name="avatar"
-                      id="file"
-                      accept=".jpef, .png, .jpg, .pdf, .doc, .docx, .xls, .xlsx"
-                      onChange={photoUpload}
-                      src={imagePreview}
-                    />
-                  </UploadContainer>
                   {imagePreview === "" ? null : (
                     <ButtonContainer>
                       <Buttons.Ghost onClick={() => remove()}>
-                        <Icons.Trash />
+                        <Icons.TrashRed />
                       </Buttons.Ghost>
                     </ButtonContainer>
                   )}

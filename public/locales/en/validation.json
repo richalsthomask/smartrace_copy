@@ -99,5 +99,9 @@
   "fine_payment_PaidBy_required": "Paid by required",
   "fine_payment_PayCategory_required": "Payment category required",
   "fine_payment_PayType_required": "Payment type required",
-  "fine_payment_PaidAmount_required": "Paid amount required"
+  "fine_payment_PaidAmount_required": "Paid amount required",
+
+  "__comment_document_upload": "Document Upload",
+  "document_upload_DocType_required": "Document type required",
+  "document_upload_DocumentName_required": "Document name required"
 }

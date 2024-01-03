@@ -53,4 +53,5 @@ export const colors = {
   SNOWFLAKE: "#F0F0F0",
   VORACIOUSWHITE: "#FDEDEE",
   ROUGESARDE: "#E82230",
+  WESTSIDE: "#E28537",
 };
