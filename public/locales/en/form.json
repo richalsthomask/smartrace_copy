@@ -311,9 +311,9 @@
   "round_template_edit_placeholder_SerailNumber": "Enter number of rounds",
 
   "__comment_registration_summary_filter": "Registration Summary Filter",
-  "registration_summary_filter_label_participant": "Participant #",
+  "registration_summary_filter_label_participant": "Participant Number",
   "registration_summary_filter_placeholder_participant": "Select participant",
-  "registration_summary_filter_label_microchip": "Microchip #",
+  "registration_summary_filter_label_microchip": "Microchip Number",
   "registration_summary_filter_placeholder_microchip": "Select microchip",
   "registration_summary_filter_label_raceDateFrom": "Race Date From",
   "registration_summary_filter_placeholder_raceDateFrom": "Select race date from",
@@ -351,7 +351,7 @@
   "race_result_round_swap_trainer": "Trainer",
 
   "__comment_lab_result_filter": "Lab Result Filter",
-  "lab_result_filter_label_sampleSerialNumber": "Sample Serial #",
+  "lab_result_filter_label_sampleSerialNumber": "Sample Serial Number",
   "lab_result_filter_placeholder_sampleSerialNumber": "Enter sample serial number",
   "lab_result_filter_label_testingDateFrom": "Period From",
   "lab_result_filter_placeholder_testingDateFrom": "Select period from date",

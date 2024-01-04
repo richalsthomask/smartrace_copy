@@ -40,7 +40,7 @@ function ContentList({
   };
 
   const handleExportClick = () => {
-    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    var date = moment(new Date()).format("DDMMYYYYHHmm");
     const filteredData = prizeSearchList.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
@@ -48,11 +48,7 @@ function ContentList({
         return acc;
       }, {})
     );
-    exportTableToExcel(
-      filteredData,
-      `Race-Management-${date}`,
-      `Prize-Search-List-${date}`
-    );
+    exportTableToExcel(filteredData, `PrizeSearchList_${date}`, `Sheet`);
   };
 
   const paginationConfig = {

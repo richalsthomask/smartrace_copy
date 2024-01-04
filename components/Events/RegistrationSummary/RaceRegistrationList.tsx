@@ -45,7 +45,7 @@ function RaceRegistrationList({
   };
 
   const handleExportClick = () => {
-    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    var date = moment(new Date()).format("DDMMYYYYHHmm");
     const filteredData = raceRegistrations.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
@@ -53,11 +53,7 @@ function RaceRegistrationList({
         return acc;
       }, {})
     );
-    exportTableToExcel(
-      filteredData,
-      `Race-Management-${date}`,
-      `Race-Registrations-${date}`
-    );
+    exportTableToExcel(filteredData, `RaceRegistrations_${date}`, `Sheet`);
   };
 
   const paginationConfig = {

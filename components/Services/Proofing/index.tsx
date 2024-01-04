@@ -84,7 +84,7 @@ function ProofingContent({
   } = useSelector((state: any) => state.proofinRequest);
 
   const handleExportClick = () => {
-    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    var date = moment(new Date()).format("DDMMYYYYHHmm");
     const filteredData = proofinRequests.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
@@ -92,11 +92,7 @@ function ProofingContent({
         return acc;
       }, {})
     );
-    exportTableToExcel(
-      filteredData,
-      `Services-Proofing-${date}`,
-      `Proofing-${date}`
-    );
+    exportTableToExcel(filteredData, `Proofing_${date}`, `Sheet`);
   };
 
   useEffect(() => {

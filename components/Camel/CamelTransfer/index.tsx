@@ -69,7 +69,7 @@ function CamelTransfer() {
   };
 
   const handleExportClick = () => {
-    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    var date = moment(new Date()).format("DDMMYYYYHHmm");
     const filteredData = camelTransferHistoryList.map(
       (item: { [x: string]: any }) =>
         columns.reduce((acc: any, column: any) => {
@@ -78,11 +78,7 @@ function CamelTransfer() {
           return acc;
         }, {})
     );
-    exportTableToExcel(
-      filteredData,
-      `Camel-Management-${date}`,
-      `Camel-Transfer-${date}`
-    );
+    exportTableToExcel(filteredData, `CamelTransferList_${date}`, `Sheet`);
   };
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {

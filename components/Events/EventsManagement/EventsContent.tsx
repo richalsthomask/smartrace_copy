@@ -73,7 +73,7 @@ function EventsContent({
   );
 
   const handleExportClick = () => {
-    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    var date = moment(new Date()).format("DDMMYYYYHHmm");
     const filteredData = events.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
@@ -81,11 +81,7 @@ function EventsContent({
         return acc;
       }, {})
     );
-    exportTableToExcel(
-      filteredData,
-      `Race-Management-${date}`,
-      `Event-List-${date}`
-    );
+    exportTableToExcel(filteredData, `EventList_${date}`, `Sheet`);
   };
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {

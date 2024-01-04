@@ -47,7 +47,7 @@ function RegistrationRenewalContent({
   const [countItems, setcountItems] = useState([]);
 
   const handleExportClick = () => {
-    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    var date = moment(new Date()).format("DDMMYYYYHHmm");
     const filteredData = registrationRenewals.map(
       (item: { [x: string]: any }) =>
         columns.reduce((acc: any, column: any) => {
@@ -58,8 +58,8 @@ function RegistrationRenewalContent({
     );
     exportTableToExcel(
       filteredData,
-      `Services-Renewal-${date}`,
-      `Registration-Renewal-${date}`
+      `RegistrationRenewalList_${date}`,
+      `Sheet`
     );
   };
 

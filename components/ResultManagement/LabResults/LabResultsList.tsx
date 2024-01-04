@@ -132,7 +132,7 @@ function LabResultsList({
   );
 
   const handleExportClick = () => {
-    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    var date = moment(new Date()).format("DDMMYYYYHHmm");
     const filteredData = labResults.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
@@ -140,11 +140,7 @@ function LabResultsList({
         return acc;
       }, {})
     );
-    exportTableToExcel(
-      filteredData,
-      `Result-Management-${date}`,
-      `Lab-Result-List-${date}`
-    );
+    exportTableToExcel(filteredData, `LabResultList_${date}`, `Sheet`);
   };
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {

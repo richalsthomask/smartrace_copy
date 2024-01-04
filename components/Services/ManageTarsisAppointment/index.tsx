@@ -56,7 +56,7 @@ function ManageTarsisAppointment({
   } = useSelector((state: any) => state.tarsisAppointment);
 
   const handleExportClick = () => {
-    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    var date = moment(new Date()).format("DDMMYYYYHHmm");
     const filteredData = tarsisAppointments.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
@@ -64,11 +64,7 @@ function ManageTarsisAppointment({
         return acc;
       }, {})
     );
-    exportTableToExcel(
-      filteredData,
-      `Services-Tarsees-Appointments-${date}`,
-      `Tarsees-Appointments-${date}`
-    );
+    exportTableToExcel(filteredData, `TarseesAppointments_${date}`, `Sheet`);
   };
 
   useEffect(() => {

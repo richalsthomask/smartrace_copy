@@ -51,7 +51,7 @@ function FineListContent({
   );
 
   const handleExportClick = () => {
-    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    var date = moment(new Date()).format("DDMMYYYYHHmm");
     const filteredData = fineList.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
@@ -59,11 +59,7 @@ function FineListContent({
         return acc;
       }, {})
     );
-    exportTableToExcel(
-      filteredData,
-      `Result-Management-${date}`,
-      `Fine-Summary-List-${date}`
-    );
+    exportTableToExcel(filteredData, `FineList_${date}`, `Sheet`);
   };
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {

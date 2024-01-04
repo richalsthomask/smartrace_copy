@@ -76,7 +76,7 @@ function LocalCamel() {
   };
 
   const handleExportClick = () => {
-    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    var date = moment(new Date()).format("DDMMYYYYHHmm");
     const filteredData = localCamels.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
@@ -84,11 +84,7 @@ function LocalCamel() {
         return acc;
       }, {})
     );
-    exportTableToExcel(
-      filteredData,
-      `Camel-Management-Local-Camels-${date}`,
-      `Local-Camels-${date}`
-    );
+    exportTableToExcel(filteredData, `LocalCamels_${date}`, `Sheet`);
   };
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {

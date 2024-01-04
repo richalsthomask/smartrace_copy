@@ -84,7 +84,7 @@ function ResultSummaryList({
   );
 
   const handleExportClick = () => {
-    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    var date = moment(new Date()).format("DDMMYYYYHHmm");
     const filteredData = resultSummaryList.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
@@ -92,11 +92,7 @@ function ResultSummaryList({
         return acc;
       }, {})
     );
-    exportTableToExcel(
-      filteredData,
-      `Result-Management-${date}`,
-      `Result-Summary-List-${date}`
-    );
+    exportTableToExcel(filteredData, `ResultSummaryList_${date}`, `Sheet`);
   };
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {

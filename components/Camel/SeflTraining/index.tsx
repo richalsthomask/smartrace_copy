@@ -68,7 +68,7 @@ function SelfTraining() {
   };
 
   const handleExportClick = () => {
-    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    var date = moment(new Date()).format("DDMMYYYYHHmm");
     const filteredData = selfTrainCamels.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
@@ -76,11 +76,7 @@ function SelfTraining() {
         return acc;
       }, {})
     );
-    exportTableToExcel(
-      filteredData,
-      `Camel-Management-Self-Trained-Camels-${date}`,
-      `Self-Trained-Camels-${date}`
-    );
+    exportTableToExcel(filteredData, `SelfTrainedCamels_${date}`, `Sheet`);
   };
 
   const paginationConfig = {

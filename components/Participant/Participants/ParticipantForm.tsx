@@ -129,11 +129,23 @@ function ParticipantForm() {
         CountryOfRegistration: participant
           ? participant?.CountryOfRegistration
           : null,
-        DOB: participant ? dayjs(participant?.DOB) : null,
+        DOB: participant
+          ? participant?.DOB
+            ? dayjs(participant?.DOB)
+            : null
+          : null,
         Email: participant ? participant?.Email : "",
-        IdIssuedCountry: participant ? participant?.IdIssuedCountry : null,
+        IdIssuedCountry: participant
+          ? participant?.IdIssuedCountry > 0
+            ? participant?.IdIssuedCountry
+            : null
+          : null,
         MobileNumber: participant ? participant?.MobileNumber : "",
-        Nation: participant ? participant?.Nation : null,
+        Nation: participant
+          ? participant?.Nation > 0
+            ? participant?.Nation
+            : null
+          : null,
         RegistrationDate: participant
           ? dayjs(participant?.RegistrationDate)
           : null,

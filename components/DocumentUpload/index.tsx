@@ -140,6 +140,11 @@ function DocumentUpload({
         })
       );
       dispatch(documentUploadFormToggler(false));
+      setFile("");
+      setImagePreview("");
+      setBase64("");
+      setName("");
+      setSize("");
     } else {
       setErrors(resultAction?.payload);
     }

@@ -36,7 +36,8 @@ function BannedParticipants() {
   } = useSelector((state: any) => state.bannedParticipant);
 
   const handleExportClick = () => {
-    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    var date = moment(new Date()).format("DDMMYYYYHHmm");
+
     const filteredData = bannedParticipants.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
@@ -44,11 +45,7 @@ function BannedParticipants() {
         return acc;
       }, {})
     );
-    exportTableToExcel(
-      filteredData,
-      `Banned-Participants-List-${date}`,
-      `Banned-Participants-${date}`
-    );
+    exportTableToExcel(filteredData, `BannedParticipants_${date}`, `Sheet`);
   };
 
   useEffect(() => {

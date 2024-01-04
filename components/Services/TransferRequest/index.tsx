@@ -63,7 +63,7 @@ function TransferRequestContent({
   } = useSelector((state: any) => state.transferRequest);
 
   const handleExportClick = () => {
-    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    var date = moment(new Date()).format("DDMMYYYYHHmm");
     const filteredData = transferRequests.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
@@ -73,8 +73,8 @@ function TransferRequestContent({
     );
     exportTableToExcel(
       filteredData,
-      `Services-Transfer-Request-${date}`,
-      `Transfer-Requests-${date}`
+      `TransferRequestList_${date}`,
+      `Sheet`,
     );
   };
 

@@ -5,9 +5,9 @@ export const UploadContainer = styled.div`
   height: 100%;
   padding-top: 14px;
   padding-bottom: 14px;
-  background: "#EDEAE3";
+  background: #edeae3;
   border-radius: 14px;
-  border: 1px #616569 dotted;
+  border: 1px #616569 dashed;
   flex-direction: column;
   justify-content: center;
   align-items: center;
@@ -53,7 +53,7 @@ export const PreviewWrap = styled.div`
 export const UploadSection = styled.div`
   position: relative;
   margin-top: 0;
-  margin-bottom: 15px;
+  margin-bottom: 30px;
   width: 200px;
   height: 200px;
   max-width: 200px;

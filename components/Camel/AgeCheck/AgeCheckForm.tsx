@@ -4,7 +4,10 @@ import { CamelDetailsLoader, FormLoader } from "../../Loaders";
 import { Formik } from "formik";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
-import { getCamelDetailById } from "../../../store/slices/camelSlice";
+import {
+  getCamelDetailById,
+  resetCamel,
+} from "../../../store/slices/camelSlice";
 import {
   Checkbox,
   Col,
@@ -128,6 +131,7 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
       );
       dispatch(resetAgeBreedCheckDetails());
       dispatch(formModalFiveToggler(false));
+      dispatch(resetCamel());
       setCurrentPage(1);
     } else {
       setErrors(resultAction?.payload);

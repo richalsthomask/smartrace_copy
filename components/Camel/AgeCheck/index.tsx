@@ -136,7 +136,7 @@ function AgeCheckContent() {
   };
 
   const handleExportClick = () => {
-    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    var date = moment(new Date()).format("DDMMYYYYHHmm");
     const filteredData = ageBreedCheckCamels.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
@@ -144,11 +144,7 @@ function AgeCheckContent() {
         return acc;
       }, {})
     );
-    exportTableToExcel(
-      filteredData,
-      `Camel-Age-Check-Camels-${date}`,
-      `Age-Check-Camels-${date}`
-    );
+    exportTableToExcel(filteredData, `AgeCheck_${date}`, `Sheet`);
   };
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {

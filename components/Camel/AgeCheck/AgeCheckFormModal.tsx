@@ -4,6 +4,7 @@ import AgeCheckForm from "./AgeCheckForm";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import Modal from "../../../components/CustomModal";
+import { resetCamel } from "../../../store/slices/camelSlice";
 
 function AgeCheckFormModal({ setCurrentPage }: { setCurrentPage: any }) {
   const { t } = useTranslation();
@@ -16,6 +17,7 @@ function AgeCheckFormModal({ setCurrentPage }: { setCurrentPage: any }) {
       open={formModalFiveVisible}
       onCancel={() => {
         dispatch(formModalFiveToggler(false));
+        dispatch(resetCamel());
       }}
       width={950}
       destroyOnClose

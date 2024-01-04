@@ -110,7 +110,7 @@ function Qualification() {
   };
 
   const handleExportClick = () => {
-    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    var date = moment(new Date()).format("DDMMYYYYHHmm");
     const filteredData = qualificationCamels.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
@@ -118,11 +118,7 @@ function Qualification() {
         return acc;
       }, {})
     );
-    exportTableToExcel(
-      filteredData,
-      `Camel-Management-Camels-Qualification-${date}`,
-      `Camels-Qualification-${date}`
-    );
+    exportTableToExcel(filteredData, `QualifiedCamels_${date}`, `Sheet`);
   };
 
   const updateStatusClick = () => {

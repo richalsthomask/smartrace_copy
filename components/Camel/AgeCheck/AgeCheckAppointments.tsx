@@ -60,7 +60,7 @@ function AgeCheckAppointments() {
   );
 
   const handleExportClick = () => {
-    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    var date = moment(new Date()).format("DDMMYYYYHHmm");
     const filteredData = ageBreedCheckAppointments.map(
       (item: { [x: string]: any }) =>
         columns.reduce((acc: any, column: any) => {
@@ -69,11 +69,7 @@ function AgeCheckAppointments() {
           return acc;
         }, {})
     );
-    exportTableToExcel(
-      filteredData,
-      `Camel-Age-Check-Appointments-${date}`,
-      `Age-Check-Appointments-${date}`
-    );
+    exportTableToExcel(filteredData, `AgeCheckAppointments_${date}`, `Sheet`);
   };
 
   return (

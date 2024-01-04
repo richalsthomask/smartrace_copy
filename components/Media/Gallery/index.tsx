@@ -71,7 +71,7 @@ function Gallery() {
   };
 
   const handleExportClick = () => {
-    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    var date = moment(new Date()).format("DDMMYYYYHHmm");
     const filteredData = videoList.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
@@ -79,11 +79,7 @@ function Gallery() {
         return acc;
       }, {})
     );
-    exportTableToExcel(
-      filteredData,
-      `Media-Management-${date}`,
-      `Video-List-${date}`
-    );
+    exportTableToExcel(filteredData, `VideoList_${date}`, `Sheet`);
   };
 
   const paginationConfig = {

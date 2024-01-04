@@ -45,7 +45,7 @@ function CancelledRaceRegistrationList({
   };
 
   const handleExportClick = () => {
-    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    var date = moment(new Date()).format("DDMMYYYYHHmm");
     const filteredData = cancelledRaceRegistrations.map(
       (item: { [x: string]: any }) =>
         columns.reduce((acc: any, column: any) => {
@@ -56,8 +56,8 @@ function CancelledRaceRegistrationList({
     );
     exportTableToExcel(
       filteredData,
-      `Race-Management-${date}`,
-      `Cancelled-Race-Registrations-${date}`
+      `CancelledRaceRegistrations_${date}`,
+      `Sheet`
     );
   };
 

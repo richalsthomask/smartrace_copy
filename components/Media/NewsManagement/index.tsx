@@ -67,7 +67,7 @@ function NewsManagement() {
   };
 
   const handleExportClick = () => {
-    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    var date = moment(new Date()).format("DDMMYYYYHHmm");
     const filteredData = newsList.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
@@ -75,11 +75,7 @@ function NewsManagement() {
         return acc;
       }, {})
     );
-    exportTableToExcel(
-      filteredData,
-      `Media-Management-${date}`,
-      `News-List-${date}`
-    );
+    exportTableToExcel(filteredData, `NewsList_${date}`, `Sheet`);
   };
 
   const paginationConfig = {

@@ -79,6 +79,7 @@ const dashboardSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(getCamelBanList.pending, (state) => {
+        console.log("fsdfis");
         state.bannedCamelsListStatus = "loading";
         state.message = null;
       })

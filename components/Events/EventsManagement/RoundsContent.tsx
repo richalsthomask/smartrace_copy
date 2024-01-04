@@ -168,7 +168,7 @@ function RoundsContent({
   );
 
   const handleExportClick = () => {
-    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    var date = moment(new Date()).format("DDMMYYYYHHmm");
     const filteredData = rounds.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
@@ -176,11 +176,7 @@ function RoundsContent({
         return acc;
       }, {})
     );
-    exportTableToExcel(
-      filteredData,
-      `Race-Management-${date}`,
-      `Round-List-${date}`
-    );
+    exportTableToExcel(filteredData, `RoundList_${date}`, `Sheet`);
   };
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {

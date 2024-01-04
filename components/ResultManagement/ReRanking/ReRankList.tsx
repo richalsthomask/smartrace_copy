@@ -73,7 +73,7 @@ function ReRankList({
   } = useSelector((state: any) => state.reRank);
 
   const handleExportClick = () => {
-    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    var date = moment(new Date()).format("DDMMYYYYHHmm");
     const filteredData = resultListForReRank.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
@@ -81,11 +81,7 @@ function ReRankList({
         return acc;
       }, {})
     );
-    exportTableToExcel(
-      filteredData,
-      `Result-Management-${date}`,
-      `Re-Rank-Race-Result-List-${date}`
-    );
+    exportTableToExcel(filteredData, `ReRankRaceResultList_${date}`, `Sheet`);
   };
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {

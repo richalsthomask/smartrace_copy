@@ -46,8 +46,20 @@ function SearchCamel() {
     dispatch(formModalToggler(true));
   };
 
+  const handleParticipantIdClick = (participantId: any) => {
+    router.push({
+      pathname: "/Participant/Participants/[participantId]",
+      query: { participantId: participantId },
+    });
+  };
+
   const [columns, setColumns] = useState(
-    searchCamelsColumns(t, router?.locale, handleCamelIdClick)
+    searchCamelsColumns(
+      t,
+      router?.locale,
+      handleCamelIdClick,
+      handleParticipantIdClick
+    )
   );
 
   const {
@@ -83,7 +95,7 @@ function SearchCamel() {
   };
 
   const handleExportClick = () => {
-    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    var date = moment(new Date()).format("DDMMYYYYHHmm");
     const filteredData = camels.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
@@ -91,11 +103,7 @@ function SearchCamel() {
         return acc;
       }, {})
     );
-    exportTableToExcel(
-      filteredData,
-      `Camel-Management-Search-Camels-${date}`,
-      `Search-Camels-${date}`
-    );
+    exportTableToExcel(filteredData, `Camels_${date}`, `Sheet`);
   };
 
   const paginationConfig = {

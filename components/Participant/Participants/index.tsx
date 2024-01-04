@@ -54,7 +54,7 @@ function SerchParticipants() {
   } = useSelector((state: any) => state.participant);
 
   const handleExportClick = () => {
-    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    var date = moment(new Date()).format("DDMMYYYYHHmm");
     const filteredData = participants.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
@@ -62,11 +62,7 @@ function SerchParticipants() {
         return acc;
       }, {})
     );
-    exportTableToExcel(
-      filteredData,
-      `Participants-List-${date}`,
-      `Participants-${date}`
-    );
+    exportTableToExcel(filteredData, `Participants_${date}`, `Sheet`);
   };
 
   useEffect(() => {

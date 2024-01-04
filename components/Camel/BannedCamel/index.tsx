@@ -98,7 +98,7 @@ function BannedCamel() {
   };
 
   const handleExportClick = () => {
-    var date = moment(new Date()).format("YYYYMMDDHHmmss");
+    var date = moment(new Date()).format("DDMMYYYYHHmm");
     const filteredData = bannedCamels.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
@@ -106,11 +106,7 @@ function BannedCamel() {
         return acc;
       }, {})
     );
-    exportTableToExcel(
-      filteredData,
-      `Camel-Management-Banned-Camels-${date}`,
-      `Banned-Camels-${date}`
-    );
+    exportTableToExcel(filteredData, `BannedCamels_${date}`, `Sheet`);
   };
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {

@@ -190,7 +190,8 @@ export const manageMobileUsersColumns = (t: any) => [
 export let searchCamelsColumns = (
   t: any,
   locale: any,
-  handleCamelIdClick: any
+  handleCamelIdClick: any,
+  handleParticipantIdClick: any
 ) => [
   {
     title: t("common:search_camels_table_column_id"),
@@ -254,7 +255,12 @@ export let searchCamelsColumns = (
     key: "DisplayParticipantNumber",
     align: "center",
     render: (text: any, record: any, index: any) => (
-      <TableYellowText>{text || "-"}</TableYellowText>
+      <Buttons.Ghost
+        onClick={() => handleParticipantIdClick(record.ParticipantId)}
+        style={{ padding: 0 }}
+      >
+        <TableYellowText>{text || "-"}</TableYellowText>
+      </Buttons.Ghost>
     ),
   },
   {
@@ -273,7 +279,12 @@ export let searchCamelsColumns = (
     key: "DisplayTrainerNumber",
     align: "center",
     render: (text: any, record: any, index: any) => (
-      <TableYellowText>{text || "-"}</TableYellowText>
+      <Buttons.Ghost
+        onClick={() => handleParticipantIdClick(record.ParticipantId)}
+        style={{ padding: 0 }}
+      >
+        <TableYellowText>{text || "-"}</TableYellowText>
+      </Buttons.Ghost>
     ),
   },
   {
@@ -283,8 +294,8 @@ export let searchCamelsColumns = (
     render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>
         {locale === "ar"
-          ? record?.TrainerNameA || "-"
-          : record?.TrainerNameE || "-"}
+          ? record?.TrainerNameA || record?.TrainerNameE || "-"
+          : record?.TrainerNameE || record?.TrainerNameA || "-"}
       </TableBlackText>
     ),
   },
@@ -2420,6 +2431,18 @@ export let camelAgeBreedCheckColumns = (
     ),
   },
   {
+    title: t("common:search_camels_table_column_camel_name"),
+    dataIndex: locale === "ar" ? "CamelNameA" : "CamelNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar"
+          ? record?.CamelNameA || record?.CamelNameE
+          : record?.CamelNameE || record?.CamelNameA || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
     title: t("common:age_breed_check_table_column_MicroChipNo"),
     dataIndex: "MicroChipNo",
     key: "MicroChipNo",
@@ -2435,20 +2458,30 @@ export let camelAgeBreedCheckColumns = (
       <TableBlackText noWrap={false}>{text}</TableBlackText>
     ),
   },
-  {
-    title: t("common:age_breed_check_table_column_CamelCategoryName"),
-    dataIndex: "CamelCategoryName",
-    key: "CamelCategoryName",
-    render: (text: any, record: any, index: any) => (
-      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
-    ),
-  },
+  // {
+  //   title: t("common:age_breed_check_table_column_CamelCategoryName"),
+  //   dataIndex: "CamelCategoryName",
+  //   key: "CamelCategoryName",
+  //   render: (text: any, record: any, index: any) => (
+  //     <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+  //   ),
+  // },
   {
     title: t("common:age_breed_check_table_column_DisplayParticipantNumber"),
     dataIndex: "DisplayParticipantNumber",
     key: "DisplayParticipantNumber",
     render: (text: any, record: any, index: any) => (
-      <TableYellowText>{text || "-"}</TableYellowText>
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_Owner"),
+    dataIndex: locale === "ar" ? "ParticipantA" : "ParticipantE",
+    key: "participant",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar" ? record?.ParticipantNameA : record?.ParticipantNameE}
+      </TableBlackText>
     ),
   },
   {
@@ -2636,16 +2669,6 @@ export let camelAgeBreedCheckAdditionalColumns = (t: any, locale: any) => [
     key: "ContactNo",
     render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>{text}</TableBlackText>
-    ),
-  },
-  {
-    title: t("common:age_breed_check_table_column_participant"),
-    dataIndex: locale === "ar" ? "ParticipantA" : "ParticipantE",
-    key: "participant",
-    render: (text: any, record: any, index: any) => (
-      <TableBlackText noWrap={false}>
-        {locale === "ar" ? record?.ParticipantNameA : record?.ParticipantNameE}
-      </TableBlackText>
     ),
   },
   {
@@ -4113,9 +4136,9 @@ export let raceRegistrationColumns = (t: any, locale: any) => [
     key: "DisplayParticipantNumber",
     align: "center",
     render: (text: any, record: any, index: any) => (
-      <TableYellowText>
+      <TableBlackText noWrap={false}>
         {record?.Participants?.DisplayParticipantNumber || "-"}
-      </TableYellowText>
+      </TableBlackText>
     ),
   },
   {
@@ -4271,9 +4294,9 @@ export let raceRegistrationAdditionalColumns = (t: any, locale: any) => [
     key: "TrainerId",
     align: "center",
     render: (text: any, record: any, index: any) => (
-      <TableYellowText>
+      <TableBlackText noWrap={false}>
         {record?.Trainer?.ParticipantNumber || "-"}
-      </TableYellowText>
+      </TableBlackText>
     ),
   },
   {
@@ -4329,9 +4352,9 @@ export let cancelledRaceRegistrationColumns = (t: any, locale: any) => [
     key: "DisplayParticipantNumber",
     align: "center",
     render: (text: any, record: any, index: any) => (
-      <TableYellowText>
+      <TableBlackText noWrap={false}>
         {record?.Participants?.DisplayParticipantNumber || "-"}
-      </TableYellowText>
+      </TableBlackText>
     ),
   },
   {
@@ -4511,9 +4534,9 @@ export let cancelledRaceRegistrationAdditionalColumns = (
     key: "TrainerId",
     align: "center",
     render: (text: any, record: any, index: any) => (
-      <TableYellowText>
+      <TableBlackText noWrap={false}>
         {record?.Trainer?.ParticipantNumber || "-"}
-      </TableYellowText>
+      </TableBlackText>
     ),
   },
   {
@@ -4825,9 +4848,9 @@ export let raceResultColumns = (
     dataIndex: "DisplayParticipantNumber",
     key: "DisplayParticipantNumber",
     render: (text: any, record: any, index: any) => (
-      <TableYellowText>
+      <TableBlackText noWrap={false}>
         {record?.RegistartionDetails?.Participants?.DisplayParticipantNumber}
-      </TableYellowText>
+      </TableBlackText>
     ),
   },
   {
@@ -5192,12 +5215,12 @@ export let labResultColumns = (
     dataIndex: "DisplayParticipantNumber",
     key: "DisplayParticipantNumber",
     render: (text: any, record: any, index: any) => (
-      <TableYellowText>
+      <TableBlackText noWrap={false}>
         {
           record?.RaceResult?.RegistartionDetails?.Participants
             ?.DisplayParticipantNumber
         }
-      </TableYellowText>
+      </TableBlackText>
     ),
   },
   {
@@ -5219,10 +5242,10 @@ export let labResultColumns = (
     dataIndex: "TrainerNumber",
     key: "TrainerNumber",
     render: (text: any, record: any, index: any) => (
-      <TableYellowText>
+      <TableBlackText noWrap={false}>
         {record?.RaceResult?.RegistartionDetails?.Trainer
           ?.DisplayParticipantNumber || "-"}
-      </TableYellowText>
+      </TableBlackText>
     ),
   },
   {
@@ -5679,12 +5702,12 @@ export let preTestResultColumns = (
     dataIndex: "DisplayParticipantNumber",
     key: "DisplayParticipantNumber",
     render: (text: any, record: any, index: any) => (
-      <TableYellowText>
+      <TableBlackText noWrap={false}>
         {
           record?.RaceResult?.RegistartionDetails?.Participants
             ?.DisplayParticipantNumber
         }
-      </TableYellowText>
+      </TableBlackText>
     ),
   },
   {
@@ -5706,10 +5729,10 @@ export let preTestResultColumns = (
     dataIndex: "TrainerNumber",
     key: "TrainerNumber",
     render: (text: any, record: any, index: any) => (
-      <TableYellowText>
+      <TableBlackText noWrap={false}>
         {record?.RaceResult?.RegistartionDetails?.Trainer
           ?.DisplayParticipantNumber || "-"}
-      </TableYellowText>
+      </TableBlackText>
     ),
   },
   {
@@ -6329,10 +6352,10 @@ export let prizeSearchColumns = (t: any, locale: any) => [
     key: "TrainerId",
     align: "center",
     render: (text: any, record: any, index: any) => (
-      <TableYellowText>
+      <TableBlackText noWrap={false}>
         {record?.RaceResult?.RegistartionDetails?.Trainer?.ParticipantNumber ||
           "-"}
-      </TableYellowText>
+      </TableBlackText>
     ),
   },
   {
@@ -7235,9 +7258,9 @@ export let fineListColumns = (
     dataIndex: "DisplayParticipantNumber",
     key: "DisplayParticipantNumber",
     render: (text: any, record: any, index: any) => (
-      <TableYellowText>
+      <TableBlackText noWrap={false}>
         {record?.ParticipantDetails?.DisplayParticipantNumber}
-      </TableYellowText>
+      </TableBlackText>
     ),
   },
   {
@@ -7740,9 +7763,9 @@ export let camelFineListColumns = (
     dataIndex: "DisplayParticipantNumber",
     key: "DisplayParticipantNumber",
     render: (text: any, record: any, index: any) => (
-      <TableYellowText>
+      <TableBlackText noWrap={false}>
         {record?.ParticipantDetails?.DisplayParticipantNumber}
-      </TableYellowText>
+      </TableBlackText>
     ),
   },
   {

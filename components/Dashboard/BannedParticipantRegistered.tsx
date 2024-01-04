@@ -12,12 +12,12 @@ import Card from "../../components/CustomCard";
 import CardTitle from "../CustomCard/CardTitle";
 
 function BannedParticipantRegistered({
-  currentPage,
-  setCurrentPage,
+  currentPageP,
+  setCurrentPageP,
   fetchDataNow,
 }: {
-  currentPage: any;
-  setCurrentPage: any;
+  currentPageP: any;
+  setCurrentPageP: any;
   fetchDataNow: boolean;
 }) {
   const router = useRouter();
@@ -31,15 +31,17 @@ function BannedParticipantRegistered({
   } = useSelector((state: any) => state.dashboard);
 
   useEffect(() => {
+    console.log("534534", currentPageP);
     if (fetchDataNow) {
+      console.log("67567567", currentPageP);
       fetchData();
     }
-  }, [currentPage, fetchDataNow]);
+  }, [currentPageP, fetchDataNow]);
 
   const fetchData = () => {
     // Calculate the beginIndex and endIndex based on the current page and pageSize
-    const beginIndex = (currentPage - 1) * 5;
-    const endIndex = currentPage * 5 - 1;
+    const beginIndex = (currentPageP - 1) * 5;
+    const endIndex = currentPageP * 5 - 1;
     // Make your API call here with the beginIndex and endIndex
     // Pass any additional parameters required by your API
     dispatch(
@@ -51,11 +53,11 @@ function BannedParticipantRegistered({
   };
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
-    setCurrentPage(pagination.current);
+    setCurrentPageP(pagination.current);
   };
 
   const paginationConfig = {
-    current: currentPage,
+    current: currentPageP,
     pageSize: 5,
     total: PTotalRecords,
     onChange: handleTableChange,
@@ -80,7 +82,7 @@ function BannedParticipantRegistered({
           columns={bannedParticipantDashboardColumns(t, router?.locale)}
           dataSource={bannedParticipantsList}
           scroll={{ x: 1000 }}
-          currentPage={currentPage}
+          currentPageP={currentPageP}
           onChange={handleTableChange}
           rowKey={(row: { Id: any }) => row.Id}
           pagination={paginationConfig}

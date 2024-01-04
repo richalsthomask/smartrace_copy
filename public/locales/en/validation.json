@@ -31,6 +31,16 @@
   "__comment_camel_transfer": "Camel Transfer",
   "camel_transfer_Comment_required": "Comment required",
 
+  "__comment_participant": "Participant",
+  "participant_ParticipantNameE_required": "Participant name required",
+  "participant_ParticipantNameA_required": "Participant name required",
+  "participant_ParticipantNumber_required": "Participant number required",
+  "participant_DOB_required": "Date of birth required",
+  "participant_Email_valid": "Email address should be valid",
+  "participant_Email_required": "Email address required",
+  "participant_ParticipantType_required": "Participant type required",
+  "participant_LocationType_required": "Location type required",
+
   "__comment_banned_camel": "Banned Camel",
   "banned_camel_PeriodFrom_required": "Period From Required",
   "banned_camel_PeriodTo_required": "Period To Required",
