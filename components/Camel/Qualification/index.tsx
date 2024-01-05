@@ -35,6 +35,7 @@ function Qualification() {
   const dispatch = useDispatch();
 
   const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
   const deleteQualificationById = async (id: any) => {
     const resultAction = await dispatch(deleteQualification({ Id: id }) as any);
@@ -64,12 +65,12 @@ function Qualification() {
     if (!_.isEmpty(qualificationFilters)) {
       fetchData();
     }
-  }, [currentPage]);
+  }, [currentPage, pageSize]);
 
   const fetchData = () => {
     // Calculate the beginIndex and endIndex based on the current page and pageSize
-    const beginIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-    const endIndex = currentPage * ITEMS_PER_PAGE - 1;
+    const beginIndex = (currentPage - 1) * pageSize;
+    const endIndex = currentPage * pageSize - 1;
     // Make your API call here with the beginIndex and endIndex
     // Pass any additional parameters required by your API
     dispatch(
@@ -83,6 +84,7 @@ function Qualification() {
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);
+    setPageSize(pagination.pageSize);
   };
 
   const onSelectChange = (newSelectedRowKeys: React.Key[]) => {
@@ -127,10 +129,10 @@ function Qualification() {
 
   const paginationConfig = {
     current: currentPage,
-    pageSize: ITEMS_PER_PAGE,
+    pageSize: pageSize,
     total: TotalRecords,
     onChange: handleTableChange,
-    showSizeChanger: false,
+    showSizeChanger: true,
   };
 
   return (

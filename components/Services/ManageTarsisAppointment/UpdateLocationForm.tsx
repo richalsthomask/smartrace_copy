@@ -137,10 +137,10 @@ function UpdateLocationForm() {
 
   const paginationConfig = {
     current: currentPage,
-    pageSize: ITEMS_PER_PAGE,
+    pageSize: pageSize,
     total: TotalRecords,
     onChange: handleTableChange,
-    showSizeChanger: false,
+    showSizeChanger: true,
   };
 
   const saveData = async (

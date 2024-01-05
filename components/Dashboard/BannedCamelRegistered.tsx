@@ -56,7 +56,7 @@ function BannedCamelRegistered({
     pageSize: 5,
     total: TotalRecords,
     onChange: handleTableChange,
-    showSizeChanger: false,
+    showSizeChanger: true,
   };
 
   return (

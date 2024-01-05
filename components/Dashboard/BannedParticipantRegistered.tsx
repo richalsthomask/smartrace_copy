@@ -31,9 +31,7 @@ function BannedParticipantRegistered({
   } = useSelector((state: any) => state.dashboard);
 
   useEffect(() => {
-    console.log("534534", currentPageP);
     if (fetchDataNow) {
-      console.log("67567567", currentPageP);
       fetchData();
     }
   }, [currentPageP, fetchDataNow]);
@@ -61,7 +59,7 @@ function BannedParticipantRegistered({
     pageSize: 5,
     total: PTotalRecords,
     onChange: handleTableChange,
-    showSizeChanger: false,
+    showSizeChanger: true,
   };
 
   return (

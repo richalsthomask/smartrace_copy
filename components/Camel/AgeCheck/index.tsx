@@ -12,6 +12,7 @@ import moment from "moment";
 import {
   generateAgeCheckMessage,
   getAgeBreedCheckCamels,
+  setFilters,
 } from "../../../store/slices/ageBreedCheckSlice";
 import SelectParticipantAndCamel from "../SelectParticipantAndCamel";
 import Card from "../../CustomCard";
@@ -27,11 +28,13 @@ import {
   formModalThreeToggler,
   formModalToggler,
   formModalTwoToggler,
+  setFilteredCamelsList,
+  setFilteredParticipantsList,
 } from "../../../store/slices/commonSlice";
 import CancelAgeCheckFormModal from "./CancelAgeCheckFormModal";
 import BlockUnblockAgeCheckFormModal from "./BlockUnblockAgeCheckFormModal";
 import HoldUnholdAgeCheckFormModal from "./HoldUnholdAgeCheckFormModal";
-import _ from "lodash";
+import _, { filter } from "lodash";
 import SendPendingAgeCheckMessageFormModal from "./SendPendingAgeCheckMessageFormModal";
 import Buttons from "../../Buttons";
 import DocumentUpload from "../../DocumentUpload";
@@ -44,13 +47,63 @@ function AgeCheckContent() {
   const dispatch = useDispatch();
 
   const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
   const [fetchDataNow, setFetchDataNow] = useState(false);
   const [selectedAgeBreedCheckId, setSelectedAgeBreedCheckId] =
     useState<any>(null);
 
+  const { camelsList, participantsList } = useSelector(
+    (state: any) => state.common
+  );
+  const { ageBreedCheckCamels, fetchingStatus, TotalRecords, filters } =
+    useSelector((state: any) => state.ageBreedCheck);
+
   useEffect(() => {
     setFetchDataNow(true);
+    if (typeof window !== "undefined") {
+      const pageGoToDetails = localStorage.getItem("page_go_to_details");
+
+      if (pageGoToDetails === "true") {
+        const tempFilter = localStorage.getItem("age_breed_check_filter");
+        const tempParticipantList = localStorage.getItem(
+          "participants_filtered_list"
+        );
+        const tempCamelList = localStorage.getItem("camels_filtered_list");
+        if (typeof tempFilter === "string") {
+          const fil = JSON.parse(tempFilter);
+          dispatch(setFilters(fil));
+        }
+        if (typeof tempParticipantList === "string") {
+          const part = JSON.parse(tempParticipantList);
+          dispatch(setFilteredParticipantsList(part));
+        }
+        if (typeof tempCamelList === "string") {
+          const came = JSON.parse(tempCamelList);
+          dispatch(setFilteredCamelsList(came));
+        }
+        const payload = {
+          ...filters,
+          beginIndex: 0,
+          endIndex: 9,
+        };
+        if (!_.isEmpty(filters)) {
+          dispatch(getAgeBreedCheckCamels(payload) as any);
+        }
+        localStorage.removeItem("page_go_to_details");
+      }
+    }
   }, []);
+
+  useEffect(() => {
+    if (!_.isEmpty(filters)) {
+      localStorage.setItem("age_breed_check_filter", JSON.stringify(filters));
+      localStorage.setItem(
+        "participants_filtered_list",
+        JSON.stringify(participantsList)
+      );
+      localStorage.setItem("camels_filtered_list", JSON.stringify(camelsList));
+    }
+  }, [filters, participantsList, camelsList, ageBreedCheckCamels]);
 
   const cancelAgeBreedCheckRequest = (id: any) => {
     setSelectedAgeBreedCheckId(id);
@@ -74,6 +127,7 @@ function AgeCheckContent() {
   };
 
   const handleApplicationNoClick = (AgeCheckId: any) => {
+    localStorage.setItem("page_go_to_details", "true");
     router.push({
       pathname: "/Camel/AgeCheck/[AgeCheckId]",
       query: { AgeCheckId: AgeCheckId },
@@ -104,30 +158,23 @@ function AgeCheckContent() {
     )
   );
 
-  const {
-    ageBreedCheckCamels,
-    fetchingStatus,
-    TotalRecords,
-    filters: ageBreedCheckFilters,
-  } = useSelector((state: any) => state.ageBreedCheck);
-
   useEffect(() => {
     if (fetchDataNow) {
       fetchData();
     }
-  }, [currentPage, fetchDataNow]);
+  }, [currentPage, pageSize, fetchDataNow]);
 
   const fetchData = () => {
     // Calculate the beginIndex and endIndex based on the current page and pageSize
-    const beginIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-    const endIndex = currentPage * ITEMS_PER_PAGE - 1;
+    const beginIndex = (currentPage - 1) * pageSize;
+    const endIndex = currentPage * pageSize - 1;
     // Make your API call here with the beginIndex and endIndex
     // Pass any additional parameters required by your API
 
-    if (!_.isEmpty(ageBreedCheckFilters)) {
+    if (!_.isEmpty(filters)) {
       dispatch(
         getAgeBreedCheckCamels({
-          ...ageBreedCheckFilters,
+          ...filters,
           beginIndex: beginIndex,
           endIndex: endIndex,
         }) as any
@@ -149,15 +196,16 @@ function AgeCheckContent() {
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);
+    setPageSize(pagination.pageSize);
     setFetchDataNow(true);
   };
 
   const paginationConfig = {
     current: currentPage,
-    pageSize: ITEMS_PER_PAGE,
+    pageSize: pageSize,
     total: TotalRecords,
     onChange: handleTableChange,
-    showSizeChanger: false,
+    showSizeChanger: true,
   };
 
   return (

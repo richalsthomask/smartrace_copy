@@ -5,6 +5,7 @@ import QuickRegistrationFormModal from "./QuickRegistrationFormModal";
 
 function RegistrationSummary() {
   const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
   const [selectedRoundId, setSelectedRoundId] = useState(null);
 
   return (
@@ -19,6 +20,8 @@ function RegistrationSummary() {
       <RaceRegistrationList
         currentPage={currentPage}
         setCurrentPage={setCurrentPage}
+        pageSize={pageSize}
+        setPageSize={setPageSize}
         selectedRoundId={selectedRoundId}
       />
       <QuickRegistrationFormModal />

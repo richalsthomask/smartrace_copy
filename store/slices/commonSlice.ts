@@ -448,6 +448,12 @@ const commonSlice = createSlice({
     documentViewerToggler: (state, action) => {
       state.documentViewerVisible = action.payload;
     },
+    setFilteredCamelsList: (state, action) => {
+      state.camelsList = action.payload;
+    },
+    setFilteredParticipantsList: (state, action) => {
+      state.participantsList = action.payload;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -941,4 +947,6 @@ export const {
   tabSwitcher,
   documentUploadFormToggler,
   documentViewerToggler,
+  setFilteredCamelsList,
+  setFilteredParticipantsList,
 } = commonSlice.actions;

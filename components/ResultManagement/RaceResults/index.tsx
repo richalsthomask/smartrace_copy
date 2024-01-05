@@ -7,6 +7,7 @@ import SwapRegistrationFormModal from "./SwapRegistrationFormModal";
 
 function RaceResults() {
   const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
   const [selectedRound, setSelectedRound] = useState<any>(null);
   const [selectedRaceId, setSelectedRaceId] = useState<any>(null);
   const [selectedEventId, setSelectedEventId] = useState<any>(null);
@@ -26,6 +27,8 @@ function RaceResults() {
           <RaceResultList
             currentPage={currentPage}
             setCurrentPage={setCurrentPage}
+            pageSize={pageSize}
+            setPageSize={setPageSize}
             setSelectedRaceResult={setSelectedRaceResult}
           />
         </Col>

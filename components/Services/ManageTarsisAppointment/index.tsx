@@ -29,11 +29,15 @@ import UpdateLocationFormModal from "./UpdateLocationFormModal";
 function ManageTarsisAppointment({
   currentPage,
   setCurrentPage,
+  pageSize,
+  setPageSize,
   selectedTarsisStatusName,
   setSelectedTarsisStatusName,
 }: {
   currentPage: number;
   setCurrentPage: any;
+  pageSize: number;
+  setPageSize: any;
   selectedTarsisStatusName: number;
   setSelectedTarsisStatusName: any;
 }) {
@@ -68,10 +72,10 @@ function ManageTarsisAppointment({
   };
 
   useEffect(() => {
-    if (currentPage !== 1) {
-      fetchData();
-    }
-  }, [currentPage]);
+    // if (currentPage !== 1) {
+    fetchData();
+    // }
+  }, [currentPage, pageSize]);
 
   useEffect(() => {
     if (
@@ -116,8 +120,8 @@ function ManageTarsisAppointment({
 
   const fetchData = () => {
     // Calculate the beginIndex and endIndex based on the current page and pageSize
-    const beginIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-    const endIndex = currentPage * ITEMS_PER_PAGE - 1;
+    const beginIndex = (currentPage - 1) * pageSize;
+    const endIndex = currentPage * pageSize - 1;
     // Make your API call here with the beginIndex and endIndex
     // Pass any additional parameters required by your API
     dispatch(
@@ -131,14 +135,15 @@ function ManageTarsisAppointment({
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination);
+    setPageSize(pagination.pageSize);
   };
 
   const paginationConfig = {
     current: currentPage,
-    pageSize: ITEMS_PER_PAGE,
+    pageSize: pageSize,
     total: TotalRecords,
     onChange: handleTableChange,
-    showSizeChanger: false,
+    showSizeChanger: true,
   };
 
   return (

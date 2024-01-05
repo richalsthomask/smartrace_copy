@@ -14,6 +14,7 @@ import Inputs from "../../Inputs";
 import { getFineList, setFilters } from "../../../store/slices/fineSlice";
 import Buttons from "../../Buttons";
 import dayjs from "dayjs";
+import _ from "lodash";
 
 function FilterForm() {
   const { locale } = useRouter();
@@ -32,6 +33,7 @@ function FilterForm() {
     fineTeamsList,
     fineTeamsListStatus,
   } = useSelector((state: any) => state.common);
+  const { filters } = useSelector((state: any) => state.fine);
 
   const handleParticipantPopupScroll = async (
     e: React.UIEvent<HTMLDivElement>
@@ -80,11 +82,21 @@ function FilterForm() {
   return (
     <Formik
       initialValues={{
-        participantId: null,
-        periodFrom: null,
-        periodTo: null,
-        teamId: 1,
+        participantId:
+          !_.isEmpty(filters) && filters?.participantId
+            ? filters?.participantId
+            : null,
+        periodFrom:
+          !_.isEmpty(filters) && filters?.periodFrom
+            ? dayjs(filters?.periodFrom)
+            : null,
+        periodTo:
+          !_.isEmpty(filters) && filters?.periodTo
+            ? dayjs(filters?.periodTo)
+            : null,
+        teamId: !_.isEmpty(filters) && filters?.teamId ? filters?.teamId : 3,
       }}
+      enableReinitialize
       onSubmit={(data) => {
         const payload = {
           participantId: data?.participantId || "",
@@ -100,6 +112,7 @@ function FilterForm() {
         dispatch(
           getFineList({ ...payload, beginIndex: 0, endIndex: 9 }) as any
         );
+        localStorage.setItem("lab_fine_filter", JSON.stringify(payload));
       }}
     >
       {({ submitForm, resetForm, setFieldValue, values }) => (

@@ -8,6 +8,7 @@ import BulkFineModal from "./BulkFineModal";
 
 function LabResults() {
   const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
   const [selectedLabResult, setSetSelectedLabResult] = useState<any>(null);
 
   return (
@@ -20,6 +21,8 @@ function LabResults() {
           <LabResultsList
             currentPage={currentPage}
             setCurrentPage={setCurrentPage}
+            pageSize={pageSize}
+            setPageSize={setPageSize}
             setSetSelectedLabResult={setSetSelectedLabResult}
             selectedLabResult={selectedLabResult}
           />

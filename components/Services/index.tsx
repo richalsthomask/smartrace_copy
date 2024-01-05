@@ -33,9 +33,13 @@ function ServicesTabList() {
   const dispatch = useDispatch();
 
   const [currentPageForTarsis, setCurrentPageForTarsis] = useState(1);
+  const [pageSizeForTarsis, setPageSizeForTarsis] = useState(10);
   const [currentPageForRenewal, setCurrentPageForRenewal] = useState(1);
+  const [pageSizeForRenewal, setPageSizeForRenewal] = useState(10);
   const [currentPageForProofing, setCurrentPageForProofing] = useState(1);
+  const [pageSizeForProofing, setPageSizeForProofing] = useState(10);
   const [currentPageForTransfer, setCurrentPageForTransfer] = useState(1);
+  const [pageSizeForTransfer, setPageSizeForTransfer] = useState(10);
 
   const [selectedTarsisStatusName, setSelectedTarsisStatusName] =
     useState<any>(1);
@@ -122,6 +126,8 @@ function ServicesTabList() {
               <ManageTarsisAppointment
                 currentPage={currentPageForTarsis}
                 setCurrentPage={setCurrentPageForTarsis}
+                pageSize={pageSizeForTarsis}
+                setPageSize={setPageSizeForTarsis}
                 selectedTarsisStatusName={selectedTarsisStatusName}
                 setSelectedTarsisStatusName={setSelectedTarsisStatusName}
               />
@@ -138,6 +144,8 @@ function ServicesTabList() {
               <ProofingContent
                 currentPage={currentPageForProofing}
                 setCurrentPage={setCurrentPageForProofing}
+                pageSize={pageSizeForProofing}
+                setPageSize={setPageSizeForProofing}
                 selectedProofingName={selectedProofingName}
                 setSelectedProofingName={setSelectedProofingName}
               />
@@ -154,6 +162,8 @@ function ServicesTabList() {
               <TransferRequestContent
                 currentPage={currentPageForTransfer}
                 setCurrentPage={setCurrentPageForTransfer}
+                pageSize={pageSizeForTransfer}
+                setPageSize={setPageSizeForTransfer}
                 selectedTransferName={selectedTransferName}
                 setSelectedTransferName={setSelectedTransferName}
               />
@@ -170,6 +180,8 @@ function ServicesTabList() {
               <RegistrationRenewalContent
                 currentPage={currentPageForRenewal}
                 setCurrentPage={setCurrentPageForRenewal}
+                pageSize={pageSizeForRenewal}
+                setPageSize={setPageSizeForRenewal}
                 selectedRenewalName={selectedRenewalName}
                 setSelectedRenewalName={setSelectedRenewalName}
               />

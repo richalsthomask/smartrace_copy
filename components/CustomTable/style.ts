@@ -63,8 +63,6 @@ export const CustomTableStyled = styled.div`
   .ant-pagination-item {
     padding: 8px 14px 8px 14px;
     border: 1px solid ${(props) => props.theme.colors.SATINWHITE};
-    padding: 8px 14px 8px 14px;
-    border: 1px solid ${(props) => props.theme.colors.SATINWHITE};
     border-radius: 8px;
     display: flex;
     align-items: center;
@@ -82,5 +80,19 @@ export const CustomTableStyled = styled.div`
         : css`
             margin-right: auto;
           `}
+  }
+  .ant-select-selector {
+    padding: 8px 14px 8px 14px;
+    border: 1px solid ${(props) => props.theme.colors.SATINWHITE};
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px !important;
+    box-shadow: 0px 1px 2px 0px
+      ${(props) => props.theme.colors.MIDNIGHTPINESDIMMED10};
+  }
+  .ant-select-item-option-active {
+    background: ${(props) => props.theme.colors.NOTYOCHEESEDIMMED30} !important;
   }
 `;

@@ -4,6 +4,7 @@ import CancelledRaceRegistrationList from "./CancelledRaceRegistrationList";
 
 function CancelledRegistrations() {
   const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
   return (
     <div>
@@ -17,6 +18,8 @@ function CancelledRegistrations() {
       <CancelledRaceRegistrationList
         currentPage={currentPage}
         setCurrentPage={setCurrentPage}
+        pageSize={pageSize}
+        setPageSize={setPageSize}
       />
     </div>
   );

@@ -562,6 +562,7 @@
   "bread_crumb_title_edit_breed_check": "تعديل طلب التهجين",
   "breed_check_send_pending_message_modal_title": "إرسال رسالة لطلبات التهجين الجارية",
   "age_check_form_modal_title": "طلب فحص العصر الجديد",
+  "no_breed_check_inprogress_results": "لا توجد نتائج فحص السلالة",
 
   "__comment_race_management_page": "صفحة ادارة السباقات",
   "race_management_content_header_title": "ادارة السباقات",

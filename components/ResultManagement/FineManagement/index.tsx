@@ -6,6 +6,7 @@ import CreateFineFormModal from "./CreateFineFormModal";
 
 function FineManagement() {
   const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
   return (
     <Fragment>
@@ -17,6 +18,8 @@ function FineManagement() {
           <FineListContent
             currentPage={currentPage}
             setCurrentPage={setCurrentPage}
+            setPageSize={setPageSize}
+            pageSize={pageSize}
           />
         </Col>
       </Row>

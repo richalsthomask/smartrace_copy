@@ -17,6 +17,7 @@ function RoundTemplates() {
   const { t } = useTranslation();
 
   const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
   const [selectedTemplateId, setSelectedTemplateId] = useState<any>(null);
 
   useEffect(() => {
@@ -50,6 +51,8 @@ function RoundTemplates() {
         selectedTemplateId={selectedTemplateId}
         setCurrentPage={setCurrentPage}
         currentPage={currentPage}
+        pageSize={pageSize}
+        setPageSize={setPageSize}
       />
       <RoundTemplateEditFormModal selectedTemplateId={selectedTemplateId} />
       <RoundTemplateAddFormModal />

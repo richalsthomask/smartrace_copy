@@ -10,7 +10,7 @@ import moment from "moment";
 import { exportTableToExcel } from "../../../lib/exportUtils";
 import _ from "lodash";
 import { ITEMS_PER_PAGE } from "../../../lib/constants";
-import { getFineList } from "../../../store/slices/fineSlice";
+import { getFineList, setCamelFilters } from "../../../store/slices/fineSlice";
 import CardTitle from "../../CustomCard/CardTitle";
 import ExtraContent from "../../Camel/ExtraContent";
 import { TableLoader } from "../../Loaders";
@@ -21,9 +21,13 @@ import Table from "../../../components/CustomTable";
 function FineListContent({
   currentPage,
   setCurrentPage,
+  pageSize,
+  setPageSize,
 }: {
   currentPage: number;
   setCurrentPage: any;
+  pageSize: number;
+  setPageSize: any;
 }) {
   const router = useRouter();
   const { t } = useTranslation();
@@ -31,15 +35,29 @@ function FineListContent({
 
   const [fetchDataNow, setFetchDataNow] = useState(false);
 
-  useEffect(() => {
-    setFetchDataNow(true);
-  }, []);
-
-  const { fineList, fineListStatus, TotalRecords, filters } = useSelector(
+  const { fineList, fineListStatus, TotalRecords, camelFilters } = useSelector(
     (state: any) => state.fine
   );
 
+  useEffect(() => {
+    setFetchDataNow(true);
+    if (typeof window !== "undefined") {
+      const pageGoToDetails = localStorage.getItem("page_go_to_details");
+      if (pageGoToDetails === "true") {
+        const tempFilter = localStorage.getItem("camel_fine_filter");
+        if (typeof tempFilter === "string") {
+          const fil = JSON.parse(tempFilter);
+          dispatch(setCamelFilters(fil));
+        }
+        localStorage.removeItem("page_go_to_details");
+      } else {
+        localStorage.removeItem("camel_fine_filter");
+      }
+    }
+  }, []);
+
   const handleRefNoClick = (FineId: any) => {
+    localStorage.setItem("page_go_to_details", "true");
     router.push({
       pathname: "/Camel/FineSummary/[FineId]",
       query: { FineId: FineId },
@@ -64,36 +82,36 @@ function FineListContent({
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);
+    setPageSize(pagination.pageSize);
   };
 
   useEffect(() => {
     if (fetchDataNow) {
       fetchData();
     }
-  }, [fetchDataNow, currentPage]);
+  }, [fetchDataNow, pageSize, currentPage]);
 
   const fetchData = () => {
     // Calculate the beginIndex and endIndex based on the current page and pageSize
-    const beginIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-    const endIndex = currentPage * ITEMS_PER_PAGE - 1;
+    const beginIndex = (currentPage - 1) * pageSize;
+    const endIndex = currentPage * pageSize - 1;
     // Make your API call here with the beginIndex and endIndex
     // Pass any additional parameters required by your API
     dispatch(
       getFineList({
         beginIndex: beginIndex,
         endIndex: endIndex,
-        ...filters,
-        teamId: 3,
+        ...camelFilters,
       }) as any
     );
   };
 
   const paginationConfig = {
     current: currentPage,
-    pageSize: ITEMS_PER_PAGE,
+    pageSize: pageSize,
     total: TotalRecords,
     onChange: handleTableChange,
-    showSizeChanger: false,
+    showSizeChanger: true,
   };
 
   return (

@@ -7,6 +7,7 @@ import BulkReRankModal from "./BulkReRankModal";
 
 function ReRanking() {
   const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
   const [selectedReRankResult, setSelectedReRankResult] = useState<any>(null);
 
   return (
@@ -19,6 +20,8 @@ function ReRanking() {
           <ReRankList
             currentPage={currentPage}
             setCurrentPage={setCurrentPage}
+            pageSize={pageSize}
+            setPageSize={setPageSize}
             setSelectedReRankResult={setSelectedReRankResult}
           />
         </Col>

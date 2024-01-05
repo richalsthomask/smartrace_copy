@@ -22,10 +22,14 @@ function RoundTemplateList({
   selectedTemplateId,
   setCurrentPage,
   currentPage,
+  pageSize,
+  setPageSize,
 }: {
   selectedTemplateId: any;
   setCurrentPage: any;
   currentPage: any;
+  pageSize: any;
+  setPageSize: any;
 }) {
   const router = useRouter();
   const { t } = useTranslation();
@@ -38,7 +42,7 @@ function RoundTemplateList({
     if (selectedTemplateId) {
       fetchData();
     }
-  }, [currentPage]);
+  }, [currentPage, pageSize]);
 
   const handleEditRound = (round: any) => {
     dispatch(formModalTwoToggler(true));
@@ -65,6 +69,7 @@ function RoundTemplateList({
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);
+    setPageSize(pagination.pageSize);
   };
 
   const fetchData = () => {
@@ -85,10 +90,10 @@ function RoundTemplateList({
 
   const paginationConfig = {
     current: currentPage,
-    pageSize: ITEMS_PER_PAGE,
+    pageSize: pageSize,
     total: TotalRecords,
     onChange: handleTableChange,
-    showSizeChanger: false,
+    showSizeChanger: true,
   };
 
   return (

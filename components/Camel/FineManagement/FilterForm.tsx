@@ -11,9 +11,10 @@ import { Formik } from "formik";
 import { Col, Form, Row, Select as SelectOption, Space } from "antd";
 import FormField from "../../FormField";
 import Inputs from "../../Inputs";
-import { getFineList, setFilters } from "../../../store/slices/fineSlice";
+import { getFineList, setCamelFilters } from "../../../store/slices/fineSlice";
 import Buttons from "../../Buttons";
 import dayjs from "dayjs";
+import _ from "lodash";
 
 function FilterForm() {
   const { locale } = useRouter();
@@ -24,6 +25,7 @@ function FilterForm() {
     dispatch(getFineTeams({}) as any);
   }, [dispatch]);
 
+  const { camelFilters } = useSelector((state: any) => state.fine);
   const { fineTeamsList, fineTeamsListStatus } = useSelector(
     (state: any) => state.common
   );
@@ -31,11 +33,24 @@ function FilterForm() {
   return (
     <Formik
       initialValues={{
-        participantId: null,
-        periodFrom: null,
-        periodTo: null,
-        teamId: 3,
+        participantId:
+          !_.isEmpty(camelFilters) && camelFilters?.participantId
+            ? camelFilters?.participantId
+            : null,
+        periodFrom:
+          !_.isEmpty(camelFilters) && camelFilters?.periodFrom
+            ? dayjs(camelFilters?.periodFrom)
+            : null,
+        periodTo:
+          !_.isEmpty(camelFilters) && camelFilters?.periodTo
+            ? dayjs(camelFilters?.periodTo)
+            : null,
+        teamId:
+          !_.isEmpty(camelFilters) && camelFilters?.teamId
+            ? camelFilters?.teamId
+            : 3,
       }}
+      enableReinitialize
       onSubmit={(data) => {
         const payload = {
           participantId: data?.participantId || "",
@@ -47,10 +62,11 @@ function FilterForm() {
             ? dayjs(data?.periodTo).format("YYYY-MM-DD")
             : "",
         };
-        dispatch(setFilters(payload));
+        dispatch(setCamelFilters(payload));
         dispatch(
           getFineList({ ...payload, beginIndex: 0, endIndex: 9 }) as any
         );
+        localStorage.setItem("camel_fine_filter", JSON.stringify(payload));
       }}
     >
       {({ submitForm, resetForm, setFieldValue, values }) => (
@@ -109,7 +125,7 @@ function FilterForm() {
                 <Buttons.Button
                   onClick={() => {
                     resetForm();
-                    dispatch(setFilters({}));
+                    dispatch(setCamelFilters({}));
                   }}
                   filled={false}
                 >

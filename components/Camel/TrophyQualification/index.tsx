@@ -51,6 +51,7 @@ function TrophyQualification() {
   } = useSelector((state: any) => state.trophyQualification);
 
   const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
   const [selectedTrophyQualificationId, setSelectedTrophyQualificationId] =
     useState<any>(null);
@@ -112,12 +113,12 @@ function TrophyQualification() {
     if (!_.isEmpty(trophyQualifiedCamelFilters)) {
       fetchData();
     }
-  }, [currentPage]);
+  }, [currentPage, pageSize]);
 
   const fetchData = () => {
     // Calculate the beginIndex and endIndex based on the current page and pageSize
-    const beginIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-    const endIndex = currentPage * ITEMS_PER_PAGE - 1;
+    const beginIndex = (currentPage - 1) * pageSize;
+    const endIndex = currentPage * pageSize - 1;
     // Make your API call here with the beginIndex and endIndex
     // Pass any additional parameters required by your API
     dispatch(
@@ -131,6 +132,7 @@ function TrophyQualification() {
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);
+    setPageSize(pagination.pageSize);
   };
 
   const onSelectChange = (newSelectedRowKeys: React.Key[]) => {
@@ -161,10 +163,10 @@ function TrophyQualification() {
 
   const paginationConfig = {
     current: currentPage,
-    pageSize: ITEMS_PER_PAGE,
+    pageSize: pageSize,
     total: TotalRecords,
     onChange: handleTableChange,
-    showSizeChanger: false,
+    showSizeChanger: true,
   };
 
   return (

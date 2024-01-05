@@ -5614,8 +5614,8 @@ export let preTestResultColumns = (
     render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>
         {locale === "ar"
-          ? record?.RaceResult?.RegistartionDetails?.Event?.EventsNameA
-          : record?.RaceResult?.RegistartionDetails?.Event?.EventsNameE}
+          ? record?.RegistartionDetails?.Event?.EventsNameA
+          : record?.RegistartionDetails?.Event?.EventsNameE}
       </TableBlackText>
     ),
   },
@@ -5626,8 +5626,8 @@ export let preTestResultColumns = (
     render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>
         {locale === "ar"
-          ? record?.RaceResult?.RegistartionDetails?.Races?.RaceNameA
-          : record?.RaceResult?.RegistartionDetails?.Races?.RaceNameE}
+          ? record?.RegistartionDetails?.Races?.RaceNameA
+          : record?.RegistartionDetails?.Races?.RaceNameE}
       </TableBlackText>
     ),
   },
@@ -5638,8 +5638,8 @@ export let preTestResultColumns = (
     render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>
         {locale === "ar"
-          ? record?.RaceResult?.RegistartionDetails?.Round?.RoundNameA
-          : record?.RaceResult?.RegistartionDetails?.Round?.RoundNameE}
+          ? record?.RegistartionDetails?.Round?.RoundNameA
+          : record?.RegistartionDetails?.Round?.RoundNameE}
       </TableBlackText>
     ),
   },
@@ -5650,8 +5650,8 @@ export let preTestResultColumns = (
     render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>
         {locale === "ar"
-          ? record?.RaceResult?.RegistartionDetails?.Races?.TrackNameA
-          : record?.RaceResult?.RegistartionDetails?.Races?.TrackNameE}
+          ? record?.RegistartionDetails?.Races?.TrackNameA
+          : record?.RegistartionDetails?.Races?.TrackNameE}
       </TableBlackText>
     ),
   },
@@ -5661,7 +5661,7 @@ export let preTestResultColumns = (
     key: "NeckNumber",
     render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>
-        {record?.RaceResult?.RegistartionDetails?.NeckNumber || " - "}
+        {record?.RegistartionDetails?.NeckNumber || " - "}
       </TableBlackText>
     ),
   },
@@ -5671,7 +5671,7 @@ export let preTestResultColumns = (
     key: "FinalRank",
     render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>
-        {record?.RaceResult?.FinalRank || " - "}
+        {record?.FinalRank || " - "}
       </TableBlackText>
     ),
   },
@@ -5682,8 +5682,8 @@ export let preTestResultColumns = (
     render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>
         {locale === "ar"
-          ? record?.RaceResult?.RegistartionDetails?.Camel?.CamelNameA
-          : record?.RaceResult?.RegistartionDetails?.Camel?.CamelNameE}
+          ? record?.RegistartionDetails?.Camel?.CamelNameA
+          : record?.RegistartionDetails?.Camel?.CamelNameE}
       </TableBlackText>
     ),
   },
@@ -5693,7 +5693,7 @@ export let preTestResultColumns = (
     key: "microchip_number",
     render: (text: any, record: any, index: any) => (
       <TableGreyText>
-        {record?.RaceResult?.RegistartionDetails?.Camel?.MicrochipNumber}
+        {record?.RegistartionDetails?.Camel?.MicrochipNumber}
       </TableGreyText>
     ),
   },
@@ -5703,10 +5703,7 @@ export let preTestResultColumns = (
     key: "DisplayParticipantNumber",
     render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>
-        {
-          record?.RaceResult?.RegistartionDetails?.Participants
-            ?.DisplayParticipantNumber
-        }
+        {record?.RegistartionDetails?.Participants?.DisplayParticipantNumber}
       </TableBlackText>
     ),
   },
@@ -5717,10 +5714,8 @@ export let preTestResultColumns = (
     render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>
         {locale === "ar"
-          ? record?.RaceResult?.RegistartionDetails?.Participants
-              ?.ParticipantNameA
-          : record?.RaceResult?.RegistartionDetails?.Participants
-              ?.ParticipantNameE}
+          ? record?.RegistartionDetails?.Participants?.ParticipantNameA
+          : record?.RegistartionDetails?.Participants?.ParticipantNameE}
       </TableBlackText>
     ),
   },
@@ -5730,8 +5725,7 @@ export let preTestResultColumns = (
     key: "TrainerNumber",
     render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>
-        {record?.RaceResult?.RegistartionDetails?.Trainer
-          ?.DisplayParticipantNumber || "-"}
+        {record?.RegistartionDetails?.Trainer?.DisplayParticipantNumber || "-"}
       </TableBlackText>
     ),
   },
@@ -5742,10 +5736,8 @@ export let preTestResultColumns = (
     render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>
         {locale === "ar"
-          ? record?.RaceResult?.RegistartionDetails?.Trainer
-              ?.ParticipantNameA || "-"
-          : record?.RaceResult?.RegistartionDetails?.Trainer
-              ?.ParticipantNameE || "-"}
+          ? record?.RegistartionDetails?.Trainer?.ParticipantNameA || "-"
+          : record?.RegistartionDetails?.Trainer?.ParticipantNameE || "-"}
       </TableBlackText>
     ),
   },

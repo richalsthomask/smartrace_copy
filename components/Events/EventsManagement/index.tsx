@@ -17,6 +17,7 @@ function EventsManagement() {
   const { locale } = useRouter();
 
   const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
   const [selectedEvent, setSelectedEvent] = useState<any>(null);
   const [selectedRace, setSelectedRace] = useState<any>(null);
   const [isRaceTabActive, setIsRaceTabActive] = useState(false);
@@ -72,6 +73,8 @@ function EventsManagement() {
           <RoundsContent
             currentPage={currentPage}
             setCurrentPage={setCurrentPage}
+            pageSize={pageSize}
+            setPageSize={setPageSize}
             selectedRace={selectedRace}
             setRoundViewMode={setRoundViewMode}
           />
@@ -79,6 +82,8 @@ function EventsManagement() {
           <RacesContent
             currentPage={currentPage}
             setCurrentPage={setCurrentPage}
+            pageSize={pageSize}
+            setPageSize={setPageSize}
             setIsRoundTabActive={setIsRoundTabActive}
             setSelectedRace={setSelectedRace}
             selectedEvent={selectedEvent}
@@ -88,6 +93,8 @@ function EventsManagement() {
           <EventsContent
             currentPage={currentPage}
             setCurrentPage={setCurrentPage}
+            pageSize={pageSize}
+            setPageSize={setPageSize}
             setIsRaceTabActive={setIsRaceTabActive}
             setSelectedEvent={setSelectedEvent}
           />

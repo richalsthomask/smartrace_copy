@@ -10,6 +10,7 @@ import {
   bulkResultPass,
   getLabResultList,
   getLabSubstanceListByType,
+  setFilters,
 } from "../../../store/slices/labResultSlice";
 import { ITEMS_PER_PAGE } from "../../../lib/constants";
 import { exportTableToExcel } from "../../../lib/exportUtils";
@@ -38,17 +39,45 @@ import DocumentViewer from "../../DocumentViewer";
 function LabResultsList({
   currentPage,
   setCurrentPage,
+  pageSize,
+  setPageSize,
   setSetSelectedLabResult,
   selectedLabResult,
 }: {
   currentPage: number;
   setCurrentPage: any;
+  pageSize: number;
+  setPageSize: any;
   setSetSelectedLabResult: any;
   selectedLabResult: any;
 }) {
   const router = useRouter();
   const { t } = useTranslation();
   const dispatch = useDispatch();
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const pageGoToDetails = localStorage.getItem("page_go_to_details");
+      if (pageGoToDetails === "true") {
+        const tempFilter = localStorage.getItem("lab_result_filter");
+        if (typeof tempFilter === "string") {
+          const fil = JSON.parse(tempFilter);
+          dispatch(setFilters(fil));
+        }
+        if (!_.isEmpty(filters)) {
+          const payload = {
+            ...filters,
+            beginIndex: 0,
+            endIndex: 9,
+          };
+          dispatch(getLabResultList(payload) as any);
+        }
+        localStorage.removeItem("page_go_to_details");
+      } else {
+        localStorage.removeItem("lab_result_filter");
+      }
+    }
+  }, []);
 
   const { labResults, labResultsStatus, TotalRecords, filters, buttonLoader } =
     useSelector((state: any) => state.labResult);
@@ -74,6 +103,7 @@ function LabResultsList({
   };
 
   const handleTestNoClick = (LabResultId: any) => {
+    localStorage.setItem("page_go_to_details", "true");
     router.push({
       pathname: "/ResultManagement/LabResults/[LabResultId]",
       query: { LabResultId: LabResultId },
@@ -145,18 +175,19 @@ function LabResultsList({
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);
+    setPageSize(pagination.pageSize);
   };
 
   useEffect(() => {
     if (!_.isEmpty(filters)) {
       fetchData();
     }
-  }, [currentPage]);
+  }, [currentPage, pageSize]);
 
   const fetchData = () => {
     // Calculate the beginIndex and endIndex based on the current page and pageSize
-    const beginIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-    const endIndex = currentPage * ITEMS_PER_PAGE - 1;
+    const beginIndex = (currentPage - 1) * pageSize;
+    const endIndex = currentPage * pageSize - 1;
     // Make your API call here with the beginIndex and endIndex
     // Pass any additional parameters required by your API
     dispatch(
@@ -170,10 +201,10 @@ function LabResultsList({
 
   const paginationConfig = {
     current: currentPage,
-    pageSize: ITEMS_PER_PAGE,
+    pageSize: pageSize,
     total: TotalRecords,
     onChange: handleTableChange,
-    showSizeChanger: false,
+    showSizeChanger: true,
   };
 
   return (

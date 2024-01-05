@@ -579,6 +579,7 @@
   "bread_crumb_title_edit_breed_check": "Edit Breed Check",
   "breed_check_send_pending_message_modal_title": "Send Pending Tahjeen Message",
   "age_check_form_modal_title": "New Age Check Request",
+  "no_breed_check_inprogress_results": "No breed check results",
 
   "__comment_race_management_page": "Race Management Page",
   "race_management_content_header_title": "Race Management",

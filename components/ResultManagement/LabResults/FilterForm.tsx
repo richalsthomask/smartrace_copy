@@ -24,6 +24,7 @@ import {
 } from "../../../store/slices/labResultSlice";
 import moment from "moment";
 import dayjs from "dayjs";
+import _ from "lodash";
 
 function FilterForm() {
   const { locale } = useRouter();
@@ -42,7 +43,6 @@ function FilterForm() {
     participantsList,
     participantListStatus,
   } = useSelector((state: any) => state.common);
-
   const {
     eventListForRace,
     eventListForRaceStatus,
@@ -51,6 +51,7 @@ function FilterForm() {
     roundListByRace,
     roundListByRaceStatus,
   } = useSelector((state: any) => state.events);
+  const { filters } = useSelector((state: any) => state.labResult);
 
   const handleCamelPopupScroll = async (e: React.UIEvent<HTMLDivElement>) => {
     const target = e.target as HTMLDivElement;
@@ -141,15 +142,33 @@ function FilterForm() {
   return (
     <Formik
       initialValues={{
-        eventId: null,
-        raceId: null,
-        roundId: null,
-        participantId: null,
-        microchipNumber: null,
-        sampleSerialNumber: "",
-        testingDateFrom: null,
-        testingDateTo: null,
+        eventId:
+          !_.isEmpty(filters) && filters?.eventId ? filters?.eventId : null,
+        raceId: !_.isEmpty(filters) && filters?.raceId ? filters?.raceId : null,
+        roundId:
+          !_.isEmpty(filters) && filters?.roundId ? filters?.roundId : null,
+        participantId:
+          !_.isEmpty(filters) && filters?.participantId
+            ? filters?.participantId
+            : null,
+        microchipNumber:
+          !_.isEmpty(filters) && filters?.microchipNumber
+            ? filters?.microchipNumber
+            : null,
+        sampleSerialNumber:
+          !_.isEmpty(filters) && filters?.sampleSerialNumber
+            ? filters?.sampleSerialNumber
+            : "",
+        testingDateFrom:
+          !_.isEmpty(filters) && filters?.testingDateFrom
+            ? dayjs(filters?.testingDateFrom)
+            : null,
+        testingDateTo:
+          !_.isEmpty(filters) && filters?.testingDateTo
+            ? dayjs(filters?.testingDateTo)
+            : null,
       }}
+      enableReinitialize
       onSubmit={(data) => {
         const payload = {
           eventId: data?.eventId || "",
@@ -169,6 +188,7 @@ function FilterForm() {
         dispatch(
           getLabResultList({ ...payload, beginIndex: 0, endIndex: 9 }) as any
         );
+        localStorage.setItem("lab_result_filter", JSON.stringify(payload));
       }}
     >
       {({ submitForm, resetForm, setFieldValue, values }) => (

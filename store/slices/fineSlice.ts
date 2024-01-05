@@ -12,6 +12,7 @@ export interface FineState {
   TotalRecords: number;
   message: string | null;
   filters: any;
+  camelFilters: any;
   error: string | null;
   isPublicOnly: boolean;
 }
@@ -27,6 +28,12 @@ const initialState: FineState = {
     periodFrom: "",
     periodTo: "",
     teamId: 1,
+    participantId: "",
+  },
+  camelFilters: {
+    periodFrom: "",
+    periodTo: "",
+    teamId: 3,
     participantId: "",
   },
   error: null,
@@ -239,6 +246,9 @@ const fineSlice = createSlice({
     setFilters: (state, action) => {
       state.filters = action?.payload;
     },
+    setCamelFilters: (state, action) => {
+      state.camelFilters = action?.payload;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -381,4 +391,4 @@ const fineSlice = createSlice({
 
 export default fineSlice.reducer;
 
-export const { setFilters } = fineSlice.actions;
+export const { setFilters, setCamelFilters } = fineSlice.actions;

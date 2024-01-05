@@ -16,7 +16,6 @@ import {
 function AgeCheck() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
-  const router = useRouter();
 
   return (
     <MainLayout>

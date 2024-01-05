@@ -5,6 +5,7 @@ import PreTestResultsList from "./PreTestResultsList";
 
 function PreTestResults() {
   const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
   const [selectedPreTestResult, setSetSelectedPreTestResult] =
     useState<any>(null);
 
@@ -18,6 +19,8 @@ function PreTestResults() {
           <PreTestResultsList
             currentPage={currentPage}
             setCurrentPage={setCurrentPage}
+            pageSize={pageSize}
+            setPageSize={setPageSize}
             setSetSelectedPreTestResult={setSetSelectedPreTestResult}
             selectedPreTestResult={selectedPreTestResult}
           />

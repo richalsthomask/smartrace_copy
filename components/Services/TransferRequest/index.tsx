@@ -28,11 +28,15 @@ import TransferRequestConfigurationModal from "./TransferRequestConfigurationMod
 function TransferRequestContent({
   currentPage,
   setCurrentPage,
+  pageSize,
+  setPageSize,
   selectedTransferName,
   setSelectedTransferName,
 }: {
   currentPage: number;
   setCurrentPage: any;
+  pageSize: number;
+  setPageSize: any;
   selectedTransferName: number;
   setSelectedTransferName: any;
 }) {
@@ -71,23 +75,19 @@ function TransferRequestContent({
         return acc;
       }, {})
     );
-    exportTableToExcel(
-      filteredData,
-      `TransferRequestList_${date}`,
-      `Sheet`,
-    );
+    exportTableToExcel(filteredData, `TransferRequestList_${date}`, `Sheet`);
   };
 
   useEffect(() => {
     if (currentPage !== 1) {
       fetchData();
     }
-  }, [currentPage]);
+  }, [currentPage, pageSize]);
 
   const fetchData = () => {
     // Calculate the beginIndex and endIndex based on the current page and pageSize
-    const beginIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-    const endIndex = currentPage * ITEMS_PER_PAGE - 1;
+    const beginIndex = (currentPage - 1) * pageSize;
+    const endIndex = currentPage * pageSize - 1;
     // Make your API call here with the beginIndex and endIndex
     // Pass any additional parameters required by your API
     dispatch(
@@ -101,14 +101,15 @@ function TransferRequestContent({
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination);
+    setPageSize(pagination.pageSize);
   };
 
   const paginationConfig = {
     current: currentPage,
-    pageSize: ITEMS_PER_PAGE,
+    pageSize: pageSize,
     total: TotalRecords,
     onChange: handleTableChange,
-    showSizeChanger: false,
+    showSizeChanger: true,
   };
 
   useEffect(() => {

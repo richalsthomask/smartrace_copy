@@ -30,11 +30,15 @@ import { createNotification } from "../../../store/slices/toastNotificationSlice
 function RoundsContent({
   currentPage,
   setCurrentPage,
+  pageSize,
+  setPageSize,
   setRoundViewMode,
   selectedRace,
 }: {
   currentPage: number;
   setCurrentPage: any;
+  pageSize: number;
+  setPageSize: any;
   setRoundViewMode: any;
   selectedRace: any;
 }) {
@@ -181,16 +185,17 @@ function RoundsContent({
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);
+    setPageSize(pagination.pageSize);
   };
 
   useEffect(() => {
     fetchData();
-  }, [currentPage]);
+  }, [currentPage, pageSize]);
 
   const fetchData = () => {
     // Calculate the beginIndex and endIndex based on the current page and pageSize
-    const beginIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-    const endIndex = currentPage * ITEMS_PER_PAGE - 1;
+    const beginIndex = (currentPage - 1) * pageSize;
+    const endIndex = currentPage * pageSize - 1;
     // Make your API call here with the beginIndex and endIndex
     // Pass any additional parameters required by your API
 
@@ -205,10 +210,10 @@ function RoundsContent({
 
   const paginationConfig = {
     current: currentPage,
-    pageSize: ITEMS_PER_PAGE,
+    pageSize: pageSize,
     total: TotalRecords,
     onChange: handleTableChange,
-    showSizeChanger: false,
+    showSizeChanger: true,
   };
 
   return (
