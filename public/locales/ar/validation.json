@@ -50,6 +50,7 @@
   "age_breed_check_appointment_Comments_required": "التعليق مطلوب",
   "age_breed_check_cancel_Message_required": "الرسالة المطلوبة",
   "age_breed_check_appointment_AttendedDate_required": "تاريخ الحضور مطلوب",
+  "age_check_InitialDecisionAgeCheck_required": "نوع القرار مطلوب",
 
   "__comment_event": "الفعالية",
   "events_EventsNameA_required": "اسم الفعالية عربي مطلوب",

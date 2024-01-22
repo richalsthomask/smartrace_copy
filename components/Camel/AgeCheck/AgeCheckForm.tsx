@@ -64,6 +64,9 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
     TrackId: Yup.string().required(() =>
       t("validation:age_check_TrackId_required")
     ),
+    InitialDecisionAgeCheck: Yup.string().required(() =>
+      t("validation:age_check_InitialDecisionAgeCheck_required")
+    ),
   });
 
   const handleCamelPopupScroll = async (e: React.UIEvent<HTMLDivElement>) => {
@@ -319,7 +322,7 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                   <FormField
                     showSearch
                     name="TrackId"
-                    validateStatus={false}
+                    // validateStatus={false}
                     submitButton={undefined}
                     component={Inputs.Select}
                     optionFilterProp="children"
@@ -366,7 +369,7 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                     <FormField
                       showSearch
                       name="InitialDecisionAgeCheck"
-                      validateStatus={false}
+                      // validateStatus={false}
                       submitButton={undefined}
                       component={Inputs.Select}
                       optionFilterProp="children"
@@ -392,7 +395,7 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                     <FormField
                       showSearch
                       name="FinalDecisionAgeCheck"
-                      validateStatus={false}
+                      // validateStatus={false}
                       submitButton={undefined}
                       component={Inputs.Select}
                       optionFilterProp="children"

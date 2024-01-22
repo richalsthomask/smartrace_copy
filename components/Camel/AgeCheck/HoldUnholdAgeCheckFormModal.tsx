@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import HoldUnholdAgeCheckForm from "./HoldUnholdAgeCheckForm";
 import { formModalThreeToggler } from "../../../store/slices/commonSlice";
+import { useRouter } from "next/router";
 
 function HoldUnholdAgeCheckFormModal({
   selectedAgeBreedCheckId,
@@ -14,14 +15,22 @@ function HoldUnholdAgeCheckFormModal({
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const { locale } = useRouter();
+
   const { formModalThreeVisible } = useSelector((state: any) => state.common);
 
   return (
     <Modal
       title={t("common:age_breed_check_holdunhold_modal_title", {
-        type: "Age",
+        type: locale === "ar" ? "عمر" : "Age",
         IsBlocked:
-          selectedAgeBreedCheckId?.HoldResult === "True" ? "Hold" : "Un Hold",
+          selectedAgeBreedCheckId?.HoldResult === "True"
+            ? locale === "ar"
+              ? "يمسك"
+              : "Hold"
+            : locale === "ar"
+            ? "الامم المتحدة عقد"
+            : "Un Hold",
       })}
       footer={false}
       open={formModalThreeVisible}

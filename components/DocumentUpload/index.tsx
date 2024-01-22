@@ -261,7 +261,7 @@ function DocumentUpload({
                             wordWrap: "break-word",
                           }}
                         >
-                          Browse File
+                          {t("common:document_upload_label_browsw_files")}
                         </div>
                         <input
                           type="file"

@@ -10,6 +10,7 @@ import Buttons from "../../Buttons";
 import { formModalTwoToggler } from "../../../store/slices/commonSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import { blockAgeBreedCheck } from "../../../store/slices/ageBreedCheckSlice";
+import { useRouter } from "next/router";
 
 function BlockUnblockAgeCheckForm({
   selectedAgeBreedCheckId,
@@ -20,6 +21,7 @@ function BlockUnblockAgeCheckForm({
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const { locale } = useRouter();
 
   const ageBreedCheckCancelSchema = Yup.object().shape({
     RequestComment: Yup.string()
@@ -43,10 +45,14 @@ function BlockUnblockAgeCheckForm({
       dispatch(
         createNotification({
           message: t("common:age_breed_check_blockunblock_successfully", {
-            type: "Age",
+            type: locale === "ar" ? "عمر" : "Age",
             IsBlocked:
               selectedAgeBreedCheckId?.IsBlocked === "True"
-                ? "Blocked"
+                ? locale === "ar"
+                  ? "محظور"
+                  : "Blocked"
+                : locale === "ar"
+                ? "الملغى حظره"
                 : "Un Blocked",
           }),
           type: "success",

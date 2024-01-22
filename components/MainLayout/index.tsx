@@ -4,9 +4,12 @@ import SideMenuLayout from "../SideMenuLayout";
 import React, { useEffect, useState } from "react";
 import CustomPopNotification from "../CustomPopupNotification";
 import useLoggedInUserDetails from "../../hooks/useLoggedInUserDetails";
+import { useRouter } from "next/router";
 
 function MainLayout({ children }: { children: React.ReactNode }) {
   const { menuLayout } = useLoggedInUserDetails();
+  const router = useRouter();
+
   const [renderMenuLayout, setRenderMenuLayout] = useState(<div></div>);
 
   useEffect(() => {
@@ -18,6 +21,18 @@ function MainLayout({ children }: { children: React.ReactNode }) {
       )
     );
   }, []);
+
+  useEffect(() => {
+    if (router.isReady) {
+      if (router.query.langSwitch === "YES") {
+        router.replace({
+          pathname: router.pathname,
+          query: { ...router.query, langSwitch: "NO" },
+        });
+        router.reload();
+      }
+    }
+  }, [router]);
 
   return (
     <Layout style={{ minHeight: "100vh" }}>

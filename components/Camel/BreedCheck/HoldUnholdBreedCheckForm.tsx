@@ -10,6 +10,7 @@ import Buttons from "../../Buttons";
 import { formModalThreeToggler } from "../../../store/slices/commonSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import { holdUnHoldResultByAgeBreedCheck } from "../../../store/slices/ageBreedCheckSlice";
+import { useRouter } from "next/router";
 
 function HoldUnholdBreedCheckForm({
   selectedAgeBreedCheckId,
@@ -20,6 +21,7 @@ function HoldUnholdBreedCheckForm({
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const { locale } = useRouter();
 
   const ageBreedCheckCancelSchema = Yup.object().shape({
     RequestComment: Yup.string()
@@ -45,10 +47,14 @@ function HoldUnholdBreedCheckForm({
       dispatch(
         createNotification({
           message: t("common:age_breed_check_holdunhold_successfully", {
-            type: "Breed",
+            type: locale === "ar" ? "تكاثر" : "Breed",
             IsBlocked:
               selectedAgeBreedCheckId?.HoldResult === "True"
-                ? "Hold"
+                ? locale === "ar"
+                  ? "يمسك"
+                  : "Hold"
+                : locale === "ar"
+                ? "عدم الانتظار"
                 : "Un Hold",
           }),
           type: "success",

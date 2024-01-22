@@ -16,7 +16,6 @@ function ProfileSection() {
   const router = useRouter();
   const { t } = useTranslation();
 
-  const language = router?.locale;
   const { locales, locale: activeLocale } = router;
 
   const { menuLayout, adminDetails } = useLoggedInUserDetails();
@@ -60,10 +59,12 @@ function ProfileSection() {
         return (
           <span key={"locale-" + locale}>
             <Link
-              href={{ pathname, query }}
+              replace
               as={asPath}
-              locale={locale}
               legacyBehavior
+              locale={locale}
+              prefetch={false}
+              href={{ pathname, query: { ...query, langSwitch: "YES" } }}
             >
               <a>
                 <Menu.Item

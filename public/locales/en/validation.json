@@ -75,6 +75,7 @@
   "age_breed_check_appointment_Comments_required": "Comment Required",
   "age_breed_check_cancel_Message_required": "Message required",
   "age_breed_check_appointment_AttendedDate_required": "Attended date required",
+  "age_check_InitialDecisionAgeCheck_required": "Decision type required",
 
   "__comment_event": "Event",
   "events_EventsNameA_required": "Events Name Arabic Required",
