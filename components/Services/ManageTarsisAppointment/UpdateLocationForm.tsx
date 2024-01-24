@@ -31,6 +31,7 @@ function UpdateLocationForm() {
   const dispatch = useDispatch();
 
   const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
   const [searchText, setSearchText] = useState<string | null>(null);
   const [selectedTarsisLocations, setSelectedTarsisLocations] = useState<any>(
     []
@@ -133,6 +134,7 @@ function UpdateLocationForm() {
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);
+    setPageSize(pagination.pageSize);
   };
 
   const paginationConfig = {
