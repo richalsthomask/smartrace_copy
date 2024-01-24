@@ -26,6 +26,7 @@ import {
 } from "../../../store/slices/ageBreedCheckSlice";
 import { date } from "yup";
 import AgeCheckAppointmentAttendanceMarkFormModal from "./AgeCheckAppointmentAttendanceMarkFormModal";
+import _ from "lodash";
 
 function AgeCheckAppointments() {
   const router = useRouter();
@@ -65,7 +66,8 @@ function AgeCheckAppointments() {
       (item: { [x: string]: any }) =>
         columns.reduce((acc: any, column: any) => {
           const dataIndex = column.dataIndex;
-          acc[dataIndex] = item[dataIndex];
+          const title = _.capitalize(column.title);
+          acc[title] = item[dataIndex];
           return acc;
         }, {})
     );

@@ -65,7 +65,7 @@ function ExtraContent({
         {t("common:button_text_download")}
       </Buttons.Download>
       <Drawer
-        title="Customize Columns"
+        title={t("common:customize_column_drawer_title")}
         width={300}
         onClose={() => setDrawerVisible(false)}
         open={drawerVisible}

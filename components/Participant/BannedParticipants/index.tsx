@@ -17,6 +17,7 @@ import {
   bannedParticipantsColumns,
 } from "../../../lib/columns";
 import BannedParticipantFormModal from "./BannedParticipantFormModal";
+import _ from "lodash";
 
 function BannedParticipants() {
   const router = useRouter();
@@ -42,7 +43,8 @@ function BannedParticipants() {
     const filteredData = bannedParticipants.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
-        acc[dataIndex] = item[dataIndex];
+        const title = _.capitalize(column.title);
+        acc[title] = item[dataIndex];
         return acc;
       }, {})
     );

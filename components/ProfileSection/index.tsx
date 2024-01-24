@@ -64,6 +64,7 @@ function ProfileSection() {
               legacyBehavior
               locale={locale}
               prefetch={false}
+              hrefLang={locale}
               href={{ pathname, query: { ...query, langSwitch: "YES" } }}
             >
               <a>

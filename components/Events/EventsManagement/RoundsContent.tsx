@@ -26,6 +26,7 @@ import Table from "../../../components/CustomTable";
 import { roundsAdditionalColumns, roundsColumns } from "../../../lib/columns";
 import { formModalThreeToggler } from "../../../store/slices/commonSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
+import _ from "lodash";
 
 function RoundsContent({
   currentPage,
@@ -176,7 +177,8 @@ function RoundsContent({
     const filteredData = rounds.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
-        acc[dataIndex] = item[dataIndex];
+        const title = _.capitalize(column.title);
+        acc[title] = item[dataIndex];
         return acc;
       }, {})
     );

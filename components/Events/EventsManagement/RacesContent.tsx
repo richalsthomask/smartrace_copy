@@ -25,6 +25,7 @@ import { TableLoader } from "../../Loaders";
 import Table from "../../../components/CustomTable";
 import { formModalTwoToggler } from "../../../store/slices/commonSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
+import _ from "lodash";
 
 function RacesContent({
   currentPage,
@@ -160,7 +161,8 @@ function RacesContent({
     const filteredData = races.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
-        acc[dataIndex] = item[dataIndex];
+        const title = _.capitalize(column.title);
+        acc[title] = item[dataIndex];
         return acc;
       }, {})
     );

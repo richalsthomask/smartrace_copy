@@ -24,6 +24,7 @@ import {
 } from "../../../store/slices/commonSlice";
 import TransferVerifyFormModal from "./TransferVerifyFormModal";
 import TransferRequestConfigurationModal from "./TransferRequestConfigurationModal";
+import _ from "lodash";
 
 function TransferRequestContent({
   currentPage,
@@ -71,7 +72,8 @@ function TransferRequestContent({
     const filteredData = transferRequests.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
-        acc[dataIndex] = item[dataIndex];
+        const title = _.capitalize(column.title);
+        acc[title] = item[dataIndex];
         return acc;
       }, {})
     );

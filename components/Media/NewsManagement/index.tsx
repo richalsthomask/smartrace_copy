@@ -20,6 +20,7 @@ import {
   getNewsList,
   setSelectedNews,
 } from "../../../store/slices/newsSlice";
+import _ from "lodash";
 
 function NewsManagement() {
   const router = useRouter();
@@ -73,7 +74,8 @@ function NewsManagement() {
     const filteredData = newsList.map((item: { [x: string]: any }) =>
       columns.reduce((acc: any, column: any) => {
         const dataIndex = column.dataIndex;
-        acc[dataIndex] = item[dataIndex];
+        const title = _.capitalize(column.title);
+        acc[title] = item[dataIndex];
         return acc;
       }, {})
     );

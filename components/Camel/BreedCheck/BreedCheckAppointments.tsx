@@ -25,6 +25,7 @@ import {
 } from "../../../store/slices/ageBreedCheckSlice";
 import BreedCheckAppointmentFormModal from "./BreedCheckAppointmentFormModal";
 import BreedCheckAppointmentAttendanceMarkFormModal from "./BreedCheckAppointmentAttendanceMarkFormModal";
+import _ from "lodash";
 
 function BreedCheckAppointments() {
   const router = useRouter();
@@ -65,7 +66,8 @@ function BreedCheckAppointments() {
       (item: { [x: string]: any }) =>
         columns.reduce((acc: any, column: any) => {
           const dataIndex = column.dataIndex;
-          acc[dataIndex] = item[dataIndex];
+          const title = _.capitalize(column.title);
+          acc[title] = item[dataIndex];
           return acc;
         }, {})
     );

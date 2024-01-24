@@ -88,6 +88,7 @@
   "week_days_label_friday": "Friday",
   "week_days_label_saturday": "Saturday",
   "pagination_label_items": "Items",
+  "customize_column_drawer_title": "Customize Column",
 
   "__comment_statuses": "Footer",
   "statuses_text_active": "Active",
