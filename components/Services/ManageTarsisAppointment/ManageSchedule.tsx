@@ -57,6 +57,7 @@ function ManageSchedule() {
   };
 
   const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
   const [columns, setColumns] = useState(
     tarsisManageScheduleColumns(
       t,
@@ -89,6 +90,7 @@ function ManageSchedule() {
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);
+    setPageSize(pagination.pageSize);
   };
   const paginationConfig = {
     current: currentPage,
