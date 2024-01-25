@@ -40,6 +40,7 @@
   "participant_Email_required": "Email address required",
   "participant_ParticipantType_required": "Participant type required",
   "participant_LocationType_required": "Location type required",
+  "participant_CountryOfRegistration_required": "Registration country required",
 
   "__comment_banned_camel": "Banned Camel",
   "banned_camel_PeriodFrom_required": "Period From Required",

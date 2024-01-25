@@ -111,6 +111,7 @@
   "participant_Email_required": "عنوان البريد الإلكتروني: (مطلوب",
   "participant_ParticipantType_required": "نوع المشارك مطلوب",
   "participant_LocationType_required": "نوع الموقع مطلوب",
+  "participant_CountryOfRegistration_required": "بلد التسجيل مطلوبة",
 
   "__comment_document_upload": "Document Upload",
   "document_upload_DocType_required": "نوع الوثيقة مطلوب",

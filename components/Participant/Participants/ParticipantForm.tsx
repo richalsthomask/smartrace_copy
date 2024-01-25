@@ -56,12 +56,15 @@ function ParticipantForm() {
     Email: Yup.string()
       .email(() => t("validation:participant_Email_valid"))
       .required(() => t("validation:participant_Email_required")),
-    ParticipantType: Yup.string()
-      .required(() => t("validation:participant_ParticipantType_required"))
-      .nullable(),
-    LocationType: Yup.string()
-      .required(() => t("validation:participant_LocationType_required"))
-      .nullable(),
+    ParticipantType: Yup.string().required(() =>
+      t("validation:participant_ParticipantType_required")
+    ),
+    LocationType: Yup.string().required(() =>
+      t("validation:participant_LocationType_required")
+    ),
+    CountryOfRegistration: Yup.string().required(() =>
+      t("validation:participant_CountryOfRegistration_required")
+    ),
   });
 
   const saveData = async (
@@ -192,7 +195,6 @@ function ParticipantForm() {
               <FormField
                 showSearch
                 name="CountryOfRegistration"
-                validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
@@ -239,7 +241,6 @@ function ParticipantForm() {
               <FormField
                 showSearch
                 name="ParticipantType"
-                validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
@@ -263,7 +264,6 @@ function ParticipantForm() {
               <FormField
                 showSearch
                 name="LocationType"
-                validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
