@@ -12,7 +12,7 @@ function BreedCheckAppointmentFormModal() {
   return (
     <Modal
       title={t("common:age_breed_check_appointment_modal_title", {
-        type: "Age",
+        type: locale === "ar" ? "عمر" : "Age",
       })}
       footer={false}
       open={formModalVisible}

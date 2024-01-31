@@ -126,7 +126,7 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
           message: t(
             "common:age_breed_check_new_age_check_created_successfully",
             {
-              type: "Age",
+              type: locale === "ar" ? "عمر" : "Age",
             }
           ),
           type: "success",

@@ -61,7 +61,7 @@ function AgeCheckAppointmentForm() {
           message: t(
             "common:age_breed_check_appointment_created_successfully",
             {
-              type: "Age",
+              type: router.locale === "ar" ? "عمر" : "Age",
             }
           ),
           type: "success",

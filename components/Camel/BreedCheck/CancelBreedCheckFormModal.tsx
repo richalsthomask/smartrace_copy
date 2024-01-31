@@ -17,7 +17,7 @@ function CancelBreedCheckFormModal({
   return (
     <Modal
       title={t("common:age_breed_check_cancel_modal_title", {
-        type: "Breed",
+        type: locale === "ar" ? "تكاثر : "Breed",
       })}
       footer={false}
       open={formModalVisible}
