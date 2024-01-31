@@ -331,6 +331,7 @@
   "trophy_qualified_activate_confirm_text": "ستقوم بتفعيل المؤهل المحدد. هل تؤكد؟",
   "trophy_qualified_deactivate_success": "تم إلغاء تنشيط المؤهل المحدد بنجاح",
   "trophy_qualified_activate_success": "تم تفعيل المؤهل المحدد بنجاح",
+  "trophy_qualification_modal_title_add_new_trophy_qualification_camel": "إضافة مؤهل جديد",
 
   "__comment_participants_page": "المشاركون",
   "participants_content_header_title": "المشاركون",

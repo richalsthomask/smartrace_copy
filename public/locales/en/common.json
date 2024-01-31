@@ -331,6 +331,7 @@
   "trophy_qualified_activate_confirm_text": "You are going to activate the selected qualification. Do you confirm?",
   "trophy_qualified_deactivate_success": "Selected qualification deactivated successfully",
   "trophy_qualified_activate_success": "Selected qualification activated successfully",
+  "trophy_qualification_modal_title_add_new_trophy_qualification_camel": "Add New Qualification",
 
   "__comment_participants_page": "Participants",
   "participants_content_header_title": "Participants",
