@@ -4,10 +4,13 @@ import { useDispatch, useSelector } from "react-redux";
 import { formModalToggler } from "../../../store/slices/commonSlice";
 import Modal from "../../CustomModal";
 import AgeCheckAppointmentForm from "./AgeCheckAppointmentForm";
+import { useRouter } from "next/router";
 
 function AgeCheckAppointmentFormModal() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const { locale } = useRouter();
+
   const { formModalVisible } = useSelector((state: any) => state.common);
   return (
     <Modal
