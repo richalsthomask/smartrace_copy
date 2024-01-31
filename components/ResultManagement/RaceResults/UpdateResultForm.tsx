@@ -40,7 +40,7 @@ function UpdateResultForm({ selectedRaceResult }: { selectedRaceResult: any }) {
       dispatch(
         createNotification({
           message: t("common:race_result_update_create_result_successfully", {
-            type: locale === "ar" ? "عمر" : "Age",
+            type: router.locale === "ar" ? "عمر" : "Age",
           }),
           type: "success",
         })

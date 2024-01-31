@@ -4,9 +4,11 @@ import { useDispatch, useSelector } from "react-redux";
 import { formModalToggler } from "../../../store/slices/commonSlice";
 import Modal from "../../CustomModal";
 import BreedCheckAppointmentForm from "./BreedCheckAppointmentForm";
+import { useRouter } from "next/router";
 
 function BreedCheckAppointmentFormModal() {
   const { t } = useTranslation();
+  const { locale } = useRouter();
   const dispatch = useDispatch();
   const { formModalVisible } = useSelector((state: any) => state.common);
   return (

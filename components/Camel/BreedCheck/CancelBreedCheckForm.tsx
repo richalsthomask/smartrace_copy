@@ -10,6 +10,7 @@ import Buttons from "../../Buttons";
 import { formModalToggler } from "../../../store/slices/commonSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import { cancelAgeBreedCheck } from "../../../store/slices/ageBreedCheckSlice";
+import { useRouter } from "next/router";
 
 function CancelBreedCheckForm({
   selectedAgeBreedCheckId,
@@ -18,6 +19,7 @@ function CancelBreedCheckForm({
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const { locale } = useRouter();
 
   const ageBreedCheckCancelSchema = Yup.object().shape({
     RequestComment: Yup.string()
@@ -40,7 +42,7 @@ function CancelBreedCheckForm({
       dispatch(
         createNotification({
           message: t("common:age_breed_check_cancelled_successfully", {
-            type: locale === "ar" ? "تكاثر : "Breed",
+            type: locale === "ar" ? "تكاثر" : "Breed",
           }),
           type: "success",
         })

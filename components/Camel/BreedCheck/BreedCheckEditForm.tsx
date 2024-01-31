@@ -61,7 +61,7 @@ function BreedCheckEditForm() {
           message: t(
             "common:age_breed_check_new_age_check_updated_successfully",
             {
-              type: locale === "ar" ? "تكاثر : "Breed",
+              type: locale === "ar" ? "تكاثر" : "Breed",
             }
           ),
           type: "success",

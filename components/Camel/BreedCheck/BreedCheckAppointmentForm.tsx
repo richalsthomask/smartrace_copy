@@ -61,7 +61,7 @@ function BreedCheckAppointmentForm() {
           message: t(
             "common:age_breed_check_appointment_created_successfully",
             {
-              type: locale === "ar" ? "تكاثر : "Breed",
+              type: router.locale === "ar" ? "تكاثر" : "Breed",
             }
           ),
           type: "success",

@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import Modal from "../../CustomModal";
 import { formModalToggler } from "../../../store/slices/commonSlice";
 import CancelBreedCheckForm from "./CancelBreedCheckForm";
+import { useRouter } from "next/router";
 
 function CancelBreedCheckFormModal({
   selectedAgeBreedCheckId,
@@ -12,12 +13,14 @@ function CancelBreedCheckFormModal({
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const { locale } = useRouter();
+
   const { formModalVisible } = useSelector((state: any) => state.common);
 
   return (
     <Modal
       title={t("common:age_breed_check_cancel_modal_title", {
-        type: locale === "ar" ? "تكاثر : "Breed",
+        type: locale === "ar" ? "تكاثر" : "Breed",
       })}
       footer={false}
       open={formModalVisible}
