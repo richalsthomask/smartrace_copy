@@ -70,7 +70,7 @@ const TopMenu = () => {
         mode="horizontal"
         defaultSelectedKeys={["Dashboard"]}
         selectedKeys={[router.pathname]}
-        className="custom-sidebar-menu"
+        className="custom-topbar-menu"
         items={menus}
         onClick={handleMenuClick}
         defaultOpenKeys={getOpenKeys(router.pathname)}

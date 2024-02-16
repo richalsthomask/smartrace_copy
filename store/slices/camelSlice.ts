@@ -27,28 +27,45 @@ const initialState: CamelState = {
 
 export const getCamels = createAsyncThunk(
   "camel/getCamels",
-  async (params: any) => {
+  async (params: any, { dispatch, rejectWithValue }) => {
     try {
       const response = await axiosInstance.get("Camel/getCamels", {
         params,
       });
       return response?.data;
     } catch (error: any) {
-      throw error; // Rethrow the error to propagate it to the rejected case
+      if (error?.response?.status == 500) {
+        dispatch(
+          createNotification({
+            message: error?.response?.data?.message,
+            type: "error",
+          })
+        );
+        return rejectWithValue(error?.response?.data);
+      }
+      return rejectWithValue(error?.response?.data);
     }
   }
 );
 
 export const getCamelDetailById = createAsyncThunk(
   "camel/getCamelDetailById",
-  async (params: any) => {
+  async (params: any, { dispatch, rejectWithValue }) => {
     try {
       const response = await axiosInstance.get("Camel/getCamelDetailById", {
         params,
       });
       return response?.data;
     } catch (error: any) {
-      throw error; // Rethrow the error to propagate it to the rejected case
+      if (error?.response?.status == 500) {
+        dispatch(
+          createNotification({
+            message: error?.response?.data?.message,
+            type: "error",
+          })
+        );
+        return rejectWithValue(error?.response?.data);
+      }
     }
   }
 );

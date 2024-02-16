@@ -25,6 +25,8 @@ import {
   No,
   Yes,
 } from "../components/Statuses";
+import _ from "lodash";
+import { colors } from "./constants";
 
 export const cardRenewalRequestsColumns = (t: any) => [
   {
@@ -221,9 +223,27 @@ export let searchCamelsColumns = (
     title: t("common:search_camels_table_column_microchip_number"),
     dataIndex: "MicrochipNumber",
     key: "microchip_number",
-    render: (text: any, record: any, index: any) => (
-      <TableGreyText>{record?.MicrochipNumber}</TableGreyText>
-    ),
+    render: (text: any, record: any, index: any) => {
+      const linkedMicrochipNumbers = _.split(
+        record?.LinkedMicroChipNumbers,
+        ","
+      );
+      console.log("linked muxc", linkedMicrochipNumbers);
+      return (
+        <div>
+          <TableGreyText>{record?.MicrochipNumber}</TableGreyText>
+          <div>
+            {_.map(linkedMicrochipNumbers, (microChipNumber, index) => (
+              <TableGreyText
+                key={`camel-list-microchipnumber-linked-microchipnumber-item-${index}`}
+              >
+                {microChipNumber}
+              </TableGreyText>
+            ))}
+          </div>
+        </div>
+      );
+    },
   },
   {
     title: t("common:search_camels_table_column_gender"),
@@ -4767,16 +4787,44 @@ export let newRegistrarionCamelColumns = (
               cancelText={t("common:popup_confirm_cancel_text")}
               loading={false}
             >
-              <Icons.SuccessFilled />
+              {/* <Icons.SuccessFilled /> */}
+              <Buttons.Ghost>
+                <span
+                  style={{
+                    color: colors.NOTYOCHEESE,
+                  }}
+                >
+                  {t("common:btn_text_register")}
+                </span>
+              </Buttons.Ghost>
             </Popconfirm>
           </Tooltip>
         ) : record?.IsForbidden ? (
           <Tooltip placement="top" title={record?.ForbiddenMessage}>
-            <Icons.ForbiddenCircle />
+            {/* <Icons.ForbiddenCircle /> */}
+
+            <Buttons.Ghost>
+              <span
+                style={{
+                  color: colors.SILVERSNIPPET,
+                }}
+              >
+                {t("common:btn_text_banned")}
+              </span>
+            </Buttons.Ghost>
           </Tooltip>
         ) : record?.IsLocked ? (
           <Tooltip placement="top" title={record?.LockMessage}>
-            <Icons.LockLinear />
+            {/* <Icons.LockLinear /> */}
+            <Buttons.Ghost>
+              <span
+                style={{
+                  color: colors.SILVERSNIPPET,
+                }}
+              >
+                {t("common:btn_text_register")}
+              </span>
+            </Buttons.Ghost>
           </Tooltip>
         ) : record?.HasUnRegistrationAllowed ? (
           <Tooltip
@@ -4796,10 +4844,29 @@ export let newRegistrarionCamelColumns = (
               cancelText={t("common:popup_confirm_cancel_text")}
               loading={false}
             >
-              <Icons.CloseFilled />
+              {/* <Icons.CloseFilled /> */}
+              <Buttons.Ghost>
+                <span
+                  style={{
+                    color: colors.NOTYOCHEESE,
+                  }}
+                >
+                  {t("common:btn_text_un_register")}
+                </span>
+              </Buttons.Ghost>
             </Popconfirm>
           </Tooltip>
-        ) : null}
+        ) : (
+          <Buttons.Ghost>
+            <span
+              style={{
+                color: colors.SILVERSNIPPET,
+              }}
+            >
+              {t("common:btn_text_register")}
+            </span>
+          </Buttons.Ghost>
+        )}
       </Space>
     ),
   },

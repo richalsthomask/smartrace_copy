@@ -10,6 +10,7 @@ import { DEFAULT_EN_TITLE, colors } from "../../lib/constants";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import SessionTimeout from "../SessionTimeout";
+import NextNProgress from "nextjs-progressbar";
 
 function App({ component }: { component: React.ReactNode }) {
   const router = useRouter();
@@ -32,6 +33,7 @@ function App({ component }: { component: React.ReactNode }) {
           <Head>
             <title>{title + " | Dubai Camel Racing Club"}</title>
           </Head>
+          <NextNProgress color="#FAC02C" />
           {component}
         </SessionTimeout>
       </ConfigProvider>
