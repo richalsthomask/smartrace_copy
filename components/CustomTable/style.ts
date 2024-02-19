@@ -16,7 +16,7 @@ export const CustomTableStyled = styled.div`
       text-transform: uppercase;
       font-size: 12px;
       font-weight: 600;
-      white-space: nowrap;
+      /* white-space: nowrap; */
     }
   }
   .selected-race-row,

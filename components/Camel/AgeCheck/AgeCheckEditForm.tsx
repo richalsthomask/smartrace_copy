@@ -26,6 +26,7 @@ import Buttons from "../../Buttons";
 import { CamelDetails, DetailItem, Label, Value } from "../style";
 import moment from "moment";
 import { StyledCheckbox } from "./style";
+import _ from "lodash";
 
 function AgeCheckEditForm() {
   const { back, locale, query } = useRouter();
@@ -80,111 +81,172 @@ function AgeCheckEditForm() {
   ) : (
     <Fragment>
       <CamelDetails>
-        <DetailItem>
-          <Label>{t("common:age_check_details_label_ApplicationNo")}</Label>
-          <Value>{ageBreedCheckDetails?.ApplicationNo || "-"}</Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>{t("common:age_check_details_label_IdCardNo")}</Label>
-          <Value>{ageBreedCheckDetails?.IdCardNo || "-"}</Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>{t("common:age_check_details_label_StatusName")}</Label>
-          <Value>{ageBreedCheckDetails?.StatusName || "-"}</Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>{t("common:age_check_details_label_ContactNo")}</Label>
-          <Value>{ageBreedCheckDetails?.ContactNo || "-"}</Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>
-            {t("common:banned_camel_details_label_MicrochipNumber")}
-          </Label>
-          <Value>{ageBreedCheckDetails?.MicroChipNo || "-"}</Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>
-            {t("common:self_training_camel_details_label_CamelName")}
-          </Label>
-          <Value>
-            {locale === "ar"
-              ? ageBreedCheckDetails?.CamelNameA || "-"
-              : ageBreedCheckDetails?.CamelNameE || "-"}
-          </Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>{t("common:self_training_camel_details_label_Age")}</Label>
-          <Value>{ageBreedCheckDetails?.CamelAgeName || "-"}</Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>{t("common:banned_camel_details_label_GenderName")}</Label>
-          <Value>{ageBreedCheckDetails?.GenderName || "-"}</Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>
-            {t("common:self_training_camel_details_label_Category")}
-          </Label>
-          <Value>{ageBreedCheckDetails?.CamelCategoryName || "-"}</Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>
-            {t("common:self_training_camel_details_label_ParticipantNumber")}
-          </Label>
-          <Value>{ageBreedCheckDetails?.DisplayParticipantNumber || "-"}</Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>
-            {t("common:self_training_camel_details_label_ParticipantName")}
-          </Label>
-          <Value>
-            {locale === "ar"
-              ? ageBreedCheckDetails?.ParticipantNameA || "-"
-              : ageBreedCheckDetails?.ParticipantNameE || "-"}
-          </Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>
-            {t("common:self_training_camel_details_label_TrainerNumber")}
-          </Label>
-          <Value>{ageBreedCheckDetails?.TrainerNumber || "-"}</Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>
-            {t("common:self_training_camel_details_label_TrainerName")}
-          </Label>
-          <Value>
-            {locale === "ar"
-              ? ageBreedCheckDetails?.TrainerNameA || "-"
-              : ageBreedCheckDetails?.TrainerNameA || "-"}
-          </Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>{t("common:age_check_details_label_RequestedBy")}</Label>
-          <Value>{ageBreedCheckDetails?.RequestedBy || "-"}</Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>{t("common:age_check_details_label_RequestedDate")}</Label>
-          <Value>
-            {moment(ageBreedCheckDetails?.RequestedDate).format("DD/MM/YYYY") ||
-              "-"}
-          </Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>{t("common:age_check_details_label_RequestComment")}</Label>
-          <Value>{ageBreedCheckDetails?.RequestComment || "-"}</Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>{t("common:age_check_details_label_VerifiedBy")}</Label>
-          <Value>{ageBreedCheckDetails?.VerifiedBy || "-"}</Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>{t("common:age_check_details_label_VerifiedDate")}</Label>
-          <Value>
-            {ageBreedCheckDetails?.VerifiedDate
-              ? moment(ageBreedCheckDetails?.VerifiedDate).format("DD/MM/YYYY")
-              : "-"}
-          </Value>
-        </DetailItem>
+        <Row gutter={[16, 8]}>
+          <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+            <DetailItem>
+              <Label>{t("common:age_check_details_label_ApplicationNo")}</Label>
+              <Value>{ageBreedCheckDetails?.ApplicationNo || "-"}</Value>
+            </DetailItem>
+          </Col>
+          <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+            <DetailItem>
+              <Label>{t("common:age_check_details_label_IdCardNo")}</Label>
+              <Value>{ageBreedCheckDetails?.IdCardNo || "-"}</Value>
+            </DetailItem>
+          </Col>
+          <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+            <DetailItem>
+              <Label>{t("common:age_check_details_label_StatusName")}</Label>
+              <Value>{ageBreedCheckDetails?.StatusName || "-"}</Value>
+            </DetailItem>
+          </Col>
+          <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+            <DetailItem>
+              <Label>{t("common:age_check_details_label_ContactNo")}</Label>
+              <Value>{ageBreedCheckDetails?.ContactNo || "-"}</Value>
+            </DetailItem>
+          </Col>
+          <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+            <DetailItem>
+              <Label>
+                {t("common:banned_camel_details_label_MicrochipNumber")}
+              </Label>
+              <Value>{ageBreedCheckDetails?.MicroChipNo || "-"}</Value>
+            </DetailItem>
+          </Col>
+          <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+            <DetailItem>
+              <Label>
+                {t("common:self_training_camel_details_label_CamelName")}
+              </Label>
+              <Value>
+                {locale === "ar"
+                  ? ageBreedCheckDetails?.CamelNameA || "-"
+                  : ageBreedCheckDetails?.CamelNameE || "-"}
+              </Value>
+            </DetailItem>
+          </Col>
+          <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+            <DetailItem>
+              <Label>
+                {t("common:self_training_camel_details_label_CamelName")}
+              </Label>
+              <Value>
+                {locale === "ar"
+                  ? ageBreedCheckDetails?.CamelNameA || "-"
+                  : ageBreedCheckDetails?.CamelNameE || "-"}
+              </Value>
+            </DetailItem>
+          </Col>
+          <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+            <DetailItem>
+              <Label>{t("common:self_training_camel_details_label_Age")}</Label>
+              <Value>{ageBreedCheckDetails?.CamelAgeName || "-"}</Value>
+            </DetailItem>
+          </Col>
+          <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+            <DetailItem>
+              <Label>{t("common:banned_camel_details_label_GenderName")}</Label>
+              <Value>{ageBreedCheckDetails?.GenderName || "-"}</Value>
+            </DetailItem>
+          </Col>
+          <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+            <DetailItem>
+              <Label>
+                {t("common:self_training_camel_details_label_Category")}
+              </Label>
+              <Value>{ageBreedCheckDetails?.CamelCategoryName || "-"}</Value>
+            </DetailItem>
+          </Col>
+          <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+            <DetailItem>
+              <Label>
+                {t(
+                  "common:self_training_camel_details_label_ParticipantNumber"
+                )}
+              </Label>
+              <Value>
+                {ageBreedCheckDetails?.DisplayParticipantNumber || "-"}
+              </Value>
+            </DetailItem>
+          </Col>
+          <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+            <DetailItem>
+              <Label>
+                {t("common:self_training_camel_details_label_ParticipantName")}
+              </Label>
+              <Value>
+                {locale === "ar"
+                  ? ageBreedCheckDetails?.ParticipantNameA || "-"
+                  : ageBreedCheckDetails?.ParticipantNameE || "-"}
+              </Value>
+            </DetailItem>
+          </Col>
+          <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+            <DetailItem>
+              <Label>
+                {t("common:self_training_camel_details_label_TrainerNumber")}
+              </Label>
+              <Value>{ageBreedCheckDetails?.TrainerNumber || "-"}</Value>
+            </DetailItem>
+          </Col>
+          <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+            <DetailItem>
+              <Label>
+                {t("common:self_training_camel_details_label_TrainerName")}
+              </Label>
+              <Value>
+                {locale === "ar"
+                  ? ageBreedCheckDetails?.TrainerNameA || "-"
+                  : ageBreedCheckDetails?.TrainerNameA || "-"}
+              </Value>
+            </DetailItem>
+          </Col>
+          <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+            <DetailItem>
+              <Label>{t("common:age_check_details_label_RequestedBy")}</Label>
+              <Value>{ageBreedCheckDetails?.RequestedBy || "-"}</Value>
+            </DetailItem>
+          </Col>
+          <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+            <DetailItem>
+              <Label>{t("common:age_check_details_label_RequestedDate")}</Label>
+              <Value>
+                {moment(ageBreedCheckDetails?.RequestedDate).format(
+                  "DD/MM/YYYY"
+                ) || "-"}
+              </Value>
+            </DetailItem>
+          </Col>
+          <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+            <DetailItem>
+              <Label>
+                {t("common:age_check_details_label_RequestComment")}
+              </Label>
+              <Value>
+                {_.split(ageBreedCheckDetails?.RequestComment, ":") || "-"}
+              </Value>
+            </DetailItem>
+          </Col>
+          <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+            <DetailItem>
+              <Label>{t("common:age_check_details_label_VerifiedBy")}</Label>
+              <Value>{ageBreedCheckDetails?.VerifiedBy || "-"}</Value>
+            </DetailItem>
+          </Col>
+          <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+            <DetailItem>
+              <Label>{t("common:age_check_details_label_VerifiedDate")}</Label>
+              <Value>
+                {ageBreedCheckDetails?.VerifiedDate
+                  ? moment(ageBreedCheckDetails?.VerifiedDate).format(
+                      "DD/MM/YYYY"
+                    )
+                  : "-"}
+              </Value>
+            </DetailItem>
+          </Col>
+        </Row>
       </CamelDetails>
       <Formik
         initialValues={{
@@ -196,7 +258,9 @@ function AgeCheckEditForm() {
           IsBlocked: ageBreedCheckDetails?.IsBlocked ? "True" : "False",
           VerifierComments: "",
           InitialDecisionAgeCheck:
-            ageBreedCheckDetails?.InitialDecisionAgeCheck,
+            ageBreedCheckDetails?.InitialDecisionAgeCheck == 0
+              ? null
+              : ageBreedCheckDetails?.InitialDecisionAgeCheck,
           FinalDecisionAgeCheck: null,
           Status: ageBreedCheckDetails?.Status,
         }}

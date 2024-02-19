@@ -73,7 +73,7 @@ const TopMenu = () => {
         className="custom-topbar-menu"
         items={menus}
         onClick={handleMenuClick}
-        defaultOpenKeys={getOpenKeys(router.pathname)}
+        // defaultOpenKeys={getOpenKeys(router.pathname)}
       />
     </TopMenuStyled>
   );
