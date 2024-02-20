@@ -54,4 +54,5 @@ export const colors = {
   VORACIOUSWHITE: "#FDEDEE",
   ROUGESARDE: "#E82230",
   WESTSIDE: "#E28537",
+  OROCHIMARU: "#d9d9d9",
 };

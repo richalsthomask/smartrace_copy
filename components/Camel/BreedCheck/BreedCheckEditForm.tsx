@@ -25,6 +25,8 @@ import Buttons from "../../Buttons";
 import { CamelDetails, DetailItem, Label, Value } from "../style";
 import moment from "moment";
 import { StyledCheckbox } from "../AgeCheck/style";
+import ReadOnlyTextField from "../../ReadOnlyTextField";
+import dayjs from "dayjs";
 
 function BreedCheckEditForm() {
   const { back, locale, query } = useRouter();
@@ -78,113 +80,20 @@ function BreedCheckEditForm() {
     <FormLoader />
   ) : (
     <Fragment>
-      <CamelDetails>
-        <DetailItem>
-          <Label>{t("common:age_check_details_label_ApplicationNo")}</Label>
-          <Value>{ageBreedCheckDetails?.ApplicationNo || "-"}</Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>{t("common:age_check_details_label_IdCardNo")}</Label>
-          <Value>{ageBreedCheckDetails?.IdCardNo || "-"}</Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>{t("common:age_check_details_label_StatusName")}</Label>
-          <Value>{ageBreedCheckDetails?.StatusName || "-"}</Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>{t("common:age_check_details_label_ContactNo")}</Label>
-          <Value>{ageBreedCheckDetails?.ContactNo || "-"}</Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>
-            {t("common:banned_camel_details_label_MicrochipNumber")}
-          </Label>
-          <Value>{ageBreedCheckDetails?.MicroChipNo || "-"}</Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>
-            {t("common:self_training_camel_details_label_CamelName")}
-          </Label>
-          <Value>
-            {locale === "ar"
-              ? ageBreedCheckDetails?.CamelNameA || "-"
-              : ageBreedCheckDetails?.CamelNameE || "-"}
-          </Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>{t("common:self_training_camel_details_label_Age")}</Label>
-          <Value>{ageBreedCheckDetails?.CamelAgeName || "-"}</Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>{t("common:banned_camel_details_label_GenderName")}</Label>
-          <Value>{ageBreedCheckDetails?.GenderName || "-"}</Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>
-            {t("common:self_training_camel_details_label_Category")}
-          </Label>
-          <Value>{ageBreedCheckDetails?.CamelCategoryName || "-"}</Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>
-            {t("common:self_training_camel_details_label_ParticipantNumber")}
-          </Label>
-          <Value>{ageBreedCheckDetails?.DisplayParticipantNumber || "-"}</Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>
-            {t("common:self_training_camel_details_label_ParticipantName")}
-          </Label>
-          <Value>
-            {locale === "ar"
-              ? ageBreedCheckDetails?.ParticipantNameA || "-"
-              : ageBreedCheckDetails?.ParticipantNameE || "-"}
-          </Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>
-            {t("common:self_training_camel_details_label_TrainerNumber")}
-          </Label>
-          <Value>{ageBreedCheckDetails?.TrainerNumber || "-"}</Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>
-            {t("common:self_training_camel_details_label_TrainerName")}
-          </Label>
-          <Value>
-            {locale === "ar"
-              ? ageBreedCheckDetails?.TrainerNameA || "-"
-              : ageBreedCheckDetails?.TrainerNameA || "-"}
-          </Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>{t("common:age_check_details_label_RequestedBy")}</Label>
-          <Value>{ageBreedCheckDetails?.RequestedBy || "-"}</Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>{t("common:age_check_details_label_RequestedDate")}</Label>
-          <Value>
-            {moment(ageBreedCheckDetails?.RequestedDate).format("DD/MM/YYYY") ||
-              "-"}
-          </Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>{t("common:age_check_details_label_RequestComment")}</Label>
-          <Value>{ageBreedCheckDetails?.RequestComment || "-"}</Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>{t("common:age_check_details_label_VerifiedBy")}</Label>
-          <Value>{ageBreedCheckDetails?.VerifiedBy || "-"}</Value>
-        </DetailItem>
-        <DetailItem>
-          <Label>{t("common:age_check_details_label_VerifiedDate")}</Label>
-          <Value>
-            {ageBreedCheckDetails?.VerifiedDate
-              ? moment(ageBreedCheckDetails?.VerifiedDate).format("DD/MM/YYYY")
-              : "-"}
-          </Value>
-        </DetailItem>
-      </CamelDetails>
+      <div>
+        <h3
+          style={{
+            fontSize: "26px",
+            fontWeight: 400,
+            margin: 0,
+          }}
+        >
+          {t("common:breed_check_details_title", {
+            applicationNo: ageBreedCheckDetails?.ApplicationNo,
+          })}
+        </h3>
+      </div>
+      <Divider />
       <Formik
         initialValues={{
           Type: 2,
@@ -195,7 +104,9 @@ function BreedCheckEditForm() {
           IsBlocked: ageBreedCheckDetails?.IsBlocked ? "True" : "False",
           VerifierComments: "",
           InitialDecisionBreedCheck:
-            ageBreedCheckDetails?.InitialDecisionBreedCheck,
+            ageBreedCheckDetails?.InitialDecisionBreedCheck == 0
+              ? null
+              : ageBreedCheckDetails?.InitialDecisionBreedCheck,
           FinalDecisionAgeCheck: null,
           Status: ageBreedCheckDetails?.Status,
         }}
@@ -218,8 +129,100 @@ function BreedCheckEditForm() {
           isSubmitting,
         }) => (
           <Form layout="vertical" autoComplete="off">
-            <Row gutter={[16, 8]}>
-              <Col xs={24} sm={24} md={24} lg={24} xl={8} xxl={8}>
+            <Row gutter={[16, 8]} align="middle">
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:age_check_details_select_camel")}
+                  value={
+                    locale === "ar"
+                      ? ageBreedCheckDetails?.CamelNameA || "-"
+                      : ageBreedCheckDetails?.CamelNameE || "-"
+                  }
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:age_check_details_micropchipNumber")}
+                  value={ageBreedCheckDetails?.MicroChipNo || "-"}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:age_check_details_owner")}
+                  value={
+                    locale === "ar"
+                      ? ageBreedCheckDetails?.ParticipantNameA || "-"
+                      : ageBreedCheckDetails?.ParticipantNameE || "-"
+                  }
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:age_check_details_old_category")}
+                  value={ageBreedCheckDetails?.CamelCategoryName || "-"}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:age_check_details_age")}
+                  value={ageBreedCheckDetails?.CamelAgeName || "-"}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:age_check_details_new_category")}
+                  value={ageBreedCheckDetails?.CamelCategoryLiveName || "-"}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:age_check_details_label_ContactNo")}
+                  value={ageBreedCheckDetails?.ContactNo || "-"}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:age_check_details_label_IdCardNo")}
+                  value={ageBreedCheckDetails?.IdCardNo || "-"}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <Row justify="start">
+                  <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                    <StyledCheckbox>
+                      <Checkbox
+                        checked={values?.IsBlocked === "True"}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setFieldValue("IsBlocked", "True");
+                          } else {
+                            setFieldValue("IsBlocked", "False");
+                          }
+                        }}
+                      >
+                        {t("form:age_check_label_IsBlocked")}
+                      </Checkbox>
+                    </StyledCheckbox>
+                  </Col>
+                  <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                    <StyledCheckbox>
+                      <Checkbox
+                        checked={values?.HoldResult === "True"}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setFieldValue("HoldResult", "True");
+                          } else {
+                            setFieldValue("HoldResult", "False");
+                          }
+                        }}
+                      >
+                        {t("form:age_check_label_HoldResult")}
+                      </Checkbox>
+                    </StyledCheckbox>
+                  </Col>
+                </Row>
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                 <FormField
                   showSearch
                   name="TrackId"
@@ -244,7 +247,25 @@ function BreedCheckEditForm() {
                   ))}
                 </FormField>
               </Col>
-              <Col xs={24} sm={24} md={24} lg={24} xl={8} xxl={8}>
+            </Row>
+            <Row gutter={[16, 8]}>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:age_check_details_label_RequestedBy")}
+                  value={ageBreedCheckDetails?.RequestedBy || "-"}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:age_check_details_label_RequestedDate")}
+                  value={
+                    dayjs(ageBreedCheckDetails?.RequestedDate).format(
+                      "DD/MM/YYYY"
+                    ) || "-"
+                  }
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                 <FormField
                   showSearch
                   name="InitialDecisionBreedCheck"
@@ -272,7 +293,29 @@ function BreedCheckEditForm() {
                   ))}
                 </FormField>
               </Col>
-              <Col xs={24} sm={24} md={24} lg={24} xl={8} xxl={8}>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:age_check_details_label_RequestComment")}
+                  value={ageBreedCheckDetails?.RequestComment || "-"}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:age_check_details_label_VerifiedBy")}
+                  value={ageBreedCheckDetails?.VerifiedBy || "-"}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:age_check_details_label_VerifiedDate")}
+                  value={
+                    dayjs(ageBreedCheckDetails?.VerifiedDate).format(
+                      "DD/MM/YYYY"
+                    ) || "-"
+                  }
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                 <FormField
                   showSearch
                   name="FinalDecisionAgeCheck"
@@ -299,39 +342,7 @@ function BreedCheckEditForm() {
                   ))}
                 </FormField>
               </Col>
-              <Col xs={24} sm={24} md={24} lg={12} xl={8} xxl={8}>
-                <StyledCheckbox>
-                  <Checkbox
-                    checked={values?.IsBlocked === "True"}
-                    onChange={(e) => {
-                      if (e.target.checked) {
-                        setFieldValue("IsBlocked", "True");
-                      } else {
-                        setFieldValue("IsBlocked", "False");
-                      }
-                    }}
-                  >
-                    {t("form:age_check_label_IsBlocked")}
-                  </Checkbox>
-                </StyledCheckbox>
-              </Col>
-              <Col xs={24} sm={24} md={24} lg={12} xl={8} xxl={8}>
-                <StyledCheckbox>
-                  <Checkbox
-                    checked={values?.HoldResult === "True"}
-                    onChange={(e) => {
-                      if (e.target.checked) {
-                        setFieldValue("HoldResult", "True");
-                      } else {
-                        setFieldValue("HoldResult", "False");
-                      }
-                    }}
-                  >
-                    {t("form:age_check_label_HoldResult")}
-                  </Checkbox>
-                </StyledCheckbox>
-              </Col>
-              <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                 <FormField
                   component={Inputs.TextArea}
                   name="VerifierComments"
@@ -339,6 +350,12 @@ function BreedCheckEditForm() {
                   placeholder={t("form:age_check_placeholder_VerifierComments")}
                   children={undefined}
                   submitButton={undefined}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:age_check_details_label_Status")}
+                  value={ageBreedCheckDetails?.StatusName || "-"}
                 />
               </Col>
             </Row>

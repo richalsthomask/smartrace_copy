@@ -240,6 +240,19 @@
 
   "__comment_age_check_page": "Age Check",
   "bread_crumb_title_age_check": "Age Check",
+  "age_check_details_title": "AGE CHECK DETAILS - {{applicationNo}}",
+  "age_check_details_select_camel": "Select Camel",
+  "age_check_details_micropchipNumber": "Microchip No",
+  "age_check_details_owner": "Owner",
+  "age_check_details_old_category": "Old Category",
+  "age_check_details_age": "Age",
+  "age_check_details_new_category": "New Category",
+  "age_check_details_label_Status": "Status",
+  "breed_check_details_title": "BREED CHECK DETAILS - {{applicationNo}}",
+  "breed_check_details_owner_number": "Owner Number",
+  "breed_check_details_trainer_number": "Trainer Number",
+  "breed_check_details_trainer": "Trainer",
+  "breed_check_details_ParticipantIdNumber": "ID Card Number",
 
   "__comment_self_training_page": "Self Training",
   "bread_crumb_title_self_training": "Self Training",
@@ -287,6 +300,7 @@
   "__comment_banned_camels_page": "Banned Camels",
   "bread_crumb_title_banned_camels": "Banned Camels",
   "banned_camel_card_title": "Banned Camels",
+  "banned_camels_table_column_camel_id": "Camel ID",
   "banned_camel_card_sub_title": "Easily manage the camels",
   "banned_camels_table_column_PeriodFrom": "Period From",
   "banned_camels_table_column_PeriodTo": "Period To",
@@ -303,6 +317,8 @@
   "banned_camel_new_ban_created_successfully": "Banned Camel Created Successfully",
   "banned_camel_delete_confirm_text": "The selected ban transaction is going to be deleted. Do you confirm?",
   "banned_camel_delete_success": "Banned camel deleted successfully",
+  "banned_details_title": "BANNED CAMEL DETAILS - {{applicationNo}}",
+  "banned_camel_details_GenderName": "Gender",
 
   "__comment_local_camels_page": "Local Camels",
   "bread_crumb_title_local_camels": "Local Camels",
@@ -312,6 +328,7 @@
   "local_camel_single_deleted_successfully": "Local Camel Deleted Successfully",
   "local_camel_modal_title_add_local_camel": "New Local Camel",
   "local_camel_new_local_camel_created_successfully": "Local Camel Created Successfully",
+  "local_camels_camel_name": "Camel Name",
 
   "__comment_trophy_qualification_page": "Trophy Qualification",
   "bread_crumb_title_trophy_qualification": "Trophy Qualification",
@@ -585,6 +602,7 @@
   "bread_crumb_title_edit_breed_check": "Edit Breed Check",
   "breed_check_send_pending_message_modal_title": "Send Pending Tahjeen Message",
   "age_check_form_modal_title": "New Age Check Request",
+  "breed_check_form_modal_title": "New Breed Check Request",
   "no_breed_check_inprogress_results": "No breed check results",
 
   "__comment_race_management_page": "Race Management Page",

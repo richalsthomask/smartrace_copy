@@ -10,9 +10,24 @@ function BannedCamelEditFormModal() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { formModalTwoVisible } = useSelector((state: any) => state.common);
+  const { bannedCamel } = useSelector((state: any) => state.bannedCamel);
   return (
     <Modal
-      title={t("common:banned_camel_modal_title_edit_camel_ban")}
+      title={
+        <div>
+          <h3
+            style={{
+              fontSize: "26px",
+              fontWeight: 400,
+              margin: 0,
+            }}
+          >
+            {t("common:banned_details_title", {
+              applicationNo: bannedCamel?.CamelId,
+            })}
+          </h3>
+        </div>
+      }
       footer={false}
       open={formModalTwoVisible}
       onCancel={() => {

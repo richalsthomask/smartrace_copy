@@ -454,6 +454,9 @@ const commonSlice = createSlice({
     setFilteredParticipantsList: (state, action) => {
       state.participantsList = action.payload;
     },
+    resetCamelSearchList: (state, action) => {
+      state.camelsList = [];
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -949,4 +952,5 @@ export const {
   documentViewerToggler,
   setFilteredCamelsList,
   setFilteredParticipantsList,
+  resetCamelSearchList,
 } = commonSlice.actions;

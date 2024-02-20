@@ -39,7 +39,7 @@ function TopMenuLayout({ children }: { children: React.ReactNode }) {
           </div>
           <TopMenu />
           <RightBlock>
-            <NotificationIcon />
+            {/* <NotificationIcon /> */}
             <ProfileSection />
           </RightBlock>
         </Header>

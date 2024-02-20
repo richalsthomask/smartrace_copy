@@ -20,6 +20,7 @@ import FormField from "../../FormField";
 import * as Yup from "yup";
 import Inputs from "../../Inputs";
 import {
+  formModalFiveToggler,
   getBreedCheckDecisionType,
   getCamelSearchList,
   getDecisionMode,
@@ -35,8 +36,10 @@ import {
 import _ from "lodash";
 import { RadioGroupWrapper, StyledCheckbox } from "../AgeCheck/style";
 import Buttons from "../../Buttons";
+import { resetCamel } from "../../../store/slices/bannedCamelSlice";
+import ReadOnlyTextField from "../../ReadOnlyTextField";
 
-function BreedCheckForm() {
+function BreedCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
   const { locale, back } = useRouter();
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -61,6 +64,9 @@ function BreedCheckForm() {
     TrackId: Yup.string().required(() =>
       t("validation:age_check_TrackId_required")
     ),
+    // InitialDecisionAgeCheck: Yup.string().required(() =>
+    //   t("validation:age_check_InitialDecisionAgeCheck_required")
+    // ),
   });
 
   const handleCamelPopupScroll = async (e: React.UIEvent<HTMLDivElement>) => {
@@ -127,7 +133,9 @@ function BreedCheckForm() {
         })
       );
       dispatch(resetAgeBreedCheckDetails());
-      back();
+      dispatch(formModalFiveToggler(false));
+      dispatch(resetCamel());
+      setCurrentPage(1);
     } else {
       setErrors(resultAction?.payload);
     }
@@ -153,7 +161,7 @@ function BreedCheckForm() {
         {({ submitForm, resetForm, setFieldValue, values }) => (
           <Form layout="vertical" autoComplete="off">
             <Row gutter={[16, 8]}>
-              <Col xs={24} sm={24} md={24} lg={12} xl={8} xxl={8}>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                 <FormField
                   showSearch
                   isSearchable
@@ -195,78 +203,6 @@ function BreedCheckForm() {
           <CamelDetailsLoader />
         </CamelDetails>
       ) : camel ? (
-        <CamelDetails>
-          <DetailItem>
-            <Label>
-              {t("common:banned_camel_details_label_MicrochipNumber")}
-            </Label>
-            <Value>{camel?.MicrochipNumber || "-"}</Value>
-          </DetailItem>
-          <DetailItem>
-            <Label>
-              {t("common:self_training_camel_details_label_CamelName")}
-            </Label>
-            <Value>
-              {locale === "ar"
-                ? camel?.CamelNameA || "-"
-                : camel?.CamelNameE || "-"}
-            </Value>
-          </DetailItem>
-          <DetailItem>
-            <Label>{t("common:self_training_camel_details_label_Age")}</Label>
-            <Value>{camel?.AgeName || "-"}</Value>
-          </DetailItem>
-          <DetailItem>
-            <Label>{t("common:banned_camel_details_label_GenderName")}</Label>
-            <Value>{camel?.GenderName || "-"}</Value>
-          </DetailItem>
-          <DetailItem>
-            <Label>
-              {t("common:self_training_camel_details_label_Category")}
-            </Label>
-            <Value>{camel?.CamelCategoryName || "-"}</Value>
-          </DetailItem>
-          <DetailItem>
-            <Label>
-              {t("common:self_training_camel_details_label_ParticipantNumber")}
-            </Label>
-            <Value>{camel?.ParticipantNumber || "-"}</Value>
-          </DetailItem>
-          <DetailItem>
-            <Label>
-              {t("common:self_training_camel_details_label_ParticipantName")}
-            </Label>
-            <Value>
-              {locale === "ar"
-                ? camel?.ParticipantA || "-"
-                : camel?.ParticipantE || "-"}
-            </Value>
-          </DetailItem>
-          <DetailItem>
-            <Label>
-              {t("common:self_training_camel_details_label_TrainerNumber")}
-            </Label>
-            <Value>{camel?.TrainerNumber || "-"}</Value>
-          </DetailItem>
-          <DetailItem>
-            <Label>
-              {t("common:self_training_camel_details_label_TrainerName")}
-            </Label>
-            <Value>
-              {locale === "ar"
-                ? camel?.TrainerNameA || "-"
-                : camel?.TrainerNameA || "-"}
-            </Value>
-          </DetailItem>
-          <DetailItem>
-            <Label>
-              {t("common:self_training_camel_details_label_TrainerNumber")}
-            </Label>
-            <Value>{camel?.TrainerNumber || "-"}</Value>
-          </DetailItem>
-        </CamelDetails>
-      ) : null}
-      {camel ? (
         <Formik
           initialValues={{
             Type: 2,
@@ -300,14 +236,10 @@ function BreedCheckForm() {
           }) => (
             <Form layout="vertical" autoComplete="off">
               <Row gutter={[16, 8]}>
-                <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
-                  <FormField
-                    component={Inputs.Input}
-                    name="ContactNo"
-                    label={t("form:age_check_label_ContactNo")}
-                    placeholder={t("form:age_check_placeholder_ContactNo")}
-                    children={undefined}
-                    submitButton={undefined}
+                <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                  <ReadOnlyTextField
+                    label={t("common:age_check_details_micropchipNumber")}
+                    value={camel?.MicrochipNumber || "-"}
                   />
                 </Col>
                 <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
@@ -334,6 +266,68 @@ function BreedCheckForm() {
                       </SelectOption.Option>
                     ))}
                   </FormField>
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                  <ReadOnlyTextField
+                    label={t("common:self_training_camel_details_label_Age")}
+                    value={camel?.AgeName || "-"}
+                  />
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                  <ReadOnlyTextField
+                    label={t(
+                      "common:self_training_camel_details_label_Category"
+                    )}
+                    value={camel?.CamelCategoryName || "-"}
+                  />
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                  <ReadOnlyTextField
+                    label={t("common:breed_check_details_owner_number")}
+                    value={camel?.DisplayParticipantNumber || "-"}
+                  />
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                  <ReadOnlyTextField
+                    label={t("common:age_check_details_owner")}
+                    value={
+                      locale === "ar"
+                        ? camel?.ParticipantA || "-"
+                        : camel?.ParticipantE || "-"
+                    }
+                  />
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                  <ReadOnlyTextField
+                    label={t("common:breed_check_details_trainer_number")}
+                    value={camel?.DisplayTrainerNumber || "-"}
+                  />
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                  <ReadOnlyTextField
+                    label={t("common:breed_check_details_trainer")}
+                    value={
+                      locale === "ar"
+                        ? camel?.TrainerNameA || "-"
+                        : camel?.TrainerNameE || "-"
+                    }
+                  />
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
+                  <FormField
+                    component={Inputs.Input}
+                    name="ContactNo"
+                    label={t("form:age_check_label_ContactNo")}
+                    placeholder={t("form:age_check_placeholder_ContactNo")}
+                    children={undefined}
+                    submitButton={undefined}
+                  />
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                  <ReadOnlyTextField
+                    label={t("common:breed_check_details_ParticipantIdNumber")}
+                    value={camel?.ParticipantIdNumber || "-"}
+                  />
                 </Col>
                 <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
                   <RadioGroupWrapper>

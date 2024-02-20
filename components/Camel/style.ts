@@ -10,15 +10,18 @@ export const CamelDetails = styled.div`
 export const DetailItem = styled.div`
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   flex-wrap: wrap;
 `;
 
 export const Label = styled.p`
-  margin: 5px;
   font-size: 14px;
   font-weight: 400;
   color: ${(props) => props.theme.colors.DEEPRESERVOIR};
+  ::after {
+    content: ":";
+    margin: 5px;
+  }
 `;
 
 export const Value = styled.p`

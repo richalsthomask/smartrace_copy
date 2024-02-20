@@ -39,6 +39,7 @@ import HoldUnholdBreedCheckFormModal from "./HoldUnholdBreedCheckFormModal";
 import SendPendingBreedCheckMessageFormModal from "./SendPendingBreedCheckMessageFormModal";
 import DocumentUpload from "../../DocumentUpload";
 import DocumentViewer from "../../DocumentViewer";
+import BreedCheckFormModal from "./BreedCheckFormModal";
 
 function BreedCheck() {
   const router = useRouter();
@@ -270,6 +271,7 @@ function BreedCheck() {
       <DocumentUpload keyValue={selectedAgeBreedCheckId} docSource="BRC" />
       <DocumentViewer keyValue={selectedAgeBreedCheckId} docSource="BRC" />
       <SendPendingBreedCheckMessageFormModal />
+      <BreedCheckFormModal setCurrentPage={setCurrentPage} />
     </Fragment>
   );
 }

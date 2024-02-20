@@ -8,6 +8,7 @@ import { useRouter } from "next/router";
 import BreedCheckContent from "../../../components/Camel/BreedCheck";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import { resetAgeBreedCheckDetails } from "../../../store/slices/ageBreedCheckSlice";
+import { formModalFiveToggler } from "../../../store/slices/commonSlice";
 
 function BreedCheck() {
   const { t } = useTranslation();
@@ -31,9 +32,10 @@ function BreedCheck() {
           <Buttons.Add
             onClick={() => {
               dispatch(resetAgeBreedCheckDetails());
-              router.push({
-                pathname: "/Camel/BreedCheck/NewBreedCheck",
-              });
+              dispatch(formModalFiveToggler(true));
+              // router.push({
+              //   pathname: "/Camel/BreedCheck/NewBreedCheck",
+              // });
             }}
           >
             {t("common:btn_text_new_breed_check")}

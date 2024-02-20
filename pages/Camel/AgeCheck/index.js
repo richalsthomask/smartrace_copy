@@ -34,7 +34,7 @@ function AgeCheck() {
           <Buttons.Add
             onClick={() => {
               dispatch(formModalFiveToggler(true));
-              // dispatch(resetAgeBreedCheckDetails());
+              dispatch(resetAgeBreedCheckDetails());
               // router.push({
               //   pathname: "/Camel/AgeCheck/NewAgeCheck",
               // });

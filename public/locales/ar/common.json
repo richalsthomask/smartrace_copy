@@ -240,6 +240,19 @@
 
   "__comment_age_check_page": "تسنين",
   "bread_crumb_title_age_check": "تهجين",
+  "age_check_details_title": "تفاصيل التحقق من العمر - {{applicationNo}}",
+  "age_check_details_select_camel": "حدد الجمل",
+  "age_check_details_micropchipNumber": "رقم الرقاقة الدقيقة",
+  "age_check_details_owner": "مالك",
+  "age_check_details_old_category": "الفئة القديمة",
+  "age_check_details_age": "عمر",
+  "age_check_details_new_category": "فئة جديدة",
+  "age_check_details_label_Status": "حالة",
+  "breed_check_details_title": "تفاصيل فحص السلالة - {{applicationNo}}",
+  "breed_check_details_owner_number": "رقم المالك",
+  "breed_check_details_trainer_number": "رقم المدرب",
+  "breed_check_details_trainer": "مدرب",
+  "breed_check_details_ParticipantIdNumber": "رقم بطاقة الهوية",
 
   "__comment_self_training_page": "إنتاج شخصي",
   "bread_crumb_title_self_training": "إنتاج شخصي",
@@ -286,6 +299,7 @@
 
   "__comment_banned_camels_page": "المطايا المحظورة",
   "bread_crumb_title_banned_camels": "المطايا المحظورة",
+  "banned_camels_table_column_camel_id": "معرف الجمل",
   "banned_camel_card_title": "المطايا المحظورة",
   "banned_camel_card_sub_title": "إدارة المطايا بسهولة",
   "banned_camels_table_column_PeriodFrom": "من الفترة",
@@ -303,6 +317,8 @@
   "banned_camel_new_ban_created_successfully": "تم إضافة حظر مطية بنجاح",
   "banned_camel_delete_confirm_text": "سيتم حذف معاملة الحظر المحددة. هل تؤكد؟",
   "banned_camel_delete_success": "تم حذف الجمل المحظورة بنجاح",
+  "banned_details_title": "تفاصيل الجمل المحظورة - {{applicationNo}}",
+  "banned_camel_details_GenderName": "جنس",
 
   "__comment_local_camels_page": "المطايا المحلية",
   "bread_crumb_title_local_camels": "المطايا المحلية",
@@ -312,6 +328,7 @@
   "local_camel_single_deleted_successfully": "تم  حذف تثبيت مطية مواطن لنجاح",
   "local_camel_modal_title_add_local_camel": "إضافه تثبيت مطية مواطن",
   "local_camel_new_local_camel_created_successfully": "تم إضافة تثبيت مطية مواطن بنجاح",
+  "local_camels_camel_name": "اسم الجمل",
 
   "__comment_trophy_qualification_page": "تأهيل الرمز",
   "bread_crumb_title_trophy_qualification": "تأهيل الرمز",
@@ -568,6 +585,7 @@
   "bread_crumb_title_edit_breed_check": "تعديل طلب التهجين",
   "breed_check_send_pending_message_modal_title": "إرسال رسالة لطلبات التهجين الجارية",
   "age_check_form_modal_title": "طلب فحص العصر الجديد",
+  "breed_check_form_modal_title": "طلب فحص السلالة الجديدة",
   "no_breed_check_inprogress_results": "لا توجد نتائج فحص السلالة",
   "age_breed_check_table_column_Owner": "مالك",
 

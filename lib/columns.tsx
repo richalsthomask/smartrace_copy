@@ -228,7 +228,6 @@ export let searchCamelsColumns = (
         record?.LinkedMicroChipNumbers,
         ","
       );
-      console.log("linked muxc", linkedMicrochipNumbers);
       return (
         <div>
           <TableGreyText>{record?.MicrochipNumber}</TableGreyText>
@@ -752,17 +751,12 @@ export let bannedCamelsColumns = (
   handleDeleteBannedCamel: any
 ) => [
   {
-    title: t("common:banned_camels_table_column_id"),
-    dataIndex: "Id",
-    key: "Id",
+    title: t("common:banned_camels_table_column_camel_id"),
+    dataIndex: "CamelId",
+    key: "CamelId",
     align: "center",
     render: (text: any, record: any, index: any) => (
-      <Buttons.Ghost
-        onClick={() => handleBannedCamelIdClick(record.Id)}
-        style={{ padding: 0 }}
-      >
-        <TableYellowText>{text}</TableYellowText>
-      </Buttons.Ghost>
+      <TableBlackText noWrap={false}>{text}</TableBlackText>
     ),
   },
   {
@@ -888,20 +882,31 @@ export let bannedCamelsColumns = (
     dataIndex: "DeleteQualification",
     key: "Action",
     render: (text: any, record: any, index: any) =>
-      record?.Source === "DXB" && !record?.IsDeleted ? (
-        <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
-          <Popconfirm
-            placement="bottom"
-            title={t("common:popup_confirm_alert_text")}
-            description={t("common:banned_camel_delete_confirm_text")}
-            onConfirm={() => handleDeleteBannedCamel(record?.Id)}
-            okText={t("common:popup_confirm_ok_text")}
-            cancelText={t("common:popup_confirm_cancel_text")}
-            loading={false}
-          >
-            <Icons.Trash />
-          </Popconfirm>
-        </Tooltip>
+      record?.Source === "DXB" && !record?.IsDeleted && record?.IsActive ? (
+        <Space>
+          <Tooltip placement="top" title={t("common:table_tooltip_edit")}>
+            <Buttons.Ghost
+              onClick={() => {
+                handleBannedCamelIdClick(record.Id);
+              }}
+            >
+              <Icons.EditTwo />
+            </Buttons.Ghost>
+          </Tooltip>
+          <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:banned_camel_delete_confirm_text")}
+              onConfirm={() => handleDeleteBannedCamel(record?.Id)}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}
+            >
+              <Icons.Trash />
+            </Popconfirm>
+          </Tooltip>
+        </Space>
       ) : null,
   },
 ];
@@ -2847,7 +2852,9 @@ export let camelAgeBreedCheckAppointmentsColumns = (
     key: "action",
     align: "center",
     render: (text: any, record: any, index: any) =>
-      record?.Status === 3 ? null : (
+      record?.Status === 3 ? (
+        <TableBlackText noWrap={false}>{record?.StatusName}</TableBlackText>
+      ) : (
         <Space size={"middle"}>
           <Tooltip
             placement="top"
