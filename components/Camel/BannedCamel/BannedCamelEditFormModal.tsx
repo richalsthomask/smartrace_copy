@@ -11,6 +11,7 @@ function BannedCamelEditFormModal() {
   const dispatch = useDispatch();
   const { formModalTwoVisible } = useSelector((state: any) => state.common);
   const { bannedCamel } = useSelector((state: any) => state.bannedCamel);
+
   return (
     <Modal
       title={

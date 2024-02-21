@@ -1,6 +1,7 @@
 import axiosInstance from "../../apis";
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { createNotification } from "./toastNotificationSlice";
+import _ from "lodash";
 
 // Define a type for the slice state
 export interface TarsisAppointmentState {
@@ -411,8 +412,28 @@ const tarsisAppointmentSlice = createSlice({
       })
       .addCase(
         activateInactivateSchedule.fulfilled,
-        (state, action: PayloadAction<any>) => {
+        (state, action: PayloadAction<any, any, any>) => {
+          console.log("action", action);
           if (action.payload) {
+            const Id = action.meta.arg.Id;
+            const existingTarsisScheduleIndex = _.findIndex(
+              state.tarsisScheduleList,
+              {
+                Id,
+              }
+            );
+            if (existingTarsisScheduleIndex > -1) {
+              const tempTarsisSchedule = [...state.tarsisScheduleList];
+              const updatedObj = {
+                ...tempTarsisSchedule[existingTarsisScheduleIndex],
+                IsActive: tempTarsisSchedule[existingTarsisScheduleIndex]
+                  ?.IsActive
+                  ? false
+                  : true,
+              };
+              state.tarsisScheduleList[existingTarsisScheduleIndex] =
+                updatedObj;
+            }
             state.message = action.payload.message;
           }
         }

@@ -12,6 +12,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { CamelDetails, DetailItem, Label, Value } from "../style";
 import {
   formModalTwoToggler,
+  getBanTransactionReason,
   getCamelSearchList,
   resetCamelSearchList,
 } from "../../../store/slices/commonSlice";
@@ -24,6 +25,7 @@ import {
 import dayjs from "dayjs";
 import ReadOnlyTextField from "../../ReadOnlyTextField";
 import { ENDINDEX } from "../../../lib/constants";
+import { getCamelDetailById } from "../../../store/slices/camelSlice";
 
 function BannedCamelEditForm() {
   const { locale } = useRouter();
@@ -180,7 +182,14 @@ function BannedCamelEditForm() {
                     <FormField
                       showSearch
                       isSearchable
-                      onSelect={submitForm}
+                      onSelect={(value: any) => {
+                        dispatch(
+                          getCamelDetailById({
+                            camelId: value,
+                          }) as any
+                        );
+                        dispatch(getBanTransactionReason({}) as any);
+                      }}
                       name="CamelId"
                       validateStatus={false}
                       submitButton={undefined}

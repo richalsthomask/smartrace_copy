@@ -15,13 +15,19 @@ import _ from "lodash";
 import { ScheduleFormCamelAgeButtonContainer } from "../style";
 import {
   createNewTarsisSchedule,
+  getTarsisList,
   resetTarsisSchedule,
   updateTarsisSchedule,
 } from "../../../store/slices/tarsisAppointmentSlice";
 import { FormLoaderTwo } from "../../Loaders";
 import dayjs from "dayjs";
+import { ENDINDEX } from "../../../lib/constants";
 
-function ScheduleForm() {
+function ScheduleForm({
+  selectedTarsisStatusName,
+}: {
+  selectedTarsisStatusName: any;
+}) {
   const { locale } = useRouter();
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -78,6 +84,13 @@ function ScheduleForm() {
         })
       );
       dispatch(formModalTwoToggler(false));
+      dispatch(
+        getTarsisList({
+          beginIndex: 0,
+          endIndex: ENDINDEX,
+          status: selectedTarsisStatusName,
+        }) as any
+      );
     } else {
       setErrors(resultAction?.payload);
     }
@@ -103,6 +116,13 @@ function ScheduleForm() {
       );
       dispatch(formModalTwoToggler(false));
       dispatch(resetTarsisSchedule());
+      dispatch(
+        getTarsisList({
+          beginIndex: 0,
+          endIndex: ENDINDEX,
+          status: selectedTarsisStatusName,
+        }) as any
+      );
     } else {
       setErrors(resultAction?.payload);
     }

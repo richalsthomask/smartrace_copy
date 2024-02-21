@@ -12,7 +12,11 @@ import {
   resetTarsisSchedule,
 } from "../../../store/slices/tarsisAppointmentSlice";
 
-function ScheduleFormModal() {
+function ScheduleFormModal({
+  selectedTarsisStatusName,
+}: {
+  selectedTarsisStatusName: any;
+}) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { formModalTwoVisible } = useSelector((state: any) => state.common);
@@ -35,7 +39,7 @@ function ScheduleFormModal() {
       destroyOnClose
       maskClosable={false}
     >
-      <ScheduleForm />
+      <ScheduleForm selectedTarsisStatusName={selectedTarsisStatusName} />
     </Modal>
   );
 }

@@ -526,7 +526,7 @@ export let selfTrainingCamelsColumns = (t: any, locale: any) => [
     key: "trainer_banned",
     align: "center",
     render: (text: any, record: any, index: any) =>
-      record?.Lock ? <Active /> : <Inactive />,
+      record?.Lock ? <Yes /> : <No />,
   },
   {
     title: t("common:self_training__table_column_source"),

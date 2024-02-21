@@ -45,7 +45,6 @@ function ManageSchedule() {
           type: "success",
         })
       );
-      dispatch(formModalToggler(false));
     } else {
       dispatch(
         createNotification({

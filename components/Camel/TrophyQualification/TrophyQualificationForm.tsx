@@ -25,6 +25,7 @@ import {
   getRaceListByEvent,
   getRoundListByRace,
 } from "../../../store/slices/eventsSlice";
+import ReadOnlyTextField from "../../ReadOnlyTextField";
 
 function TrophyQualificationForm() {
   const { locale } = useRouter();
@@ -277,75 +278,67 @@ function TrophyQualificationForm() {
                   ))}
                 </FormField>
               </Col>
-            </Row>
-            {camelFetchingStatus === "loading" ? (
-              <CamelDetails>
-                <CamelDetailsLoader />
-              </CamelDetails>
-            ) : camel ? (
-              <CamelDetails>
-                <DetailItem>
-                  <Label>
-                    {t("common:self_training_camel_details_label_CamelName")}
-                  </Label>
-                  <Value>
-                    {locale === "ar"
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:local_camels_camel_name")}
+                  value={
+                    locale === "ar"
                       ? camel?.CamelNameA || "-"
-                      : camel?.CamelNameE || "-"}
-                  </Value>
-                </DetailItem>
-                <DetailItem>
-                  <Label>
-                    {t("common:self_training_camel_details_label_Age")}
-                  </Label>
-                  <Value>{camel?.AgeName || "-"}</Value>
-                </DetailItem>
-                <DetailItem>
-                  <Label>
-                    {t("common:self_training_camel_details_label_Category")}
-                  </Label>
-                  <Value>{camel?.CamelCategoryName || "-"}</Value>
-                </DetailItem>
-                <DetailItem>
-                  <Label>
-                    {t(
-                      "common:self_training_camel_details_label_ParticipantNumber"
-                    )}
-                  </Label>
-                  <Value>{camel?.ParticipantNumber || "-"}</Value>
-                </DetailItem>
-                <DetailItem>
-                  <Label>
-                    {t(
-                      "common:self_training_camel_details_label_ParticipantName"
-                    )}
-                  </Label>
-                  <Value>
-                    {locale === "ar"
+                      : camel?.CamelNameE || "-"
+                  }
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:age_check_details_micropchipNumber")}
+                  value={camel?.MicrochipNumber || "-"}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:self_training_camel_details_label_Age")}
+                  value={camel?.AgeName || "-"}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:self_training_camel_details_label_Category")}
+                  value={camel?.CamelCategoryName || "-"}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:breed_check_details_owner_number")}
+                  value={camel?.DisplayParticipantNumber || "-"}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:age_check_details_owner")}
+                  value={
+                    locale === "ar"
                       ? camel?.ParticipantA || "-"
-                      : camel?.ParticipantE || "-"}
-                  </Value>
-                </DetailItem>
-                <DetailItem>
-                  <Label>
-                    {t(
-                      "common:self_training_camel_details_label_TrainerNumber"
-                    )}
-                  </Label>
-                  <Value>{camel?.TrainerNumber || "-"}</Value>
-                </DetailItem>
-                <DetailItem>
-                  <Label>
-                    {t("common:self_training_camel_details_label_TrainerName")}
-                  </Label>
-                  <Value>
-                    {locale === "ar"
+                      : camel?.ParticipantE || "-"
+                  }
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:breed_check_details_trainer_number")}
+                  value={camel?.DisplayTrainerNumber || "-"}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:breed_check_details_trainer")}
+                  value={
+                    locale === "ar"
                       ? camel?.TrainerNameA || "-"
-                      : camel?.TrainerNameA || "-"}
-                  </Value>
-                </DetailItem>
-              </CamelDetails>
-            ) : null}
+                      : camel?.TrainerNameE || "-"
+                  }
+                />
+              </Col>
+            </Row>
             <Divider />
             <Row justify="end">
               <Col>

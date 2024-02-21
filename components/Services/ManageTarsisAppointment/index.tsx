@@ -197,7 +197,7 @@ function ManageTarsisAppointment({
         />
       )}
       <ManageScheduleModal />
-      <ScheduleFormModal />
+      <ScheduleFormModal selectedTarsisStatusName={selectedTarsisStatusName} />
       <UpdateLocationFormModal />
     </Fragment>
   );

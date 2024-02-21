@@ -6,9 +6,7 @@ import FormField from "../../FormField";
 import { useTranslation } from "react-i18next";
 import { ENDINDEX } from "../../../lib/constants";
 import React, { Fragment, useState } from "react";
-import { CamelDetailsLoader } from "../../Loaders";
 import { useDispatch, useSelector } from "react-redux";
-import { CamelDetails, DetailItem, Label, Value } from "../style";
 import { getEventsListForRace } from "../../../store/slices/eventsSlice";
 import { Col, Divider, Form, Row, Select as SelectOption, Space } from "antd";
 import { createNewQualification } from "../../../store/slices/qualificationSlice";
@@ -21,6 +19,7 @@ import {
   formModalToggler,
   getCamelSearchList,
 } from "../../../store/slices/commonSlice";
+import ReadOnlyTextField from "../../ReadOnlyTextField";
 
 function QualificationForm() {
   const { locale } = useRouter();
@@ -109,26 +108,32 @@ function QualificationForm() {
     <Fragment>
       <Formik
         initialValues={{
-          camelId: null,
+          EventId: null,
         }}
-        onSubmit={(data) => {
-          dispatch(
-            getCamelDetailById({
-              camelId: data?.camelId,
-            }) as any
-          );
-          dispatch(getEventsListForRace({}) as any);
+        onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
+          const payload = {
+            ...data,
+            CamelId: camel?.Id,
+          };
+          saveData(payload, setErrors, resetForm, setSubmitting);
         }}
       >
-        {({ submitForm, resetForm, setFieldValue, values }) => (
-          <Form>
+        {({ submitForm, resetForm, setFieldValue, values, isSubmitting }) => (
+          <Form layout="vertical" autoComplete="off">
             <Row gutter={[16, 8]}>
-              <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                 <FormField
                   showSearch
                   isSearchable
-                  onSelect={submitForm}
-                  name="camelId"
+                  onSelect={(value: any) => {
+                    dispatch(
+                      getCamelDetailById({
+                        camelId: value,
+                      }) as any
+                    );
+                    dispatch(getEventsListForRace({}) as any);
+                  }}
+                  name="CamelId"
                   validateStatus={false}
                   submitButton={undefined}
                   component={Inputs.Select}
@@ -158,136 +163,113 @@ function QualificationForm() {
                   ))}
                 </FormField>
               </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <FormField
+                  showSearch
+                  name="EventId"
+                  validateStatus={false}
+                  submitButton={undefined}
+                  component={Inputs.Select}
+                  optionFilterProp="children"
+                  loading={eventListForRaceStatus === "loading"}
+                  label={t("form:qualification_label_EventId")}
+                  placeholder={t("form:qualification_placeholder_EventId")}
+                >
+                  {eventListForRace?.map((item: any, index: any) => (
+                    <SelectOption.Option
+                      key={`events-for-race-list-item-${
+                        item?.Id + "-" + item?.EventsNameA + index
+                      }`}
+                      value={item?.Id}
+                    >
+                      {locale === "ar" ? item?.EventsNameA : item?.EventsNameE}
+                    </SelectOption.Option>
+                  ))}
+                </FormField>
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:local_camels_camel_name")}
+                  value={
+                    locale === "ar"
+                      ? camel?.CamelNameA || "-"
+                      : camel?.CamelNameE || "-"
+                  }
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:age_check_details_micropchipNumber")}
+                  value={camel?.MicrochipNumber || "-"}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:self_training_camel_details_label_Age")}
+                  value={camel?.AgeName || "-"}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:self_training_camel_details_label_Category")}
+                  value={camel?.CamelCategoryName || "-"}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:breed_check_details_owner_number")}
+                  value={camel?.DisplayParticipantNumber || "-"}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:age_check_details_owner")}
+                  value={
+                    locale === "ar"
+                      ? camel?.ParticipantA || "-"
+                      : camel?.ParticipantE || "-"
+                  }
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:breed_check_details_trainer_number")}
+                  value={camel?.DisplayTrainerNumber || "-"}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:breed_check_details_trainer")}
+                  value={
+                    locale === "ar"
+                      ? camel?.TrainerNameA || "-"
+                      : camel?.TrainerNameE || "-"
+                  }
+                />
+              </Col>
+            </Row>
+            <Divider />
+            <Row justify="end">
+              <Col>
+                <Space>
+                  <Buttons.Button
+                    filled={false}
+                    onClick={() => {
+                      dispatch(formModalToggler(false));
+                      dispatch(resetCamel());
+                    }}
+                  >
+                    {t("common:button_text_cancel")}
+                  </Buttons.Button>
+                  <Buttons.Button onClick={submitForm} loading={isSubmitting}>
+                    {t("common:button_text_save")}
+                  </Buttons.Button>
+                </Space>
+              </Col>
             </Row>
           </Form>
         )}
       </Formik>
-      {camelFetchingStatus === "loading" ? (
-        <CamelDetails>
-          <CamelDetailsLoader />
-        </CamelDetails>
-      ) : camel ? (
-        <CamelDetails>
-          <DetailItem>
-            <Label>
-              {t("common:self_training_camel_details_label_CamelName")}
-            </Label>
-            <Value>
-              {locale === "ar"
-                ? camel?.CamelNameA || "-"
-                : camel?.CamelNameE || "-"}
-            </Value>
-          </DetailItem>
-          <DetailItem>
-            <Label>{t("common:self_training_camel_details_label_Age")}</Label>
-            <Value>{camel?.AgeName || "-"}</Value>
-          </DetailItem>
-          <DetailItem>
-            <Label>
-              {t("common:self_training_camel_details_label_Category")}
-            </Label>
-            <Value>{camel?.CamelCategoryName || "-"}</Value>
-          </DetailItem>
-          <DetailItem>
-            <Label>
-              {t("common:self_training_camel_details_label_ParticipantNumber")}
-            </Label>
-            <Value>{camel?.ParticipantNumber || "-"}</Value>
-          </DetailItem>
-          <DetailItem>
-            <Label>
-              {t("common:self_training_camel_details_label_ParticipantName")}
-            </Label>
-            <Value>
-              {locale === "ar"
-                ? camel?.ParticipantA || "-"
-                : camel?.ParticipantE || "-"}
-            </Value>
-          </DetailItem>
-          <DetailItem>
-            <Label>
-              {t("common:self_training_camel_details_label_TrainerNumber")}
-            </Label>
-            <Value>{camel?.TrainerNumber || "-"}</Value>
-          </DetailItem>
-          <DetailItem>
-            <Label>
-              {t("common:self_training_camel_details_label_TrainerName")}
-            </Label>
-            <Value>
-              {locale === "ar"
-                ? camel?.TrainerNameA || "-"
-                : camel?.TrainerNameA || "-"}
-            </Value>
-          </DetailItem>
-        </CamelDetails>
-      ) : null}
-      {camel ? (
-        <Formik
-          initialValues={{
-            EventId: null,
-          }}
-          onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
-            const payload = {
-              ...data,
-              CamelId: camel?.Id,
-            };
-            saveData(payload, setErrors, resetForm, setSubmitting);
-          }}
-        >
-          {({ submitForm, resetForm, setFieldValue, values, isSubmitting }) => (
-            <Form layout="vertical" autoComplete="off">
-              <Row gutter={[16, 8]}>
-                <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
-                  <FormField
-                    showSearch
-                    name="EventId"
-                    validateStatus={false}
-                    submitButton={undefined}
-                    component={Inputs.Select}
-                    optionFilterProp="children"
-                    loading={eventListForRaceStatus === "loading"}
-                    label={t("form:qualification_label_EventId")}
-                    placeholder={t("form:qualification_placeholder_EventId")}
-                  >
-                    {eventListForRace?.map((item: any, index: any) => (
-                      <SelectOption.Option
-                        key={`events-for-race-list-item-${
-                          item?.Id + "-" + item?.EventsNameA + index
-                        }`}
-                        value={item?.Id}
-                      >
-                        {locale === "ar"
-                          ? item?.EventsNameA
-                          : item?.EventsNameE}
-                      </SelectOption.Option>
-                    ))}
-                  </FormField>
-                </Col>
-              </Row>
-              <Divider />
-              <Row justify="end">
-                <Col>
-                  <Space>
-                    <Buttons.Button
-                      filled={false}
-                      onClick={() => {
-                        dispatch(formModalToggler(false));
-                        dispatch(resetCamel());
-                      }}
-                    >
-                      {t("common:button_text_cancel")}
-                    </Buttons.Button>
-                    <Buttons.Button onClick={submitForm} loading={isSubmitting}>
-                      {t("common:button_text_save")}
-                    </Buttons.Button>
-                  </Space>
-                </Col>
-              </Row>
-            </Form>
-          )}
-        </Formik>
-      ) : null}
     </Fragment>
   );
 }
