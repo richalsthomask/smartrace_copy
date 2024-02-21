@@ -8,7 +8,7 @@ import React, { useEffect, useState } from "react";
 import { FormLoader } from "../../Loaders";
 import { useTranslation } from "react-i18next";
 import { Label, SwitchWrapper } from "../style";
-import { ENDINDEX } from "../../../lib/constants";
+import { ENDINDEX, colors } from "../../../lib/constants";
 import Switch from "../../../components/CustomSwitch";
 import { useDispatch, useSelector } from "react-redux";
 import { Col, Divider, Form, Row, Select as SelectOption, Space } from "antd";
@@ -322,14 +322,48 @@ function SearchCamelForm() {
               </FormField>
             </Col>
             <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-              <FormField
-                component={Inputs.Input}
-                name="MicrochipNumber"
-                label={t("form:search_camel_label_MicrochipNumber")}
-                placeholder={t("form:search_camel_placeholder_MicrochipNumber")}
-                children={undefined}
-                submitButton={undefined}
-              />
+              <div
+                style={{
+                  position: "relative",
+                }}
+              >
+                <FormField
+                  component={Inputs.Input}
+                  name="MicrochipNumber"
+                  label={t("form:search_camel_label_MicrochipNumber")}
+                  placeholder={t(
+                    "form:search_camel_placeholder_MicrochipNumber"
+                  )}
+                  children={undefined}
+                  submitButton={undefined}
+                />
+                {camel && camel?.LinkedMicroChipNumbers ? (
+                  <div
+                    style={{
+                      position: "absolute",
+                      bottom: "-22px",
+                      left: 0,
+                    }}
+                  >
+                    {_.map(
+                      _.split(camel?.LinkedMicroChipNumbers),
+                      (linkedMicroChip) => (
+                        <span
+                          style={{
+                            padding: "4px",
+                            fontSize: "12px",
+                            background: colors?.NEARSIGHTED,
+                            borderRadius: "15px",
+                            color: colors.MIDNIGHTPINES,
+                          }}
+                        >
+                          {linkedMicroChip}
+                        </span>
+                      )
+                    )}
+                  </div>
+                ) : null}
+              </div>
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
               <FormField
