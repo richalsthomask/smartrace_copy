@@ -57,6 +57,10 @@ export interface CommonState {
   finePaymentTypeListStatus: string;
   camelTransferTypeList: any[];
   camelTransferTypeListStatus: string;
+  trainersList: any[];
+  trainerListStatus: string;
+  ageBreedCheckStatusList: any[];
+  ageBreedCheckStatusListStatus: string;
   message: string | null;
   formModalVisible: boolean;
   formModalTwoVisible: boolean;
@@ -125,6 +129,10 @@ const initialState: CommonState = {
   finePaymentTypeListStatus: "idle",
   camelTransferTypeList: [],
   camelTransferTypeListStatus: "idle",
+  trainersList: [],
+  trainerListStatus: "idle",
+  ageBreedCheckStatusList: [],
+  ageBreedCheckStatusListStatus: "idle",
   message: null,
   formModalVisible: false,
   formModalTwoVisible: false,
@@ -150,6 +158,19 @@ export const getCamelSearchList = createAsyncThunk(
 
 export const getParticipantSearchList = createAsyncThunk(
   "common/getParticipantSearchList",
+  async (params: any) => {
+    const response = await axiosInstance.get(
+      "Common/getParticipantSearchList",
+      {
+        params,
+      }
+    );
+    return response?.data;
+  }
+);
+
+export const getTrainerSearchList = createAsyncThunk(
+  "common/getTrainerSearchList",
   async (params: any) => {
     const response = await axiosInstance.get(
       "Common/getParticipantSearchList",
@@ -414,6 +435,16 @@ export const getCamelTransferType = createAsyncThunk(
   }
 );
 
+export const getAgeBreedCheckStatus = createAsyncThunk(
+  "common/getAgeBreedCheckStatus",
+  async (params: any) => {
+    const response = await axiosInstance.get("Common/getAgeBreedCheckStatus", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
 const commonSlice = createSlice({
   name: "common",
   initialState,
@@ -509,6 +540,32 @@ const commonSlice = createSlice({
       )
       .addCase(getParticipantSearchList.rejected, (state) => {
         state.participantListStatus = "failed";
+      })
+      .addCase(getTrainerSearchList.pending, (state) => {
+        state.trainerListStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getTrainerSearchList.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          const isSearch = action?.meta?.arg?.isSearch;
+          state.trainerListStatus = "succeeded";
+          if (action.payload.data) {
+            if (isSearch) {
+              state.trainersList = action?.payload?.data?.Participants || [];
+            } else {
+              state.trainersList =
+                [
+                  ...state.trainersList,
+                  ...action?.payload?.data?.Participants,
+                ] || [];
+            }
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getTrainerSearchList.rejected, (state) => {
+        state.trainerListStatus = "failed";
       })
       .addCase(getCamelAgeList.pending, (state) => {
         state.camelAgeListStatus = "loading";
@@ -934,6 +991,23 @@ const commonSlice = createSlice({
       )
       .addCase(getCamelTransferType.rejected, (state) => {
         state.camelTransferTypeListStatus = "failed";
+      })
+      .addCase(getAgeBreedCheckStatus.pending, (state) => {
+        state.ageBreedCheckStatusListStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getAgeBreedCheckStatus.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.ageBreedCheckStatusListStatus = "succeeded";
+          if (action.payload.data) {
+            state.ageBreedCheckStatusList = action.payload.data;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getAgeBreedCheckStatus.rejected, (state) => {
+        state.ageBreedCheckStatusListStatus = "failed";
       });
   },
 });

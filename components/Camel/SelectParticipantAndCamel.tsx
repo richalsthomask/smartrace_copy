@@ -13,6 +13,7 @@ import { getCamels, setFilters } from "../../store/slices/camelSlice";
 import {
   getCamelSearchList,
   getParticipantSearchList,
+  getTrainerSearchList,
 } from "../../store/slices/commonSlice";
 import {
   getSelfTrainList,
@@ -46,6 +47,8 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
     camelListStatus,
     participantsList,
     participantListStatus,
+    trainersList,
+    trainerListStatus,
   } = useSelector((state: any) => state.common);
 
   const handleCamelPopupScroll = async (e: React.UIEvent<HTMLDivElement>) => {
@@ -134,17 +137,62 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
     );
   };
 
+  const handleTrainerPopupScroll = async (e: React.UIEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLDivElement;
+    const isEndOfList =
+      target.scrollTop + target.offsetHeight === target.scrollHeight;
+
+    if (isEndOfList) {
+      await dispatch(
+        getTrainerSearchList({
+          searchText: searchText || "",
+          beginIndex: participantsList?.length, // Update with appropriate values
+          endIndex: participantsList?.length + ENDINDEX, // Update with appropriate values
+        }) as any
+      );
+    }
+  };
+
+  const handleTrainerSearch = async (value: string) => {
+    setTimeout(async () => {
+      await dispatch(
+        getTrainerSearchList({
+          searchText: value,
+          beginIndex: 0, // Update with appropriate values
+          endIndex: ENDINDEX, // Update with appropriate values
+          isSearch: true,
+        }) as any
+      );
+    }, 1000);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const handleTrainerSearchClick = async () => {
+    setSearchText("");
+    await dispatch(
+      getTrainerSearchList({
+        searchText: "",
+        beginIndex: 0,
+        endIndex: ENDINDEX,
+      }) as any // Add type assertion if needed
+    );
+  };
+
   return (
     <Wrapper>
       <Formik
         initialValues={{
           participantId: null,
           microchipNumber: null,
+          applicationNumber: "",
+          trainerId: null,
         }}
         onSubmit={(data) => {
           const payload = {
             participantId: data?.participantId || "",
             microchipNumber: data?.microchipNumber || "",
+            trainerId: data?.trainerId || "",
             beginIndex: 0,
             endIndex: 9,
           };
@@ -154,6 +202,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
               setFilters({
                 participantId: data?.participantId || "",
                 microchipNumber: data?.microchipNumber || "",
+                trainerId: data?.trainerId || "",
               })
             );
           } else if (type === "selfTrains") {
@@ -216,6 +265,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
             const payload = {
               participantId: data?.participantId || "",
               microchipNumber: data?.microchipNumber || "",
+              applicationNumber: data?.applicationNumber || "",
               beginIndex: 0,
               endIndex: 9,
               checkType: 1,
@@ -232,6 +282,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
             const payload = {
               participantId: data?.participantId || "",
               microchipNumber: data?.microchipNumber || "",
+              applicationNumber: data?.applicationNumber || "",
               beginIndex: 0,
               endIndex: 9,
               checkType: 2,
@@ -250,7 +301,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
         {({ submitForm, resetForm, setFieldValue, values }) => (
           <Form>
             <Row gutter={[16, 8]}>
-              <Col xs={24} sm={24} md={24} lg={24} xl={8} xxl={8}>
+              <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
                 <FormField
                   showSearch
                   isSearchable
@@ -288,7 +339,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                   ))}
                 </FormField>
               </Col>
-              <Col xs={24} sm={24} md={24} lg={24} xl={8} xxl={8}>
+              <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
                 <FormField
                   showSearch
                   isSearchable
@@ -324,7 +375,63 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                   ))}
                 </FormField>
               </Col>
-              <Col xs={24} sm={24} md={24} lg={24} xl={8} xxl={8}>
+              {type === "camels" ? (
+                <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+                  <FormField
+                    showSearch
+                    isSearchable
+                    allowClear
+                    onSelect={submitForm}
+                    name="trainerId"
+                    validateStatus={false}
+                    submitButton={undefined}
+                    component={Inputs.Select}
+                    optionFilterProp="children"
+                    onSearch={handleTrainerSearch}
+                    onPopupScroll={handleTrainerPopupScroll}
+                    onSearchClick={handleTrainerSearchClick}
+                    loading={trainerListStatus === "loading"}
+                    label={t(
+                      "common:select_participant_and_camel_label_trainer"
+                    )}
+                    placeholder={t(
+                      "common:select_participant_and_camel_placeholder_trainer"
+                    )}
+                  >
+                    {trainersList?.map((item: any, index: any) => (
+                      <SelectOption.Option
+                        key={`participant-list-item-${
+                          item?.ParticipantId + "-" + index
+                        }`}
+                        value={item?.ParticipantId}
+                      >
+                        {item?.CountryOfRegistrationCode +
+                          " - " +
+                          item?.ParticipantNumber +
+                          " - " +
+                          item?.ParticipantName}
+                      </SelectOption.Option>
+                    ))}
+                  </FormField>
+                </Col>
+              ) : null}
+              {type === "ageCkeck" || type === "breedCkeck" ? (
+                <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+                  <FormField
+                    component={Inputs.Input}
+                    name="applicationNumber"
+                    label={t(
+                      "common:select_participant_and_camel_label_applicationNumber"
+                    )}
+                    placeholder={t(
+                      "common:select_participant_and_camel_placeholder_applicationNumber"
+                    )}
+                    children={undefined}
+                    submitButton={undefined}
+                  />
+                </Col>
+              ) : null}
+              <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
                 <Buttons.Button onClick={submitForm}>
                   {t("common:button_text_search")}
                 </Buttons.Button>

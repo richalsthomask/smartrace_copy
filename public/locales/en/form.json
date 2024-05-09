@@ -228,6 +228,8 @@
   "age_breed_check_appointment_label_AttendedDate": "Attended Date",
   "age_breed_check_appointment_placeholder_AttendedDate": "Select attended date",
   "age_breed_check_label_DecisionMode": "Decision Mode",
+  "age_check_label_Status": "Status",
+  "age_check_placeholder_Status": "Select status",
 
   "__comment_event": "Event",
   "events_label_EventsNameA": "Event Name (Arabic)",

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { Fragment, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useDispatch, useSelector } from "react-redux";
@@ -14,6 +14,7 @@ import {
 } from "../../../../store/slices/ageBreedCheckSlice";
 import { Card, Divider } from "antd";
 import {
+  getAgeBreedCheckStatus,
   getAgeCheckDecisionType,
   getDecisionMode,
   getRaceTrackList,
@@ -46,6 +47,7 @@ function EditAgeCheck() {
       dispatch(getDecisionMode({}));
       dispatch(getRaceTrackList({}));
       dispatch(getAgeCheckDecisionType({}));
+      dispatch(getAgeBreedCheckStatus({}));
     }
   }, [dispatch, router, fetchDataNow]);
 
@@ -91,10 +93,18 @@ function EditAgeCheck() {
       <Card>
         <AgeCheckEditForm />
       </Card>
-      <Divider />
-      <AgeCheckInProgressResults />
-      <Divider />
-      <AgeCheckAppointments />
+      {ageBreedCheckDetails?.InProgressResultsCount > 0 ? (
+        <Fragment>
+          <Divider />
+          <AgeCheckInProgressResults />
+        </Fragment>
+      ) : null}
+      {ageBreedCheckDetails?.IsAppointmentRequired ? (
+        <Fragment>
+          <Divider />
+          <AgeCheckAppointments />
+        </Fragment>
+      ) : null}
     </MainLayout>
   );
 }

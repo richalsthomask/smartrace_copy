@@ -48,6 +48,9 @@ function BannedCamelForm() {
     PeriodFrom: Yup.string().required(() =>
       t("validation:banned_camel_PeriodFrom_required")
     ),
+    BanReason: Yup.string().required(() =>
+      t("validation:banned_camel_BanReason_required")
+    ),
     PeriodTo: Yup.string()
       .required(() => t("validation:banned_camel_PeriodTo_required"))
       .test(
@@ -130,44 +133,26 @@ function BannedCamelForm() {
     <Fragment>
       <Formik
         initialValues={{
-          PeriodFrom: "",
-          PeriodTo: "",
-          BanReasonDescription: "",
-          BanReason: null,
+          camelId: null,
         }}
-        validationSchema={bannedCamelSchema}
-        onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
-          const payload = {
-            ...data,
-            PeriodFrom: dayjs(data?.PeriodFrom).format("DD/MM/YYYY"),
-            PeriodTo: dayjs(data?.PeriodTo).format("DD/MM/YYYY"),
-          };
-          saveData(payload, setErrors, resetForm, setSubmitting);
+        onSubmit={(data) => {
+          dispatch(
+            getCamelDetailById({
+              camelId: data?.camelId,
+            }) as any
+          );
+          dispatch(getBanTransactionReason({}) as any);
         }}
       >
-        {({
-          submitForm,
-          resetForm,
-          setFieldValue,
-          values,
-          errors,
-          isSubmitting,
-        }) => (
+        {({ submitForm, resetForm, setFieldValue, values }) => (
           <Form layout="vertical" autoComplete="off">
             <Row gutter={[16, 8]}>
-              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+              <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
                 <FormField
                   showSearch
                   isSearchable
-                  onSelect={(value: any) => {
-                    dispatch(
-                      getCamelDetailById({
-                        camelId: value,
-                      }) as any
-                    );
-                    dispatch(getBanTransactionReason({}) as any);
-                  }}
-                  name="CamelId"
+                  onSelect={submitForm}
+                  name="camelId"
                   validateStatus={false}
                   submitButton={undefined}
                   component={Inputs.Select}
@@ -176,10 +161,8 @@ function BannedCamelForm() {
                   onPopupScroll={handleCamelPopupScroll}
                   onSearchClick={handleCamelSearchClick}
                   loading={camelListStatus === "loading"}
-                  label={t("common:select_participant_and_camel_label_camel")}
-                  placeholder={t(
-                    "common:select_participant_and_camel_placeholder_camel"
-                  )}
+                  label={t("form:age_check_and_camel_label_camel")}
+                  placeholder={t("form:age_check_and_camel_placeholder_camel")}
                 >
                   {camelsList?.map((item: any, index: any) => (
                     <SelectOption.Option
@@ -197,151 +180,190 @@ function BannedCamelForm() {
                   ))}
                 </FormField>
               </Col>
-              <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
-                <ReadOnlyTextField
-                  label={t("common:age_check_details_micropchipNumber")}
-                  value={camel?.MicrochipNumber || "-"}
-                />
-              </Col>
-              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                <ReadOnlyTextField
-                  label={t("common:breed_check_details_owner_number")}
-                  value={camel?.DisplayParticipantNumber || "-"}
-                />
-              </Col>
-              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                <ReadOnlyTextField
-                  label={t("common:age_check_details_owner")}
-                  value={
-                    locale === "ar"
-                      ? camel?.ParticipantA || "-"
-                      : camel?.ParticipantE || "-"
-                  }
-                />
-              </Col>
-              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                <ReadOnlyTextField
-                  label={t("common:breed_check_details_trainer_number")}
-                  value={camel?.DisplayTrainerNumber || "-"}
-                />
-              </Col>
-              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                <ReadOnlyTextField
-                  label={t("common:breed_check_details_trainer")}
-                  value={
-                    locale === "ar"
-                      ? camel?.TrainerNameA || "-"
-                      : camel?.TrainerNameE || "-"
-                  }
-                />
-              </Col>
-              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                <ReadOnlyTextField
-                  label={t("common:self_training_camel_details_label_Age")}
-                  value={camel?.AgeName || "-"}
-                />
-              </Col>
-              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                <ReadOnlyTextField
-                  label={t("common:self_training_camel_details_label_Category")}
-                  value={camel?.CamelCategoryName || "-"}
-                />
-              </Col>
-              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                <ReadOnlyTextField
-                  label={t("common:banned_camel_details_GenderName")}
-                  value={camel?.GenderName || "-"}
-                />
-              </Col>
-              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                <ReadOnlyTextField
-                  label={t("common:breed_check_details_ParticipantIdNumber")}
-                  value={camel?.ParticipantIdNumber || "-"}
-                />
-              </Col>
-              <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
-                <FormField
-                  format="DD/MM/YYYY"
-                  name="PeriodFrom"
-                  component={Inputs.Datepicker}
-                  label={t("form:banned_camel_label_PeriodFrom")}
-                  placeholder={t("form:banned_camel_placeholder_PeriodFrom")}
-                  children={undefined}
-                  submitButton={undefined}
-                />
-              </Col>
-              <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
-                <FormField
-                  format="DD/MM/YYYY"
-                  name="PeriodTo"
-                  component={Inputs.Datepicker}
-                  label={t("form:banned_camel_label_PeriodTo")}
-                  placeholder={t("form:banned_camel_placeholder_PeriodTo")}
-                  children={undefined}
-                  submitButton={undefined}
-                />
-              </Col>
-              <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
-                <FormField
-                  showSearch
-                  name="BanReason"
-                  validateStatus={false}
-                  submitButton={undefined}
-                  component={Inputs.Select}
-                  optionFilterProp="children"
-                  allowClear
-                  loading={banTransactionReasonListStatus === "loading"}
-                  label={t("form:banned_camel_label_BanReason")}
-                  placeholder={t("form:banned_camel_placeholder_BanReason")}
-                >
-                  {banTransactionReasonList?.map((item: any, index: any) => (
-                    <SelectOption.Option
-                      key={`camel-gender-list-item-${
-                        item?.id + "-" + item?.name + index
-                      }`}
-                      value={item?.id}
-                    >
-                      {item?.name}
-                    </SelectOption.Option>
-                  ))}
-                </FormField>
-              </Col>
-              <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
-                <FormField
-                  component={Inputs.TextArea}
-                  name="BanReasonDescription"
-                  label={t("form:banned_camel_label_BanReasonDescription")}
-                  placeholder={t(
-                    "form:banned_camel_placeholder_BanReasonDescription"
-                  )}
-                  children={undefined}
-                  submitButton={undefined}
-                />
-              </Col>
-            </Row>
-            <Divider />
-            <Row justify="end">
-              <Col>
-                <Space>
-                  <Buttons.Button
-                    filled={false}
-                    onClick={() => {
-                      dispatch(formModalToggler(false));
-                      dispatch(resetCamel());
-                      dispatch(resetCamelSearchList({}));
-                    }}
-                  >
-                    {t("common:button_text_cancel")}
-                  </Buttons.Button>
-                  <Buttons.Button onClick={submitForm} loading={isSubmitting}>
-                    {t("common:button_text_save")}
-                  </Buttons.Button>
-                </Space>
-              </Col>
             </Row>
           </Form>
         )}
       </Formik>
+      {camelFetchingStatus === "loading" ? (
+        <CamelDetails>
+          <CamelDetailsLoader />
+        </CamelDetails>
+      ) : camel ? (
+        <Formik
+          initialValues={{
+            PeriodFrom: "",
+            PeriodTo: "",
+            BanReasonDescription: "",
+            BanReason: null,
+          }}
+          validationSchema={bannedCamelSchema}
+          onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
+            const payload = {
+              ...data,
+              CamelId: camel?.Id,
+              PeriodFrom: dayjs(data?.PeriodFrom).format("DD/MM/YYYY"),
+              PeriodTo: dayjs(data?.PeriodTo).format("DD/MM/YYYY"),
+            };
+            saveData(payload, setErrors, resetForm, setSubmitting);
+          }}
+        >
+          {({
+            submitForm,
+            resetForm,
+            setFieldValue,
+            values,
+            errors,
+            isSubmitting,
+          }) => (
+            <Form layout="vertical" autoComplete="off">
+              <Row gutter={[16, 8]}>
+                <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
+                  <ReadOnlyTextField
+                    label={t("common:age_check_details_micropchipNumber")}
+                    value={camel?.MicrochipNumber || "-"}
+                  />
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                  <ReadOnlyTextField
+                    label={t("common:breed_check_details_owner_number")}
+                    value={camel?.DisplayParticipantNumber || "-"}
+                  />
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                  <ReadOnlyTextField
+                    label={t("common:age_check_details_owner")}
+                    value={
+                      locale === "ar"
+                        ? camel?.ParticipantA || "-"
+                        : camel?.ParticipantE || "-"
+                    }
+                  />
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                  <ReadOnlyTextField
+                    label={t("common:breed_check_details_trainer_number")}
+                    value={camel?.DisplayTrainerNumber || "-"}
+                  />
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                  <ReadOnlyTextField
+                    label={t("common:breed_check_details_trainer")}
+                    value={
+                      locale === "ar"
+                        ? camel?.TrainerNameA || "-"
+                        : camel?.TrainerNameE || "-"
+                    }
+                  />
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                  <ReadOnlyTextField
+                    label={t("common:self_training_camel_details_label_Age")}
+                    value={camel?.AgeName || "-"}
+                  />
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                  <ReadOnlyTextField
+                    label={t(
+                      "common:self_training_camel_details_label_Category"
+                    )}
+                    value={camel?.CamelCategoryName || "-"}
+                  />
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                  <ReadOnlyTextField
+                    label={t("common:banned_camel_details_GenderName")}
+                    value={camel?.GenderName || "-"}
+                  />
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                  <ReadOnlyTextField
+                    label={t("common:breed_check_details_ParticipantIdNumber")}
+                    value={camel?.ParticipantIdNumber || "-"}
+                  />
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
+                  <FormField
+                    format="DD/MM/YYYY"
+                    name="PeriodFrom"
+                    component={Inputs.Datepicker}
+                    label={t("form:banned_camel_label_PeriodFrom")}
+                    placeholder={t("form:banned_camel_placeholder_PeriodFrom")}
+                    children={undefined}
+                    submitButton={undefined}
+                  />
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
+                  <FormField
+                    format="DD/MM/YYYY"
+                    name="PeriodTo"
+                    component={Inputs.Datepicker}
+                    label={t("form:banned_camel_label_PeriodTo")}
+                    placeholder={t("form:banned_camel_placeholder_PeriodTo")}
+                    children={undefined}
+                    submitButton={undefined}
+                  />
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
+                  <FormField
+                    showSearch
+                    name="BanReason"
+                    submitButton={undefined}
+                    component={Inputs.Select}
+                    optionFilterProp="children"
+                    allowClear
+                    loading={banTransactionReasonListStatus === "loading"}
+                    label={t("form:banned_camel_label_BanReason")}
+                    placeholder={t("form:banned_camel_placeholder_BanReason")}
+                  >
+                    {banTransactionReasonList?.map((item: any, index: any) => (
+                      <SelectOption.Option
+                        key={`camel-gender-list-item-${
+                          item?.id + "-" + item?.name + index
+                        }`}
+                        value={item?.id}
+                      >
+                        {item?.name}
+                      </SelectOption.Option>
+                    ))}
+                  </FormField>
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
+                  <FormField
+                    component={Inputs.TextArea}
+                    name="BanReasonDescription"
+                    label={t("form:banned_camel_label_BanReasonDescription")}
+                    placeholder={t(
+                      "form:banned_camel_placeholder_BanReasonDescription"
+                    )}
+                    children={undefined}
+                    submitButton={undefined}
+                  />
+                </Col>
+              </Row>
+              <Divider />
+              <Row justify="end">
+                <Col>
+                  <Space>
+                    <Buttons.Button
+                      filled={false}
+                      onClick={() => {
+                        dispatch(formModalToggler(false));
+                        dispatch(resetCamel());
+                        dispatch(resetCamelSearchList({}));
+                      }}
+                    >
+                      {t("common:button_text_cancel")}
+                    </Buttons.Button>
+                    <Buttons.Button onClick={submitForm} loading={isSubmitting}>
+                      {t("common:button_text_save")}
+                    </Buttons.Button>
+                  </Space>
+                </Col>
+              </Row>
+            </Form>
+          )}
+        </Formik>
+      ) : null}
     </Fragment>
   );
 }

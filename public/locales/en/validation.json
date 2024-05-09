@@ -46,6 +46,7 @@
   "banned_camel_PeriodFrom_required": "Period From Required",
   "banned_camel_PeriodTo_required": "Period To Required",
   "banned_camel_PeriodTo_after_PeriodFrom": "Period To must be after Period From",
+  "banned_camel_BanReason_required": "Ban reason required",
 
   "__comment_trophy_qualification": "Trophy Qualification",
   "trophy_qualification_EventId_required": "Event Required",
@@ -77,6 +78,8 @@
   "age_breed_check_cancel_Message_required": "Message required",
   "age_breed_check_appointment_AttendedDate_required": "Attended date required",
   "age_check_InitialDecisionAgeCheck_required": "Decision type required",
+  "age_check_FinalDecisionAgeCheck_required": "Decision type required",
+  "age_check_ContactNo_required": "Contact no required",
 
   "__comment_event": "Event",
   "events_EventsNameA_required": "Events Name Arabic Required",
@@ -115,5 +118,10 @@
 
   "__comment_document_upload": "Document Upload",
   "document_upload_DocType_required": "Document type required",
-  "document_upload_DocumentName_required": "Document name required"
+  "document_upload_DocumentName_required": "Document name required",
+
+  "__comment_fine_summary": "Fine Summary",
+  "fine_summary_Reason_required": "Fine reason required",
+  "fine_summary_Category_required": "Fine category required",
+  "fine_summary_FineAmount_required": "Fine amount required"
 }

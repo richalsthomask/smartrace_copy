@@ -29,6 +29,7 @@ import { StyledCheckbox } from "../AgeCheck/style";
 import dayjs from "dayjs";
 import { createFine, getFineList } from "../../../store/slices/fineSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
+import * as Yup from "yup";
 
 function CreateFineForm() {
   const dispatch = useDispatch();
@@ -53,6 +54,18 @@ function CreateFineForm() {
     fineReasonList,
     fineReasonListStatus,
   } = useSelector((state: any) => state.common);
+
+  const fineSummarySchema = Yup.object().shape({
+    Category: Yup.string().required(() =>
+      t("validation:fine_summary_Category_required")
+    ),
+    Reason: Yup.string().required(() =>
+      t("validation:fine_summary_Reason_required")
+    ),
+    FineAmount: Yup.number().required(() =>
+      t("validation:fine_summary_FineAmount_required")
+    ),
+  });
 
   const handleParticipantPopupScroll = async (
     e: React.UIEvent<HTMLDivElement>
@@ -185,6 +198,7 @@ function CreateFineForm() {
         CamelId: null,
         ParticipantId: null,
       }}
+      validationSchema={fineSummarySchema}
       enableReinitialize
       onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
         const payload = {
@@ -265,7 +279,6 @@ function CreateFineForm() {
               <FormField
                 showSearch
                 name="Category"
-                validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
@@ -290,7 +303,6 @@ function CreateFineForm() {
               <FormField
                 showSearch
                 name="Reason"
-                validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
@@ -320,6 +332,7 @@ function CreateFineForm() {
                 placeholder={t("form:banned_camel_placeholder_PeriodFrom")}
                 children={undefined}
                 submitButton={undefined}
+                validateStatus={false}
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
@@ -331,6 +344,7 @@ function CreateFineForm() {
                 placeholder={t("form:banned_camel_placeholder_PeriodTo")}
                 children={undefined}
                 submitButton={undefined}
+                validateStatus={false}
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
@@ -356,6 +370,7 @@ function CreateFineForm() {
                 )}
                 children={undefined}
                 submitButton={undefined}
+                validateStatus={false}
               />
             </Col>
           </Row>
@@ -368,84 +383,66 @@ function CreateFineForm() {
                 placeholder={t("form:lab_test_update_placeholder_FineComment")}
                 children={undefined}
                 submitButton={undefined}
+                validateStatus={false}
               />
             </Col>
           </Row>
           <Row gutter={[16, 8]}>
-            <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-              <DetailItem>
-                <DetailLabel>
+            <Col xs={24} sm={24} md={24} lg={12} xl={8} xxl={8}>
+              <StyledCheckbox>
+                <Checkbox
+                  checked={values?.HoldResult === "True"}
+                  onChange={(e) => {
+                    if (e.target.checked) {
+                      setFieldValue("HoldResult", "True");
+                    } else {
+                      setFieldValue("HoldResult", "False");
+                    }
+                  }}
+                >
                   {t("form:lab_test_update_label_HoldResult")}
-                </DetailLabel>
-                <DetailValue>
-                  <StyledCheckbox
-                    style={{
-                      margin: 0,
-                    }}
-                  >
-                    <Checkbox
-                      checked={values?.HoldResult === "True"}
-                      onChange={(e) => {
-                        if (e.target.checked) {
-                          setFieldValue("HoldResult", "True");
-                        } else {
-                          setFieldValue("HoldResult", "False");
-                        }
-                      }}
-                    ></Checkbox>
-                  </StyledCheckbox>
-                </DetailValue>
-              </DetailItem>
+                </Checkbox>
+              </StyledCheckbox>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-              <DetailItem>
-                <DetailLabel>
+            <Col xs={24} sm={24} md={24} lg={12} xl={8} xxl={8}>
+              <StyledCheckbox
+                style={{
+                  margin: 0,
+                }}
+              >
+                <Checkbox
+                  checked={values?.IscamelBanned === "True"}
+                  onChange={(e) => {
+                    if (e.target.checked) {
+                      setFieldValue("IscamelBanned", "True");
+                    } else {
+                      setFieldValue("IscamelBanned", "False");
+                    }
+                  }}
+                >
                   {t("form:lab_test_update_label_IscamelBanned")}
-                </DetailLabel>
-                <DetailValue>
-                  <StyledCheckbox
-                    style={{
-                      margin: 0,
-                    }}
-                  >
-                    <Checkbox
-                      checked={values?.IscamelBanned === "True"}
-                      onChange={(e) => {
-                        if (e.target.checked) {
-                          setFieldValue("IscamelBanned", "True");
-                        } else {
-                          setFieldValue("IscamelBanned", "False");
-                        }
-                      }}
-                    ></Checkbox>
-                  </StyledCheckbox>
-                </DetailValue>
-              </DetailItem>
+                </Checkbox>
+              </StyledCheckbox>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-              <DetailItem>
-                <DetailLabel>
+            <Col xs={24} sm={24} md={24} lg={12} xl={8} xxl={8}>
+              <StyledCheckbox
+                style={{
+                  margin: 0,
+                }}
+              >
+                <Checkbox
+                  checked={values?.IsOwnerBanned === "True"}
+                  onChange={(e) => {
+                    if (e.target.checked) {
+                      setFieldValue("IsOwnerBanned", "True");
+                    } else {
+                      setFieldValue("IsOwnerBanned", "False");
+                    }
+                  }}
+                >
                   {t("form:lab_test_update_label_IsOwnerBanned")}
-                </DetailLabel>
-                <DetailValue>
-                  <StyledCheckbox
-                    style={{
-                      margin: 0,
-                    }}
-                  >
-                    <Checkbox
-                      checked={values?.IsOwnerBanned === "True"}
-                      onChange={(e) => {
-                        if (e.target.checked) {
-                          setFieldValue("IsOwnerBanned", "True");
-                        } else {
-                          setFieldValue("IsOwnerBanned", "False");
-                        }
-                      }}
-                    ></Checkbox>
-                  </StyledCheckbox>
-                </DetailValue>
-              </DetailItem>
+                </Checkbox>
+              </StyledCheckbox>
             </Col>
           </Row>
           <Divider />

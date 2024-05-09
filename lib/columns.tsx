@@ -2510,6 +2510,27 @@ export let camelAgeBreedCheckColumns = (
     ),
   },
   {
+    title: t("common:search_camels_table_column_trainer_number"),
+    dataIndex: "DisplayTrainerNumber",
+    key: "DisplayTrainerNumber",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_trainer"),
+    dataIndex: locale === "ar" ? "TrainerNameA" : "TrainerNameE",
+    key: "trainer",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar"
+          ? record?.TrainerNameA || record?.TrainerNameE || "-"
+          : record?.TrainerNameE || record?.TrainerNameA || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
     title: t("common:age_breed_check_table_column_InitialDecisionName"),
     dataIndex: "InitialDecisionName",
     key: "InitialDecisionName",

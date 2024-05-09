@@ -413,7 +413,6 @@ const tarsisAppointmentSlice = createSlice({
       .addCase(
         activateInactivateSchedule.fulfilled,
         (state, action: PayloadAction<any, any, any>) => {
-          console.log("action", action);
           if (action.payload) {
             const Id = action.meta.arg.Id;
             const existingTarsisScheduleIndex = _.findIndex(

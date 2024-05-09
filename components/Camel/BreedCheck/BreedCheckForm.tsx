@@ -64,9 +64,32 @@ function BreedCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
     TrackId: Yup.string().required(() =>
       t("validation:age_check_TrackId_required")
     ),
-    // InitialDecisionAgeCheck: Yup.string().required(() =>
-    //   t("validation:age_check_InitialDecisionAgeCheck_required")
-    // ),
+    ContactNo: Yup.string().required(() =>
+      t("validation:age_check_ContactNo_required")
+    ),
+    AgeBreeCheckDecisionMode: Yup.number().required(() =>
+      t("validation:age_check_decision_mode_required")
+    ),
+    InitialDecisionBreedCheck: Yup.string().when(
+      "AgeBreeCheckDecisionMode",
+      ([AgeBreeCheckDecisionMode], schema) => {
+        return AgeBreeCheckDecisionMode === 1
+          ? schema.required(() =>
+              t("validation:age_check_InitialDecisionAgeCheck_required")
+            )
+          : schema.notRequired();
+      }
+    ),
+    FinalDecisionBreedCheck: Yup.string().when(
+      "AgeBreeCheckDecisionMode",
+      ([AgeBreeCheckDecisionMode], schema) => {
+        return AgeBreeCheckDecisionMode !== 1
+          ? schema.required(() =>
+              t("validation:age_check_FinalDecisionAgeCheck_required")
+            )
+          : schema.notRequired();
+      }
+    ),
   });
 
   const handleCamelPopupScroll = async (e: React.UIEvent<HTMLDivElement>) => {
@@ -246,7 +269,6 @@ function BreedCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                   <FormField
                     showSearch
                     name="TrackId"
-                    validateStatus={false}
                     submitButton={undefined}
                     component={Inputs.Select}
                     optionFilterProp="children"
@@ -355,7 +377,6 @@ function BreedCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                     <FormField
                       showSearch
                       name="InitialDecisionBreedCheck"
-                      validateStatus={false}
                       submitButton={undefined}
                       component={Inputs.Select}
                       optionFilterProp="children"
@@ -381,7 +402,6 @@ function BreedCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                     <FormField
                       showSearch
                       name="FinalDecisionBreedCheck"
-                      validateStatus={false}
                       submitButton={undefined}
                       component={Inputs.Select}
                       optionFilterProp="children"

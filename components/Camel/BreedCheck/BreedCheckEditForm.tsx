@@ -38,6 +38,8 @@ function BreedCheckEditForm() {
     raceTrackListStatus,
     breedCheckDecisionTypes,
     breedCheckDecisionTypeStatus,
+    ageBreedCheckStatusListStatus,
+    ageBreedCheckStatusList,
   } = useSelector((state: any) => state.common);
   const { ageBreedCheckDetails, ageBreedCheckDetailsFetchingStatus } =
     useSelector((state: any) => state.ageBreedCheck);
@@ -102,12 +104,17 @@ function BreedCheckEditForm() {
           TrackId: ageBreedCheckDetails?.TrackId,
           HoldResult: ageBreedCheckDetails?.HoldResult ? "True" : "False",
           IsBlocked: ageBreedCheckDetails?.IsBlocked ? "True" : "False",
-          VerifierComments: "",
+          VerifierComments: ageBreedCheckDetails?.VerifierComments
+            ? ageBreedCheckDetails?.VerifierComments
+            : "",
           InitialDecisionBreedCheck:
             ageBreedCheckDetails?.InitialDecisionBreedCheck == 0
               ? null
               : ageBreedCheckDetails?.InitialDecisionBreedCheck,
-          FinalDecisionAgeCheck: null,
+          FinalDecisionBreedCheck:
+            ageBreedCheckDetails?.FinalDecisionBreedCheck == 0
+              ? null
+              : ageBreedCheckDetails?.FinalDecisionBreedCheck,
           Status: ageBreedCheckDetails?.Status,
         }}
         enableReinitialize
@@ -259,9 +266,11 @@ function BreedCheckEditForm() {
                 <ReadOnlyTextField
                   label={t("common:age_check_details_label_RequestedDate")}
                   value={
-                    dayjs(ageBreedCheckDetails?.RequestedDate).format(
-                      "DD/MM/YYYY"
-                    ) || "-"
+                    ageBreedCheckDetails?.RequestedDate
+                      ? dayjs(ageBreedCheckDetails?.RequestedDate).format(
+                          "DD/MM/YYYY"
+                        )
+                      : "-"
                   }
                 />
               </Col>
@@ -309,16 +318,18 @@ function BreedCheckEditForm() {
                 <ReadOnlyTextField
                   label={t("common:age_check_details_label_VerifiedDate")}
                   value={
-                    dayjs(ageBreedCheckDetails?.VerifiedDate).format(
-                      "DD/MM/YYYY"
-                    ) || "-"
+                    ageBreedCheckDetails?.VerifiedDate
+                      ? dayjs(ageBreedCheckDetails?.VerifiedDate).format(
+                          "DD/MM/YYYY"
+                        )
+                      : "-"
                   }
                 />
               </Col>
               <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                 <FormField
                   showSearch
-                  name="FinalDecisionAgeCheck"
+                  name="FinalDecisionBreedCheck"
                   validateStatus={false}
                   submitButton={undefined}
                   component={Inputs.Select}
@@ -353,30 +364,57 @@ function BreedCheckEditForm() {
                 />
               </Col>
               <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                <ReadOnlyTextField
-                  label={t("common:age_check_details_label_Status")}
-                  value={ageBreedCheckDetails?.StatusName || "-"}
-                />
+                <FormField
+                  showSearch
+                  name="Status"
+                  validateStatus={false}
+                  submitButton={undefined}
+                  component={Inputs.Select}
+                  optionFilterProp="children"
+                  allowClear
+                  loading={ageBreedCheckStatusListStatus === "loading"}
+                  label={t("form:age_check_label_Status")}
+                  placeholder={t("form:age_check_placeholder_Status")}
+                >
+                  {ageBreedCheckStatusList?.map((item: any, index: any) => (
+                    <SelectOption.Option
+                      key={`age-breed-check-status-list-item-${
+                        item?.id + "-" + item?.name + index
+                      }`}
+                      value={item?.id}
+                    >
+                      {item?.name}
+                    </SelectOption.Option>
+                  ))}
+                </FormField>
               </Col>
             </Row>
-            <Divider />
-            <Row justify="end">
-              <Col>
-                <Space>
-                  <Buttons.Button
-                    filled={false}
-                    onClick={() => {
-                      back();
-                    }}
-                  >
-                    {t("common:button_text_cancel")}
-                  </Buttons.Button>
-                  <Buttons.Button onClick={submitForm} loading={isSubmitting}>
-                    {t("common:button_text_save")}
-                  </Buttons.Button>
-                </Space>
-              </Col>
-            </Row>
+            {ageBreedCheckDetails?.Status == 3 ||
+            ageBreedCheckDetails?.Status == 4 ? null : (
+              <Fragment>
+                <Divider />
+                <Row justify="end">
+                  <Col>
+                    <Space>
+                      <Buttons.Button
+                        filled={false}
+                        onClick={() => {
+                          back();
+                        }}
+                      >
+                        {t("common:button_text_cancel")}
+                      </Buttons.Button>
+                      <Buttons.Button
+                        onClick={submitForm}
+                        loading={isSubmitting}
+                      >
+                        {t("common:button_text_save")}
+                      </Buttons.Button>
+                    </Space>
+                  </Col>
+                </Row>
+              </Fragment>
+            )}
           </Form>
         )}
       </Formik>

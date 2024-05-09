@@ -19,6 +19,7 @@ import {
   getCamelGender,
   getCamelStatus,
   getParticipantSearchList,
+  getTrainerSearchList,
 } from "../../../store/slices/commonSlice";
 import _ from "lodash";
 import {
@@ -57,39 +58,52 @@ function SearchCamelForm() {
     camelGenderList,
     camelStatusListStatus,
     camelStatusList,
+    trainersList,
+    trainerListStatus,
   } = useSelector((state: any) => state.common);
 
+  useEffect(() => {
+    if (camelFetchingStatus === "succeeded") {
+      if (camel?.ParticipantNumber) {
+        handleParticipantSearch(camel?.ParticipantNumber);
+      }
+      if (camel?.TrainerNumber) {
+        handleTrainerSearch(camel?.TrainerNumber);
+      }
+    }
+  }, [camelFetchingStatus]);
+
   const searchCamelSchema = Yup.object().shape({
-    CamelNameE: Yup.string().required(() =>
-      t("validation:search_camel_CamelNameE_required")
-    ),
+    // CamelNameE: Yup.string().required(() =>
+    //   t("validation:search_camel_CamelNameE_required")
+    // ),
     CamelNameA: Yup.string().required(() =>
       t("validation:search_camel_CamelNameA_required")
     ),
-    MicrochipNumber: Yup.string().required(() =>
-      t("validation:search_camel_MicrochipNumber_required")
-    ),
-    Category: Yup.string().required(() =>
-      t("validation:search_camel_Category_required")
-    ),
+    // MicrochipNumber: Yup.string().required(() =>
+    //   t("validation:search_camel_MicrochipNumber_required")
+    // ),
+    // Category: Yup.string().required(() =>
+    //   t("validation:search_camel_Category_required")
+    // ),
     CamelAge: Yup.string().required(() =>
       t("validation:search_camel_CamelAge_required")
     ),
     Gender: Yup.string().required(() =>
       t("validation:search_camel_Gender_required")
     ),
-    CamelStatus: Yup.string().required(() =>
-      t("validation:search_camel_CamelStatus_required")
-    ),
+    // CamelStatus: Yup.string().required(() =>
+    //   t("validation:search_camel_CamelStatus_required")
+    // ),
     RegistrationDate: Yup.string().required(() =>
       t("validation:search_camel_RegistrationDate_required")
     ),
-    ParticipantId: Yup.string().required(() =>
-      t("validation:search_camel_ParticipantId_required")
-    ),
-    TrainerId: Yup.string().required(() =>
-      t("validation:search_camel_TrainerId_required")
-    ),
+    // ParticipantId: Yup.string().required(() =>
+    //   t("validation:search_camel_ParticipantId_required")
+    // ),
+    // TrainerId: Yup.string().required(() =>
+    //   t("validation:search_camel_TrainerId_required")
+    // ),
   });
 
   const handleParticipantPopupScroll = async (
@@ -136,6 +150,48 @@ function SearchCamelForm() {
     );
   };
 
+  const handleTrainerPopupScroll = async (e: React.UIEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLDivElement;
+    const isEndOfList =
+      target.scrollTop + target.offsetHeight === target.scrollHeight;
+
+    if (isEndOfList) {
+      await dispatch(
+        getTrainerSearchList({
+          searchText: searchText || "",
+          beginIndex: participantsList?.length, // Update with appropriate values
+          endIndex: participantsList?.length + ENDINDEX, // Update with appropriate values
+        }) as any
+      );
+    }
+  };
+
+  const handleTrainerSearch = async (value: string) => {
+    setTimeout(async () => {
+      await dispatch(
+        getTrainerSearchList({
+          searchText: value,
+          beginIndex: 0, // Update with appropriate values
+          endIndex: ENDINDEX, // Update with appropriate values
+          isSearch: true,
+        }) as any
+      );
+    }, 1000);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const handleTrainerSearchClick = async () => {
+    setSearchText("");
+    await dispatch(
+      getTrainerSearchList({
+        searchText: "",
+        beginIndex: 0,
+        endIndex: ENDINDEX,
+      }) as any // Add type assertion if needed
+    );
+  };
+
   const saveData = async (
     data: any,
     setErrors: (arg0: any) => void,
@@ -171,7 +227,11 @@ function SearchCamelForm() {
         Category: camel ? (camel?.Category > 0 ? camel?.Category : null) : null,
         CamelAge: camel ? camel?.CamelAge : null,
         Gender: camel ? camel?.Gender : null,
-        CamelStatus: camel ? camel?.CamelStatus : null,
+        CamelStatus: camel
+          ? camel?.CamelStatus == 0
+            ? null
+            : camel?.CamelStatus
+          : null,
         RegistrationDate: camel ? dayjs(camel?.RegistrationDate) : null,
         IsActive: camel ? (camel?.IsActive ? "True" : "False") : "True",
         IsTrainerBanned: camel
@@ -190,16 +250,8 @@ function SearchCamelForm() {
             : "False"
           : "False",
         Id: camel ? camel?.Id : "",
-        ParticipantId: camel
-          ? camel?.ParticipantNumber +
-            "-" +
-            (locale === "ar" ? camel?.ParticipantA : camel?.ParticipantE)
-          : null,
-        TrainerId: camel
-          ? camel?.TrainerNumber +
-            "-" +
-            (locale === "ar" ? camel?.TrainerNameA : camel?.TrainerNameE)
-          : null,
+        ParticipantId: camel ? camel?.ParticipantId : null,
+        TrainerId: camel ? camel?.TrainerId : null,
       }}
       enableReinitialize={camel}
       validationSchema={searchCamelSchema}
@@ -244,6 +296,7 @@ function SearchCamelForm() {
                 placeholder={t("form:search_camel_placeholder_CamelNameE")}
                 children={undefined}
                 submitButton={undefined}
+                validateStatus={false}
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
@@ -264,6 +317,7 @@ function SearchCamelForm() {
                 name="ParticipantId"
                 submitButton={undefined}
                 component={Inputs.Select}
+                validateStatus={false}
                 optionFilterProp="children"
                 onSearch={handleParticipantSearch}
                 onPopupScroll={handleParticipantPopupScroll}
@@ -298,14 +352,15 @@ function SearchCamelForm() {
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
-                onSearch={handleParticipantSearch}
-                onPopupScroll={handleParticipantPopupScroll}
-                onSearchClick={handleParticipantSearchClick}
-                loading={participantListStatus === "loading"}
+                onSearch={handleTrainerSearch}
+                onPopupScroll={handleTrainerPopupScroll}
+                onSearchClick={handleTrainerSearchClick}
+                loading={trainerListStatus === "loading"}
                 label={t("form:search_camel_label_TrainerNumber")}
                 placeholder={t("form:search_camel_placeholder_TrainerNumber")}
+                validateStatus={false}
               >
-                {participantsList?.map((item: any, index: any) => (
+                {trainersList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-list-item-${
                       item?.ParticipantId + "-" + index
@@ -322,48 +377,55 @@ function SearchCamelForm() {
               </FormField>
             </Col>
             <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-              <div
-                style={{
-                  position: "relative",
-                }}
-              >
-                <FormField
-                  component={Inputs.Input}
-                  name="MicrochipNumber"
-                  label={t("form:search_camel_label_MicrochipNumber")}
-                  placeholder={t(
-                    "form:search_camel_placeholder_MicrochipNumber"
-                  )}
-                  children={undefined}
-                  submitButton={undefined}
-                />
-                {camel && camel?.LinkedMicroChipNumbers ? (
-                  <div
-                    style={{
-                      position: "absolute",
-                      bottom: "-22px",
-                      left: 0,
-                    }}
-                  >
-                    {_.map(
-                      _.split(camel?.LinkedMicroChipNumbers),
-                      (linkedMicroChip) => (
-                        <span
-                          style={{
-                            padding: "4px",
-                            fontSize: "12px",
-                            background: colors?.NEARSIGHTED,
-                            borderRadius: "15px",
-                            color: colors.MIDNIGHTPINES,
-                          }}
-                        >
-                          {linkedMicroChip}
-                        </span>
-                      )
+              <Row gutter={[16, 0]}>
+                <Col span={24}>
+                  <FormField
+                    component={Inputs.Input}
+                    name="MicrochipNumber"
+                    label={t("form:search_camel_label_MicrochipNumber")}
+                    placeholder={t(
+                      "form:search_camel_placeholder_MicrochipNumber"
                     )}
-                  </div>
-                ) : null}
-              </div>
+                    children={undefined}
+                    validateStatus={false}
+                    submitButton={undefined}
+                  />
+                </Col>
+                <Col
+                  span={24}
+                  style={{
+                    marginTop: "-25px",
+                  }}
+                >
+                  {camel && camel?.LinkedMicroChipNumbers ? (
+                    <div
+                      style={{
+                        maxWidth: "100%",
+                        display: "flex",
+                        flexWrap: "wrap",
+                      }}
+                    >
+                      {_.map(
+                        _.split(camel?.LinkedMicroChipNumbers, ","),
+                        (linkedMicroChip) => (
+                          <span
+                            style={{
+                              padding: "6px",
+                              fontSize: "12px",
+                              background: colors?.NEARSIGHTED,
+                              borderRadius: "15px",
+                              color: colors.MIDNIGHTPINES,
+                              margin: "2px",
+                            }}
+                          >
+                            {linkedMicroChip}
+                          </span>
+                        )
+                      )}
+                    </div>
+                  ) : null}
+                </Col>
+              </Row>
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
               <FormField
@@ -375,6 +437,7 @@ function SearchCamelForm() {
                 loading={camelCategoryListStatus === "loading"}
                 label={t("form:search_camel_label_CategoryId")}
                 placeholder={t("form:search_camel_placeholder_CategoryId")}
+                validateStatus={false}
               >
                 {camelCategoryList?.map((item: any, index: any) => (
                   <SelectOption.Option
@@ -456,6 +519,7 @@ function SearchCamelForm() {
                 optionFilterProp="children"
                 loading={camelStatusListStatus === "loading"}
                 label={t("form:search_camel_label_CamelStatus")}
+                validateStatus={false}
                 placeholder={t("form:search_camel_placeholder_CamelStatus")}
               >
                 {camelStatusList?.map((item: any, index: any) => (

@@ -33,8 +33,11 @@ function AgeCheckAppointments() {
   const dispatch = useDispatch();
   const { t } = useTranslation();
 
-  const { ageBreedCheckAppointments, ageBreedCheckAppointmentsFetchingStatus } =
-    useSelector((state: any) => state.ageBreedCheck);
+  const {
+    ageBreedCheckAppointments,
+    ageBreedCheckAppointmentsFetchingStatus,
+    ageBreedCheckDetails,
+  } = useSelector((state: any) => state.ageBreedCheck);
 
   const [selectedAppointmentId, setSelectedAppointmentId] = useState(null);
   const cancelAgeCheckAppointment = async (id: any, CheckId: any) => {
@@ -93,13 +96,15 @@ function AgeCheckAppointments() {
               router?.locale
             )}
             additionalButtons={
-              <Buttons.Button
-                onClick={() => {
-                  dispatch(formModalToggler(true));
-                }}
-              >
-                {t("common:btn_text_new_appointment")}
-              </Buttons.Button>
+              ageBreedCheckDetails?.IsAppointmentRequired ? (
+                <Buttons.Button
+                  onClick={() => {
+                    dispatch(formModalToggler(true));
+                  }}
+                >
+                  {t("common:btn_text_new_appointment")}
+                </Buttons.Button>
+              ) : null
             }
           />
         }

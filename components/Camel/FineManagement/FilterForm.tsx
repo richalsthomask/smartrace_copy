@@ -70,7 +70,7 @@ function FilterForm() {
       }}
     >
       {({ submitForm, resetForm, setFieldValue, values }) => (
-        <Form layout="vertical" autoComplete="off">
+        <Form layout="horizontal" autoComplete="off">
           <Row gutter={[16, 8]}>
             <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
               <FormField
@@ -118,8 +118,24 @@ function FilterForm() {
                 ))}
               </FormField>
             </Col>
+            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+              <Space>
+                {/* <Buttons.Button
+                  onClick={() => {
+                    resetForm();
+                    dispatch(setCamelFilters({}));
+                  }}
+                  filled={false}
+                >
+                  {t("common:button_text_clear")}
+                </Buttons.Button> */}
+                <Buttons.Button onClick={submitForm}>
+                  {t("common:button_text_search")}
+                </Buttons.Button>
+              </Space>
+            </Col>
           </Row>
-          <Row justify="end">
+          {/* <Row justify="end">
             <Col>
               <Space>
                 <Buttons.Button
@@ -136,7 +152,7 @@ function FilterForm() {
                 </Buttons.Button>
               </Space>
             </Col>
-          </Row>
+          </Row> */}
         </Form>
       )}
     </Formik>
