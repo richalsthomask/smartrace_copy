@@ -22,7 +22,9 @@ const initialState: ParticipantState = {
   participantFetchingStatus: "idle",
   participant: null,
   message: null,
-  filters: {},
+  filters: {
+    participantId: "",
+  },
   error: null,
 };
 
@@ -127,6 +129,10 @@ const participantSlice = createSlice({
     resetParticipant: (state) => {
       state.participant = null;
     },
+    setFilters: (state, action) => {
+      console.log("action", action);
+      state.filters = action?.payload;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -205,4 +211,4 @@ const participantSlice = createSlice({
 });
 
 export default participantSlice.reducer;
-export const { resetParticipant } = participantSlice.actions;
+export const { resetParticipant, setFilters } = participantSlice.actions;

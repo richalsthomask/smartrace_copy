@@ -102,6 +102,7 @@ function FineListContent({
       getFineList({
         beginIndex: beginIndex,
         endIndex: endIndex,
+
         ...camelFilters,
       }) as any
     );

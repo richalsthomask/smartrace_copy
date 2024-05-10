@@ -22,7 +22,11 @@ const initialState: BannedParticipantState = {
   bannedParticipantFetchingStatus: "idle",
   bannedParticipant: null,
   message: null,
-  filters: {},
+  filters: {
+    participantId: "",
+    createdDateFrom: "",
+    createdDateTo: "",
+  },
   error: null,
 };
 
@@ -80,6 +84,10 @@ const bannedParticipantSlice = createSlice({
     resetParticipant: (state) => {
       state.bannedParticipant = null;
     },
+    setFilters: (state, action) => {
+      console.log("action", action);
+      state.filters = action?.payload;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -124,4 +132,4 @@ const bannedParticipantSlice = createSlice({
 });
 
 export default bannedParticipantSlice.reducer;
-export const { resetParticipant } = bannedParticipantSlice.actions;
+export const { resetParticipant, setFilters } = bannedParticipantSlice.actions;

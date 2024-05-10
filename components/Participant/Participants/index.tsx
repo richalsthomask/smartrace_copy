@@ -1,7 +1,7 @@
 import moment from "moment";
 import NotFound from "../../NotFound";
 import { useRouter } from "next/router";
-import React, { useEffect, useState } from "react";
+import React, { Fragment, useEffect, useState } from "react";
 import { TableLoader } from "../../Loaders";
 import { useTranslation } from "react-i18next";
 import Card from "../../../components/CustomCard";
@@ -22,6 +22,7 @@ import {
 import ParticipantsFormModal from "./ParticipantsFormModal";
 import { formModalToggler } from "../../../store/slices/commonSlice";
 import _ from "lodash";
+import FilterForm from "./FilterForm";
 
 function SerchParticipants() {
   const router = useRouter();
@@ -48,7 +49,7 @@ function SerchParticipants() {
     TotalRecords,
     filters: participantFilters,
   } = useSelector((state: any) => state.participant);
-
+  console.log(participantFilters);
   const handleExportClick = () => {
     var date = moment(new Date()).format("DDMMYYYYHHmm");
     const filteredData = participants.map((item: { [x: string]: any }) =>
@@ -95,40 +96,43 @@ function SerchParticipants() {
   };
 
   return (
-    <Card
-      title={
-        <CardTitle
-          title={t("common:participant_card_title")}
-          subTitle={`${t("common:participant_card_sub_title")}`}
-        />
-      }
-      extra={
-        <ExtraContent
-          columns={columns}
-          setColumns={setColumns}
-          handleExportClick={handleExportClick}
-          additionalColumns={participantsAdditionalColumns(t, router?.locale)}
-          additionalButtons={false}
-        />
-      }
-    >
-      {fetchingStatus === "loading" ? (
-        <TableLoader />
-      ) : participants?.length < 1 ? (
-        <NotFound description={t("common:no_participants_found")} />
-      ) : (
-        <Table
-          columns={columns}
-          dataSource={participants}
-          scroll={{ x: 1000 }}
-          currentPage={currentPage}
-          onChange={handleTableChange}
-          rowKey={(row: { Id: any }) => row.Id}
-          pagination={paginationConfig}
-        />
-      )}
-      <ParticipantsFormModal />
-    </Card>
+    <Fragment>
+      <FilterForm />
+      <Card
+        title={
+          <CardTitle
+            title={t("common:participant_card_title")}
+            subTitle={`${t("common:participant_card_sub_title")}`}
+          />
+        }
+        extra={
+          <ExtraContent
+            columns={columns}
+            setColumns={setColumns}
+            handleExportClick={handleExportClick}
+            additionalColumns={participantsAdditionalColumns(t, router?.locale)}
+            additionalButtons={false}
+          />
+        }
+      >
+        {fetchingStatus === "loading" ? (
+          <TableLoader />
+        ) : participants?.length < 1 ? (
+          <NotFound description={t("common:no_participants_found")} />
+        ) : (
+          <Table
+            columns={columns}
+            dataSource={participants}
+            scroll={{ x: 1000 }}
+            currentPage={currentPage}
+            onChange={handleTableChange}
+            rowKey={(row: { Id: any }) => row.Id}
+            pagination={paginationConfig}
+          />
+        )}
+        <ParticipantsFormModal />
+      </Card>
+    </Fragment>
   );
 }
 

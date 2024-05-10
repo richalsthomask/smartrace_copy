@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import {
+  getCamelSearchList,
   getFineTeams,
   getParticipantSearchList,
 } from "../../../store/slices/commonSlice";
@@ -21,18 +22,113 @@ function FilterForm() {
   const dispatch = useDispatch();
   const { t } = useTranslation();
 
+  const [searchText, setSearchText] = useState<string | null>(null);
+
   useEffect(() => {
     dispatch(getFineTeams({}) as any);
   }, [dispatch]);
 
   const { camelFilters } = useSelector((state: any) => state.fine);
-  const { fineTeamsList, fineTeamsListStatus } = useSelector(
-    (state: any) => state.common
-  );
+  const {
+    fineTeamsList,
+    fineTeamsListStatus,
+    participantsList,
+    participantListStatus,
+    camelsList,
+    camelListStatus,
+  } = useSelector((state: any) => state.common);
+
+  const handleParticipantPopupScroll = async (
+    e: React.UIEvent<HTMLDivElement>
+  ) => {
+    const target = e.target as HTMLDivElement;
+    const isEndOfList =
+      target.scrollTop + target.offsetHeight === target.scrollHeight;
+
+    if (isEndOfList) {
+      await dispatch(
+        getParticipantSearchList({
+          searchText: searchText,
+          beginIndex: participantsList?.length, // Update with appropriate values
+          endIndex: participantsList?.length + ENDINDEX, // Update with appropriate values
+        }) as any
+      );
+    }
+  };
+
+  const handleParticipantSearch = async (value: string) => {
+    setTimeout(async () => {
+      await dispatch(
+        getParticipantSearchList({
+          searchText: value,
+          beginIndex: 0, // Update with appropriate values
+          endIndex: ENDINDEX, // Update with appropriate values
+          isSearch: true,
+        }) as any
+      );
+    }, 1000);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const handleParticipantSearchClick = async () => {
+    setSearchText("");
+    await dispatch(
+      getParticipantSearchList({
+        searchText: "",
+        beginIndex: 0,
+        endIndex: ENDINDEX,
+      }) as any // Add type assertion if needed
+    );
+  };
+
+  const handleCamelPopupScroll = async (e: React.UIEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLDivElement;
+    const isEndOfList =
+      target.scrollTop + target.offsetHeight === target.scrollHeight;
+
+    if (isEndOfList) {
+      await dispatch(
+        getCamelSearchList({
+          searchText: searchText,
+          beginIndex: camelsList?.length, // Update with appropriate values
+          endIndex: camelsList?.length + ENDINDEX, // Update with appropriate values
+        }) as any
+      );
+    }
+  };
+
+  const handleCamelSearch = async (value: string) => {
+    setTimeout(async () => {
+      await dispatch(
+        getCamelSearchList({
+          searchText: value,
+          beginIndex: 0, // Update with appropriate values
+          endIndex: ENDINDEX, // Update with appropriate values
+          isSearch: true,
+        }) as any
+      );
+    }, 1000);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const handleCamelSearchClick = async () => {
+    setSearchText("");
+    await dispatch(
+      getCamelSearchList({
+        searchText: "",
+        beginIndex: 0,
+        endIndex: ENDINDEX,
+      }) as any // Add type assertion if needed
+    );
+  };
 
   return (
     <Formik
       initialValues={{
+        referenceNumber: "",
+        microchipNumber: "",
         participantId:
           !_.isEmpty(camelFilters) && camelFilters?.participantId
             ? camelFilters?.participantId
@@ -54,6 +150,8 @@ function FilterForm() {
       onSubmit={(data) => {
         const payload = {
           participantId: data?.participantId || "",
+          microchipNumber: data?.microchipNumber || "",
+          referenceNumber: data?.referenceNumber || "",
           teamId: data?.teamId || "",
           periodFrom: data?.periodFrom
             ? dayjs(data?.periodFrom).format("YYYY-MM-DD")
@@ -117,6 +215,90 @@ function FilterForm() {
                   </SelectOption.Option>
                 ))}
               </FormField>
+            </Col>
+            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+              <FormField
+                showSearch
+                isSearchable
+                allowClear
+                onSelect={submitForm}
+                name="participantId"
+                validateStatus={false}
+                submitButton={undefined}
+                component={Inputs.Select}
+                optionFilterProp="children"
+                onSearch={handleParticipantSearch}
+                onPopupScroll={handleParticipantPopupScroll}
+                onSearchClick={handleParticipantSearchClick}
+                loading={participantListStatus === "loading"}
+                label={t(
+                  "common:select_participant_and_camel_label_participant"
+                )}
+                placeholder={t(
+                  "common:select_participant_and_camel_placeholder_participant"
+                )}
+              >
+                {participantsList?.map((item: any, index: any) => (
+                  <SelectOption.Option
+                    key={`participant-list-item-${
+                      item?.ParticipantId + "-" + index
+                    }`}
+                    value={item?.ParticipantId}
+                  >
+                    {item?.CountryOfRegistrationCode +
+                      " - " +
+                      item?.ParticipantNumber +
+                      " - " +
+                      item?.ParticipantName}
+                  </SelectOption.Option>
+                ))}
+              </FormField>
+            </Col>
+            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+              <FormField
+                showSearch
+                isSearchable
+                allowClear
+                onSelect={submitForm}
+                name="microchipNumber"
+                validateStatus={false}
+                submitButton={undefined}
+                component={Inputs.Select}
+                optionFilterProp="children"
+                onSearch={handleCamelSearch}
+                onPopupScroll={handleCamelPopupScroll}
+                onSearchClick={handleCamelSearchClick}
+                loading={camelListStatus === "loading"}
+                label={t("common:select_participant_and_camel_label_camel")}
+                placeholder={t(
+                  "common:select_participant_and_camel_placeholder_camel"
+                )}
+              >
+                {camelsList?.map((item: any, index: any) => (
+                  <SelectOption.Option
+                    key={`camel-list-item-${
+                      item?.CamelId + "-" + item?.MicrochipNumber + "-" + index
+                    }`}
+                    value={item?.MicrochipNumber}
+                  >
+                    {item?.MicrochipNumber + " - " + item?.CamelName}
+                  </SelectOption.Option>
+                ))}
+              </FormField>
+            </Col>
+            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+              <FormField
+                component={Inputs.Input}
+                name="referenceNumber"
+                label={t(
+                  "common:select_participant_and_camel_label_referenceNumber"
+                )}
+                placeholder={t(
+                  "common:select_participant_and_camel_placeholder_referenceNumber"
+                )}
+                children={undefined}
+                submitButton={undefined}
+              />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
               <Space>

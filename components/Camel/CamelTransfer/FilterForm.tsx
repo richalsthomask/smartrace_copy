@@ -1,9 +1,13 @@
 import { Formik } from "formik";
 import { useRouter } from "next/router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
-import { getCamelTransferType } from "../../../store/slices/commonSlice";
+import {
+  getCamelTransferType,
+  getParticipantSearchList,
+  getTrainerSearchList,
+} from "../../../store/slices/commonSlice";
 import dayjs from "dayjs";
 import {
   getCamelTransferHistory,
@@ -13,19 +17,113 @@ import { Col, Form, Row, Select as SelectOption, Space } from "antd";
 import FormField from "../../FormField";
 import Inputs from "../../Inputs";
 import Buttons from "../../Buttons";
+import { ENDINDEX } from "../../../lib/constants";
 
 function FilterForm() {
   const { locale } = useRouter();
   const dispatch = useDispatch();
   const { t } = useTranslation();
 
+  const [searchText, setSearchText] = useState<string | null>(null);
+
   useEffect(() => {
     dispatch(getCamelTransferType({}) as any);
   }, [dispatch]);
 
-  const { camelTransferTypeList, camelTransferTypeListStatus } = useSelector(
-    (state: any) => state.common
-  );
+  const {
+    camelTransferTypeList,
+    camelTransferTypeListStatus,
+    participantsList,
+    participantListStatus,
+    trainersList,
+    trainerListStatus,
+  } = useSelector((state: any) => state.common);
+
+  const handleParticipantPopupScroll = async (
+    e: React.UIEvent<HTMLDivElement>
+  ) => {
+    const target = e.target as HTMLDivElement;
+    const isEndOfList =
+      target.scrollTop + target.offsetHeight === target.scrollHeight;
+
+    if (isEndOfList) {
+      await dispatch(
+        getParticipantSearchList({
+          searchText: searchText,
+          beginIndex: participantsList?.length, // Update with appropriate values
+          endIndex: participantsList?.length + ENDINDEX, // Update with appropriate values
+        }) as any
+      );
+    }
+  };
+
+  const handleParticipantSearch = async (value: string) => {
+    setTimeout(async () => {
+      await dispatch(
+        getParticipantSearchList({
+          searchText: value,
+          beginIndex: 0, // Update with appropriate values
+          endIndex: ENDINDEX, // Update with appropriate values
+          isSearch: true,
+        }) as any
+      );
+    }, 1000);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const handleParticipantSearchClick = async () => {
+    setSearchText("");
+    await dispatch(
+      getParticipantSearchList({
+        searchText: "",
+        beginIndex: 0,
+        endIndex: ENDINDEX,
+      }) as any // Add type assertion if needed
+    );
+  };
+
+  const handleTrainerPopupScroll = async (e: React.UIEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLDivElement;
+    const isEndOfList =
+      target.scrollTop + target.offsetHeight === target.scrollHeight;
+
+    if (isEndOfList) {
+      await dispatch(
+        getTrainerSearchList({
+          searchText: searchText || "",
+          beginIndex: participantsList?.length, // Update with appropriate values
+          endIndex: participantsList?.length + ENDINDEX, // Update with appropriate values
+        }) as any
+      );
+    }
+  };
+
+  const handleTrainerSearch = async (value: string) => {
+    setTimeout(async () => {
+      await dispatch(
+        getTrainerSearchList({
+          searchText: value,
+          beginIndex: 0, // Update with appropriate values
+          endIndex: ENDINDEX, // Update with appropriate values
+          isSearch: true,
+        }) as any
+      );
+    }, 1000);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const handleTrainerSearchClick = async () => {
+    setSearchText("");
+    await dispatch(
+      getTrainerSearchList({
+        searchText: "",
+        beginIndex: 0,
+        endIndex: ENDINDEX,
+      }) as any // Add type assertion if needed
+    );
+  };
 
   return (
     <Formik
@@ -33,10 +131,16 @@ function FilterForm() {
         periodFrom: null,
         periodTo: null,
         transferType: null,
+        microchipNumber: "",
+        fromOwnerId: null,
+        toOwnerId: null,
       }}
       onSubmit={(data) => {
         const payload = {
           transferType: data?.transferType || "",
+          microchipNumber: data?.microchipNumber || "",
+          fromOwnerId: data?.fromOwnerId || "",
+          toOwnerId: data?.toOwnerId || "",
           periodFrom: data?.periodFrom
             ? dayjs(data?.periodFrom).format("YYYY-MM-DD")
             : "",
@@ -101,6 +205,74 @@ function FilterForm() {
                     value={item?.id}
                   >
                     {item?.name}
+                  </SelectOption.Option>
+                ))}
+              </FormField>
+            </Col>
+            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+              <FormField
+                showSearch
+                isSearchable
+                allowClear
+                onSelect={submitForm}
+                name="participantId"
+                validateStatus={false}
+                submitButton={undefined}
+                component={Inputs.Select}
+                optionFilterProp="children"
+                onSearch={handleParticipantSearch}
+                onPopupScroll={handleParticipantPopupScroll}
+                onSearchClick={handleParticipantSearchClick}
+                loading={participantListStatus === "loading"}
+                label={t("common:camel_transfer_label_participant")}
+                placeholder={t("common:camel_transfer_placeholder_participant")}
+              >
+                {participantsList?.map((item: any, index: any) => (
+                  <SelectOption.Option
+                    key={`participant-list-item-${
+                      item?.ParticipantId + "-" + index
+                    }`}
+                    value={item?.ParticipantId}
+                  >
+                    {item?.CountryOfRegistrationCode +
+                      " - " +
+                      item?.ParticipantNumber +
+                      " - " +
+                      item?.ParticipantName}
+                  </SelectOption.Option>
+                ))}
+              </FormField>
+            </Col>
+            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+              <FormField
+                showSearch
+                isSearchable
+                allowClear
+                onSelect={submitForm}
+                name="trainerId"
+                validateStatus={false}
+                submitButton={undefined}
+                component={Inputs.Select}
+                optionFilterProp="children"
+                onSearch={handleTrainerSearch}
+                onPopupScroll={handleTrainerPopupScroll}
+                onSearchClick={handleTrainerSearchClick}
+                loading={trainerListStatus === "loading"}
+                label={t("common:camel_transfer_label_trainer")}
+                placeholder={t("common:camel_transfer_placeholder_trainer")}
+              >
+                {trainersList?.map((item: any, index: any) => (
+                  <SelectOption.Option
+                    key={`participant-list-item-${
+                      item?.ParticipantId + "-" + index
+                    }`}
+                    value={item?.ParticipantId}
+                  >
+                    {item?.CountryOfRegistrationCode +
+                      " - " +
+                      item?.ParticipantNumber +
+                      " - " +
+                      item?.ParticipantName}
                   </SelectOption.Option>
                 ))}
               </FormField>

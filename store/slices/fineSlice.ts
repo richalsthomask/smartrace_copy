@@ -35,6 +35,8 @@ const initialState: FineState = {
     periodTo: "",
     teamId: 3,
     participantId: "",
+    microchipNumber: "",
+    referenceNumber: "",
   },
   error: null,
   isPublicOnly: false,

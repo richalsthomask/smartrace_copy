@@ -4,7 +4,7 @@ import { useRouter } from "next/router";
 import { TableLoader } from "../../Loaders";
 import { useTranslation } from "react-i18next";
 import Card from "../../../components/CustomCard";
-import React, { useEffect, useState } from "react";
+import React, { Fragment, useEffect, useState } from "react";
 import CardTitle from "../../CustomCard/CardTitle";
 import Table from "../../../components/CustomTable";
 import ExtraContent from "../../Camel/ExtraContent";
@@ -18,6 +18,7 @@ import {
 } from "../../../lib/columns";
 import BannedParticipantFormModal from "./BannedParticipantFormModal";
 import _ from "lodash";
+import FilterForm from "./FilterForm";
 
 function BannedParticipants() {
   const router = useRouter();
@@ -84,43 +85,46 @@ function BannedParticipants() {
   };
 
   return (
-    <Card
-      title={
-        <CardTitle
-          title={t("common:participant_card_title")}
-          subTitle={`${t("common:participant_card_sub_title")}`}
-        />
-      }
-      extra={
-        <ExtraContent
-          columns={columns}
-          setColumns={setColumns}
-          handleExportClick={handleExportClick}
-          additionalColumns={bannedParticipantsAdditionalColumns(
-            t,
-            router?.locale
-          )}
-          additionalButtons={false}
-        />
-      }
-    >
-      {fetchingStatus === "loading" ? (
-        <TableLoader />
-      ) : bannedParticipants?.length < 1 ? (
-        <NotFound description={t("common:no_participants_found")} />
-      ) : (
-        <Table
-          columns={columns}
-          dataSource={bannedParticipants}
-          scroll={{ x: 1000 }}
-          currentPage={currentPage}
-          onChange={handleTableChange}
-          rowKey={(row: { Id: any }) => row.Id}
-          pagination={paginationConfig}
-        />
-      )}
-      <BannedParticipantFormModal />
-    </Card>
+    <Fragment>
+      <FilterForm />
+      <Card
+        title={
+          <CardTitle
+            title={t("common:participant_card_title")}
+            subTitle={`${t("common:participant_card_sub_title")}`}
+          />
+        }
+        extra={
+          <ExtraContent
+            columns={columns}
+            setColumns={setColumns}
+            handleExportClick={handleExportClick}
+            additionalColumns={bannedParticipantsAdditionalColumns(
+              t,
+              router?.locale
+            )}
+            additionalButtons={false}
+          />
+        }
+      >
+        {fetchingStatus === "loading" ? (
+          <TableLoader />
+        ) : bannedParticipants?.length < 1 ? (
+          <NotFound description={t("common:no_participants_found")} />
+        ) : (
+          <Table
+            columns={columns}
+            dataSource={bannedParticipants}
+            scroll={{ x: 1000 }}
+            currentPage={currentPage}
+            onChange={handleTableChange}
+            rowKey={(row: { Id: any }) => row.Id}
+            pagination={paginationConfig}
+          />
+        )}
+        <BannedParticipantFormModal />
+      </Card>
+    </Fragment>
   );
 }
 

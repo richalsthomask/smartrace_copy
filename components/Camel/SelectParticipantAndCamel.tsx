@@ -187,6 +187,8 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
           microchipNumber: null,
           applicationNumber: "",
           trainerId: null,
+          dateFrom: null,
+          dateTo: null,
         }}
         onSubmit={(data) => {
           const payload = {
@@ -237,6 +239,8 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
             const payload = {
               participantId: data?.participantId || "",
               microchipNumber: data?.microchipNumber || "",
+              dateFrom: data?.dateFrom || "",
+              dateTo: data?.dateTo || "",
               beginIndex: 0,
               endIndex: 9,
             };
