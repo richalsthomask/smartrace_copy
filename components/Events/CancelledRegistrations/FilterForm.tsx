@@ -173,7 +173,7 @@ function FilterForm() {
       }}
     >
       {({ submitForm, resetForm }) => (
-        <Form layout="vertical" autoComplete="off">
+        <Form autoComplete="off">
           <Row gutter={[16, 8]}>
             <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
               <FormField
@@ -355,9 +355,7 @@ function FilterForm() {
                 ))}
               </FormField>
             </Col>
-          </Row>
-          <Row justify="end">
-            <Col>
+            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
               <Space>
                 <Buttons.Button
                   onClick={() => {
@@ -375,6 +373,25 @@ function FilterForm() {
               </Space>
             </Col>
           </Row>
+          {/* <Row justify="end">
+            <Col>
+              <Space>
+                <Buttons.Button
+                  onClick={() => {
+                    resetForm();
+                    dispatch(setFilters({}));
+                    dispatch(resetCancelledRaceRegistrations());
+                  }}
+                  filled={false}
+                >
+                  {t("common:button_text_clear")}
+                </Buttons.Button>
+                <Buttons.Button onClick={submitForm}>
+                  {t("common:button_text_search")}
+                </Buttons.Button>
+              </Space>
+            </Col>
+          </Row> */}
         </Form>
       )}
     </Formik>
