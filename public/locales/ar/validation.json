@@ -20,6 +20,7 @@
   "banned_camel_PeriodFrom_required": "التاريخ من مطلوب",
   "banned_camel_PeriodTo_required": "التاريخ إلى مطلوب",
   "banned_camel_PeriodTo_after_PeriodFrom": "الفترة إلى يجب أن تكون بعد الفترة من",
+  "banned_camel_BanReason_required": "سبب الحظر مطلوب",
 
   "__comment_trophy_qualification": "تأهيل الرموز",
   "trophy_qualification_EventId_required": "الفعالية مطلوبة",
@@ -51,6 +52,8 @@
   "age_breed_check_cancel_Message_required": "الرسالة المطلوبة",
   "age_breed_check_appointment_AttendedDate_required": "تاريخ الحضور مطلوب",
   "age_check_InitialDecisionAgeCheck_required": "نوع القرار مطلوب",
+  "age_check_FinalDecisionAgeCheck_required": "نوع القرار مطلوب",
+  "age_check_ContactNo_required": "الاتصال غير مطلوب",
 
   "__comment_event": "الفعالية",
   "events_EventsNameA_required": "اسم الفعالية عربي مطلوب",
@@ -115,5 +118,10 @@
 
   "__comment_document_upload": "Document Upload",
   "document_upload_DocType_required": "نوع الوثيقة مطلوب",
-  "document_upload_DocumentName_required": "اسم الوثيقة مطلوب"
+  "document_upload_DocumentName_required": "اسم الوثيقة مطلوب",
+
+  "__comment_fine_summary": "Fine Summary",
+  "fine_summary_Reason_required": "مطلوب سبب وجيه",
+  "fine_summary_Category_required": "مطلوب فئة غرامة",
+  "fine_summary_FineAmount_required": "مطلوب مبلغ جيد"
 }

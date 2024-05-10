@@ -331,6 +331,10 @@
   "registration_summary_filter_placeholder_Race": "Select race",
   "registration_summary_filter_label_Round": "Round",
   "registration_summary_filter_placeholder_Round": "Select round",
+  "registration_summary_filter_label_dateFrom": "Date From",
+  "registration_summary_filter_placeholder_dateFrom": "Select date from",
+  "registration_summary_filter_label_dateTo": "Date To",
+  "registration_summary_filter_placeholder_dateTo": "Select date to",
 
   "__comment_race_quick_registration_filter": "Race Quick Registration",
   "race_quick_registration_label_participant": "Participant",

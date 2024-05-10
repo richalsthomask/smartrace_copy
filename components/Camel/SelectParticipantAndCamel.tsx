@@ -4,7 +4,7 @@ import { Formik } from "formik";
 import Buttons from "../Buttons";
 import FormField from "../FormField";
 import styled from "styled-components";
-import React, { useState } from "react";
+import React, { Fragment, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ENDINDEX } from "../../lib/constants";
 import { useDispatch, useSelector } from "react-redux";
@@ -35,6 +35,7 @@ import {
   getAgeBreedCheckCamels,
   setFilters as setAgeBreedCheckFilters,
 } from "../../store/slices/ageBreedCheckSlice";
+import dayjs from "dayjs";
 
 function SelectParticipantAndCamel({ type }: { type: string }) {
   const dispatch = useDispatch();
@@ -187,8 +188,8 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
           microchipNumber: null,
           applicationNumber: "",
           trainerId: null,
-          dateFrom: null,
-          dateTo: null,
+          createdDateFrom: null,
+          createdDateTo: null,
         }}
         onSubmit={(data) => {
           const payload = {
@@ -239,8 +240,12 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
             const payload = {
               participantId: data?.participantId || "",
               microchipNumber: data?.microchipNumber || "",
-              dateFrom: data?.dateFrom || "",
-              dateTo: data?.dateTo || "",
+              createdDateFrom: data?.createdDateFrom
+                ? dayjs(data?.createdDateFrom).format("YYYY-MM-DD")
+                : "",
+              createdDateTo: data?.createdDateTo
+                ? dayjs(data?.createdDateTo).format("YYYY-MM-DD")
+                : "",
               beginIndex: 0,
               endIndex: 9,
             };
@@ -305,7 +310,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
         {({ submitForm, resetForm, setFieldValue, values }) => (
           <Form>
             <Row gutter={[16, 8]}>
-              <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+              <Col xs={24} sm={24} md={12} lg={8} xl={6} xxl={6}>
                 <FormField
                   showSearch
                   isSearchable
@@ -343,7 +348,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                   ))}
                 </FormField>
               </Col>
-              <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+              <Col xs={24} sm={24} md={12} lg={8} xl={6} xxl={6}>
                 <FormField
                   showSearch
                   isSearchable
@@ -380,7 +385,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                 </FormField>
               </Col>
               {type === "camels" ? (
-                <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+                <Col xs={24} sm={24} md={12} lg={8} xl={6} xxl={6}>
                   <FormField
                     showSearch
                     isSearchable
@@ -420,7 +425,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                 </Col>
               ) : null}
               {type === "ageCkeck" || type === "breedCkeck" ? (
-                <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+                <Col xs={24} sm={24} md={12} lg={8} xl={6} xxl={6}>
                   <FormField
                     component={Inputs.Input}
                     name="applicationNumber"
@@ -435,7 +440,43 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                   />
                 </Col>
               ) : null}
-              <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+              {type === "bannedcamel" ? (
+                <Fragment>
+                  <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
+                    <FormField
+                      format="DD/MM/YYYY"
+                      name="createdDateFrom"
+                      component={Inputs.Datepicker}
+                      validateStatus={false}
+                      label={t(
+                        "form:trophy_qualification__label_createdDateFrom"
+                      )}
+                      placeholder={t(
+                        "form:trophy_qualification__placeholder_createdDateFrom"
+                      )}
+                      children={undefined}
+                      submitButton={undefined}
+                    />
+                  </Col>
+                  <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
+                    <FormField
+                      format="DD/MM/YYYY"
+                      name="createdDateTo"
+                      component={Inputs.Datepicker}
+                      validateStatus={false}
+                      label={t(
+                        "form:trophy_qualification__label_createdDateTo"
+                      )}
+                      placeholder={t(
+                        "form:trophy_qualification__placeholder_createdDateTo"
+                      )}
+                      children={undefined}
+                      submitButton={undefined}
+                    />
+                  </Col>
+                </Fragment>
+              ) : null}
+              <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
                 <Buttons.Button onClick={submitForm}>
                   {t("common:button_text_search")}
                 </Buttons.Button>

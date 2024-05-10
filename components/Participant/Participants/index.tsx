@@ -49,7 +49,7 @@ function SerchParticipants() {
     TotalRecords,
     filters: participantFilters,
   } = useSelector((state: any) => state.participant);
-  console.log(participantFilters);
+
   const handleExportClick = () => {
     var date = moment(new Date()).format("DDMMYYYYHHmm");
     const filteredData = participants.map((item: { [x: string]: any }) =>
