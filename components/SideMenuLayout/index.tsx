@@ -54,7 +54,11 @@ const SideMenu = () => {
   const { menus } = useMenu();
 
   const handleMenuClick = (e: { key: Url }) => {
-    router.push(e.key);
+    if (router.pathname === e.key) {
+      router.reload();
+    } else {
+      router.push(e.key);
+    }
   };
 
   return (
