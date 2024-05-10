@@ -1285,8 +1285,8 @@ export let participantsColumns = (
 ) => [
   {
     title: t("common:participant_table_column_ParticipantNumber"),
-    dataIndex: "ParticipantNumber",
-    key: "ParticipantNumber",
+    dataIndex: "DisplayParticipantNumber",
+    key: "DisplayParticipantNumber",
     render: (text: any, record: any, index: any) => (
       <Buttons.Ghost
         onClick={() => handleParticipantIdClick(record.Id)}
