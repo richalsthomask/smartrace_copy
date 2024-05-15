@@ -2593,7 +2593,7 @@ export let camelAgeBreedCheckColumns = (
     render: (text: any, record: any, index: any) => (
       <Space>
         <Tooltip placement="top" title={t("common:table_tooltip_add_new")}>
-          <Buttons.Ghost onClick={() => handleDocumentAddClick(record.data.Id)}>
+          <Buttons.Ghost onClick={() => handleDocumentAddClick(record?.Id)}>
             <Icons.AddGrid />
           </Buttons.Ghost>
         </Tooltip>
