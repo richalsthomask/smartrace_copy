@@ -12,6 +12,8 @@ export interface AgeBreedCheckCamelState {
   ageBreedCheckAppointmentsFetchingStatus: string;
   ageBreedCheckInProgressResults: any[];
   ageBreedCheckInProgressResultsFetchingStatus: string;
+  ageBreedCheckDashboardCount: any[];
+  ageBreedCheckDashboardCountFetchingStatus: string;
   ageCheckMessage: null;
   ageCheckMessageFetchingStatus: string;
   breedCheckMessage: null;
@@ -31,6 +33,8 @@ const initialState: AgeBreedCheckCamelState = {
   ageBreedCheckAppointmentsFetchingStatus: "idle",
   ageBreedCheckInProgressResults: [],
   ageBreedCheckInProgressResultsFetchingStatus: "idle",
+  ageBreedCheckDashboardCount: [],
+  ageBreedCheckDashboardCountFetchingStatus: "idle",
   ageCheckMessage: null,
   ageCheckMessageFetchingStatus: "idle",
   breedCheckMessage: null,
@@ -410,6 +414,23 @@ export const sendAgeBreedCheckMessage = createAsyncThunk(
   }
 );
 
+export const getAgeBreedCheckDashBoard = createAsyncThunk(
+  "tarsisAppointment/getAgeBreedCheckDashBoard",
+  async (params: any) => {
+    try {
+      const response = await axiosInstance.get(
+        "Camel/getAgeBreedCheckDashBoard",
+        {
+          params,
+        }
+      );
+      return response?.data;
+    } catch (error: any) {
+      throw error; // Rethrow the error to propagate it to the rejected case
+    }
+  }
+);
+
 const ageBreedCheckSlice = createSlice({
   name: "ageBreedCheck",
   initialState,
@@ -691,7 +712,25 @@ const ageBreedCheckSlice = createSlice({
           state.error = action?.payload;
           state.message = action?.payload?.Message;
         }
-      );
+      )
+      .addCase(getAgeBreedCheckDashBoard.pending, (state) => {
+        state.ageBreedCheckDashboardCountFetchingStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getAgeBreedCheckDashBoard.fulfilled,
+        (state, action: PayloadAction<any>) => {
+          state.ageBreedCheckDashboardCountFetchingStatus = "succeeded";
+          if (action.payload) {
+            state.ageBreedCheckDashboardCount =
+              action.payload.data.DashboardCounts || [];
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(getAgeBreedCheckDashBoard.rejected, (state) => {
+        state.ageBreedCheckDashboardCountFetchingStatus = "failed";
+      });
   },
 });
 

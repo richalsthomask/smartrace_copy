@@ -10,7 +10,7 @@ const axiosInstance = axios.create({
     "Content-Type": "application/json",
     version: "1.0",
     culture: "en-GB",
-    // culture: "ar-AE",
+    token: "",
   },
 });
 
