@@ -28,6 +28,7 @@ import trophyQualificationReducer from "./trophyQualificationSlice";
 import registrationRenewalReducer from "./registrationRenewalSlice";
 import camelTransferReducer from "./camelTransferSlice";
 import preTestResultReducer from "./preTestResultSlice";
+import errorLogReducer from "./errorLogSlice";
 
 const rootReducer = combineReducers({
   news: newsReducer,
@@ -59,6 +60,7 @@ const rootReducer = combineReducers({
   registrationRenewal: registrationRenewalReducer,
   camelTransfer: camelTransferReducer,
   preTestResult: preTestResultReducer,
+  errorLog: errorLogReducer,
 });
 
 export default rootReducer;

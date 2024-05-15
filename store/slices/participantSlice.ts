@@ -130,7 +130,6 @@ const participantSlice = createSlice({
       state.participant = null;
     },
     setFilters: (state, action) => {
-      console.log("action", action);
       state.filters = action?.payload;
     },
   },

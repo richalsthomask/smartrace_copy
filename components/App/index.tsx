@@ -15,10 +15,17 @@ import NextNProgress from "nextjs-progressbar";
 function App({ component }: { component: React.ReactNode }) {
   const router = useRouter();
 
-  const sitePath = router.asPath.substring(router.asPath.lastIndexOf("/") + 1);
-  const title = sitePath
-    ? _.startCase(_.toLower(sitePath.replace(/-/g, " ")))
-    : DEFAULT_EN_TITLE;
+  const pageTitle = DEFAULT_EN_TITLE; // Your default page title
+  // Get the URL path without the query string
+  const urlWithoutParams = router.asPath.split("?")[0];
+  // Extract the last segment of the URL path
+  const lastSegment = urlWithoutParams.substring(
+    urlWithoutParams.lastIndexOf("/") + 1
+  );
+  // Convert the last segment to title case
+  const title = lastSegment
+    ? _.startCase(_.toLower(lastSegment.replace(/-/g, " ")))
+    : pageTitle;
 
   return (
     <ThemeProvider

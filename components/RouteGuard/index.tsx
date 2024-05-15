@@ -32,7 +32,7 @@ function RouteGuard({ children }: { children: React.ReactNode }) {
 
   function authCheck(url: any) {
     // redirect to login page if accessing a private page and not logged in
-    const publicPaths = ["/login"];
+    const publicPaths = ["/login", "/error", "/500", "/404", "/400"];
     const path = url.split("?")[0];
     if (!isUserLoggedIn() && !publicPaths.includes(path)) {
       setAuthorized(false);

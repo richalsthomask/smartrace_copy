@@ -6,6 +6,7 @@ import { appWithTranslation } from "next-i18next";
 import { configureStore } from "@reduxjs/toolkit";
 import { Provider } from "react-redux";
 import RouteGuard from "../components/RouteGuard";
+import ErrorBoundary from "../components/ErrorBoundary";
 
 function MyApp({ Component, pageProps }) {
   const store = configureStore({
@@ -17,7 +18,9 @@ function MyApp({ Component, pageProps }) {
       component={
         <Provider store={store}>
           <RouteGuard>
-            <Component {...pageProps} />
+            <ErrorBoundary>
+              <Component {...pageProps} />
+            </ErrorBoundary>
           </RouteGuard>
         </Provider>
       }

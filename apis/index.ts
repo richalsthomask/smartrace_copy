@@ -53,6 +53,7 @@ axiosInstance.interceptors.response?.use(
     return response;
   },
   async (error) => {
+    console.log(error);
     if (
       error?.response?.status === 401 &&
       !isAlreadyToastShownForUnauthorization
@@ -77,12 +78,30 @@ axiosInstance.interceptors.response?.use(
       });
 
       return Promise.reject(error?.response?.data);
-    }
-    if (error?.response?.status === 422 && error?.response?.data) {
+    } else if (error?.code === "ERR_NETWORK") {
+      Router.push({
+        pathname: "/error",
+        query: {
+          ErrorCode: "ERR_NETWORK",
+        },
+      });
+    } else if (error?.response?.status === 422 && error?.response?.data) {
       return Promise.reject(error?.response?.data);
-    }
-    if (error?.response?.status === 500) {
-      //   window.location = "/500";
+    } else if (error?.response?.status === 500) {
+      Router.push({
+        pathname: "/500",
+      });
+    } else if (error?.response?.status === 400) {
+      Router.push({
+        pathname: "/400",
+      });
+    } else {
+      Router.push({
+        pathname: "/error",
+        query: {
+          ErrorCode: "SERVER_ERROR",
+        },
+      });
     }
     return Promise.reject(error);
   }

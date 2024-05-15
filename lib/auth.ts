@@ -1,4 +1,4 @@
-export const nonProtectedPages = ["/login"];
+export const nonProtectedPages = ["/login", "/error", "/500", "/404", "/400"];
 
 export const isUserLoggedIn = () => {
   if (typeof window !== "undefined" && window.sessionStorage) {

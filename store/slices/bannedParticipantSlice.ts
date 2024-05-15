@@ -85,7 +85,6 @@ const bannedParticipantSlice = createSlice({
       state.bannedParticipant = null;
     },
     setFilters: (state, action) => {
-      console.log("action", action);
       state.filters = action?.payload;
     },
   },

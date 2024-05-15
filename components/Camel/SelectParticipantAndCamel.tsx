@@ -284,7 +284,9 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
               setAgeBreedCheckFilters({
                 participantId: data?.participantId || "",
                 microchipNumber: data?.microchipNumber || "",
+                status: "",
                 checkType: 1,
+                applicationNumber: data?.applicationNumber || "",
               })
             );
             dispatch(getAgeBreedCheckCamels(payload) as any);
@@ -302,7 +304,9 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
               setAgeBreedCheckFilters({
                 participantId: data?.participantId || "",
                 microchipNumber: data?.microchipNumber || "",
+                applicationNumber: data?.applicationNumber || "",
                 checkType: 2,
+                status: "",
               })
             );
             dispatch(getAgeBreedCheckCamels(payload) as any);

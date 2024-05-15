@@ -992,5 +992,15 @@
   "document_delete_success": "Document deleted successfully",
   "document_download_error": "Document download is not completed. Please try again later.",
   "no_documents": "No documents",
-  "document_upload_label_browsw_files": "Browse Files"
+  "document_upload_label_browsw_files": "Browse Files",
+
+  "error_page_title": "New Document",
+  "error_page_sub_title": "Service temporarily unavailable. Please try again later.",
+  "button_text_back_home": "Go back to login",
+  "error_page_reference_number": "Reference number : {{ ref }}",
+  "error_page_500_sub_title": "System Error. We apologise for the inconvenience. Please try again later.",
+  "error_page_404_sub_title": "Sorry, the page not found.The link you followed probably broken or page has been removed.",
+  "error_page_400_sub_title": "Bad request.",
+  "button_text_please_try_again": "Try Again",
+  "error_page_compile_error_sub_title": "Compilation Error."
 }
