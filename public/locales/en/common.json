@@ -1002,5 +1002,5 @@
   "error_page_404_sub_title": "Sorry, the page not found.The link you followed probably broken or page has been removed.",
   "error_page_400_sub_title": "Bad request.",
   "button_text_please_try_again": "Try Again",
-  "error_page_compile_error_sub_title": "Compilation Error."
+  "error_page_compile_error_sub_title": "Runtime Exceptions"
 }
