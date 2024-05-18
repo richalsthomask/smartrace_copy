@@ -21,6 +21,7 @@ import Buttons from "../../Buttons";
 import { createNewSelfTrain } from "../../../store/slices/selfTrainingSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import ReadOnlyTextField from "../../ReadOnlyTextField";
+import * as Yup from "yup";
 
 function SelfTrainingForm() {
   const { locale } = useRouter();
@@ -35,6 +36,12 @@ function SelfTrainingForm() {
   const { camel, camelFetchingStatus } = useSelector(
     (state: any) => state.camel
   );
+
+  // const selfTrainingSchema = Yup.object().shape({
+  //   ApplicantContact: Yup.number()
+  //     .typeError(() => t("validation:age_check_ApplicantContact_type"))
+  //     .nullable(),
+  // });
 
   const handleCamelPopupScroll = async (e: React.UIEvent<HTMLDivElement>) => {
     const target = e.target as HTMLDivElement;
@@ -168,6 +175,7 @@ function SelfTrainingForm() {
             ApplicantName: "",
             CamelId: camel?.Id,
           }}
+          // validationSchema={selfTrainingSchema}
           onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
             const payload = {
               ...data,
@@ -245,6 +253,7 @@ function SelfTrainingForm() {
                     )}
                     children={undefined}
                     submitButton={undefined}
+                    maxLength="20"
                   />
                 </Col>
                 <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
@@ -257,6 +266,7 @@ function SelfTrainingForm() {
                     )}
                     children={undefined}
                     submitButton={undefined}
+                    maxLength="20"
                   />
                 </Col>
               </Row>

@@ -98,6 +98,9 @@ function SearchCamelForm() {
     RegistrationDate: Yup.string().required(() =>
       t("validation:search_camel_RegistrationDate_required")
     ),
+    MicrochipNumber: Yup.number()
+      .typeError(() => t("validation:search_camel_MicrochipNumber_type"))
+      .nullable(),
     // ParticipantId: Yup.string().required(() =>
     //   t("validation:search_camel_ParticipantId_required")
     // ),
@@ -297,6 +300,7 @@ function SearchCamelForm() {
                 children={undefined}
                 submitButton={undefined}
                 validateStatus={false}
+                maxLength="150"
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
@@ -308,6 +312,7 @@ function SearchCamelForm() {
                 children={undefined}
                 // leftAlign
                 submitButton={undefined}
+                maxLength="150"
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
@@ -387,8 +392,9 @@ function SearchCamelForm() {
                       "form:search_camel_placeholder_MicrochipNumber"
                     )}
                     children={undefined}
-                    validateStatus={false}
+                    // validateStatus={false}
                     submitButton={undefined}
+                    maxLength="20"
                   />
                 </Col>
                 <Col

@@ -43,7 +43,7 @@ function AddEventForm({ setCurrentPage }: { setCurrentPage: any }) {
       .required(() => t("validation:events_EventsNameA_required"))
       .nullable(),
     EventsNameE: Yup.string()
-      .required(() => t("validation:events_EventsNameE_required"))
+      // .required(() => t("validation:events_EventsNameE_required"))
       .nullable(),
     StartDate: Yup.string()
       .required(() => t("validation:events_StartDate_required"))
@@ -57,6 +57,9 @@ function AddEventForm({ setCurrentPage }: { setCurrentPage: any }) {
     EventType: Yup.string().required(() =>
       t("validation:events_EventType_required")
     ),
+    AccountCode: Yup.number()
+      .nullable()
+      .typeError(() => t("validation:events_AccountCode_type")),
   });
 
   const saveData = async (
@@ -213,7 +216,7 @@ function AddEventForm({ setCurrentPage }: { setCurrentPage: any }) {
               <FormField
                 showSearch
                 name="EventType"
-                validateStatus={false}
+                // validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
@@ -238,7 +241,7 @@ function AddEventForm({ setCurrentPage }: { setCurrentPage: any }) {
               <FormField
                 showSearch
                 name="EventStatus"
-                validateStatus={false}
+                // validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
@@ -267,6 +270,7 @@ function AddEventForm({ setCurrentPage }: { setCurrentPage: any }) {
                 placeholder={t("form:events_placeholder_AccountCode")}
                 children={undefined}
                 submitButton={undefined}
+                maxLength="16"
               />
             </Col>
           </Row>

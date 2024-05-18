@@ -65,9 +65,9 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
     TrackId: Yup.string().required(() =>
       t("validation:age_check_TrackId_required")
     ),
-    ContactNo: Yup.string().required(() =>
-      t("validation:age_check_ContactNo_required")
-    ),
+    ContactNo: Yup.number()
+      .required(() => t("validation:age_check_ContactNo_required"))
+      .typeError(() => t("validation:age_check_ContactNo_type")),
     AgeBreeCheckDecisionMode: Yup.number().required(() =>
       t("validation:age_check_decision_mode_required")
     ),
@@ -345,6 +345,7 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                     placeholder={t("form:age_check_placeholder_ContactNo")}
                     children={undefined}
                     submitButton={undefined}
+                    maxLength="18"
                   />
                 </Col>
                 <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>

@@ -22,6 +22,7 @@
   "search_camel_RegistrationDate_required": "Registration date required",
   "search_camel_ParticipantId_required": "Participant required",
   "search_camel_TrainerId_required": "Trainer required",
+  "search_camel_MicrochipNumber_type": "Microchip number must be number",
 
   "__comment_qualification": "Qualification",
   "qualification_update_status_periodTo_required": "Period To Required",
@@ -80,6 +81,7 @@
   "age_check_InitialDecisionAgeCheck_required": "Decision type required",
   "age_check_FinalDecisionAgeCheck_required": "Decision type required",
   "age_check_ContactNo_required": "Contact no required",
+  "age_check_ContactNo_type": "Contact no must be number",
 
   "__comment_event": "Event",
   "events_EventsNameA_required": "Events Name Arabic Required",
@@ -88,6 +90,7 @@
   "events_EndDate_required": "End Date Required",
   "events_EventStatus_required": "Status Required",
   "events_EventType_required": "Event Type Required",
+  "events_AccountCode_type": "Account code must be number",
 
   "__comment_race": "Race",
   "races_RaceNameA_required": "Race Name Arabic Required",
