@@ -29,6 +29,8 @@ const initialState: FineState = {
     periodTo: "",
     teamId: 1,
     participantId: "",
+    referenceNumber: "",
+    microchipNumber: "",
   },
   camelFilters: {
     periodFrom: "",

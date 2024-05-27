@@ -21,7 +21,7 @@ import {
 } from "../../../store/slices/eventsSlice";
 import Buttons from "../../Buttons";
 import { StyledCheckbox } from "../../Camel/AgeCheck/style";
-
+import * as Yup from "yup";
 function RoundTemplateAddForm() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -32,6 +32,21 @@ function RoundTemplateAddForm() {
     camelGenderList,
     camelGenderListStatus,
   } = useSelector((state: any) => state.common);
+
+  const raceSchema = Yup.object().shape({
+    TemplateName: Yup.string()
+      .required(() => t("validation:round_template_TemplateName_required"))
+      .nullable(),
+    SerailNumber: Yup.number()
+      .required(() => t("validation:round_template_SerailNumber_required"))
+      .typeError(() => t("validation:round_template_SerailNumber_type")),
+    Category: Yup.string().required(() =>
+      t("validation:round_template_Category_required")
+    ),
+    Gender: Yup.string().required(() =>
+      t("validation:round_template_Gender_required")
+    ),
+  });
 
   const saveData = async (
     data: any,
@@ -66,14 +81,15 @@ function RoundTemplateAddForm() {
         IsPublicOnly: 0,
         Category: null,
         Gender: null,
+        SerailNumber: "",
       }}
+      validationSchema={raceSchema}
       onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
         const payload = {
           ...data,
         };
         saveData(payload, setErrors, resetForm, setSubmitting);
-      }}
-    >
+      }}>
       {({ submitForm, isSubmitting, setFieldValue, values, errors }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -87,27 +103,27 @@ function RoundTemplateAddForm() {
                 )}
                 children={undefined}
                 submitButton={undefined}
+                maxLength="250"
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
               <FormField
                 showSearch
                 name="Category"
-                validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
                 loading={camelCategoryListStatus === "loading"}
                 label={t("form:round_template_edit_label_Category")}
-                placeholder={t("form:round_template_edit_placeholder_Category")}
-              >
+                placeholder={t(
+                  "form:round_template_edit_placeholder_Category"
+                )}>
                 {camelCategoryList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-category-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -117,21 +133,18 @@ function RoundTemplateAddForm() {
               <FormField
                 showSearch
                 name="Gender"
-                validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
                 loading={camelGenderListStatus === "loading"}
                 label={t("form:round_template_edit_label_Gender")}
-                placeholder={t("form:round_template_edit_placeholder_Gender")}
-              >
+                placeholder={t("form:round_template_edit_placeholder_Gender")}>
                 {camelGenderList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-gender-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -149,8 +162,7 @@ function RoundTemplateAddForm() {
                     } else {
                       setFieldValue("IsSelfTrained", 0);
                     }
-                  }}
-                >
+                  }}>
                   {t("form:round_template_edit_label_IsSelfTrained")}
                 </Checkbox>
               </StyledCheckbox>
@@ -165,8 +177,7 @@ function RoundTemplateAddForm() {
                     } else {
                       setFieldValue("IsLocalCamel", 0);
                     }
-                  }}
-                >
+                  }}>
                   {t("form:round_template_edit_label_IsLocalCamel")}
                 </Checkbox>
               </StyledCheckbox>
@@ -181,8 +192,7 @@ function RoundTemplateAddForm() {
                     } else {
                       setFieldValue("IsPublicOnly", 0);
                     }
-                  }}
-                >
+                  }}>
                   {t("form:round_template_edit_label_IsPublicOnly")}
                 </Checkbox>
               </StyledCheckbox>
@@ -199,6 +209,7 @@ function RoundTemplateAddForm() {
                 )}
                 children={undefined}
                 submitButton={undefined}
+                maxLength="2"
               />
             </Col>
           </Row>
@@ -210,8 +221,7 @@ function RoundTemplateAddForm() {
                   filled={false}
                   onClick={() => {
                     dispatch(formModalToggler(false));
-                  }}
-                >
+                  }}>
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>

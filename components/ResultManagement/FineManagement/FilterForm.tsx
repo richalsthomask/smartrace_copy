@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import {
+  getCamelSearchList,
   getFineTeams,
   getParticipantSearchList,
 } from "../../../store/slices/commonSlice";
@@ -32,6 +33,8 @@ function FilterForm() {
     participantListStatus,
     fineTeamsList,
     fineTeamsListStatus,
+    camelsList,
+    camelListStatus,
   } = useSelector((state: any) => state.common);
   const { filters } = useSelector((state: any) => state.fine);
 
@@ -79,12 +82,61 @@ function FilterForm() {
     );
   };
 
+  const handleCamelPopupScroll = async (e: React.UIEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLDivElement;
+    const isEndOfList =
+      target.scrollTop + target.offsetHeight === target.scrollHeight;
+
+    if (isEndOfList) {
+      await dispatch(
+        getCamelSearchList({
+          searchText: searchText,
+          beginIndex: camelsList?.length, // Update with appropriate values
+          endIndex: camelsList?.length + ENDINDEX, // Update with appropriate values
+        }) as any
+      );
+    }
+  };
+
+  const handleCamelSearch = async (value: string) => {
+    setTimeout(async () => {
+      await dispatch(
+        getCamelSearchList({
+          searchText: value,
+          beginIndex: 0, // Update with appropriate values
+          endIndex: ENDINDEX, // Update with appropriate values
+          isSearch: true,
+        }) as any
+      );
+    }, 1000);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const handleCamelSearchClick = async () => {
+    setSearchText("");
+    await dispatch(
+      getCamelSearchList({
+        searchText: "",
+        beginIndex: 0,
+        endIndex: ENDINDEX,
+      }) as any // Add type assertion if needed
+    );
+  };
   return (
     <Formik
       initialValues={{
+        referenceNumber:
+          !_.isEmpty(filters) && filters?.referenceNumber
+            ? filters?.referenceNumber
+            : "",
         participantId:
           !_.isEmpty(filters) && filters?.participantId
             ? filters?.participantId
+            : null,
+        microchipNumber:
+          !_.isEmpty(filters) && filters?.microchipNumber
+            ? filters?.microchipNumber
             : null,
         periodFrom:
           !_.isEmpty(filters) && filters?.periodFrom
@@ -113,8 +165,7 @@ function FilterForm() {
           getFineList({ ...payload, beginIndex: 0, endIndex: 9 }) as any
         );
         localStorage.setItem("lab_fine_filter", JSON.stringify(payload));
-      }}
-    >
+      }}>
       {({ submitForm, resetForm, setFieldValue, values }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -152,13 +203,11 @@ function FilterForm() {
                 optionFilterProp="children"
                 loading={fineTeamsListStatus === "loading"}
                 label={t("form:fine_filter_label_teamId")}
-                placeholder={t("form:fine_filter_placeholder_teamId")}
-              >
+                placeholder={t("form:fine_filter_placeholder_teamId")}>
                 {fineTeamsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`fine-teams-list-item-${item?.id + "-" + index}`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -181,15 +230,13 @@ function FilterForm() {
                 label={t("form:registration_summary_filter_label_participant")}
                 placeholder={t(
                   "form:registration_summary_filter_placeholder_participant"
-                )}
-              >
+                )}>
                 {participantsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-list-item-${
                       item?.ParticipantId + "-" + index
                     }`}
-                    value={item?.ParticipantId}
-                  >
+                    value={item?.ParticipantId}>
                     {item?.CountryOfRegistrationCode +
                       " - " +
                       item?.ParticipantNumber +
@@ -198,18 +245,72 @@ function FilterForm() {
                   </SelectOption.Option>
                 ))}
               </FormField>
+            </Col>{" "}
+            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+              <FormField
+                showSearch
+                isSearchable
+                allowClear
+                onSelect={submitForm}
+                name="microchipNumber"
+                validateStatus={false}
+                submitButton={undefined}
+                component={Inputs.Select}
+                optionFilterProp="children"
+                onSearch={handleCamelSearch}
+                onPopupScroll={handleCamelPopupScroll}
+                onSearchClick={handleCamelSearchClick}
+                loading={camelListStatus === "loading"}
+                label={t("common:select_participant_and_camel_label_camel")}
+                placeholder={t(
+                  "common:select_participant_and_camel_placeholder_camel"
+                )}>
+                {camelsList?.map((item: any, index: any) => (
+                  <SelectOption.Option
+                    key={`camel-list-item-${
+                      item?.CamelId + "-" + item?.MicrochipNumber + "-" + index
+                    }`}
+                    value={item?.MicrochipNumber}>
+                    {item?.MicrochipNumber + " - " + item?.CamelName}
+                  </SelectOption.Option>
+                ))}
+              </FormField>
             </Col>
-          </Row>
-          <Row justify="end">
-            <Col>
+            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+              <FormField
+                component={Inputs.Input}
+                name="referenceNumber"
+                label={t(
+                  "common:select_participant_and_camel_label_referenceNumber"
+                )}
+                placeholder={t(
+                  "common:select_participant_and_camel_placeholder_referenceNumber"
+                )}
+                children={undefined}
+                submitButton={undefined}
+              />
+            </Col>
+            <Col
+              xs={24}
+              sm={24}
+              md={24}
+              lg={24}
+              xl={6}
+              xxl={6}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-start",
+                marginTop: "5px",
+              }}>
+              {" "}
               <Space>
                 <Buttons.Button
                   onClick={() => {
                     resetForm();
                     dispatch(setFilters({}));
                   }}
-                  filled={false}
-                >
+                  filled={false}>
                   {t("common:button_text_clear")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm}>
@@ -218,6 +319,23 @@ function FilterForm() {
               </Space>
             </Col>
           </Row>
+          {/* <Row justify="end">
+            <Col>
+              <Space>
+                <Buttons.Button
+                  onClick={() => {
+                    resetForm();
+                    dispatch(setFilters({}));
+                  }}
+                  filled={false}>
+                  {t("common:button_text_clear")}
+                </Buttons.Button>
+                <Buttons.Button onClick={submitForm}>
+                  {t("common:button_text_search")}
+                </Buttons.Button>
+              </Space>
+            </Col>
+          </Row> */}
         </Form>
       )}
     </Formik>

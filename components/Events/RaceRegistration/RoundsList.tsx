@@ -41,8 +41,7 @@ function RoundsList({
           title={t("common:new_registration_rounds_card_title")}
           subTitle={false}
         />
-      }
-    >
+      }>
       {roundListForRegistrationStatus === "loading" ? (
         <TableLoader />
       ) : roundListForRegistration?.length < 1 ? (
@@ -61,7 +60,7 @@ function RoundsList({
                 setSelectedRoundId(record?.IdLong);
                 dispatch(
                   getCamelListForRegistration({
-                    participantId: selectedParticipantId,
+                    participantId: selectedParticipantId || "",
                     roundId: record?.IdLong,
                     asTrainer: isTrainer ? "True" : "False",
                   }) as any

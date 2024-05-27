@@ -58,6 +58,32 @@ function AddRaceForm({
     RegEndDate: Yup.string()
       .required(() => t("validation:races_RegEndDate_required"))
       .nullable(),
+    Age: Yup.string().required(() => t("validation:races_Age_required")),
+    RaceExecutiondate: Yup.string().required(() =>
+      t("validation:races_RaceExecutiondate_required")
+    ),
+    Timing: Yup.string().required(() => t("validation:races_Timing_required")),
+    Distance: Yup.string().required(() =>
+      t("validation:races_Distance_required")
+    ),
+    FineAmount: Yup.number()
+      .required(() => t("validation:races_FineAmount_required"))
+      .typeError(() => t("validation:races_FineAmount_type")),
+    NumberOfWinners: Yup.number()
+      .nullable()
+      .typeError(() => t("validation:races_NumberOfWinners_type")),
+    NeckNumberStart: Yup.number()
+      .nullable()
+      .typeError(() => t("validation:races_NeckNumberStart_type")),
+    MinimumRequiredRegistartion: Yup.number()
+      .nullable()
+      .typeError(() => t("validation:races_MinimumRequiredRegistartion_type")),
+    TrackId: Yup.string().required(() =>
+      t("validation:races_TrackId_required")
+    ),
+    Category: Yup.string().required(() =>
+      t("validation:races_Category_required")
+    ),
   });
 
   const saveData = async (
@@ -169,8 +195,7 @@ function AddRaceForm({
         raceDetail
           ? updateData(payload, setErrors, resetForm, setSubmitting)
           : saveData(payload, setErrors, resetForm, setSubmitting);
-      }}
-    >
+      }}>
       {({ submitForm, isSubmitting, setFieldValue, values, errors }) => (
         <Form layout="vertical" autoComplete="off" disabled={raceViewMode}>
           <Row gutter={[16, 8]}>
@@ -220,21 +245,18 @@ function AddRaceForm({
               <FormField
                 showSearch
                 name="Age"
-                validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
                 loading={camelAgeListStatus === "loading"}
                 label={t("form:races_label_Age")}
-                placeholder={t("form:races_placeholder_Age")}
-              >
+                placeholder={t("form:races_placeholder_Age")}>
                 {camelAgeList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-age-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -244,21 +266,18 @@ function AddRaceForm({
               <FormField
                 showSearch
                 name="TrackId"
-                validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
                 loading={raceTrackListStatus === "loading"}
                 label={t("form:races_label_TrackId")}
-                placeholder={t("form:races_placeholder_TrackId")}
-              >
+                placeholder={t("form:races_placeholder_TrackId")}>
                 {raceTrackList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`race-track-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -268,21 +287,18 @@ function AddRaceForm({
               <FormField
                 showSearch
                 name="Category"
-                validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
                 loading={raceCategoryListStatus === "loading"}
                 label={t("form:races_label_Category")}
-                placeholder={t("form:races_placeholder_Category")}
-              >
+                placeholder={t("form:races_placeholder_Category")}>
                 {raceCategoryList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`race-category-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -307,27 +323,25 @@ function AddRaceForm({
                 placeholder={t("form:races_placeholder_Distance")}
                 children={undefined}
                 submitButton={undefined}
+                maxLength="3"
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
               <FormField
                 showSearch
                 name="Timing"
-                validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
                 loading={raceTimingListStatus === "loading"}
                 label={t("form:races_label_Timing")}
-                placeholder={t("form:races_placeholder_Timing")}
-              >
+                placeholder={t("form:races_placeholder_Timing")}>
                 {raceTimingList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`race-timing-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -341,6 +355,7 @@ function AddRaceForm({
                 placeholder={t("form:races_placeholder_NumberOfWinners")}
                 children={undefined}
                 submitButton={undefined}
+                maxLength="1"
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
@@ -351,6 +366,7 @@ function AddRaceForm({
                 placeholder={t("form:races_placeholder_NeckNumberStart")}
                 children={undefined}
                 submitButton={undefined}
+                maxLength="2"
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
@@ -363,6 +379,7 @@ function AddRaceForm({
                 )}
                 children={undefined}
                 submitButton={undefined}
+                maxLength="2"
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
@@ -373,6 +390,7 @@ function AddRaceForm({
                 placeholder={t("form:races_placeholder_FineAmount")}
                 children={undefined}
                 submitButton={undefined}
+                maxLength="5"
               />
             </Col>
           </Row>
@@ -385,8 +403,7 @@ function AddRaceForm({
                     filled={false}
                     onClick={() => {
                       dispatch(formModalTwoToggler(false));
-                    }}
-                  >
+                    }}>
                     {t("common:button_text_cancel")}
                   </Buttons.Button>
                   <Buttons.Button onClick={submitForm} loading={isSubmitting}>

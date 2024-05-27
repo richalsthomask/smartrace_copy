@@ -16,7 +16,8 @@ import {
   getResultListForRerank,
   setFilters,
 } from "../../../store/slices/reRankingSlice";
-
+import Buttons from "../../Buttons";
+import * as Yup from "yup";
 function EventRaceRoundSelection() {
   const { locale } = useRouter();
   const dispatch = useDispatch();
@@ -25,6 +26,18 @@ function EventRaceRoundSelection() {
   useEffect(() => {
     dispatch(getEventsListForRace({}) as any);
   }, [dispatch]);
+
+  const validationSchema = Yup.object().shape({
+    eventId: Yup.number().required(() =>
+      t("validation:trophy_qualification_EventId_required")
+    ),
+    // raceId: Yup.number().required(() =>
+    //   t("validation:trophy_qualification_raceId_required")
+    // ),
+    // roundId: Yup.number().required(() =>
+    //   t("validation:trophy_qualification_roundId_required")
+    // ),
+  });
 
   const {
     eventListForRace,
@@ -42,6 +55,7 @@ function EventRaceRoundSelection() {
         raceId: null,
         roundId: null,
       }}
+      validationSchema={validationSchema}
       onSubmit={(data) => {
         const payload = {
           eventId: data?.eventId || "",
@@ -56,8 +70,7 @@ function EventRaceRoundSelection() {
             endIndex: 9,
           }) as any
         );
-      }}
-    >
+      }}>
       {({ submitForm, resetForm, setFieldValue, values }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -65,7 +78,6 @@ function EventRaceRoundSelection() {
               <FormField
                 showSearch
                 name="eventId"
-                validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
@@ -76,15 +88,13 @@ function EventRaceRoundSelection() {
                 )}
                 onSelect={(value: any) => {
                   dispatch(getRaceListByEvent({ eventId: value }) as any);
-                }}
-              >
+                }}>
                 {eventListForRace?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`events-for-race-list-item-${
                       item?.Id + "-" + item?.EventsNameA + index
                     }`}
-                    value={item?.Id}
-                  >
+                    value={item?.Id}>
                     {locale === "ar" ? item?.EventsNameA : item?.EventsNameE}
                   </SelectOption.Option>
                 ))}
@@ -105,15 +115,13 @@ function EventRaceRoundSelection() {
                 )}
                 onSelect={(value: any) => {
                   dispatch(getRoundListByRace({ raceId: value }) as any);
-                }}
-              >
+                }}>
                 {raceListByEvent?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`races-for-race-result-list-item-${
                       item?.Id + "-" + item?.RaceNameA + index
                     }`}
-                    value={item?.Id}
-                  >
+                    value={item?.Id}>
                     {item?.RaceDisplayName}
                   </SelectOption.Option>
                 ))}
@@ -132,19 +140,34 @@ function EventRaceRoundSelection() {
                 placeholder={t(
                   "form:registration_summary_filter_placeholder_Round"
                 )}
-                onSelect={submitForm}
-              >
+                onSelect={submitForm}>
                 {roundListByRace?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`rounds-for-race-list-item-${
                       item?.Id + "-" + item?.RoundNameA + index
                     }`}
-                    value={item?.IdLong}
-                  >
+                    value={item?.IdLong}>
                     {locale === "ar" ? item?.RoundNameA : item?.RoundNameE}
                   </SelectOption.Option>
                 ))}
               </FormField>
+            </Col>
+            <Col
+              xs={24}
+              sm={24}
+              md={24}
+              lg={24}
+              xl={6}
+              xxl={6}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-start",
+                marginTop: "5px",
+              }}>
+              <Buttons.Button onClick={submitForm} style={{}}>
+                {t("common:button_text_refresh")}
+              </Buttons.Button>
             </Col>
           </Row>
         </Form>

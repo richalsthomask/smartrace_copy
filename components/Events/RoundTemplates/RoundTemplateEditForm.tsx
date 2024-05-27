@@ -22,7 +22,7 @@ import {
   updateRoundTemplate,
 } from "../../../store/slices/eventsSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
-
+import * as Yup from "yup";
 function RoundTemplateEditForm({
   selectedTemplateId,
 }: {
@@ -34,6 +34,28 @@ function RoundTemplateEditForm({
   const { templateDetails, templateDetailsStatus } = useSelector(
     (state: any) => state.events
   );
+
+  const raceSchema = Yup.object().shape({
+    RoundNameA: Yup.string()
+      .required(() => t("validation:rounds_RoundNameA_required"))
+      .nullable(),
+    TemplateName: Yup.string()
+      .required(() => t("validation:round_template_TemplateName_required"))
+      .nullable(),
+    SerailNumber: Yup.number()
+      .required(() => t("validation:round_template_SerailNumber_required"))
+      .typeError(() => t("validation:round_template_SerailNumber_type")),
+    Category: Yup.string().required(() =>
+      t("validation:round_template_Category_required")
+    ),
+    Gender: Yup.string().required(() =>
+      t("validation:round_template_Gender_required")
+    ),
+    RoundNameE: Yup.string()
+      .required(() => t("validation:rounds_RoundNameE_required"))
+      .nullable(),
+  });
+
   const {
     camelCategoryList,
     camelCategoryListStatus,
@@ -97,14 +119,14 @@ function RoundTemplateEditForm({
         Category: templateDetails ? templateDetails?.Category : null,
         Gender: templateDetails ? templateDetails?.Gender : null,
       }}
+      validationSchema={raceSchema}
       onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
         const payload = {
           ...data,
           Id: templateDetails?.Id,
         };
         updateData(payload, setErrors, resetForm, setSubmitting);
-      }}
-    >
+      }}>
       {({ submitForm, isSubmitting, setFieldValue, values, errors }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -154,15 +176,15 @@ function RoundTemplateEditForm({
                 optionFilterProp="children"
                 loading={camelCategoryListStatus === "loading"}
                 label={t("form:round_template_edit_label_Category")}
-                placeholder={t("form:round_template_edit_placeholder_Category")}
-              >
+                placeholder={t(
+                  "form:round_template_edit_placeholder_Category"
+                )}>
                 {camelCategoryList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-category-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -178,15 +200,13 @@ function RoundTemplateEditForm({
                 optionFilterProp="children"
                 loading={camelGenderListStatus === "loading"}
                 label={t("form:round_template_edit_label_Gender")}
-                placeholder={t("form:round_template_edit_placeholder_Gender")}
-              >
+                placeholder={t("form:round_template_edit_placeholder_Gender")}>
                 {camelGenderList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-gender-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -204,8 +224,7 @@ function RoundTemplateEditForm({
                     } else {
                       setFieldValue("IsSelfTrained", 0);
                     }
-                  }}
-                >
+                  }}>
                   {t("form:round_template_edit_label_IsSelfTrained")}
                 </Checkbox>
               </StyledCheckbox>
@@ -220,8 +239,7 @@ function RoundTemplateEditForm({
                     } else {
                       setFieldValue("IsLocalCamel", 0);
                     }
-                  }}
-                >
+                  }}>
                   {t("form:round_template_edit_label_IsLocalCamel")}
                 </Checkbox>
               </StyledCheckbox>
@@ -236,8 +254,7 @@ function RoundTemplateEditForm({
                     } else {
                       setFieldValue("IsPublicOnly", 0);
                     }
-                  }}
-                >
+                  }}>
                   {t("form:round_template_edit_label_IsPublicOnly")}
                 </Checkbox>
               </StyledCheckbox>
@@ -251,8 +268,7 @@ function RoundTemplateEditForm({
                   filled={false}
                   onClick={() => {
                     dispatch(formModalTwoToggler(false));
-                  }}
-                >
+                  }}>
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>

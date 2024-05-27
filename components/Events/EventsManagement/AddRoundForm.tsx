@@ -51,9 +51,16 @@ function AddRoundForm({
     RoundNameA: Yup.string()
       .required(() => t("validation:rounds_RoundNameA_required"))
       .nullable(),
-    RoundNameE: Yup.string()
-      .required(() => t("validation:rounds_RoundNameE_required"))
-      .nullable(),
+    SerailNumber: Yup.number()
+      .required(() => t("validation:rounds_SerailNumber_required"))
+      .typeError(() => t("validation:rounds_SerailNumber_type")),
+    Category: Yup.string().required(() =>
+      t("validation:rounds_Category_required")
+    ),
+    Gender: Yup.string().required(() => t("validation:rounds_Gender_required")),
+    // RoundNameE: Yup.string()
+    //   .required(() => t("validation:rounds_RoundNameE_required"))
+    //   .nullable(),
   });
 
   const saveData = async (
@@ -150,8 +157,7 @@ function AddRoundForm({
         roundDetail
           ? updateData(payload, setErrors, resetForm, setSubmitting)
           : saveData(payload, setErrors, resetForm, setSubmitting);
-      }}
-    >
+      }}>
       {({ submitForm, isSubmitting, setFieldValue, values, errors }) => (
         <Form layout="vertical" autoComplete="off" disabled={roundViewMode}>
           <Row gutter={[16, 8]}>
@@ -163,6 +169,7 @@ function AddRoundForm({
                 placeholder={t("form:rounds_placeholder_RoundNameA")}
                 children={undefined}
                 submitButton={undefined}
+                maxLength="250"
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
@@ -173,6 +180,7 @@ function AddRoundForm({
                 placeholder={t("form:rounds_placeholder_RoundNameE")}
                 children={undefined}
                 submitButton={undefined}
+                maxLength="250"
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
@@ -183,27 +191,25 @@ function AddRoundForm({
                 placeholder={t("form:rounds_placeholder_SerailNumber")}
                 children={undefined}
                 submitButton={undefined}
+                maxLength="3"
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
               <FormField
                 showSearch
                 name="Category"
-                validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
                 loading={camelCategoryListStatus === "loading"}
                 label={t("form:rounds_label_Category")}
-                placeholder={t("form:rounds_placeholder_Category")}
-              >
+                placeholder={t("form:rounds_placeholder_Category")}>
                 {camelCategoryList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-category-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -213,21 +219,18 @@ function AddRoundForm({
               <FormField
                 showSearch
                 name="Gender"
-                validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
                 loading={camelGenderListStatus === "loading"}
                 label={t("form:rounds_label_Gender")}
-                placeholder={t("form:rounds_placeholder_Gender")}
-              >
+                placeholder={t("form:rounds_placeholder_Gender")}>
                 {camelGenderList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-gender-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -245,8 +248,7 @@ function AddRoundForm({
                     } else {
                       setFieldValue("IsSelfTrained", 0);
                     }
-                  }}
-                >
+                  }}>
                   {t("form:rounds_label_IsSelfTrained")}
                 </Checkbox>
               </StyledCheckbox>
@@ -261,8 +263,7 @@ function AddRoundForm({
                     } else {
                       setFieldValue("IsLocalCamel", 0);
                     }
-                  }}
-                >
+                  }}>
                   {t("form:rounds_label_IsLocalCamel")}
                 </Checkbox>
               </StyledCheckbox>
@@ -279,8 +280,7 @@ function AddRoundForm({
                     } else {
                       setFieldValue("TrophyQualificationRequired", 0);
                     }
-                  }}
-                >
+                  }}>
                   {t("form:rounds_label_TrophyQualificationRequired")}
                 </Checkbox>
               </StyledCheckbox>
@@ -295,8 +295,7 @@ function AddRoundForm({
                     filled={false}
                     onClick={() => {
                       dispatch(formModalThreeToggler(false));
-                    }}
-                  >
+                    }}>
                     {t("common:button_text_cancel")}
                   </Buttons.Button>
                   <Buttons.Button onClick={submitForm} loading={isSubmitting}>

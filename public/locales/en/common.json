@@ -76,6 +76,7 @@
   "btn_text_swap_registration": "Swap Registration",
   "button_text_cancel_rank": "Cancel Rank",
   "button_text_re_rank": "Re Rank",
+  "button_text_refresh": "Refresh",
   "pagination_next": "Next",
   "pagination_previous": "Previous",
   "pagination_page_count": "Page {{current}} of {{total}}",

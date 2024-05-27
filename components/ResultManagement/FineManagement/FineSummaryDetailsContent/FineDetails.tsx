@@ -32,6 +32,7 @@ import {
   getFineCategory,
   getFineReason,
 } from "../../../../store/slices/commonSlice";
+import * as Yup from "yup";
 
 function FineDetails() {
   const { t } = useTranslation();
@@ -42,6 +43,12 @@ function FineDetails() {
     dispatch(getFineCategory({}) as any);
     dispatch(getFineReason({}) as any);
   }, [dispatch]);
+
+  const fineSummarySchema = Yup.object().shape({
+    FineAmount: Yup.number()
+      .required(() => t("validation:races_FineAmount_required"))
+      .typeError(() => t("validation:races_FineAmount_type")),
+  });
 
   const {
     fineCategoryList,
@@ -101,8 +108,7 @@ function FineDetails() {
           title={t("common:lab_test_fine_details_card_title")}
           subTitle={false}
         />
-      }
-    >
+      }>
       <FormContainer>
         {fineSummaryDetailsStatus === "loading" ? (
           <FormLoaderTwo />
@@ -149,6 +155,7 @@ function FineDetails() {
                 : "",
             }}
             enableReinitialize
+            validationSchema={fineSummarySchema}
             onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
               const payload = fineSummaryDetails
                 ? {
@@ -189,8 +196,7 @@ function FineDetails() {
               fineSummaryDetails
                 ? updateData(payload, setErrors, resetForm, setSubmitting)
                 : saveData(payload, setErrors, resetForm, setSubmitting);
-            }}
-          >
+            }}>
             {({ submitForm, values, isSubmitting, setFieldValue }) => (
               <Form layout="vertical" autoComplete="off">
                 <Row gutter={[16, 8]}>
@@ -254,8 +260,7 @@ function FineDetails() {
                         <StyledCheckbox
                           style={{
                             margin: 0,
-                          }}
-                        >
+                          }}>
                           <Checkbox
                             checked={values?.HoldResult === "True"}
                             onChange={(e) => {
@@ -264,8 +269,7 @@ function FineDetails() {
                               } else {
                                 setFieldValue("HoldResult", "False");
                               }
-                            }}
-                          ></Checkbox>
+                            }}></Checkbox>
                         </StyledCheckbox>
                       </DetailValue>
                     </DetailItem>
@@ -279,8 +283,7 @@ function FineDetails() {
                         <StyledCheckbox
                           style={{
                             margin: 0,
-                          }}
-                        >
+                          }}>
                           <Checkbox
                             checked={values?.IscamelBanned === "True"}
                             onChange={(e) => {
@@ -289,8 +292,7 @@ function FineDetails() {
                               } else {
                                 setFieldValue("IscamelBanned", "False");
                               }
-                            }}
-                          ></Checkbox>
+                            }}></Checkbox>
                         </StyledCheckbox>
                       </DetailValue>
                     </DetailItem>
@@ -304,8 +306,7 @@ function FineDetails() {
                         <StyledCheckbox
                           style={{
                             margin: 0,
-                          }}
-                        >
+                          }}>
                           <Checkbox
                             checked={values?.IsOwnerBanned === "True"}
                             onChange={(e) => {
@@ -314,8 +315,7 @@ function FineDetails() {
                               } else {
                                 setFieldValue("IsOwnerBanned", "False");
                               }
-                            }}
-                          ></Checkbox>
+                            }}></Checkbox>
                         </StyledCheckbox>
                       </DetailValue>
                     </DetailItem>
@@ -330,18 +330,16 @@ function FineDetails() {
                       submitButton={undefined}
                       component={Inputs.Select}
                       optionFilterProp="children"
-                      allowClear
+                      // allowClear
                       loading={fineCategoryListStatus === "loading"}
                       label={t("form:fine_payment_label_Category")}
-                      placeholder={t("form:fine_payment_placeholder_Category")}
-                    >
+                      placeholder={t("form:fine_payment_placeholder_Category")}>
                       {fineCategoryList?.map((item: any, index: any) => (
                         <SelectOption.Option
                           key={`fine-payment-category-list-item-${
                             item?.id + "-" + item?.name + index
                           }`}
-                          value={item?.id}
-                        >
+                          value={item?.id}>
                           {item?.name}
                         </SelectOption.Option>
                       ))}
@@ -358,15 +356,13 @@ function FineDetails() {
                       allowClear
                       loading={fineReasonListStatus === "loading"}
                       label={t("form:fine_payment_label_Reason")}
-                      placeholder={t("form:fine_payment_placeholder_Reason")}
-                    >
+                      placeholder={t("form:fine_payment_placeholder_Reason")}>
                       {fineReasonList?.map((item: any, index: any) => (
                         <SelectOption.Option
                           key={`fine-payment-category-list-item-${
                             item?.id + "-" + item?.name + index
                           }`}
-                          value={item?.id}
-                        >
+                          value={item?.id}>
                           {item?.name}
                         </SelectOption.Option>
                       ))}
@@ -383,6 +379,7 @@ function FineDetails() {
                       )}
                       children={undefined}
                       submitButton={undefined}
+                      validateStatus={false}
                     />
                   </Col>
                   <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
@@ -394,6 +391,7 @@ function FineDetails() {
                       placeholder={t("form:banned_camel_placeholder_PeriodTo")}
                       children={undefined}
                       submitButton={undefined}
+                      validateStatus={false}
                     />
                   </Col>
                   <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
@@ -404,6 +402,7 @@ function FineDetails() {
                       placeholder={t("form:races_placeholder_FineAmount")}
                       children={undefined}
                       submitButton={undefined}
+                      maxLength="6"
                     />
                   </Col>
                   <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
@@ -419,6 +418,7 @@ function FineDetails() {
                       )}
                       children={undefined}
                       submitButton={undefined}
+                      validateStatus={false}
                     />
                   </Col>
                 </Row>
@@ -444,14 +444,12 @@ function FineDetails() {
                         filled={false}
                         onClick={() => {
                           back();
-                        }}
-                      >
+                        }}>
                         {t("common:button_text_cancel")}
                       </Buttons.Button>
                       <Buttons.Button
                         onClick={submitForm}
-                        loading={isSubmitting}
-                      >
+                        loading={isSubmitting}>
                         {t("common:button_text_save")}
                       </Buttons.Button>
                     </Space>
