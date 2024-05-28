@@ -44,12 +44,15 @@ function FinePaymentForm() {
     PaidBy: Yup.string()
       .required(() => t("validation:fine_payment_PaidBy_required"))
       .nullable(),
-    PayCategory: Yup.string()
-      .required(() => t("validation:fine_payment_PayCategory_required"))
-      .nullable(),
-    PayType: Yup.string()
-      .required(() => t("validation:fine_payment_PayType_required"))
-      .nullable(),
+    PayCategory: Yup.string().required(() =>
+      t("validation:fine_payment_PayCategory_required")
+    ),
+    PayType: Yup.string().required(() =>
+      t("validation:fine_payment_PayType_required")
+    ),
+    MobileNumber: Yup.number()
+      .nullable()
+      .typeError(() => t("validation:fine_payment_MobileNumber_type")),
     PaidAmount: Yup.string()
       .required(() => t("validation:fine_payment_PaidAmount_required"))
       .nullable(),
@@ -101,8 +104,7 @@ function FinePaymentForm() {
           PaidDate: dayjs(data.PaidDate).format("YYYY-MM-DD"),
         };
         saveData(payload, setErrors, resetForm, setSubmitting);
-      }}
-    >
+      }}>
       {({ submitForm, isSubmitting }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -110,22 +112,19 @@ function FinePaymentForm() {
               <FormField
                 showSearch
                 name="PayCategory"
-                validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
                 allowClear
                 loading={finePaymentCategoryListStatus === "loading"}
                 label={t("form:fine_payment_label_PayCategory")}
-                placeholder={t("form:fine_payment_placeholder_PayCategory")}
-              >
+                placeholder={t("form:fine_payment_placeholder_PayCategory")}>
                 {finePaymentCategoryList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`fine-payment-category-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -135,22 +134,19 @@ function FinePaymentForm() {
               <FormField
                 showSearch
                 name="PayType"
-                validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
                 allowClear
                 loading={finePaymentTypeListStatus === "loading"}
                 label={t("form:fine_payment_label_PayType")}
-                placeholder={t("form:fine_payment_placeholder_PayType")}
-              >
+                placeholder={t("form:fine_payment_placeholder_PayType")}>
                 {finePaymentTypeList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`fine-payment-type-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -195,6 +191,7 @@ function FinePaymentForm() {
                 placeholder={t("form:fine_payment_placeholder_MobileNumber")}
                 children={undefined}
                 submitButton={undefined}
+                maxLength="15"
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
@@ -205,6 +202,7 @@ function FinePaymentForm() {
                 placeholder={t("form:fine_payment_placeholder_TransactionRef")}
                 children={undefined}
                 submitButton={undefined}
+                maxLength="500"
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
@@ -226,8 +224,7 @@ function FinePaymentForm() {
                   filled={false}
                   onClick={() => {
                     dispatch(formModalTwoToggler(false));
-                  }}
-                >
+                  }}>
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>

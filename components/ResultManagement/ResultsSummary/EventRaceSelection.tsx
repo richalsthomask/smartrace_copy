@@ -14,6 +14,8 @@ import {
   getResultSummaryList,
   setFilters,
 } from "../../../store/slices/resultsSummarySlice";
+import * as Yup from "yup";
+import Buttons from "../../Buttons";
 
 function EventRaceSelection() {
   const { locale } = useRouter();
@@ -23,6 +25,18 @@ function EventRaceSelection() {
   useEffect(() => {
     dispatch(getEventsListForRace({}) as any);
   }, [dispatch]);
+
+  const validationSchema = Yup.object().shape({
+    eventId: Yup.number().required(() =>
+      t("validation:trophy_qualification_EventId_required")
+    ),
+    raceId: Yup.number().required(() =>
+      t("validation:trophy_qualification_raceId_required")
+    ),
+    // roundId: Yup.number().required(() =>
+    //   t("validation:trophy_qualification_roundId_required")
+    // ),
+  });
 
   const {
     eventListForRace,
@@ -37,6 +51,7 @@ function EventRaceSelection() {
         eventId: null,
         raceId: null,
       }}
+      validationSchema={validationSchema}
       onSubmit={(data) => {
         const payload = {
           eventId: data?.eventId || "",
@@ -50,8 +65,7 @@ function EventRaceSelection() {
             endIndex: 9,
           }) as any
         );
-      }}
-    >
+      }}>
       {({ submitForm, resetForm, setFieldValue, values }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -59,7 +73,6 @@ function EventRaceSelection() {
               <FormField
                 showSearch
                 name="eventId"
-                validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
@@ -70,15 +83,13 @@ function EventRaceSelection() {
                 )}
                 onSelect={(value: any) => {
                   dispatch(getRaceListByEvent({ eventId: value }) as any);
-                }}
-              >
+                }}>
                 {eventListForRace?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`events-for-race-list-item-${
                       item?.Id + "-" + item?.EventsNameA + index
                     }`}
-                    value={item?.Id}
-                  >
+                    value={item?.Id}>
                     {locale === "ar" ? item?.EventsNameA : item?.EventsNameE}
                   </SelectOption.Option>
                 ))}
@@ -90,26 +101,40 @@ function EventRaceSelection() {
                 name="raceId"
                 submitButton={undefined}
                 component={Inputs.Select}
-                validateStatus={false}
                 optionFilterProp="children"
                 loading={raceListByEventStatus === "loading"}
                 label={t("form:registration_summary_filter_label_Race")}
                 placeholder={t(
                   "form:registration_summary_filter_placeholder_Race"
                 )}
-                onSelect={submitForm}
-              >
+                onSelect={submitForm}>
                 {raceListByEvent?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`races-for-race-result-list-item-${
                       item?.Id + "-" + item?.RaceNameA + index
                     }`}
-                    value={item?.Id}
-                  >
+                    value={item?.Id}>
                     {item?.RaceDisplayName}
                   </SelectOption.Option>
                 ))}
               </FormField>
+            </Col>
+            <Col
+              xs={24}
+              sm={24}
+              md={24}
+              lg={24}
+              xl={6}
+              xxl={6}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-start",
+                marginTop: "5px",
+              }}>
+              <Buttons.Button onClick={submitForm} style={{}}>
+                {t("common:button_text_refresh")}
+              </Buttons.Button>
             </Col>
           </Row>
         </Form>

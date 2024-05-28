@@ -37,11 +37,11 @@ function FineAppointmentForm() {
         t("validation:age_breed_check_appointment_ContactNumber_required")
       )
       .nullable(),
-    Comments: Yup.string()
-      .required(() =>
-        t("validation:age_breed_check_appointment_Comments_required")
-      )
-      .nullable(),
+    // Comments: Yup.string()
+    //   .required(() =>
+    //     t("validation:age_breed_check_appointment_Comments_required")
+    //   )
+    //   .nullable(),
   });
 
   const saveData = async (
@@ -77,7 +77,7 @@ function FineAppointmentForm() {
         ContcatPerson: "",
         ContactNumber: "",
         Comments: "",
-        AppointmentDate: "",
+        AppointmentDate: dayjs(),
       }}
       validationSchema={ageBreedCheckAppointmentCancelSchema}
       onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
@@ -87,8 +87,7 @@ function FineAppointmentForm() {
           AppointmentDate: dayjs(data.AppointmentDate).format("YYYY-MM-DD"),
         };
         saveData(payload, setErrors, resetForm, setSubmitting);
-      }}
-    >
+      }}>
       {({ submitForm, isSubmitting, resetForm }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -157,8 +156,7 @@ function FineAppointmentForm() {
                   onClick={() => {
                     resetForm();
                     dispatch(formModalToggler(false));
-                  }}
-                >
+                  }}>
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>

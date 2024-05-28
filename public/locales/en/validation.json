@@ -142,6 +142,7 @@
   "fine_payment_PayCategory_required": "Payment category required",
   "fine_payment_PayType_required": "Payment type required",
   "fine_payment_PaidAmount_required": "Paid amount required",
+  "fine_payment_MobileNumber_type": "Mobile number must be a number",
 
   "__comment_document_upload": "Document Upload",
   "document_upload_DocType_required": "Document type required",
