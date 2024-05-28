@@ -108,8 +108,7 @@ function FilterForm() {
           }) as any
         );
         dispatch(setFilters(payload));
-      }}
-    >
+      }}>
       {({ submitForm, resetForm, setFieldValue, values }) => (
         <Form layout="vertical">
           <Row gutter={[16, 8]}>
@@ -132,15 +131,13 @@ function FilterForm() {
                 )}
                 placeholder={t(
                   "common:select_participant_and_camel_placeholder_participant"
-                )}
-              >
+                )}>
                 {participantsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-list-item-${
                       item?.ParticipantId + "-" + index
                     }`}
-                    value={item?.ParticipantId}
-                  >
+                    value={item?.ParticipantId}>
                     {item?.CountryOfRegistrationCode +
                       " - " +
                       item?.ParticipantNumber +
@@ -154,8 +151,7 @@ function FilterForm() {
               <StyledCheckbox
                 style={{
                   marginTop: "40px",
-                }}
-              >
+                }}>
                 <Checkbox
                   checked={values?.asTrainer}
                   onChange={(e) => {
@@ -164,8 +160,7 @@ function FilterForm() {
                     } else {
                       setFieldValue("asTrainer", false);
                     }
-                  }}
-                >
+                  }}>
                   {t("common:new_race_registration_is_trainer_label_IsTrainer")}
                 </Checkbox>
               </StyledCheckbox>
@@ -184,15 +179,13 @@ function FilterForm() {
                 label={t("form:registration_summary_filter_label_EventId")}
                 placeholder={t(
                   "form:registration_summary_filter_placeholder_EventId"
-                )}
-              >
+                )}>
                 {eventListForRace?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`events-for-race-list-item-${
                       item?.Id + "-" + item?.EventsNameA + index
                     }`}
-                    value={item?.Id}
-                  >
+                    value={item?.Id}>
                     {locale === "ar" ? item?.EventsNameA : item?.EventsNameE}
                   </SelectOption.Option>
                 ))}
@@ -226,8 +219,35 @@ function FilterForm() {
                 submitButton={undefined}
               />
             </Col>
+            <Col
+              xs={24}
+              sm={24}
+              md={24}
+              lg={24}
+              xl={6}
+              xxl={6}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-start",
+                marginTop: "5px",
+              }}>
+              <Space>
+                <Buttons.Button
+                  onClick={() => {
+                    resetForm();
+                    dispatch(setFilters({}));
+                  }}
+                  filled={false}>
+                  {t("common:button_text_clear")}
+                </Buttons.Button>
+                <Buttons.Button onClick={submitForm}>
+                  {t("common:button_text_search")}
+                </Buttons.Button>
+              </Space>
+            </Col>
           </Row>
-          <Row justify="end">
+          {/* <Row justify="end">
             <Col>
               <Space>
                 <Buttons.Button
@@ -244,7 +264,7 @@ function FilterForm() {
                 </Buttons.Button>
               </Space>
             </Col>
-          </Row>
+          </Row> */}
         </Form>
       )}
     </Formik>
