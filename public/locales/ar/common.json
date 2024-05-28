@@ -30,6 +30,7 @@
   "button_text_next": "التالي",
   "button_text_search": "بحث",
   "btn_text_new_camel": "مطية جديدة",
+  "button_text_refresh": "تحديث",
   "button_text_save": "حفظ",
   "btn_text_new_self_train": "إضافه انتاج",
   "btn_text_bulk_delete": "حذف الكل",
@@ -992,5 +993,15 @@
   "document_delete_success": "تم حذف المستند بنجاح",
   "document_download_error": "لم يكتمل تنزيل المستند. الرجاء معاودة المحاولة في وقت لاحق.",
   "no_documents": "لا توجد وثائق",
-  "document_upload_label_browsw_files": "تصفح ملفات"
+  "document_upload_label_browsw_files": "تصفح ملفات",
+
+  "error_page_title": "مستند جديد",
+  "error_page_sub_title": "الخدمة غير متوفرة مؤقتًا. يرجى المحاولة مرة أخرى لاحقًا.",
+  "button_text_back_home": "العودة إلى صفحة تسجيل الدخول",
+  "error_page_reference_number": "رقم المرجع: {{ ref }}",
+  "error_page_500_sub_title": "خطأ في النظام. نحن نعتذر عن الإزعاج. يرجى المحاولة مرة أخرى لاحقًا.",
+  "error_page_404_sub_title": "عذرًا، الصفحة غير موجودة. الرابط الذي اتبعته ربما تالف أو تمت إزالة الصفحة.",
+  "error_page_400_sub_title": "طلب غير صالح.",
+  "button_text_please_try_again": "حاول مرة أخرى",
+  "error_page_compile_error_sub_title": "استثناءات تشغيل البرنامج"
 }
