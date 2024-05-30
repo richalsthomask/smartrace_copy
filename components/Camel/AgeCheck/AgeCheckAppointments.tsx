@@ -27,6 +27,7 @@ import {
 import { date } from "yup";
 import AgeCheckAppointmentAttendanceMarkFormModal from "./AgeCheckAppointmentAttendanceMarkFormModal";
 import _ from "lodash";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
 
 function AgeCheckAppointments() {
   const router = useRouter();
@@ -96,19 +97,23 @@ function AgeCheckAppointments() {
               router?.locale
             )}
             additionalButtons={
+              useCreateEditDeleteAccess(
+                _.join(_.slice(_.split(router.pathname, "/"), 1, 3), "/"),
+                "Create"
+              ) &&
+              (ageBreedCheckDetails?.Status === 1 ||
+                ageBreedCheckDetails?.Status === 2) &&
               ageBreedCheckDetails?.IsAppointmentRequired ? (
                 <Buttons.Button
                   onClick={() => {
                     dispatch(formModalToggler(true));
-                  }}
-                >
+                  }}>
                   {t("common:btn_text_new_appointment")}
                 </Buttons.Button>
               ) : null
             }
           />
-        }
-      >
+        }>
         {ageBreedCheckAppointmentsFetchingStatus === "loading" ? (
           <TableLoader />
         ) : ageBreedCheckAppointments?.length < 1 ? (

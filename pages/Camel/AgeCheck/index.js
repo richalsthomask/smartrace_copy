@@ -12,8 +12,10 @@ import {
   formModalFiveToggler,
   formModalFourToggler,
 } from "../../../store/slices/commonSlice";
-
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import _ from "lodash";
 function AgeCheck() {
+  const router = useRouter();
   const { t } = useTranslation();
   const dispatch = useDispatch();
 
@@ -31,17 +33,21 @@ function AgeCheck() {
           },
         ]}
         buttonSectionChildren={
-          <Buttons.Add
-            onClick={() => {
-              dispatch(formModalFiveToggler(true));
-              dispatch(resetAgeBreedCheckDetails());
-              // router.push({
-              //   pathname: "/Camel/AgeCheck/NewAgeCheck",
-              // });
-            }}
-          >
-            {t("common:btn_text_new_age_check")}
-          </Buttons.Add>
+          useCreateEditDeleteAccess(
+            _.trimStart(router.pathname, "/"),
+            "Create"
+          ) ? (
+            <Buttons.Add
+              onClick={() => {
+                dispatch(formModalFiveToggler(true));
+                dispatch(resetAgeBreedCheckDetails());
+                // router.push({
+                //   pathname: "/Camel/AgeCheck/NewAgeCheck",
+                // });
+              }}>
+              {t("common:btn_text_new_age_check")}
+            </Buttons.Add>
+          ) : null
         }
       />
       <AgeCheckContent />

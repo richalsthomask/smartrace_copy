@@ -7,11 +7,14 @@ import ContentHeader from "../../../components/ContentHeader";
 import { formModalToggler } from "../../../store/slices/commonSlice";
 import QualificationContent from "../../../components/Camel/Qualification";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import { useRouter } from "next/router";
+import _ from "lodash";
 
 function Qualification() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
-
+  const router = useRouter();
   return (
     <MainLayout>
       <ContentHeader
@@ -26,9 +29,14 @@ function Qualification() {
           },
         ]}
         buttonSectionChildren={
-          <Buttons.Add onClick={() => dispatch(formModalToggler(true))}>
-            {t("common:btn_text_new_qualification")}
-          </Buttons.Add>
+          useCreateEditDeleteAccess(
+            _.trimStart(router.pathname, "/"),
+            "Create"
+          ) ? (
+            <Buttons.Add onClick={() => dispatch(formModalToggler(true))}>
+              {t("common:btn_text_new_qualification")}
+            </Buttons.Add>
+          ) : null
         }
       />
       <QualificationContent />

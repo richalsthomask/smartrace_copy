@@ -414,6 +414,8 @@
   "banned_participant_details_label_ParticipantName": "Participant",
   "banned_participant_details_label_NationalityName": "Nationality",
   "banned_participant_new_baneed_participant_created_successfully": "New Participant Ban Created Successfully",
+  "banned_participant_card_title": "Banned Participants",
+  "banned_participant_card_sub_title": "Easily to search the banned participants",
 
   "__comment_services_page": "Services",
   "services_content_header_title": "Services",

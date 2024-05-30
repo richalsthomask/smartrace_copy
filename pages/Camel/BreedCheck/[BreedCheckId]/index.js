@@ -6,13 +6,12 @@ import { useTranslation } from "react-i18next";
 import MainLayout from "../../../../components/MainLayout";
 import ContentHeader from "../../../../components/ContentHeader";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
-import AgeCheckEditForm from "../../../../components/Camel/AgeCheck/AgeCheckEditForm";
 import {
   getAgeBreedCheckAppointments,
   getAgeBreedCheckDetailById,
   getAgeBreedCheckInProgressResults,
 } from "../../../../store/slices/ageBreedCheckSlice";
-import { Card, Divider } from "antd";
+import { Card, Divider, Layout } from "antd";
 import {
   getAgeBreedCheckStatus,
   getBreedCheckDecisionType,
@@ -22,53 +21,60 @@ import {
 import BreedCheckAppointments from "../../../../components/Camel/BreedCheck/BreedCheckAppointments";
 import BreedCheckInProgressResults from "../../../../components/Camel/BreedCheck/BreedCheckInProgressResults";
 import BreedCheckEditForm from "../../../../components/Camel/BreedCheck/BreedCheckEditForm";
+import { FormLoader } from "../../../../components/Loaders";
 
 function EditBreedCheck() {
   const router = useRouter();
   const { t } = useTranslation();
   const dispatch = useDispatch();
 
-  const [fetchDataNow, setFetchDataNow] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const { ageBreedCheckDetails, ageBreedCheckDetailsFetchingStatus } =
     useSelector((state) => state.ageBreedCheck);
 
   useEffect(() => {
-    setFetchDataNow(true);
-  }, []);
-
-  useEffect(() => {
-    if (router.isReady && fetchDataNow) {
+    if (router.isReady) {
       dispatch(
-        getAgeBreedCheckDetailById({
-          ageCheckId: router?.query?.BreedCheckId,
-        })
+        getAgeBreedCheckDetailById({ ageCheckId: router?.query?.BreedCheckId })
       );
-
       dispatch(getDecisionMode({}));
       dispatch(getRaceTrackList({}));
       dispatch(getBreedCheckDecisionType({}));
       dispatch(getAgeBreedCheckStatus({}));
     }
-  }, [dispatch, router, fetchDataNow]);
+  }, [dispatch, router]);
 
   useEffect(() => {
     if (
       ageBreedCheckDetails &&
       ageBreedCheckDetailsFetchingStatus === "succeeded"
     ) {
-      dispatch(
-        getAgeBreedCheckAppointments({
-          checkId: ageBreedCheckDetails?.Id,
-        })
-      );
-      dispatch(
-        getAgeBreedCheckInProgressResults({
-          camelId: ageBreedCheckDetails?.CamelId,
-        })
-      );
+      if (ageBreedCheckDetails.IsAppointmentRequired) {
+        dispatch(
+          getAgeBreedCheckAppointments({ checkId: ageBreedCheckDetails?.Id })
+        );
+      }
+      if (ageBreedCheckDetails.InProgressResultsCount > 0) {
+        dispatch(
+          getAgeBreedCheckInProgressResults({
+            camelId: ageBreedCheckDetails?.CamelId,
+          })
+        );
+      }
+      setLoading(false);
     }
-  }, [ageBreedCheckDetails, ageBreedCheckDetailsFetchingStatus]);
+  }, [ageBreedCheckDetails, ageBreedCheckDetailsFetchingStatus, dispatch]);
+
+  if (loading) {
+    return (
+      <Layout style={{ minHeight: "100vh" }}>
+        <Card>
+          <FormLoader />
+        </Card>
+      </Layout>
+    );
+  }
 
   return (
     <MainLayout>
@@ -76,9 +82,7 @@ function EditBreedCheck() {
         title={t("common:camel_management_content_header_title")}
         breadCrumb
         breadCrumbs={[
-          {
-            title: t("common:bread_crumb_title_camel_management"),
-          },
+          { title: t("common:bread_crumb_title_camel_management") },
           {
             title: (
               <Link href="/Camel/BreedCheck/" locale={router?.locale}>
@@ -86,26 +90,24 @@ function EditBreedCheck() {
               </Link>
             ),
           },
-          {
-            title: t("common:bread_crumb_title_edit_breed_check"),
-          },
+          { title: t("common:bread_crumb_title_edit_breed_check") },
         ]}
       />
       <Card>
         <BreedCheckEditForm />
       </Card>
-      {ageBreedCheckDetails?.InProgressResultsCount > 0 ? (
+      {ageBreedCheckDetails?.InProgressResultsCount > 0 && (
         <Fragment>
           <Divider />
           <BreedCheckInProgressResults />
         </Fragment>
-      ) : null}
-      {ageBreedCheckDetails?.IsAppointmentRequired ? (
+      )}
+      {ageBreedCheckDetails?.IsAppointmentRequired && (
         <Fragment>
           <Divider />
           <BreedCheckAppointments />
         </Fragment>
-      ) : null}
+      )}
     </MainLayout>
   );
 }
@@ -130,7 +132,6 @@ export async function getStaticProps({ locale }) {
         "form",
         "validation",
       ])),
-      // Will be passed to the page component as props
     },
   };
 }

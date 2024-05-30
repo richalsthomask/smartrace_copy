@@ -38,7 +38,12 @@ function CamelTransfer() {
   const [currentPage, setCurrentPage] = useState(1);
 
   const [columns, setColumns] = useState(
-    camelTransferColumns(t, router?.locale, handleVerificationClick)
+    camelTransferColumns(
+      t,
+      router?.locale,
+      router?.pathname,
+      handleVerificationClick
+    )
   );
 
   const {
@@ -121,8 +126,7 @@ function CamelTransfer() {
                 )}
                 additionalButtons={false}
               />
-            }
-          >
+            }>
             {fetchingStatus === "loading" ? (
               <TableLoader />
             ) : camelTransferHistoryList?.length < 1 ? (

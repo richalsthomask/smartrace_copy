@@ -32,6 +32,7 @@ import {
 } from "../../../store/slices/trophyQualificationSlice";
 import DocumentUpload from "../../DocumentUpload";
 import DocumentViewer from "../../DocumentViewer";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
 
 function TrophyQualification() {
   const router = useRouter();
@@ -101,6 +102,7 @@ function TrophyQualification() {
     trophyQualificationColumns(
       t,
       router?.locale,
+      router?.pathname,
       deleteTrophyQualificationById,
       handleTrophyQualifiedCamelStatus,
       statusUpdateLoader,
@@ -190,25 +192,28 @@ function TrophyQualification() {
             )}
             additionalButtons={
               <Fragment>
-                <Popconfirm
-                  placement="bottom"
-                  description={t(
-                    "common:trophy_qualification_bulk_delete_confirm_text"
-                  )}
-                  onConfirm={bulkDelete}
-                  okText={t("common:popup_confirm_ok_text")}
-                  cancelText={t("common:popup_confirm_cancel_text")}
-                  loading={false}
-                >
-                  <Buttons.Button filled={false}>
-                    {t("common:btn_text_bulk_delete")}
-                  </Buttons.Button>
-                </Popconfirm>
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router.pathname, "/"),
+                  "Delete"
+                ) && selectedRowKeys.length > 0 ? (
+                  <Popconfirm
+                    placement="bottom"
+                    description={t(
+                      "common:trophy_qualification_bulk_delete_confirm_text"
+                    )}
+                    onConfirm={bulkDelete}
+                    okText={t("common:popup_confirm_ok_text")}
+                    cancelText={t("common:popup_confirm_cancel_text")}
+                    loading={false}>
+                    <Buttons.Button filled={false}>
+                      {t("common:btn_text_bulk_delete")}
+                    </Buttons.Button>
+                  </Popconfirm>
+                ) : null}
               </Fragment>
             }
           />
-        }
-      >
+        }>
         {fetchingStatus === "loading" ? (
           <TableLoader />
         ) : trophyQualifiedCamels?.length < 1 ? (

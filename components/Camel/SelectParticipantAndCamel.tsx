@@ -254,6 +254,12 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
               setBannedCamelFilters({
                 participantId: data?.participantId || "",
                 microchipNumber: data?.microchipNumber || "",
+                createdDateFrom: data?.createdDateFrom
+                  ? dayjs(data?.createdDateFrom).format("YYYY-MM-DD")
+                  : "",
+                createdDateTo: data?.createdDateTo
+                  ? dayjs(data?.createdDateTo).format("YYYY-MM-DD")
+                  : "",
               })
             );
           } else if (type === "localcamel") {
@@ -311,8 +317,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
             );
             dispatch(getAgeBreedCheckCamels(payload) as any);
           }
-        }}
-      >
+        }}>
         {({ submitForm, resetForm, setFieldValue, values }) => (
           <Form>
             <Row gutter={[16, 8]}>
@@ -336,15 +341,13 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                   )}
                   placeholder={t(
                     "common:select_participant_and_camel_placeholder_participant"
-                  )}
-                >
+                  )}>
                   {participantsList?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`participant-list-item-${
                         item?.ParticipantId + "-" + index
                       }`}
-                      value={item?.ParticipantId}
-                    >
+                      value={item?.ParticipantId}>
                       {item?.CountryOfRegistrationCode +
                         " - " +
                         item?.ParticipantNumber +
@@ -372,8 +375,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                   label={t("common:select_participant_and_camel_label_camel")}
                   placeholder={t(
                     "common:select_participant_and_camel_placeholder_camel"
-                  )}
-                >
+                  )}>
                   {camelsList?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`camel-list-item-${
@@ -383,8 +385,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                         "-" +
                         index
                       }`}
-                      value={item?.MicrochipNumber}
-                    >
+                      value={item?.MicrochipNumber}>
                       {item?.MicrochipNumber + " - " + item?.CamelName}
                     </SelectOption.Option>
                   ))}
@@ -411,15 +412,13 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                     )}
                     placeholder={t(
                       "common:select_participant_and_camel_placeholder_trainer"
-                    )}
-                  >
+                    )}>
                     {trainersList?.map((item: any, index: any) => (
                       <SelectOption.Option
                         key={`participant-list-item-${
                           item?.ParticipantId + "-" + index
                         }`}
-                        value={item?.ParticipantId}
-                      >
+                        value={item?.ParticipantId}>
                         {item?.CountryOfRegistrationCode +
                           " - " +
                           item?.ParticipantNumber +

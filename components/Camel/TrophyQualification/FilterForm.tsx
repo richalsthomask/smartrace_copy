@@ -95,16 +95,19 @@ function FilterForm() {
       validationSchema={trophyQualificationFilterSchema}
       onSubmit={(data, { setErrors, setSubmitting, resetForm }) => {
         const payload = {
-          raceDateFrom: dayjs(data?.raceDateFrom).format("YYYY-MM-DD"),
-          raceDateTo: dayjs(data?.raceDateTo).format("YYYY-MM-DD"),
+          raceDateFrom: data?.raceDateFrom
+            ? dayjs(data?.raceDateFrom).format("YYYY-MM-DD")
+            : "",
+          raceDateTo: data?.raceDateTo
+            ? dayjs(data?.raceDateTo).format("YYYY-MM-DD")
+            : "",
           microchipNumber: data?.microchipNumber || "",
           ageId: data?.ageId ? data?.ageId : "",
           beginIndex: 0,
           endIndex: 100,
         };
         dispatch(getTrophyQualifiedCamelList(payload) as any);
-      }}
-    >
+      }}>
       {({ isSubmitting, errors, submitForm, values, setFieldValue }) => (
         <Form autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -146,15 +149,13 @@ function FilterForm() {
                 optionFilterProp="children"
                 loading={camelAgeListStatus === "loading"}
                 label={t("form:trophy_qualification_label_ageId")}
-                placeholder={t("form:trophy_qualification_placeholder_ageId")}
-              >
+                placeholder={t("form:trophy_qualification_placeholder_ageId")}>
                 {camelAgeList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-age-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -178,15 +179,13 @@ function FilterForm() {
                 label={t("common:select_participant_and_camel_label_camel")}
                 placeholder={t(
                   "common:select_participant_and_camel_placeholder_camel"
-                )}
-              >
+                )}>
                 {camelsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-list-item-${
                       item?.CamelId + "-" + item?.MicrochipNumber + "-" + index
                     }`}
-                    value={item?.MicrochipNumber}
-                  >
+                    value={item?.MicrochipNumber}>
                     {item?.MicrochipNumber + " - " + item?.CamelName}
                   </SelectOption.Option>
                 ))}

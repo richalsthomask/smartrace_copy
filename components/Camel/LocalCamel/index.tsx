@@ -45,7 +45,12 @@ function LocalCamel() {
   };
 
   const [columns, setColumns] = useState(
-    localCamelsColumns(t, router?.locale, deleteLocalCamelsById)
+    localCamelsColumns(
+      t,
+      router?.locale,
+      router.pathname,
+      deleteLocalCamelsById
+    )
   );
 
   const {
@@ -120,8 +125,7 @@ function LocalCamel() {
             additionalColumns={localCamelsAdditionalColumns(t, router?.locale)}
             additionalButtons={false}
           />
-        }
-      >
+        }>
         {fetchingStatus === "loading" ? (
           <TableLoader />
         ) : localCamels?.length < 1 ? (

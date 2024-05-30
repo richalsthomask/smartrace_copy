@@ -28,6 +28,7 @@ import {
 } from "../../../store/slices/qualificationSlice";
 import moment from "moment";
 import { exportTableToExcel } from "../../../lib/exportUtils";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
 
 function Qualification() {
   const router = useRouter();
@@ -50,7 +51,12 @@ function Qualification() {
   };
 
   const [columns, setColumns] = useState(
-    qualificationCamelsColumns(t, router?.locale, deleteQualificationById)
+    qualificationCamelsColumns(
+      t,
+      router?.locale,
+      router.pathname,
+      deleteQualificationById
+    )
   );
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
 
@@ -157,28 +163,36 @@ function Qualification() {
             )}
             additionalButtons={
               <Fragment>
-                <Popconfirm
-                  placement="bottom"
-                  description={t(
-                    "common:qualification_bulk_deleted_confirm_text"
-                  )}
-                  onConfirm={bulkDelete}
-                  okText={t("common:popup_confirm_ok_text")}
-                  cancelText={t("common:popup_confirm_cancel_text")}
-                  loading={false}
-                >
-                  <Buttons.Button filled={false}>
-                    {t("common:btn_text_bulk_delete")}
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router.pathname, "/"),
+                  "Delete"
+                ) && selectedRowKeys.length > 0 ? (
+                  <Popconfirm
+                    placement="bottom"
+                    description={t(
+                      "common:qualification_bulk_deleted_confirm_text"
+                    )}
+                    onConfirm={bulkDelete}
+                    okText={t("common:popup_confirm_ok_text")}
+                    cancelText={t("common:popup_confirm_cancel_text")}
+                    loading={false}>
+                    <Buttons.Button filled={false}>
+                      {t("common:btn_text_bulk_delete")}
+                    </Buttons.Button>
+                  </Popconfirm>
+                ) : null}
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router.pathname, "/"),
+                  "Edit"
+                ) && selectedRowKeys.length > 0 ? (
+                  <Buttons.Button filled={false} onClick={updateStatusClick}>
+                    {t("common:btn_text_update_status")}
                   </Buttons.Button>
-                </Popconfirm>
-                <Buttons.Button filled={false} onClick={updateStatusClick}>
-                  {t("common:btn_text_update_status")}
-                </Buttons.Button>
+                ) : null}
               </Fragment>
             }
           />
-        }
-      >
+        }>
         {fetchingStatus === "loading" ? (
           <TableLoader />
         ) : qualificationCamels?.length < 1 ? (

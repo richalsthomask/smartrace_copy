@@ -8,10 +8,14 @@ import { resetCamel } from "../../../store/slices/camelSlice";
 import { formModalToggler } from "../../../store/slices/commonSlice";
 import LocalCamelsContent from "../../../components/Camel/LocalCamel";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import { useRouter } from "next/router";
+import _ from "lodash";
 
 function LocalCamels() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const router = useRouter();
 
   return (
     <MainLayout>
@@ -27,14 +31,18 @@ function LocalCamels() {
           },
         ]}
         buttonSectionChildren={
-          <Buttons.Add
-            onClick={() => {
-              dispatch(formModalToggler(true));
-              dispatch(resetCamel());
-            }}
-          >
-            {t("common:btn_text_new_local_camel")}
-          </Buttons.Add>
+          useCreateEditDeleteAccess(
+            _.trimStart(router.pathname, "/"),
+            "Create"
+          ) ? (
+            <Buttons.Add
+              onClick={() => {
+                dispatch(formModalToggler(true));
+                dispatch(resetCamel());
+              }}>
+              {t("common:btn_text_new_local_camel")}
+            </Buttons.Add>
+          ) : null
         }
       />
       <LocalCamelsContent />

@@ -8,10 +8,14 @@ import { formModalToggler } from "../../../store/slices/commonSlice";
 import { resetParticipant } from "../../../store/slices/participantSlice";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import BannedParticipantsContent from "../../../components/Participant/BannedParticipants";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import _ from "lodash";
+import { useRouter } from "next/router";
 
 function BannedParticipants() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const router = useRouter();
 
   return (
     <MainLayout>
@@ -27,14 +31,18 @@ function BannedParticipants() {
           },
         ]}
         buttonSectionChildren={
-          <Buttons.Add
-            onClick={() => {
-              dispatch(formModalToggler(true));
-              dispatch(resetParticipant());
-            }}
-          >
-            {t("common:btn_text_new_participant_ban")}
-          </Buttons.Add>
+          useCreateEditDeleteAccess(
+            _.trimStart(router.pathname, "/"),
+            "Create"
+          ) ? (
+            <Buttons.Add
+              onClick={() => {
+                dispatch(formModalToggler(true));
+                dispatch(resetParticipant());
+              }}>
+              {t("common:btn_text_new_participant_ban")}
+            </Buttons.Add>
+          ) : null
         }
       />
       <BannedParticipantsContent />

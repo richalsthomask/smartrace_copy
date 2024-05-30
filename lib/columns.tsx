@@ -27,6 +27,7 @@ import {
 } from "../components/Statuses";
 import _ from "lodash";
 import { colors } from "./constants";
+import useCreateEditDeleteAccess from "../hooks/useCreateEditDeleteAccess";
 
 export const cardRenewalRequestsColumns = (t: any) => [
   {
@@ -203,8 +204,7 @@ export let searchCamelsColumns = (
     render: (text: any, record: any, index: any) => (
       <Buttons.Ghost
         onClick={() => handleCamelIdClick(record.Id)}
-        style={{ padding: 0 }}
-      >
+        style={{ padding: 0 }}>
         <TableYellowText>{text}</TableYellowText>
       </Buttons.Ghost>
     ),
@@ -234,8 +234,7 @@ export let searchCamelsColumns = (
           <div>
             {_.map(linkedMicrochipNumbers, (microChipNumber, index) => (
               <TableGreyText
-                key={`camel-list-microchipnumber-linked-microchipnumber-item-${index}`}
-              >
+                key={`camel-list-microchipnumber-linked-microchipnumber-item-${index}`}>
                 {microChipNumber}
               </TableGreyText>
             ))}
@@ -276,8 +275,7 @@ export let searchCamelsColumns = (
     render: (text: any, record: any, index: any) => (
       <Buttons.Ghost
         onClick={() => handleParticipantIdClick(record.ParticipantId)}
-        style={{ padding: 0 }}
-      >
+        style={{ padding: 0 }}>
         <TableYellowText>{text || "-"}</TableYellowText>
       </Buttons.Ghost>
     ),
@@ -300,8 +298,7 @@ export let searchCamelsColumns = (
     render: (text: any, record: any, index: any) => (
       <Buttons.Ghost
         onClick={() => handleParticipantIdClick(record.ParticipantId)}
-        style={{ padding: 0 }}
-      >
+        style={{ padding: 0 }}>
         <TableYellowText>{text || "-"}</TableYellowText>
       </Buttons.Ghost>
     ),
@@ -604,6 +601,7 @@ export let selfTrainingCamelsAdditionalColumns = (t: any, locale: any) => [
 export let qualificationCamelsColumns = (
   t: any,
   locale: any,
+  pathname: any,
   deleteQualificationById: any
 ) => [
   {
@@ -691,6 +689,7 @@ export let qualificationCamelsColumns = (
     dataIndex: "DeleteQualification",
     key: "Action",
     render: (text: any, record: any, index: any) =>
+      useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Delete") &&
       record?.Source === "DXB" ? (
         <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
           <Popconfirm
@@ -700,8 +699,7 @@ export let qualificationCamelsColumns = (
             onConfirm={() => deleteQualificationById(record?.Id)}
             okText={t("common:popup_confirm_ok_text")}
             cancelText={t("common:popup_confirm_cancel_text")}
-            loading={false}
-          >
+            loading={false}>
             <Icons.Trash />
           </Popconfirm>
         </Tooltip>
@@ -747,6 +745,7 @@ export let qualificationCamelsAdditionalColumns = (t: any, locale: any) => [
 export let bannedCamelsColumns = (
   t: any,
   locale: any,
+  pathname: any,
   handleBannedCamelIdClick: any,
   handleDeleteBannedCamel: any
 ) => [
@@ -881,18 +880,23 @@ export let bannedCamelsColumns = (
     title: "",
     dataIndex: "DeleteQualification",
     key: "Action",
-    render: (text: any, record: any, index: any) =>
-      record?.Source === "DXB" && !record?.IsDeleted && record?.IsActive ? (
-        <Space>
+    render: (text: any, record: any, index: any) => (
+      <Space>
+        {useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Edit") &&
+        record?.Source === "DXB" ? (
+          // && !record?.IsDeleted && record?.IsActive
           <Tooltip placement="top" title={t("common:table_tooltip_edit")}>
             <Buttons.Ghost
               onClick={() => {
                 handleBannedCamelIdClick(record.Id);
-              }}
-            >
+              }}>
               <Icons.EditTwo />
             </Buttons.Ghost>
           </Tooltip>
+        ) : null}
+        {useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Delete") &&
+        record?.Source === "DXB" ? (
+          // && !record?.IsDeleted && record?.IsActive
           <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
             <Popconfirm
               placement="bottom"
@@ -901,13 +905,13 @@ export let bannedCamelsColumns = (
               onConfirm={() => handleDeleteBannedCamel(record?.Id)}
               okText={t("common:popup_confirm_ok_text")}
               cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}
-            >
+              loading={false}>
               <Icons.Trash />
             </Popconfirm>
           </Tooltip>
-        </Space>
-      ) : null,
+        ) : null}
+      </Space>
+    ),
   },
 ];
 
@@ -943,6 +947,7 @@ export let bannedCamelsAdditionalColumns = (t: any, locale: any) => [
 export let localCamelsColumns = (
   t: any,
   locale: any,
+  pathname: any,
   deleteLocalCamelById: any
 ) => [
   {
@@ -1002,21 +1007,22 @@ export let localCamelsColumns = (
     title: "",
     dataIndex: "DeleteQualification",
     key: "Action",
-    render: (text: any, record: any, index: any) => (
-      <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
-        <Popconfirm
-          placement="bottom"
-          title={t("common:popup_confirm_alert_text")}
-          description={t("common:local_camel_single_delete_confirm_text")}
-          onConfirm={() => deleteLocalCamelById(record?.Id)}
-          okText={t("common:popup_confirm_ok_text")}
-          cancelText={t("common:popup_confirm_cancel_text")}
-          loading={false}
-        >
-          <Icons.Trash />
-        </Popconfirm>
-      </Tooltip>
-    ),
+    render: (text: any, record: any, index: any) =>
+      useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Delete") &&
+      record?.Source === "DXB" ? (
+        <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+          <Popconfirm
+            placement="bottom"
+            title={t("common:popup_confirm_alert_text")}
+            description={t("common:local_camel_single_delete_confirm_text")}
+            onConfirm={() => deleteLocalCamelById(record?.Id)}
+            okText={t("common:popup_confirm_ok_text")}
+            cancelText={t("common:popup_confirm_cancel_text")}
+            loading={false}>
+            <Icons.Trash />
+          </Popconfirm>
+        </Tooltip>
+      ) : null,
   },
 ];
 
@@ -1052,6 +1058,7 @@ export let localCamelsAdditionalColumns = (t: any, locale: any) => [
 export let trophyQualificationColumns = (
   t: any,
   locale: any,
+  pathname: any,
   deleteTrophyQualificationById: any,
   handleTrophyQualifiedCamelStatus: any,
   statusUpdateLoader: string,
@@ -1175,8 +1182,7 @@ export let trophyQualificationColumns = (
             onConfirm={() => handleTrophyQualifiedCamelStatus(record)}
             okText={t("common:popup_confirm_ok_text")}
             cancelText={t("common:popup_confirm_cancel_text")}
-            loading={statusUpdateLoader === "loading"}
-          >
+            loading={statusUpdateLoader === "loading"}>
             <Icons.SuccessFilled />
           </Popconfirm>
         </Tooltip>
@@ -1189,8 +1195,7 @@ export let trophyQualificationColumns = (
             onConfirm={() => handleTrophyQualifiedCamelStatus(record)}
             okText={t("common:popup_confirm_ok_text")}
             cancelText={t("common:popup_confirm_cancel_text")}
-            loading={statusUpdateLoader === "loading"}
-          >
+            loading={statusUpdateLoader === "loading"}>
             <Icons.CloseFilled />
           </Popconfirm>
         </Tooltip>
@@ -1229,23 +1234,23 @@ export let trophyQualificationColumns = (
     title: "",
     dataIndex: "DeleteQualification",
     key: "Action",
-    render: (text: any, record: any, index: any) => (
-      <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
-        <Popconfirm
-          placement="bottom"
-          title={t("common:popup_confirm_alert_text")}
-          description={t(
-            "common:trophy_qualification_single_delete_confirm_text"
-          )}
-          onConfirm={() => deleteTrophyQualificationById(record?.IdLong)}
-          okText={t("common:popup_confirm_ok_text")}
-          cancelText={t("common:popup_confirm_cancel_text")}
-          loading={false}
-        >
-          <Icons.Trash />
-        </Popconfirm>
-      </Tooltip>
-    ),
+    render: (text: any, record: any, index: any) =>
+      useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Delete") ? (
+        <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+          <Popconfirm
+            placement="bottom"
+            title={t("common:popup_confirm_alert_text")}
+            description={t(
+              "common:trophy_qualification_single_delete_confirm_text"
+            )}
+            onConfirm={() => deleteTrophyQualificationById(record?.IdLong)}
+            okText={t("common:popup_confirm_ok_text")}
+            cancelText={t("common:popup_confirm_cancel_text")}
+            loading={false}>
+            <Icons.Trash />
+          </Popconfirm>
+        </Tooltip>
+      ) : null,
   },
 ];
 
@@ -1290,8 +1295,7 @@ export let participantsColumns = (
     render: (text: any, record: any, index: any) => (
       <Buttons.Ghost
         onClick={() => handleParticipantIdClick(record.Id)}
-        style={{ padding: 0 }}
-      >
+        style={{ padding: 0 }}>
         <TableYellowText>{text}</TableYellowText>
       </Buttons.Ghost>
     ),
@@ -1947,8 +1951,7 @@ export let proofingRequestColumns = (
             participantId: record?.Participant?.Id,
           })
         }
-        style={{ padding: 0 }}
-      >
+        style={{ padding: 0 }}>
         <TableYellowText>{text}</TableYellowText>
       </Buttons.Ghost>
     ),
@@ -2014,8 +2017,7 @@ export let proofingRequestColumns = (
             }
             okText={t("common:popup_confirm_ok_text")}
             cancelText={t("common:popup_confirm_cancel_text")}
-            loading={false}
-          >
+            loading={false}>
             <Icons.CloseCircle />
           </Popconfirm>
         </Tooltip>
@@ -2241,8 +2243,7 @@ export let transferRequestColumns = (
             <Buttons.Ghost
               onClick={() => {
                 handleVerificationClick(record?.id);
-              }}
-            >
+              }}>
               <Icons.CircleTick />
             </Buttons.Ghost>
           </Tooltip>
@@ -2434,6 +2435,7 @@ export let renewalRequestAdditionalColumns = (t: any, locale: any) => [
 export let camelAgeBreedCheckColumns = (
   t: any,
   locale: any,
+  pathname: any,
   type: string,
   cancelAgeBreedCheckRequest: any,
   blockUnblockAgeBreedCheckRequest: any,
@@ -2448,9 +2450,12 @@ export let camelAgeBreedCheckColumns = (
     key: "ApplicationNo",
     render: (text: any, record: any, index: any) => (
       <Buttons.Ghost
-        onClick={() => handleApplicationNoClick(record.Id)}
-        style={{ padding: 0 }}
-      >
+        onClick={() =>
+          useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Edit")
+            ? handleApplicationNoClick(record.Id)
+            : null
+        }
+        style={{ padding: 0 }}>
         <TableYellowText>{text}</TableYellowText>
       </Buttons.Ghost>
     ),
@@ -2612,7 +2617,8 @@ export let camelAgeBreedCheckColumns = (
     align: "center",
     render: (text: any, record: any, index: any) => (
       <Space size={"middle"}>
-        {record?.Status === 3 ? null : (
+        {useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Edit") &&
+        record?.Status !== 3 ? (
           <Tooltip placement="top" title={t("common:table_tooltip_cancel")}>
             <Popconfirm
               placement="bottom"
@@ -2623,86 +2629,96 @@ export let camelAgeBreedCheckColumns = (
               onConfirm={() => cancelAgeBreedCheckRequest(record?.Id)}
               okText={t("common:popup_confirm_ok_text")}
               cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}
-            >
+              loading={false}>
               <Icons.Cancel />
             </Popconfirm>
           </Tooltip>
-        )}
-        {record?.IsBlocked ? (
-          <Tooltip placement="top" title={t("common:table_tooltip_unblock")}>
-            <Popconfirm
-              placement="bottom"
-              title={t("common:popup_confirm_alert_text")}
-              description={t("common:age_breed_check_unblock_confirm_text", {
-                type: type,
-              })}
-              onConfirm={() =>
-                blockUnblockAgeBreedCheckRequest(record?.Id, "False")
-              }
-              okText={t("common:popup_confirm_ok_text")}
-              cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}
-            >
-              <Icons.UnBlock />
-            </Popconfirm>
-          </Tooltip>
-        ) : (
-          <Tooltip placement="top" title={t("common:table_tooltip_block")}>
-            <Popconfirm
-              placement="bottom"
-              title={t("common:popup_confirm_alert_text")}
-              description={t("common:age_breed_check_block_confirm_text", {
-                type: type,
-              })}
-              onConfirm={() =>
-                blockUnblockAgeBreedCheckRequest(record?.Id, "True")
-              }
-              okText={t("common:popup_confirm_ok_text")}
-              cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}
-            >
-              <Icons.Block />
-            </Popconfirm>
-          </Tooltip>
-        )}
-        {record?.HoldResult ? (
-          <Tooltip placement="top" title={t("common:table_tooltip_unhold")}>
-            <Popconfirm
-              placement="bottom"
-              title={t("common:popup_confirm_alert_text")}
-              description={t("common:age_breed_check_unhold_confirm_text", {
-                type: type,
-              })}
-              onConfirm={() =>
-                holdUnHoldAgeBreedCheckRequest(record?.Id, "False")
-              }
-              okText={t("common:popup_confirm_ok_text")}
-              cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}
-            >
-              <Icons.UnHold />
-            </Popconfirm>
-          </Tooltip>
-        ) : (
-          <Tooltip placement="top" title={t("common:table_tooltip_hold")}>
-            <Popconfirm
-              placement="bottom"
-              title={t("common:popup_confirm_alert_text")}
-              description={t("common:age_breed_check_hold_confirm_text", {
-                type: type,
-              })}
-              onConfirm={() =>
-                holdUnHoldAgeBreedCheckRequest(record?.Id, "True")
-              }
-              okText={t("common:popup_confirm_ok_text")}
-              cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}
-            >
-              <Icons.Hold />
-            </Popconfirm>
-          </Tooltip>
-        )}
+        ) : null}
+        {useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Edit") &&
+        record?.Status !== 3 ? (
+          <Fragment>
+            {record?.IsBlocked ? (
+              <Tooltip
+                placement="top"
+                title={t("common:table_tooltip_unblock")}>
+                <Popconfirm
+                  placement="bottom"
+                  title={t("common:popup_confirm_alert_text")}
+                  description={t(
+                    "common:age_breed_check_unblock_confirm_text",
+                    {
+                      type: type,
+                    }
+                  )}
+                  onConfirm={() =>
+                    blockUnblockAgeBreedCheckRequest(record?.Id, "False")
+                  }
+                  okText={t("common:popup_confirm_ok_text")}
+                  cancelText={t("common:popup_confirm_cancel_text")}
+                  loading={false}>
+                  <Icons.UnBlock />
+                </Popconfirm>
+              </Tooltip>
+            ) : (
+              <Tooltip placement="top" title={t("common:table_tooltip_block")}>
+                <Popconfirm
+                  placement="bottom"
+                  title={t("common:popup_confirm_alert_text")}
+                  description={t("common:age_breed_check_block_confirm_text", {
+                    type: type,
+                  })}
+                  onConfirm={() =>
+                    blockUnblockAgeBreedCheckRequest(record?.Id, "True")
+                  }
+                  okText={t("common:popup_confirm_ok_text")}
+                  cancelText={t("common:popup_confirm_cancel_text")}
+                  loading={false}>
+                  <Icons.Block />
+                </Popconfirm>
+              </Tooltip>
+            )}
+          </Fragment>
+        ) : null}
+        {useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Edit") &&
+        record?.Status !== 3 ? (
+          <Fragment>
+            {record?.HoldResult ? (
+              <Tooltip placement="top" title={t("common:table_tooltip_unhold")}>
+                <Popconfirm
+                  placement="bottom"
+                  title={t("common:popup_confirm_alert_text")}
+                  description={t("common:age_breed_check_unhold_confirm_text", {
+                    type: type,
+                  })}
+                  onConfirm={() =>
+                    holdUnHoldAgeBreedCheckRequest(record?.Id, "False")
+                  }
+                  okText={t("common:popup_confirm_ok_text")}
+                  cancelText={t("common:popup_confirm_cancel_text")}
+                  loading={false}>
+                  <Icons.UnHold />
+                </Popconfirm>
+              </Tooltip>
+            ) : (
+              <Tooltip placement="top" title={t("common:table_tooltip_hold")}>
+                <Popconfirm
+                  placement="bottom"
+                  title={t("common:popup_confirm_alert_text")}
+                  description={t("common:age_breed_check_hold_confirm_text", {
+                    type: type,
+                  })}
+                  onConfirm={() =>
+                    holdUnHoldAgeBreedCheckRequest(record?.Id, "True")
+                  }
+                  okText={t("common:popup_confirm_ok_text")}
+                  cancelText={t("common:popup_confirm_cancel_text")}
+                  loading={false}>
+                  <Icons.Hold />
+                </Popconfirm>
+              </Tooltip>
+            )}
+          </Fragment>
+        ) : null}
       </Space>
     ),
   },
@@ -2879,13 +2895,11 @@ export let camelAgeBreedCheckAppointmentsColumns = (
         <Space size={"middle"}>
           <Tooltip
             placement="top"
-            title={t("common:table_tooltip_mark_attendance")}
-          >
+            title={t("common:table_tooltip_mark_attendance")}>
             <Buttons.Ghost
               onClick={() => {
                 markAttendance(record?.Id);
-              }}
-            >
+              }}>
               <Icons.CircleTick />
             </Buttons.Ghost>
           </Tooltip>
@@ -2901,8 +2915,7 @@ export let camelAgeBreedCheckAppointmentsColumns = (
               }
               okText={t("common:popup_confirm_ok_text")}
               cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}
-            >
+              loading={false}>
               <Icons.Cancel />
             </Popconfirm>
           </Tooltip>
@@ -3306,8 +3319,7 @@ export let eventsColumns = (
           <Buttons.Ghost
             onClick={() => {
               handleEditEvent(record);
-            }}
-          >
+            }}>
             <Icons.EditTwo />
           </Buttons.Ghost>
         </Tooltip>
@@ -3320,8 +3332,7 @@ export let eventsColumns = (
               onConfirm={() => deleteEvent(record?.Id)}
               okText={t("common:popup_confirm_ok_text")}
               cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}
-            >
+              loading={false}>
               <Icons.Trash />
             </Popconfirm>
           </Tooltip>
@@ -3462,8 +3473,7 @@ export let racesColumns = (
               onConfirm={() => handleOpenRace(record)}
               okText={t("common:popup_confirm_ok_text")}
               cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}
-            >
+              loading={false}>
               <Icons.StatusPaused />
             </Popconfirm>
           </Tooltip>
@@ -3476,8 +3486,7 @@ export let racesColumns = (
               onConfirm={() => handleCloseRace(record)}
               okText={t("common:popup_confirm_ok_text")}
               cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}
-            >
+              loading={false}>
               <Icons.SuccessFilled />
             </Popconfirm>
           </Tooltip>
@@ -3490,8 +3499,7 @@ export let racesColumns = (
               onConfirm={() => handleOpenRace(record)}
               okText={t("common:popup_confirm_ok_text")}
               cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}
-            >
+              loading={false}>
               <Icons.CloseFilled />
             </Popconfirm>
           </Tooltip>
@@ -3504,8 +3512,7 @@ export let racesColumns = (
               onConfirm={() => handleOpenRace(record)}
               okText={t("common:popup_confirm_ok_text")}
               cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}
-            >
+              loading={false}>
               <Icons.ExclamationSolid />
             </Popconfirm>
           </Tooltip>
@@ -3560,8 +3567,7 @@ export let racesColumns = (
         onConfirm={() => handleShowHideRace(record)}
         okText={t("common:popup_confirm_ok_text")}
         cancelText={t("common:popup_confirm_cancel_text")}
-        loading={false}
-      >
+        loading={false}>
         {record?.IsHidden ? <Icons.CloseFilled /> : <Icons.SuccessFilled />}
       </Popconfirm>
     ),
@@ -3602,8 +3608,7 @@ export let racesColumns = (
             <Buttons.Ghost
               onClick={() => {
                 handleViewRace(record);
-              }}
-            >
+              }}>
               <Icons.Eye />
             </Buttons.Ghost>
           </Tooltip>
@@ -3615,8 +3620,7 @@ export let racesColumns = (
               onConfirm={() => handleDeleteRace(record)}
               okText={t("common:popup_confirm_ok_text")}
               cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}
-            >
+              loading={false}>
               <Icons.Trash />
             </Popconfirm>
           </Tooltip>
@@ -3627,8 +3631,7 @@ export let racesColumns = (
             <Buttons.Ghost
               onClick={() => {
                 handleEditRace(record);
-              }}
-            >
+              }}>
               <Icons.EditTwo />
             </Buttons.Ghost>
           </Tooltip>
@@ -3640,8 +3643,7 @@ export let racesColumns = (
               onConfirm={() => handleCancelRace(record)}
               okText={t("common:popup_confirm_ok_text")}
               cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}
-            >
+              loading={false}>
               <Icons.CloseCircle />
             </Popconfirm>
           </Tooltip>
@@ -3653,8 +3655,7 @@ export let racesColumns = (
               onConfirm={() => handleDeleteRace(record)}
               okText={t("common:popup_confirm_ok_text")}
               cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}
-            >
+              loading={false}>
               <Icons.Trash />
             </Popconfirm>
           </Tooltip>
@@ -3788,8 +3789,7 @@ export let roundsColumns = (
               onConfirm={() => handleOpenRound(record)}
               okText={t("common:popup_confirm_ok_text")}
               cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}
-            >
+              loading={false}>
               <Icons.StatusPaused />
             </Popconfirm>
           </Tooltip>
@@ -3802,8 +3802,7 @@ export let roundsColumns = (
               onConfirm={() => handleCloseRound(record)}
               okText={t("common:popup_confirm_ok_text")}
               cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}
-            >
+              loading={false}>
               <Icons.SuccessFilled />
             </Popconfirm>
           </Tooltip>
@@ -3816,8 +3815,7 @@ export let roundsColumns = (
               onConfirm={() => handleOpenRound(record)}
               okText={t("common:popup_confirm_ok_text")}
               cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}
-            >
+              loading={false}>
               <Icons.CloseFilled />
             </Popconfirm>
           </Tooltip>
@@ -3830,8 +3828,7 @@ export let roundsColumns = (
               onConfirm={() => handleOpenRound(record)}
               okText={t("common:popup_confirm_ok_text")}
               cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}
-            >
+              loading={false}>
               <Icons.ExclamationSolid />
             </Popconfirm>
           </Tooltip>
@@ -3866,8 +3863,7 @@ export let roundsColumns = (
         onConfirm={() => handleShowHideRound(record)}
         okText={t("common:popup_confirm_ok_text")}
         cancelText={t("common:popup_confirm_cancel_text")}
-        loading={false}
-      >
+        loading={false}>
         {record?.IsHidden ? <Icons.CloseFilled /> : <Icons.SuccessFilled />}
       </Popconfirm>
     ),
@@ -3889,8 +3885,7 @@ export let roundsColumns = (
         onConfirm={() => handleEnableDisableVoteForRound(record)}
         okText={t("common:popup_confirm_ok_text")}
         cancelText={t("common:popup_confirm_cancel_text")}
-        loading={false}
-      >
+        loading={false}>
         {record?.IsVoteAllowed ? (
           <Icons.SuccessFilled />
         ) : (
@@ -3919,8 +3914,7 @@ export let roundsColumns = (
             <Buttons.Ghost
               onClick={() => {
                 handleViewRound(record);
-              }}
-            >
+              }}>
               <Icons.Eye />
             </Buttons.Ghost>
           </Tooltip>
@@ -3931,8 +3925,7 @@ export let roundsColumns = (
             <Buttons.Ghost
               onClick={() => {
                 handleViewRound(record);
-              }}
-            >
+              }}>
               <Icons.Eye />
             </Buttons.Ghost>
           </Tooltip>
@@ -3944,8 +3937,7 @@ export let roundsColumns = (
               onConfirm={() => handleDeleteRound(record)}
               okText={t("common:popup_confirm_ok_text")}
               cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}
-            >
+              loading={false}>
               <Icons.Trash />
             </Popconfirm>
           </Tooltip>
@@ -3956,8 +3948,7 @@ export let roundsColumns = (
             <Buttons.Ghost
               onClick={() => {
                 handleEditRound(record);
-              }}
-            >
+              }}>
               <Icons.EditTwo />
             </Buttons.Ghost>
           </Tooltip>
@@ -3969,8 +3960,7 @@ export let roundsColumns = (
               onConfirm={() => handleCancelRound(record)}
               okText={t("common:popup_confirm_ok_text")}
               cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}
-            >
+              loading={false}>
               <Icons.CloseCircle />
             </Popconfirm>
           </Tooltip>
@@ -3982,8 +3972,7 @@ export let roundsColumns = (
               onConfirm={() => handleDeleteRound(record)}
               okText={t("common:popup_confirm_ok_text")}
               cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}
-            >
+              loading={false}>
               <Icons.Trash />
             </Popconfirm>
           </Tooltip>
@@ -4120,8 +4109,7 @@ export let roundsTemplateColumns = (
           <Buttons.Ghost
             onClick={() => {
               handleEditRound(record);
-            }}
-          >
+            }}>
             <Icons.EditTwo />
           </Buttons.Ghost>
         </Tooltip>
@@ -4133,8 +4121,7 @@ export let roundsTemplateColumns = (
             onConfirm={() => handleDeleteRound(record)}
             okText={t("common:popup_confirm_ok_text")}
             cancelText={t("common:popup_confirm_cancel_text")}
-            loading={false}
-          >
+            loading={false}>
             <Icons.Trash />
           </Popconfirm>
         </Tooltip>
@@ -4813,15 +4800,13 @@ export let newRegistrarionCamelColumns = (
               }}
               okText={t("common:popup_confirm_ok_text")}
               cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}
-            >
+              loading={false}>
               {/* <Icons.SuccessFilled /> */}
               <Buttons.Ghost>
                 <span
                   style={{
                     color: colors.NOTYOCHEESE,
-                  }}
-                >
+                  }}>
                   {t("common:btn_text_register")}
                 </span>
               </Buttons.Ghost>
@@ -4835,8 +4820,7 @@ export let newRegistrarionCamelColumns = (
               <span
                 style={{
                   color: colors.SILVERSNIPPET,
-                }}
-              >
+                }}>
                 {t("common:btn_text_banned")}
               </span>
             </Buttons.Ghost>
@@ -4848,8 +4832,7 @@ export let newRegistrarionCamelColumns = (
               <span
                 style={{
                   color: colors.SILVERSNIPPET,
-                }}
-              >
+                }}>
                 {t("common:btn_text_register")}
               </span>
             </Buttons.Ghost>
@@ -4857,8 +4840,7 @@ export let newRegistrarionCamelColumns = (
         ) : record?.HasUnRegistrationAllowed ? (
           <Tooltip
             placement="top"
-            title={t("common:table_tooltip_un_register")}
-          >
+            title={t("common:table_tooltip_un_register")}>
             <Popconfirm
               placement="bottom"
               title={t("common:popup_confirm_alert_text")}
@@ -4870,15 +4852,13 @@ export let newRegistrarionCamelColumns = (
               }}
               okText={t("common:popup_confirm_ok_text")}
               cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}
-            >
+              loading={false}>
               {/* <Icons.CloseFilled /> */}
               <Buttons.Ghost>
                 <span
                   style={{
                     color: colors.NOTYOCHEESE,
-                  }}
-                >
+                  }}>
                   {t("common:btn_text_un_register")}
                 </span>
               </Buttons.Ghost>
@@ -4889,8 +4869,7 @@ export let newRegistrarionCamelColumns = (
             <span
               style={{
                 color: colors.SILVERSNIPPET,
-              }}
-            >
+              }}>
               {t("common:btn_text_register")}
             </span>
           </Buttons.Ghost>
@@ -5025,8 +5004,7 @@ export let raceResultColumns = (
           <Buttons.Ghost
             onClick={() => {
               handleUpdateResult(record);
-            }}
-          >
+            }}>
             <Icons.EditTwo />
           </Buttons.Ghost>
         </Tooltip>
@@ -5039,8 +5017,7 @@ export let raceResultColumns = (
               onConfirm={() => handleDeleteRaceResult(record)}
               okText={t("common:popup_confirm_ok_text")}
               cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}
-            >
+              loading={false}>
               <Icons.Trash />
             </Popconfirm>
           </Tooltip>
@@ -5209,8 +5186,7 @@ export let labResultColumns = (
         onClick={() => {
           handleTestNoClick(record.Id);
         }}
-        style={{ padding: 0 }}
-      >
+        style={{ padding: 0 }}>
         <TableYellowText>{text}</TableYellowText>
       </Buttons.Ghost>
     ),
@@ -5696,8 +5672,7 @@ export let preTestResultColumns = (
         onClick={() => {
           handleTestNoClick(record.Id);
         }}
-        style={{ padding: 0 }}
-      >
+        style={{ padding: 0 }}>
         <TableYellowText>{text}</TableYellowText>
       </Buttons.Ghost>
     ),
@@ -6266,8 +6241,7 @@ export let resultSummaryColumns = (
             onConfirm={() => handleResultVerify(record?.RoundId)}
             okText={t("common:popup_confirm_ok_text")}
             cancelText={t("common:popup_confirm_cancel_text")}
-            loading={loading}
-          >
+            loading={loading}>
             <Buttons.Ghost>
               <Icons.CircleTick />
             </Buttons.Ghost>
@@ -6746,8 +6720,7 @@ export let newsColumns = (
             }}
             okText={t("common:popup_confirm_ok_text")}
             cancelText={t("common:popup_confirm_cancel_text")}
-            loading={false}
-          >
+            loading={false}>
             <Icons.SuccessFilled />
           </Popconfirm>
         </Tooltip>
@@ -6762,8 +6735,7 @@ export let newsColumns = (
             }}
             okText={t("common:popup_confirm_ok_text")}
             cancelText={t("common:popup_confirm_cancel_text")}
-            loading={false}
-          >
+            loading={false}>
             <Icons.CloseFilled />
           </Popconfirm>
         </Tooltip>
@@ -6778,8 +6750,7 @@ export let newsColumns = (
         <Buttons.Ghost
           onClick={() => {
             handleEditNews(record);
-          }}
-        >
+          }}>
           <Icons.EditTwo />
         </Buttons.Ghost>
       </Tooltip>
@@ -6918,8 +6889,7 @@ export let videoColumns = (
             }}
             okText={t("common:popup_confirm_ok_text")}
             cancelText={t("common:popup_confirm_cancel_text")}
-            loading={false}
-          >
+            loading={false}>
             <Icons.SuccessFilled />
           </Popconfirm>
         </Tooltip>
@@ -6934,8 +6904,7 @@ export let videoColumns = (
             }}
             okText={t("common:popup_confirm_ok_text")}
             cancelText={t("common:popup_confirm_cancel_text")}
-            loading={false}
-          >
+            loading={false}>
             <Icons.CloseFilled />
           </Popconfirm>
         </Tooltip>
@@ -6950,8 +6919,7 @@ export let videoColumns = (
         <Buttons.Ghost
           onClick={() => {
             handleEditVideo(record);
-          }}
-        >
+          }}>
           <Icons.EditTwo />
         </Buttons.Ghost>
       </Tooltip>
@@ -7178,8 +7146,7 @@ export let reRankColumns = (
           <Buttons.Ghost
             onClick={() => {
               handelReRank(record);
-            }}
-          >
+            }}>
             <Icons.ReRank />
           </Buttons.Ghost>
         </Tooltip>
@@ -7192,8 +7159,7 @@ export let reRankColumns = (
             onConfirm={() => handelReRankRevert(record)}
             okText={t("common:popup_confirm_ok_text")}
             cancelText={t("common:popup_confirm_cancel_text")}
-            loading={false}
-          >
+            loading={false}>
             <Icons.Revert />
           </Popconfirm>
         </Tooltip>
@@ -7628,8 +7594,7 @@ export let fineDetailPaymentDetailsColumns = (
               onConfirm={() => handlePaymentDelete(record)}
               okText={t("common:popup_confirm_ok_text")}
               cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}
-            >
+              loading={false}>
               <Icons.Trash />
             </Popconfirm>
           </Tooltip>
@@ -7751,8 +7716,7 @@ export let fineDetailAppointmentColumns = (
             onConfirm={() => handleAppointmentDelete(record)}
             okText={t("common:popup_confirm_ok_text")}
             cancelText={t("common:popup_confirm_cancel_text")}
-            loading={false}
-          >
+            loading={false}>
             <Icons.Trash />
           </Popconfirm>
         </Tooltip>
@@ -7989,6 +7953,7 @@ export let camelFineListAdditionalColumns = (t: any, locale: any) => [
 export let camelTransferColumns = (
   t: any,
   locale: any,
+  pathname: any,
   handleVerificationClick: any
 ) => [
   {
@@ -8096,13 +8061,15 @@ export let camelTransferColumns = (
     key: "Action",
     render: (text: any, record: any, index: any) => (
       <Space>
-        {!record?.Camel?.IsTransferVerificationPending ? (
+        {(useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Create") ||
+          useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Edit")) &&
+        record?.TransferType === 2 &&
+        record?.Camel?.IsTransferVerificationPending ? (
           <Tooltip placement="top" title={t("common:table_tooltip_verify")}>
             <Buttons.Ghost
               onClick={() => {
                 handleVerificationClick(record?.TransferId);
-              }}
-            >
+              }}>
               <Icons.CircleTick />
             </Buttons.Ghost>
           </Tooltip>
@@ -8111,6 +8078,7 @@ export let camelTransferColumns = (
     ),
   },
 ];
+
 export let camelTransferAdditionalColumns = (t: any, locale: any) => [
   {
     title: t("common:renewal_request_table_column_Comments"),
@@ -8237,8 +8205,7 @@ export let documentListColumns = (
             onConfirm={() => handleDeleteDocument(record?.Id)}
             okText={t("common:popup_confirm_ok_text")}
             cancelText={t("common:popup_confirm_cancel_text")}
-            loading={false}
-          >
+            loading={false}>
             <Icons.Trash />
           </Popconfirm>
         </Tooltip>

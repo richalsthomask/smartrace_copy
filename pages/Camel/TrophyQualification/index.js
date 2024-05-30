@@ -8,10 +8,15 @@ import { resetCamel } from "../../../store/slices/camelSlice";
 import { formModalToggler } from "../../../store/slices/commonSlice";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import TrophyQualificationContent from "../../../components/Camel/TrophyQualification";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import { useRouter } from "next/router";
+import _ from "lodash";
 
 function TrophyQualification() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const router = useRouter();
+
   return (
     <MainLayout>
       <ContentHeader
@@ -26,14 +31,18 @@ function TrophyQualification() {
           },
         ]}
         buttonSectionChildren={
-          <Buttons.Add
-            onClick={() => {
-              dispatch(formModalToggler(true));
-              dispatch(resetCamel());
-            }}
-          >
-            {t("common:btn_text_new_trophy_qualification")}
-          </Buttons.Add>
+          useCreateEditDeleteAccess(
+            _.trimStart(router.pathname, "/"),
+            "Create"
+          ) ? (
+            <Buttons.Add
+              onClick={() => {
+                dispatch(formModalToggler(true));
+                dispatch(resetCamel());
+              }}>
+              {t("common:btn_text_new_trophy_qualification")}
+            </Buttons.Add>
+          ) : null
         }
       />
       <TrophyQualificationContent />

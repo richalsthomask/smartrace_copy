@@ -394,6 +394,8 @@
   "banned_participant_details_label_ParticipantName": "المشارك",
   "banned_participant_details_label_NationalityName": "الجنسية",
   "banned_participant_new_baneed_participant_created_successfully": "تم إنشاء حظر مشارك الجديد بنجاح",
+  "banned_participant_card_title": "المشاركون المحظورون",
+  "banned_participant_card_sub_title": "سهولة البحث عن المشاركين المحظورين",
 
   "__comment_services_page": "الخدمات",
   "services_content_header_title": "الخدمات",

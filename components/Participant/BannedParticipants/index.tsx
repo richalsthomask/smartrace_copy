@@ -90,8 +90,8 @@ function BannedParticipants() {
       <Card
         title={
           <CardTitle
-            title={t("common:participant_card_title")}
-            subTitle={`${t("common:participant_card_sub_title")}`}
+            title={t("common:banned_participant_card_title")}
+            subTitle={`${t("common:banned_participant_card_sub_title")}`}
           />
         }
         extra={
@@ -105,8 +105,7 @@ function BannedParticipants() {
             )}
             additionalButtons={false}
           />
-        }
-      >
+        }>
         {fetchingStatus === "loading" ? (
           <TableLoader />
         ) : bannedParticipants?.length < 1 ? (

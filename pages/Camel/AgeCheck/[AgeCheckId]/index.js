@@ -12,7 +12,7 @@ import {
   getAgeBreedCheckDetailById,
   getAgeBreedCheckInProgressResults,
 } from "../../../../store/slices/ageBreedCheckSlice";
-import { Card, Divider } from "antd";
+import { Card, Divider, Layout } from "antd";
 import {
   getAgeBreedCheckStatus,
   getAgeCheckDecisionType,
@@ -21,53 +21,60 @@ import {
 } from "../../../../store/slices/commonSlice";
 import AgeCheckAppointments from "../../../../components/Camel/AgeCheck/AgeCheckAppointments";
 import AgeCheckInProgressResults from "../../../../components/Camel/AgeCheck/AgeCheckInProgressResults";
+import { FormLoader } from "../../../../components/Loaders";
 
 function EditAgeCheck() {
   const router = useRouter();
   const { t } = useTranslation();
   const dispatch = useDispatch();
 
-  const [fetchDataNow, setFetchDataNow] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const { ageBreedCheckDetails, ageBreedCheckDetailsFetchingStatus } =
     useSelector((state) => state.ageBreedCheck);
 
   useEffect(() => {
-    setFetchDataNow(true);
-  }, []);
-
-  useEffect(() => {
-    if (router.isReady && fetchDataNow) {
+    if (router.isReady) {
       dispatch(
-        getAgeBreedCheckDetailById({
-          ageCheckId: router?.query?.AgeCheckId,
-        })
+        getAgeBreedCheckDetailById({ ageCheckId: router?.query?.AgeCheckId })
       );
-
       dispatch(getDecisionMode({}));
       dispatch(getRaceTrackList({}));
       dispatch(getAgeCheckDecisionType({}));
       dispatch(getAgeBreedCheckStatus({}));
     }
-  }, [dispatch, router, fetchDataNow]);
+  }, [dispatch, router]);
 
   useEffect(() => {
     if (
       ageBreedCheckDetails &&
       ageBreedCheckDetailsFetchingStatus === "succeeded"
     ) {
-      dispatch(
-        getAgeBreedCheckAppointments({
-          checkId: ageBreedCheckDetails?.Id,
-        })
-      );
-      dispatch(
-        getAgeBreedCheckInProgressResults({
-          camelId: ageBreedCheckDetails?.CamelId,
-        })
-      );
+      if (ageBreedCheckDetails.IsAppointmentRequired) {
+        dispatch(
+          getAgeBreedCheckAppointments({ checkId: ageBreedCheckDetails?.Id })
+        );
+      }
+      if (ageBreedCheckDetails.InProgressResultsCount > 0) {
+        dispatch(
+          getAgeBreedCheckInProgressResults({
+            camelId: ageBreedCheckDetails?.CamelId,
+          })
+        );
+      }
+      setLoading(false);
     }
-  }, [ageBreedCheckDetails, ageBreedCheckDetailsFetchingStatus]);
+  }, [ageBreedCheckDetails, ageBreedCheckDetailsFetchingStatus, dispatch]);
+
+  if (loading) {
+    return (
+      <Layout style={{ minHeight: "100vh" }}>
+        <Card>
+          <FormLoader />
+        </Card>
+      </Layout>
+    );
+  }
 
   return (
     <MainLayout>
@@ -75,9 +82,7 @@ function EditAgeCheck() {
         title={t("common:camel_management_content_header_title")}
         breadCrumb
         breadCrumbs={[
-          {
-            title: t("common:bread_crumb_title_camel_management"),
-          },
+          { title: t("common:bread_crumb_title_camel_management") },
           {
             title: (
               <Link href="/Camel/AgeCheck/" locale={router?.locale}>
@@ -85,26 +90,24 @@ function EditAgeCheck() {
               </Link>
             ),
           },
-          {
-            title: t("common:bread_crumb_title_edit_age_check"),
-          },
+          { title: t("common:bread_crumb_title_edit_age_check") },
         ]}
       />
       <Card>
         <AgeCheckEditForm />
       </Card>
-      {ageBreedCheckDetails?.InProgressResultsCount > 0 ? (
+      {ageBreedCheckDetails?.InProgressResultsCount > 0 && (
         <Fragment>
           <Divider />
           <AgeCheckInProgressResults />
         </Fragment>
-      ) : null}
-      {ageBreedCheckDetails?.IsAppointmentRequired ? (
+      )}
+      {ageBreedCheckDetails?.IsAppointmentRequired && (
         <Fragment>
           <Divider />
           <AgeCheckAppointments />
         </Fragment>
-      ) : null}
+      )}
     </MainLayout>
   );
 }
@@ -129,7 +132,6 @@ export async function getStaticProps({ locale }) {
         "form",
         "validation",
       ])),
-      // Will be passed to the page component as props
     },
   };
 }

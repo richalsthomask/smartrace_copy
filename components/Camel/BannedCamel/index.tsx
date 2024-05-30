@@ -65,6 +65,7 @@ function BannedCamel() {
     bannedCamelsColumns(
       t,
       router?.locale,
+      router?.pathname,
       handleBannedCamelIdClick,
       handleDeleteBannedCamel
     )
@@ -142,8 +143,7 @@ function BannedCamel() {
             additionalColumns={bannedCamelsAdditionalColumns(t, router?.locale)}
             additionalButtons={false}
           />
-        }
-      >
+        }>
         {fetchingStatus === "loading" ? (
           <TableLoader />
         ) : bannedCamels?.length < 1 ? (

@@ -40,6 +40,7 @@ import Buttons from "../../Buttons";
 import DocumentUpload from "../../DocumentUpload";
 import AgeCheckFormModal from "./AgeCheckFormModal";
 import DocumentViewer from "../../DocumentViewer";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
 
 function AgeCheckContent() {
   const router = useRouter();
@@ -55,6 +56,7 @@ function AgeCheckContent() {
   const { camelsList, participantsList } = useSelector(
     (state: any) => state.common
   );
+
   const { ageBreedCheckCamels, fetchingStatus, TotalRecords, filters } =
     useSelector((state: any) => state.ageBreedCheck);
 
@@ -93,6 +95,11 @@ function AgeCheckContent() {
       }
     }
   }, []);
+
+  const status1And2Count = _.filter(
+    ageBreedCheckCamels,
+    (camel) => camel.Status === 1 || camel.Status === 2
+  ).length;
 
   useEffect(() => {
     if (!_.isEmpty(filters)) {
@@ -148,6 +155,7 @@ function AgeCheckContent() {
     camelAgeBreedCheckColumns(
       t,
       router?.locale,
+      router?.pathname,
       "age",
       cancelAgeBreedCheckRequest,
       blockUnblockAgeBreedCheckRequest,
@@ -229,18 +237,21 @@ function AgeCheckContent() {
               router?.locale
             )}
             additionalButtons={
-              <Buttons.Button
-                onClick={() => {
-                  dispatch(formModalFourToggler(true));
-                  dispatch(generateAgeCheckMessage({}) as any);
-                }}
-              >
-                {t("common:btn_text_send_pending_age_check_message")}
-              </Buttons.Button>
+              useCreateEditDeleteAccess(
+                _.trimStart(router.pathname, "/"),
+                "Edit"
+              ) && status1And2Count > 0 ? (
+                <Buttons.Button
+                  onClick={() => {
+                    dispatch(formModalFourToggler(true));
+                    dispatch(generateAgeCheckMessage({}) as any);
+                  }}>
+                  {t("common:btn_text_send_pending_age_check_message")}
+                </Buttons.Button>
+              ) : null
             }
           />
-        }
-      >
+        }>
         {fetchingStatus === "loading" ? (
           <TableLoader />
         ) : ageBreedCheckCamels?.length < 1 ? (

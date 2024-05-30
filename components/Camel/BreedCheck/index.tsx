@@ -40,6 +40,7 @@ import SendPendingBreedCheckMessageFormModal from "./SendPendingBreedCheckMessag
 import DocumentUpload from "../../DocumentUpload";
 import DocumentViewer from "../../DocumentViewer";
 import BreedCheckFormModal from "./BreedCheckFormModal";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
 
 function BreedCheck() {
   const router = useRouter();
@@ -129,6 +130,11 @@ function BreedCheck() {
     }
   };
 
+  const status1And2Count = _.filter(
+    ageBreedCheckCamels,
+    (camel) => camel.Status === 1 || camel.Status === 2
+  ).length;
+
   const cancelAgeBreedCheckRequest = (id: any) => {
     setSelectedAgeBreedCheckId(id);
     dispatch(formModalToggler(true));
@@ -172,6 +178,7 @@ function BreedCheck() {
     camelAgeBreedCheckColumns(
       t,
       router?.locale,
+      router?.pathname,
       "breed",
       cancelAgeBreedCheckRequest,
       blockUnblockAgeBreedCheckRequest,
@@ -229,18 +236,21 @@ function BreedCheck() {
               router?.locale
             )}
             additionalButtons={
-              <Buttons.Button
-                onClick={() => {
-                  dispatch(formModalFourToggler(true));
-                  dispatch(generateBreedCheckMessage({}) as any);
-                }}
-              >
-                {t("common:btn_text_send_pending_breed_check_message")}
-              </Buttons.Button>
+              useCreateEditDeleteAccess(
+                _.trimStart(router.pathname, "/"),
+                "Edit"
+              ) && status1And2Count > 0 ? (
+                <Buttons.Button
+                  onClick={() => {
+                    dispatch(formModalFourToggler(true));
+                    dispatch(generateBreedCheckMessage({}) as any);
+                  }}>
+                  {t("common:btn_text_send_pending_breed_check_message")}
+                </Buttons.Button>
+              ) : null
             }
           />
-        }
-      >
+        }>
         {fetchingStatus === "loading" ? (
           <TableLoader />
         ) : ageBreedCheckCamels?.length < 1 ? (

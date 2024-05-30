@@ -9,6 +9,8 @@ import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import ParticipantContent from "../../../components/Participant/Participants";
 import { resetParticipant } from "../../../store/slices/participantSlice";
 import { useRouter } from "next/router";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import _ from "lodash";
 
 function Participants() {
   const { t } = useTranslation();
@@ -29,16 +31,20 @@ function Participants() {
           },
         ]}
         buttonSectionChildren={
-          <Buttons.Add
-            onClick={() => {
-              dispatch(resetParticipant());
-              router.push({
-                pathname: "/Participant/Participants/NewParticipant",
-              });
-            }}
-          >
-            {t("common:btn_text_new_participant")}
-          </Buttons.Add>
+          useCreateEditDeleteAccess(
+            _.trimStart(router.pathname, "/"),
+            "Create"
+          ) ? (
+            <Buttons.Add
+              onClick={() => {
+                dispatch(resetParticipant());
+                router.push({
+                  pathname: "/Participant/Participants/NewParticipant",
+                });
+              }}>
+              {t("common:btn_text_new_participant")}
+            </Buttons.Add>
+          ) : null
         }
       />
       <ParticipantContent />

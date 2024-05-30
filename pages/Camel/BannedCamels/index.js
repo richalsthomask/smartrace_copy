@@ -8,10 +8,14 @@ import { resetCamel } from "../../../store/slices/camelSlice";
 import { formModalToggler } from "../../../store/slices/commonSlice";
 import BannedCamelsContent from "../../../components/Camel/BannedCamel";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import { useRouter } from "next/router";
+import _ from "lodash";
 
 function BannedCamels() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const router = useRouter();
 
   return (
     <MainLayout>
@@ -27,14 +31,18 @@ function BannedCamels() {
           },
         ]}
         buttonSectionChildren={
-          <Buttons.Add
-            onClick={() => {
-              dispatch(formModalToggler(true));
-              dispatch(resetCamel());
-            }}
-          >
-            {t("common:btn_text_new_camel_ban")}
-          </Buttons.Add>
+          useCreateEditDeleteAccess(
+            _.trimStart(router.pathname, "/"),
+            "Create"
+          ) ? (
+            <Buttons.Add
+              onClick={() => {
+                dispatch(formModalToggler(true));
+                dispatch(resetCamel());
+              }}>
+              {t("common:btn_text_new_camel_ban")}
+            </Buttons.Add>
+          ) : null
         }
       />
       <BannedCamelsContent />

@@ -7,10 +7,15 @@ import ContentHeader from "../../../components/ContentHeader";
 import { formModalToggler } from "../../../store/slices/commonSlice";
 import SelfTrainginContent from "../../../components/Camel/SeflTraining";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import { useRouter } from "next/router";
+import _ from "lodash";
 
 function SelfTraining() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const router = useRouter();
+
   return (
     <MainLayout>
       <ContentHeader
@@ -25,9 +30,14 @@ function SelfTraining() {
           },
         ]}
         buttonSectionChildren={
-          <Buttons.Add onClick={() => dispatch(formModalToggler(true))}>
-            {t("common:btn_text_new_self_train")}
-          </Buttons.Add>
+          useCreateEditDeleteAccess(
+            _.trimStart(router.pathname, "/"),
+            "Create"
+          ) ? (
+            <Buttons.Add onClick={() => dispatch(formModalToggler(true))}>
+              {t("common:btn_text_new_self_train")}
+            </Buttons.Add>
+          ) : null
         }
       />
       <SelfTrainginContent />
