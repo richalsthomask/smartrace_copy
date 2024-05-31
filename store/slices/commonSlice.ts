@@ -61,6 +61,8 @@ export interface CommonState {
   trainerListStatus: string;
   ageBreedCheckStatusList: any[];
   ageBreedCheckStatusListStatus: string;
+  localizedStringByCode: string;
+  localizedStringByCodeStatus: string;
   message: string | null;
   formModalVisible: boolean;
   formModalTwoVisible: boolean;
@@ -133,6 +135,8 @@ const initialState: CommonState = {
   trainerListStatus: "idle",
   ageBreedCheckStatusList: [],
   ageBreedCheckStatusListStatus: "idle",
+  localizedStringByCode: "",
+  localizedStringByCodeStatus: "idle",
   message: null,
   formModalVisible: false,
   formModalTwoVisible: false,
@@ -441,6 +445,19 @@ export const getAgeBreedCheckStatus = createAsyncThunk(
     const response = await axiosInstance.get("Common/getAgeBreedCheckStatus", {
       params,
     });
+    return response?.data;
+  }
+);
+
+export const getLocalizedStringByCode = createAsyncThunk(
+  "common/getLocalizedStringByCode",
+  async (params: any) => {
+    const response = await axiosInstance.get(
+      "Common/getLocalizedStringByCode",
+      {
+        params,
+      }
+    );
     return response?.data;
   }
 );
@@ -1008,6 +1025,23 @@ const commonSlice = createSlice({
       )
       .addCase(getAgeBreedCheckStatus.rejected, (state) => {
         state.ageBreedCheckStatusListStatus = "failed";
+      })
+      .addCase(getLocalizedStringByCode.pending, (state) => {
+        state.localizedStringByCodeStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getLocalizedStringByCode.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.localizedStringByCodeStatus = "succeeded";
+          if (action.payload.data) {
+            state.localizedStringByCode = action.payload.data;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getLocalizedStringByCode.rejected, (state) => {
+        state.localizedStringByCodeStatus = "failed";
       });
   },
 });

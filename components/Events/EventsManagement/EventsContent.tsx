@@ -23,6 +23,7 @@ import {
   tabSwitcher,
 } from "../../../store/slices/commonSlice";
 import _ from "lodash";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
 
 function EventsContent({
   currentPage,
@@ -67,6 +68,7 @@ function EventsContent({
     eventsColumns(
       t,
       router?.locale,
+      router?.pathname,
       handleEventNameClick,
       handleEditEvent,
       deleteEvent
@@ -134,18 +136,21 @@ function EventsContent({
           handleExportClick={handleExportClick}
           additionalColumns={eventsAdditionalColumns(t, router?.locale)}
           additionalButtons={
-            <Buttons.Button
-              onClick={() => {
-                dispatch(resetEventDetail());
-                dispatch(formModalToggler(true));
-              }}
-            >
-              {t("common:btn_text_new_event")}
-            </Buttons.Button>
+            useCreateEditDeleteAccess(
+              _.trimStart(router.pathname, "/"),
+              "Create"
+            ) ? (
+              <Buttons.Button
+                onClick={() => {
+                  dispatch(resetEventDetail());
+                  dispatch(formModalToggler(true));
+                }}>
+                {t("common:btn_text_new_event")}
+              </Buttons.Button>
+            ) : null
           }
         />
-      }
-    >
+      }>
       {eventsStatus === "loading" ? (
         <TableLoader />
       ) : events?.length < 1 ? (

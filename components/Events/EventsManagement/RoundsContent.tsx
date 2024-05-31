@@ -10,6 +10,7 @@ import {
   closeRound,
   deleteRound,
   enableDisableVoteForRound,
+  getCountOfPrizeForRound,
   getRoundByRace,
   getRoundByRoundId,
   openRound,
@@ -24,9 +25,17 @@ import Buttons from "../../Buttons";
 import Card from "../../../components/CustomCard";
 import Table from "../../../components/CustomTable";
 import { roundsAdditionalColumns, roundsColumns } from "../../../lib/columns";
-import { formModalThreeToggler } from "../../../store/slices/commonSlice";
+import {
+  formModalThreeToggler,
+  getLocalizedStringByCode,
+} from "../../../store/slices/commonSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import _ from "lodash";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import { Button } from "antd";
+import Popconfirm from "../../CustomPopconfirm";
+import Modal from "../../CustomModal";
+import PopConfirmModal from "../../PopConfirmModal";
 
 function RoundsContent({
   currentPage,
@@ -46,6 +55,10 @@ function RoundsContent({
   const router = useRouter();
   const { t } = useTranslation();
   const dispatch = useDispatch();
+
+  const [popconfirmVisible, setPopconfirmVisible] = useState(false);
+  const [recordToDelete, setRecordToDelete] = useState(null);
+  const [btnLoading, setBtnLoading] = useState(false);
 
   const handleEditRound = (round: any) => {
     dispatch(formModalThreeToggler(true));
@@ -114,8 +127,30 @@ function RoundsContent({
   };
 
   const handleDeleteRound = async (round: any) => {
+    const countResult = await dispatch(
+      getCountOfPrizeForRound({ roundId: round.IdLong }) as any
+    );
+    const countValue = countResult.payload.data;
+
+    console.log("countValue", countValue);
+
+    const messageCode =
+      countValue > 0 ? "SMR_RCS_MRN_MSG_0002" : "SMR_RCS_MRN_MSG_0001";
+
+    await dispatch(
+      getLocalizedStringByCode({ resourceCode: messageCode }) as any
+    );
+
+    setRecordToDelete(round.IdLong);
+    setPopconfirmVisible(true);
+
+    console.log("localizedStringByCode", localizedStringByCode);
+  };
+
+  const handleConfirmDelete = async () => {
+    setBtnLoading(true);
     const resultAction = await dispatch(
-      deleteRound({ Id: round?.IdLong }) as any
+      deleteRound({ Id: recordToDelete }) as any
     );
     if (deleteRound.fulfilled.match(resultAction)) {
       dispatch(
@@ -124,6 +159,9 @@ function RoundsContent({
           type: "success",
         })
       );
+      setPopconfirmVisible(false);
+      setRecordToDelete(null);
+      setBtnLoading(false);
     }
   };
 
@@ -157,6 +195,7 @@ function RoundsContent({
     roundsColumns(
       t,
       router?.locale,
+      router?.pathname,
       handleEditRound,
       handleOpenRound,
       handleCloseRound,
@@ -170,6 +209,9 @@ function RoundsContent({
 
   const { rounds, roundsStatus, TotalRecords } = useSelector(
     (state: any) => state.events
+  );
+  const { localizedStringByCode, localizedStringByCodeStatus } = useSelector(
+    (state: any) => state.common
   );
 
   const handleExportClick = () => {
@@ -230,19 +272,22 @@ function RoundsContent({
           handleExportClick={handleExportClick}
           additionalColumns={roundsAdditionalColumns(t, router?.locale)}
           additionalButtons={
-            <Buttons.Button
-              onClick={() => {
-                dispatch(resetRoundDetail());
-                setRoundViewMode(false);
-                dispatch(formModalThreeToggler(true));
-              }}
-            >
-              {t("common:btn_text_new_round")}
-            </Buttons.Button>
+            useCreateEditDeleteAccess(
+              _.trimStart(router.pathname, "/"),
+              "Create"
+            ) ? (
+              <Buttons.Button
+                onClick={() => {
+                  dispatch(resetRoundDetail());
+                  setRoundViewMode(false);
+                  dispatch(formModalThreeToggler(true));
+                }}>
+                {t("common:btn_text_new_round")}
+              </Buttons.Button>
+            ) : null
           }
         />
-      }
-    >
+      }>
       {roundsStatus === "loading" ? (
         <TableLoader />
       ) : rounds?.length < 1 ? (
@@ -258,6 +303,18 @@ function RoundsContent({
           pagination={paginationConfig}
         />
       )}
+      <PopConfirmModal
+        open={popconfirmVisible}
+        loading={localizedStringByCodeStatus === "loading"}
+        btnLoading={btnLoading}
+        setOpen={setPopconfirmVisible}
+        onClick={() => {
+          handleConfirmDelete();
+        }}
+        message={
+          localizedStringByCode || t("common:common_delete_confirm_text")
+        }
+      />
     </Card>
   );
 }

@@ -26,6 +26,7 @@ import Table from "../../../components/CustomTable";
 import { formModalTwoToggler } from "../../../store/slices/commonSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import _ from "lodash";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
 
 function RacesContent({
   currentPage,
@@ -141,6 +142,7 @@ function RacesContent({
     racesColumns(
       t,
       router?.locale,
+      router?.pathname,
       handleRaceNameClick,
       handleEditRace,
       handleViewRace,
@@ -213,19 +215,22 @@ function RacesContent({
           handleExportClick={handleExportClick}
           additionalColumns={racesAdditionalColumns(t, router?.locale)}
           additionalButtons={
-            <Buttons.Button
-              onClick={() => {
-                setRaceViewMode(false);
-                dispatch(formModalTwoToggler(true));
-                dispatch(resetRaceDetail());
-              }}
-            >
-              {t("common:btn_text_new_race")}
-            </Buttons.Button>
+            useCreateEditDeleteAccess(
+              _.trimStart(router.pathname, "/"),
+              "Create"
+            ) ? (
+              <Buttons.Button
+                onClick={() => {
+                  setRaceViewMode(false);
+                  dispatch(formModalTwoToggler(true));
+                  dispatch(resetRaceDetail());
+                }}>
+                {t("common:btn_text_new_race")}
+              </Buttons.Button>
+            ) : null
           }
         />
-      }
-    >
+      }>
       {racesStatus === "loading" ? (
         <TableLoader />
       ) : races?.length < 1 ? (

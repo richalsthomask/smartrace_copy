@@ -33,8 +33,7 @@ function EventsManagement() {
           onClick={() => {
             setIsRaceTabActive(false);
             setIsRoundTabActive(false);
-          }}
-        >
+          }}>
           {isRaceTabActive
             ? locale === "ar"
               ? selectedEvent?.EventsNameA
@@ -48,9 +47,7 @@ function EventsManagement() {
               filled={!isRoundTabActive}
               onClick={() => {
                 setIsRoundTabActive(false);
-              }}
-            >
-              {" "}
+              }}>
               {isRoundTabActive
                 ? locale === "ar"
                   ? selectedRace?.RaceNameA

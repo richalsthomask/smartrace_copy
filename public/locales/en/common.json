@@ -93,6 +93,7 @@
   "week_days_label_saturday": "Saturday",
   "pagination_label_items": "Items",
   "customize_column_drawer_title": "Customize Column",
+  "common_delete_confirm_text": "Are you sure you want to delete this item?",
 
   "__comment_statuses": "Footer",
   "statuses_text_active": "Active",

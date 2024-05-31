@@ -19,6 +19,8 @@ export interface EventsState {
   roundsStatus: string;
   templateList: any[];
   templateListStatus: string;
+  countOfPrizeForRound: number;
+  countOfPrizeForRoundStatus: string;
   templateDetailList: any[];
   templateDetailListStatus: string;
   eventDetail: null;
@@ -49,6 +51,8 @@ const initialState: EventsState = {
   roundsStatus: "idle",
   templateList: [],
   templateListStatus: "idle",
+  countOfPrizeForRound: 0,
+  countOfPrizeForRoundStatus: "idle",
   templateDetailList: [],
   templateDetailListStatus: "idle",
   eventDetail: null,
@@ -158,6 +162,16 @@ export const getTemplateList = createAsyncThunk(
   "events/getTemplateList",
   async (params: any) => {
     const response = await axiosInstance.get("Events/getTemplateList", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
+export const getCountOfPrizeForRound = createAsyncThunk(
+  "events/getCountOfPrizeForRound",
+  async (params: any) => {
+    const response = await axiosInstance.get("Events/getCountOfPrizeForRound", {
       params,
     });
     return response?.data;
@@ -952,6 +966,23 @@ const eventsSlice = createSlice({
       )
       .addCase(getTemplateList.rejected, (state) => {
         state.templateListStatus = "failed";
+      })
+      .addCase(getCountOfPrizeForRound.pending, (state) => {
+        state.countOfPrizeForRoundStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getCountOfPrizeForRound.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.countOfPrizeForRoundStatus = "succeeded";
+          if (action.payload.data) {
+            state.countOfPrizeForRound = action.payload.data || 0;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getCountOfPrizeForRound.rejected, (state) => {
+        state.countOfPrizeForRoundStatus = "failed";
       })
       .addCase(getTemplateDetailsByTemplateId.pending, (state) => {
         state.templateDetailListStatus = "loading";
