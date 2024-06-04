@@ -11,6 +11,7 @@ export interface PreTestResultState {
   message: string | null;
   filters: any;
   error: string | null;
+  buttonLoader: string;
 }
 
 const initialState: PreTestResultState = {
@@ -20,6 +21,7 @@ const initialState: PreTestResultState = {
   message: null,
   filters: {},
   error: null,
+  buttonLoader: "idle",
 };
 
 export const getPreTestResultList = createAsyncThunk(
@@ -32,6 +34,66 @@ export const getPreTestResultList = createAsyncThunk(
       return response?.data;
     } catch (error: any) {
       throw error; // Rethrow the error to propagate it to the rejected case
+    }
+  }
+);
+
+export const createPretestBulkFine = createAsyncThunk(
+  "preTestResult/createPretestBulkFine",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Result/createPretestBulkFine",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const bulkPretestResultPass = createAsyncThunk(
+  "preTestResult/bulkPretestResultPass",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Result/bulkPretestResultPass",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
     }
   }
 );
@@ -66,7 +128,49 @@ const preTestResultSlice = createSlice({
       )
       .addCase(getPreTestResultList.rejected, (state) => {
         state.preTestResultsStatus = "failed";
-      });
+      })
+      .addCase(createPretestBulkFine.pending, (state) => {
+        state.message = null;
+        state.buttonLoader = "loading";
+      })
+      .addCase(
+        createPretestBulkFine.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+            state.buttonLoader = "succeeded";
+          }
+        }
+      )
+      .addCase(
+        createPretestBulkFine.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+          state.buttonLoader = "failed";
+        }
+      )
+      .addCase(bulkPretestResultPass.pending, (state) => {
+        state.message = null;
+        state.buttonLoader = "loading";
+      })
+      .addCase(
+        bulkPretestResultPass.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+            state.buttonLoader = "succeeded";
+          }
+        }
+      )
+      .addCase(
+        bulkPretestResultPass.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+          state.buttonLoader = "failed";
+        }
+      );
   },
 });
 

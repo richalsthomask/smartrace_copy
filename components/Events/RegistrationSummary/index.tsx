@@ -7,15 +7,20 @@ function RegistrationSummary() {
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [selectedRoundId, setSelectedRoundId] = useState(null);
+  const [selectedEventId, setSelectedEventId] = useState(null);
+  const [selectedRaceId, setSelectedRaceId] = useState(null);
 
   return (
     <div>
       <div
         style={{
           marginBottom: "10px",
-        }}
-      >
-        <FilterForm setSelectedRoundId={setSelectedRoundId} />
+        }}>
+        <FilterForm
+          setSelectedRoundId={setSelectedRoundId}
+          setSelectedEventId={setSelectedEventId}
+          setSelectedRaceId={setSelectedRaceId}
+        />
       </div>
       <RaceRegistrationList
         currentPage={currentPage}
@@ -23,6 +28,8 @@ function RegistrationSummary() {
         pageSize={pageSize}
         setPageSize={setPageSize}
         selectedRoundId={selectedRoundId}
+        selectedEventId={selectedEventId}
+        selectedRaceId={selectedRaceId}
       />
       <QuickRegistrationFormModal />
     </div>

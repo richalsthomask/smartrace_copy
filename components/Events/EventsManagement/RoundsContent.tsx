@@ -59,6 +59,9 @@ function RoundsContent({
   const [popconfirmVisible, setPopconfirmVisible] = useState(false);
   const [recordToDelete, setRecordToDelete] = useState(null);
   const [btnLoading, setBtnLoading] = useState(false);
+  const [confirmCloseModalVisible, setConfirmCloseModalVisible] =
+    useState(false);
+  const [confirmOpenModalVisible, setConfirmOpenModalVisible] = useState(false);
 
   const handleEditRound = (round: any) => {
     dispatch(formModalThreeToggler(true));
@@ -71,8 +74,29 @@ function RoundsContent({
   };
 
   const handleOpenRound = async (round: any) => {
+    setConfirmOpenModalVisible(true);
+    await dispatch(
+      getLocalizedStringByCode({
+        resourceCode: "SMR_RCS_MRN_CFM_REG_OPEN",
+      }) as any
+    );
+    setRecordToDelete(round.IdLong);
+  };
+
+  const handleCloseRound = async (round: any) => {
+    setConfirmCloseModalVisible(true);
+    await dispatch(
+      getLocalizedStringByCode({
+        resourceCode: "SMR_RCS_MRN_CFM_REG_CLOSE",
+      }) as any
+    );
+    setRecordToDelete(round.IdLong);
+  };
+
+  const handleConfirmOpenRound = async () => {
+    setBtnLoading(true);
     const resultAction = await dispatch(
-      openRound({ Id: round?.IdLong }) as any
+      openRound({ Id: recordToDelete }) as any
     );
     if (openRound.fulfilled.match(resultAction)) {
       dispatch(
@@ -81,12 +105,16 @@ function RoundsContent({
           type: "success",
         })
       );
+      setBtnLoading(false);
+      setConfirmOpenModalVisible(false);
+      setRecordToDelete(null);
     }
   };
 
-  const handleCloseRound = async (round: any) => {
+  const handleConfirmCloseRound = async () => {
+    setBtnLoading(true);
     const resultAction = await dispatch(
-      closeRound({ Id: round?.IdLong }) as any
+      closeRound({ Id: recordToDelete }) as any
     );
     if (closeRound.fulfilled.match(resultAction)) {
       dispatch(
@@ -95,6 +123,9 @@ function RoundsContent({
           type: "success",
         })
       );
+      setBtnLoading(false);
+      setConfirmCloseModalVisible(false);
+      setRecordToDelete(null);
     }
   };
 
@@ -135,14 +166,15 @@ function RoundsContent({
     console.log("countValue", countValue);
 
     const messageCode =
-      countValue > 0 ? "SMR_RCS_MRN_MSG_0002" : "SMR_RCS_MRN_MSG_0001";
-
+      countValue > 0
+        ? "SMR_RCS_MRN_CFM_DEL_RND_WTH_PRZ"
+        : "SMR_RCS_MRN_CFM_DEL_RND";
+    setPopconfirmVisible(true);
     await dispatch(
       getLocalizedStringByCode({ resourceCode: messageCode }) as any
     );
 
     setRecordToDelete(round.IdLong);
-    setPopconfirmVisible(true);
 
     console.log("localizedStringByCode", localizedStringByCode);
   };
@@ -314,6 +346,26 @@ function RoundsContent({
         message={
           localizedStringByCode || t("common:common_delete_confirm_text")
         }
+      />
+      <PopConfirmModal
+        open={confirmOpenModalVisible}
+        loading={localizedStringByCodeStatus === "loading"}
+        btnLoading={btnLoading}
+        setOpen={setConfirmOpenModalVisible}
+        onClick={() => {
+          handleConfirmOpenRound();
+        }}
+        message={localizedStringByCode || t("common:rounds_open_confirm_text")}
+      />
+      <PopConfirmModal
+        open={confirmCloseModalVisible}
+        loading={localizedStringByCodeStatus === "loading"}
+        btnLoading={btnLoading}
+        setOpen={setConfirmCloseModalVisible}
+        onClick={() => {
+          handleConfirmCloseRound();
+        }}
+        message={localizedStringByCode || t("common:rounds_close_confirm_text")}
       />
     </Card>
   );

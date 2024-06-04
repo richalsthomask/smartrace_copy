@@ -26,6 +26,7 @@ import {
 } from "../../../store/slices/commonSlice";
 import _ from "lodash";
 import Buttons from "../../Buttons";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
 
 function RaceResultList({
   currentPage,
@@ -138,12 +139,19 @@ function RaceResultList({
           handleExportClick={handleExportClick}
           additionalColumns={raceResultAdditionalColumns(t, router?.locale)}
           additionalButtons={
-            raceResults?.length > 0 ? (
+            useCreateEditDeleteAccess(
+              _.trimStart(router.pathname, "/"),
+              "Create"
+            ) &&
+            _.filter(
+              raceResults,
+              (entry) =>
+                _.get(entry, "RegistartionDetails.Round.RaceResultStatus") === 1
+            ).length > 0 ? (
               <Buttons.Button
                 onClick={() => {
                   dispatch(formModalTwoToggler(true));
-                }}
-              >
+                }}>
                 {t("common:btn_text_swap_registration")}
               </Buttons.Button>
             ) : (
@@ -151,8 +159,7 @@ function RaceResultList({
             )
           }
         />
-      }
-    >
+      }>
       {raceResultsStatus === "loading" ? (
         <TableLoader />
       ) : raceResults?.length < 1 ? (

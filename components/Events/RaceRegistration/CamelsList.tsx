@@ -14,6 +14,7 @@ import {
   unRegisterRace,
 } from "../../../store/slices/raceRegistrationSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
+import { getLocalizedStringByCode } from "../../../store/slices/commonSlice";
 
 function CamelsList({ selectedRoundId }: { selectedRoundId: any }) {
   const router = useRouter();
@@ -22,18 +23,38 @@ function CamelsList({ selectedRoundId }: { selectedRoundId: any }) {
 
   const { camelListForRegistrationStatus, camelListForRegistration } =
     useSelector((state: any) => state.raceRegistrations);
+  const { localizedStringByCode, localizedStringByCodeStatus } = useSelector(
+    (state: any) => state.common
+  );
 
   const handleRaceRegistration = async (camel: any) => {
     const resultAction = await dispatch(
       registerRace({ camelId: camel?.Id, roundId: 38519 }) as any
     );
+
     if (registerRace.fulfilled.match(resultAction)) {
+      console.log("resultAction", resultAction);
+      const messageCode =
+        resultAction?.payload?.data > 0
+          ? "SMR_RCS_REG_MSG_REG_SUCCESS"
+          : "SMR_RCS_REG_MSG_REG_FAILED";
+
+      const message = await dispatch(
+        getLocalizedStringByCode({ resourceCode: messageCode }) as any
+      );
+
+      console.log("message", message);
+
       dispatch(
         createNotification({
-          message: t("common:race_registration_successfully"),
-          type: "success",
+          message:
+            message?.payload?.data ||
+            t("common:race_registration_successfully"),
+          type:
+            messageCode === "SMR_RCS_REG_MSG_REG_SUCCESS" ? "success" : "error",
         })
       );
+
       dispatch(
         getCamelListForRegistration({
           participantId: 3671,
@@ -49,12 +70,31 @@ function CamelsList({ selectedRoundId }: { selectedRoundId: any }) {
       unRegisterRace({ camelId: camel?.Id, roundId: 38519 }) as any
     );
     if (unRegisterRace.fulfilled.match(resultAction)) {
+      const messageCode =
+        resultAction?.payload?.data == -1
+          ? "SMR_RCS_REG_MSG_RESULT_EXIST"
+          : resultAction?.payload?.data == 0
+          ? "SMR_RCS_REG_MSG_UNREG_FAILED"
+          : "SMR_RCS_REG_MSG_UNREG_SUCCESS";
+
+      const message = await dispatch(
+        getLocalizedStringByCode({ resourceCode: messageCode }) as any
+      );
+
       dispatch(
         createNotification({
-          message: t("common:race_registration_successfully"),
-          type: "success",
+          message:
+            message?.payload?.data ||
+            t("common:race_registration_successfully"),
+          type:
+            messageCode === "SMR_RCS_REG_MSG_UNREG_SUCCESS"
+              ? "success"
+              : messageCode === "SMR_RCS_REG_MSG_UNREG_FAILED"
+              ? "error"
+              : "warning",
         })
       );
+
       dispatch(
         getCamelListForRegistration({
           participantId: 3671,
@@ -72,8 +112,7 @@ function CamelsList({ selectedRoundId }: { selectedRoundId: any }) {
           title={t("common:new_registration_camels_card_title")}
           subTitle={false}
         />
-      }
-    >
+      }>
       {camelListForRegistrationStatus === "loading" ? (
         <TableLoader />
       ) : camelListForRegistration?.length < 1 ? (
@@ -83,6 +122,7 @@ function CamelsList({ selectedRoundId }: { selectedRoundId: any }) {
           columns={newRegistrarionCamelColumns(
             t,
             router?.locale,
+            router?.pathname,
             handleRaceRegistration,
             handleRaceUnRegistration
           )}

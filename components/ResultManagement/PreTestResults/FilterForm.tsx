@@ -20,6 +20,7 @@ import { ENDINDEX } from "../../../lib/constants";
 import dayjs from "dayjs";
 import {
   getPreTestResultList,
+  resetPreTestResults,
   setFilters,
 } from "../../../store/slices/preTestResultSlice";
 
@@ -377,6 +378,7 @@ function FilterForm() {
                   onClick={() => {
                     resetForm();
                     dispatch(setFilters({}));
+                    dispatch(resetPreTestResults());
                   }}
                   filled={false}>
                   {t("common:button_text_clear")}

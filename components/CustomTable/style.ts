@@ -21,7 +21,10 @@ export const CustomTableStyled = styled.div`
   }
   .selected-race-row,
   .selected-round-row {
-    background: ${(props) => props.theme.colors.CREAMYCLOUDDREAMS};
+    background: ${(props) => props.theme.colors.BLIZZARD};
+  }
+  .sheikh-race-row {
+    background: ${(props) => props.theme.colors.HOLYWHITE};
   }
   /* .selected-round-row {
     background: ${(props) => props.theme.colors.UNICORNSILVER};

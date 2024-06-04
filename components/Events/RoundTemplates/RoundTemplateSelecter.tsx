@@ -12,6 +12,9 @@ import {
 import Buttons from "../../Buttons";
 import { formModalToggler } from "../../../store/slices/commonSlice";
 import Popconfirm from "../../../components/CustomPopconfirm";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import _ from "lodash";
+import { useRouter } from "next/router";
 
 function RoundTemplateSelecter({
   setSelectedTemplateId,
@@ -24,6 +27,7 @@ function RoundTemplateSelecter({
 }) {
   const dispatch = useDispatch();
   const { t } = useTranslation();
+  const router = useRouter();
 
   const { templateList, templateListStatus } = useSelector(
     (state: any) => state.events
@@ -34,13 +38,11 @@ function RoundTemplateSelecter({
       style={{
         display: "flex",
         alignItems: "center",
-      }}
-    >
+      }}>
       <div
         style={{
           width: "100%",
-        }}
-      >
+        }}>
         <Formik
           initialValues={{
             templateId: null,
@@ -55,8 +57,7 @@ function RoundTemplateSelecter({
                 templateId: data?.templateId,
               }) as any
             );
-          }}
-        >
+          }}>
           {({ submitForm }) => (
             <Form layout="vertical">
               <Row gutter={[16, 8]}>
@@ -79,13 +80,11 @@ function RoundTemplateSelecter({
                     )}
                     placeholder={t(
                       "common:race_management_round_template_template_selecter_placeholder_template"
-                    )}
-                  >
+                    )}>
                     {templateList?.map((item: any, index: any) => (
                       <SelectOption.Option
                         key={`race-management-round-templates-template-list-item-${item?.Id}-${index}`}
-                        value={item?.Id}
-                      >
+                        value={item?.Id}>
                         {item?.TemplateName}
                       </SelectOption.Option>
                     ))}
@@ -96,35 +95,43 @@ function RoundTemplateSelecter({
           )}
         </Formik>
       </div>
+
       <div
         style={{
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
           marginLeft: "auto",
-        }}
-      >
+        }}>
         <Space>
-          <Popconfirm
-            placement="bottom"
-            title={t("common:popup_confirm_alert_text")}
-            description={t("common:rounds_template_delete_confirm_text")}
-            onConfirm={() => handleTemplateDelete()}
-            okText={t("common:popup_confirm_ok_text")}
-            cancelText={t("common:popup_confirm_cancel_text")}
-            loading={false}
-          >
-            <Buttons.Button filled={false}>
-              {t("common:btn_text_delete_template")}
+          {useCreateEditDeleteAccess(
+            _.trimStart(router.pathname, "/"),
+            "Delete"
+          ) ? (
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:rounds_template_delete_confirm_text")}
+              onConfirm={() => handleTemplateDelete()}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}>
+              <Buttons.Button filled={false}>
+                {t("common:btn_text_delete_template")}
+              </Buttons.Button>
+            </Popconfirm>
+          ) : null}
+          {useCreateEditDeleteAccess(
+            _.trimStart(router.pathname, "/"),
+            "Create"
+          ) ? (
+            <Buttons.Button
+              onClick={() => {
+                dispatch(formModalToggler(true));
+              }}>
+              {t("common:btn_text_new_template")}
             </Buttons.Button>
-          </Popconfirm>
-          <Buttons.Button
-            onClick={() => {
-              dispatch(formModalToggler(true));
-            }}
-          >
-            {t("common:btn_text_new_template")}
-          </Buttons.Button>
+          ) : null}
         </Space>
       </div>
     </div>

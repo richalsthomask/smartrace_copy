@@ -15,7 +15,7 @@ import {
 import { ITEMS_PER_PAGE } from "../../../lib/constants";
 import { exportTableToExcel } from "../../../lib/exportUtils";
 import moment from "moment";
-import _ from "lodash";
+import _, { filter } from "lodash";
 import Card from "../../../components/CustomCard";
 import Table from "../../../components/CustomTable";
 import CardTitle from "../../CustomCard/CardTitle";
@@ -35,6 +35,7 @@ import Popconfirm from "../../../components/CustomPopconfirm";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import DocumentUpload from "../../DocumentUpload";
 import DocumentViewer from "../../DocumentViewer";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
 
 function LabResultsList({
   currentPage,
@@ -81,6 +82,24 @@ function LabResultsList({
 
   const { labResults, labResultsStatus, TotalRecords, filters, buttonLoader } =
     useSelector((state: any) => state.labResult);
+
+  useEffect(() => {
+    if (!_.isEmpty(filters)) {
+      setColumns(
+        labResultColumns(
+          t,
+          router?.locale,
+          router?.pathname,
+          !_.isEmpty(filters) && filters?.raceId !== "",
+          handleBloodTest,
+          handleUrineTest,
+          handleTestNoClick,
+          handleDocumentAddClick,
+          handleDocumentViewerClick
+        )
+      );
+    }
+  }, [filters]);
 
   const handleBloodTest = async (result: any) => {
     setSetSelectedLabResult(result);
@@ -135,7 +154,6 @@ function LabResultsList({
           type: "success",
         })
       );
-      dispatch(formModalThreeToggler(false));
     }
   };
 
@@ -153,6 +171,8 @@ function LabResultsList({
     labResultColumns(
       t,
       router?.locale,
+      router?.pathname,
+      false,
       handleBloodTest,
       handleUrineTest,
       handleTestNoClick,
@@ -207,7 +227,7 @@ function LabResultsList({
     onChange: handleTableChange,
     showSizeChanger: true,
   };
-
+  console.log("filters", filters);
   return (
     <Fragment>
       <Card
@@ -225,10 +245,20 @@ function LabResultsList({
             additionalColumns={labResultAdditionalColumns(t, router?.locale)}
             additionalButtons={
               <Space>
-                <Buttons.Button onClick={() => {}}>
-                  {t("common:button_text_print_lab_failed_reports")}
-                </Buttons.Button>
-                {labResults?.length > 0 ? (
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router.pathname, "/"),
+                  "Create"
+                ) &&
+                _.filter(labResults, (entry) => entry?.FinalResult === 3)
+                  .length > 0 ? (
+                  <Buttons.Button onClick={() => {}}>
+                    {t("common:button_text_print_lab_failed_reports")}
+                  </Buttons.Button>
+                ) : null}
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router.pathname, "/"),
+                  "Edit"
+                ) && labResults?.length > 0 ? (
                   <Popconfirm
                     placement="bottom"
                     title={t("common:popup_confirm_alert_text")}
@@ -236,26 +266,34 @@ function LabResultsList({
                     onConfirm={() => handlePassAll()}
                     okText={t("common:popup_confirm_ok_text")}
                     cancelText={t("common:popup_confirm_cancel_text")}
-                    loading={buttonLoader === "loading"}
-                  >
+                    loading={buttonLoader === "loading"}>
                     <Buttons.Button>
                       {t("common:button_text_pass_all")}
                     </Buttons.Button>
                   </Popconfirm>
                 ) : null}
-                {labResults?.length > 0 ? (
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router.pathname, "/"),
+                  "Edit"
+                ) && labResults?.length > 0 ? (
                   <Buttons.Button onClick={() => handleBulkFine()}>
                     {t("common:button_text_bulk_fine")}
                   </Buttons.Button>
                 ) : null}
-                <Buttons.Download onClick={() => {}}>
-                  {t("common:button_text_download_failed_result")}
-                </Buttons.Download>
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router.pathname, "/"),
+                  "Create"
+                ) &&
+                _.filter(labResults, (entry) => entry?.FinalResult === 3)
+                  .length > 0 ? (
+                  <Buttons.Button onClick={() => {}}>
+                    {t("common:button_text_download_failed_result")}
+                  </Buttons.Button>
+                ) : null}
               </Space>
             }
           />
-        }
-      >
+        }>
         {labResultsStatus === "loading" ? (
           <TableLoader />
         ) : labResults?.length < 1 ? (

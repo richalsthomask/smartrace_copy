@@ -4,6 +4,7 @@ import { logError } from "../../store/slices/errorLogSlice";
 import { Button, Result, Skeleton, message } from "antd";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
+import _ from "lodash";
 
 const ErrorBoundary = ({ children }: { children: any }) => {
   const dispatch = useDispatch();
@@ -20,9 +21,16 @@ const ErrorBoundary = ({ children }: { children: any }) => {
       setHasError(true);
       console.error("ErrorBoundary caught an error", error);
       console.error("ErrorBoundary caught an error", error?.message);
-      dispatch(logError({ message: error.message }) as any);
+      dispatch(
+        logError({
+          message: error?.message
+            ? _.truncate(error?.message, { length: 250 })
+            : error?.reason
+            ? _.truncate(error?.reason, { length: 250 })
+            : "Unhandled Runtime Error",
+        }) as any
+      );
     };
-
     // Add global error event listener
     window.addEventListener("error", handleError);
     window.addEventListener("unhandledrejection", handleError);
@@ -44,8 +52,7 @@ const ErrorBoundary = ({ children }: { children: any }) => {
           alignItems: "center",
           justifyContent: "center",
           background: "#fff",
-        }}
-      >
+        }}>
         <Result
           icon={
             <Image

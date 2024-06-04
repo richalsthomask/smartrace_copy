@@ -23,6 +23,7 @@ import {
 } from "../../../store/slices/commonSlice";
 import Buttons from "../../Buttons";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
 
 function ReRankList({
   currentPage,
@@ -65,7 +66,13 @@ function ReRankList({
   };
 
   const [columns, setColumns] = useState(
-    reRankColumns(t, router?.locale, handelReRank, handelReRankRevert)
+    reRankColumns(
+      t,
+      router?.locale,
+      router?.pathname,
+      handelReRank,
+      handelReRankRevert
+    )
   );
 
   const {
@@ -135,20 +142,22 @@ function ReRankList({
           handleExportClick={handleExportClick}
           additionalColumns={reRankAdditionalColumns(t, router?.locale)}
           additionalButtons={
+            useCreateEditDeleteAccess(
+              _.trimStart(router.pathname, "/"),
+              "Edit"
+            ) &&
             resultListForReRank?.length > 0 &&
             !reRankProcessStatus?.IsRunning ? (
               <Buttons.Button
                 onClick={() => {
                   handleBulkReRank();
-                }}
-              >
+                }}>
                 {t("common:button_text_bulk_re_rank")}
               </Buttons.Button>
             ) : null
           }
         />
-      }
-    >
+      }>
       {resultListForReRankStatus === "loading" ? (
         <TableLoader />
       ) : resultListForReRank?.length < 1 ? (

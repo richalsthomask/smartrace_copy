@@ -107,6 +107,7 @@ function RoundTemplateList({
           columns={roundsTemplateColumns(
             t,
             router?.locale,
+            router?.pathname,
             handleEditRound,
             handleDeleteRound
           )}

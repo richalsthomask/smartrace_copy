@@ -980,6 +980,9 @@
   "bread_crumb_title_pre_test_results": "نتائج الاختبار المسبق",
   "pre_test_results_card_title": "نتائج الاختبار المسبق",
   "no_pre_test_results": "لا توجد نتائج الاختبار المسبق",
+  "pre_test_result_bulk_fine_success": "لقد قمت بفرض غرامة جماعية على {{noOfResults}} نتيجة. سيستغرق الأمر بعض الوقت لإكمال هذه العملية. يرجى تحديث الشبكة بعد فترة من الزمن.",
+  "pre_test_results_bulk_fine_confirm_text": "سيتم إنشاء الغرامة لجميع النتائج الفاشلة. هل تؤكد؟",
+  "pre_test_results_bulk_pass_confirm_text": "سوف تقوم بتمرير جميع النتائج المعلقة. هل تؤكد؟",
 
   "__comment_document_upload_download": "Document upload download",
   "document_upload_modal_title": "مستند جديد",

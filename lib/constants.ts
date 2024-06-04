@@ -55,4 +55,6 @@ export const colors = {
   ROUGESARDE: "#E82230",
   WESTSIDE: "#E28537",
   OROCHIMARU: "#d9d9d9",
+  BLIZZARD: "#e6e9ed",
+  HOLYWHITE: "#f5f5dc",
 };

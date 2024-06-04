@@ -25,6 +25,9 @@ function RacesList({
     useSelector((state: any) => state.raceRegistrations);
 
   const rowClassName = (record: any) => {
+    if (record?.Category === 1) {
+      return "sheikh-race-row";
+    }
     if (record.Id == selectedRaceId) {
       return "selected-race-row";
     }
@@ -37,8 +40,7 @@ function RacesList({
           title={t("common:new_registration_races_card_title")}
           subTitle={false}
         />
-      }
-    >
+      }>
       {raceListForRegistrationStatus === "loading" ? (
         <TableLoader />
       ) : raceListForRegistration?.length < 1 ? (

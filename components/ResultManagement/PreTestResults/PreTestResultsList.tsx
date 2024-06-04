@@ -14,7 +14,11 @@ import moment from "moment";
 import { exportTableToExcel } from "../../../lib/exportUtils";
 import _ from "lodash";
 import { ITEMS_PER_PAGE } from "../../../lib/constants";
-import { getPreTestResultList } from "../../../store/slices/preTestResultSlice";
+import {
+  bulkPretestResultPass,
+  createPretestBulkFine,
+  getPreTestResultList,
+} from "../../../store/slices/preTestResultSlice";
 import Card from "../../../components/CustomCard";
 import Table from "../../../components/CustomTable";
 import CardTitle from "../../CustomCard/CardTitle";
@@ -23,6 +27,11 @@ import { TableLoader } from "../../Loaders";
 import NotFound from "../../NotFound";
 import DocumentUpload from "../../DocumentUpload";
 import DocumentViewer from "../../DocumentViewer";
+import { Space } from "antd";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import Buttons from "../../Buttons";
+import Popconfirm from "../../../components/CustomPopconfirm";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
 
 function PreTestResultsList({
   currentPage,
@@ -43,8 +52,13 @@ function PreTestResultsList({
   const { t } = useTranslation();
   const dispatch = useDispatch();
 
-  const { preTestResults, preTestResultsStatus, TotalRecords, filters } =
-    useSelector((state: any) => state.preTestResult);
+  const {
+    preTestResults,
+    preTestResultsStatus,
+    TotalRecords,
+    filters,
+    buttonLoader,
+  } = useSelector((state: any) => state.preTestResult);
 
   const handleTestNoClick = (LabResultId: any) => {
     router.push({
@@ -122,6 +136,54 @@ function PreTestResultsList({
     );
   };
 
+  const handleBulkFine = async () => {
+    const data = {
+      EventId: filters?.eventId || "",
+      RaceId: filters?.raceId || "",
+      RoundId: filters?.roundId || "",
+      MicrochipNumber: filters?.microchipNumber || "",
+      ParticipantId: filters?.participantId || "",
+      SampleSerialNumber: filters?.sampleSerialNumber || "",
+      TestingDateFrom: filters?.testingDateFrom || "",
+      TestingDateTo: filters?.testingDateTo || "",
+    };
+    const resultAction = await dispatch(createPretestBulkFine(data) as any);
+    if (createPretestBulkFine.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message: t("common:pre_test_result_bulk_fine_success", {
+            noOfResults: preTestResults?.length,
+          }),
+          type: "success",
+        })
+      );
+    }
+  };
+
+  const handlePassAll = async () => {
+    const data = {
+      EventId: filters?.eventId || "",
+      RaceId: filters?.raceId || "",
+      RoundId: filters?.roundId || "",
+      MicrochipNumber: filters?.microchipNumber || "",
+      ParticipantId: filters?.participantId || "",
+      SampleSerialNumber: filters?.sampleSerialNumber || "",
+      TestingDateFrom: filters?.testingDateFrom || "",
+      TestingDateTo: filters?.testingDateTo || "",
+    };
+    const resultAction = await dispatch(bulkPretestResultPass(data) as any);
+    if (bulkPretestResultPass.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message: t("common:pre_test_result_bulk_pass_success", {
+            noOfResults: preTestResults?.length,
+          }),
+          type: "success",
+        })
+      );
+    }
+  };
+
   const paginationConfig = {
     current: currentPage,
     pageSize: pageSize,
@@ -148,10 +210,50 @@ function PreTestResultsList({
               t,
               router?.locale
             )}
-            additionalButtons={false}
+            additionalButtons={
+              <Space>
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router.pathname, "/"),
+                  "Edit"
+                ) && preTestResults?.length > 0 ? (
+                  <Popconfirm
+                    placement="bottom"
+                    title={t("common:popup_confirm_alert_text")}
+                    description={t(
+                      "common:pre_test_results_bulk_fine_confirm_text"
+                    )}
+                    onConfirm={() => handleBulkFine()}
+                    okText={t("common:popup_confirm_ok_text")}
+                    cancelText={t("common:popup_confirm_cancel_text")}
+                    loading={buttonLoader === "loading"}>
+                    <Buttons.Button>
+                      {t("common:button_text_bulk_fine")}
+                    </Buttons.Button>
+                  </Popconfirm>
+                ) : null}
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router.pathname, "/"),
+                  "Edit"
+                ) && preTestResults?.length > 0 ? (
+                  <Popconfirm
+                    placement="bottom"
+                    title={t("common:popup_confirm_alert_text")}
+                    description={t(
+                      "common:pre_test_results_bulk_pass_confirm_text"
+                    )}
+                    onConfirm={() => handlePassAll()}
+                    okText={t("common:popup_confirm_ok_text")}
+                    cancelText={t("common:popup_confirm_cancel_text")}
+                    loading={buttonLoader === "loading"}>
+                    <Buttons.Button>
+                      {t("common:button_text_pass_all")}
+                    </Buttons.Button>
+                  </Popconfirm>
+                ) : null}
+              </Space>
+            }
           />
-        }
-      >
+        }>
         {preTestResultsStatus === "loading" ? (
           <TableLoader />
         ) : preTestResults?.length < 1 ? (

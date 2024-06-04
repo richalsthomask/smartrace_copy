@@ -19,6 +19,7 @@ import Buttons from "../../Buttons";
 import { formModalToggler } from "../../../store/slices/commonSlice";
 import { getRaceRegistrationList } from "../../../store/slices/raceRegistrationSlice";
 import _ from "lodash";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
 
 function RaceRegistrationList({
   currentPage,
@@ -26,12 +27,16 @@ function RaceRegistrationList({
   pageSize,
   setPageSize,
   selectedRoundId,
+  selectedRaceId,
+  selectedEventId,
 }: {
   currentPage: number;
   setCurrentPage: any;
   pageSize: number;
   setPageSize: any;
   selectedRoundId: any;
+  selectedRaceId: any;
+  selectedEventId: any;
 }) {
   const router = useRouter();
   const { t } = useTranslation();
@@ -110,19 +115,23 @@ function RaceRegistrationList({
             router?.locale
           )}
           additionalButtons={
-            selectedRoundId ? (
+            useCreateEditDeleteAccess(
+              _.trimStart(router.pathname, "/"),
+              "Create"
+            ) &&
+            selectedRoundId &&
+            selectedEventId &&
+            selectedRaceId ? (
               <Buttons.Button
                 onClick={() => {
                   dispatch(formModalToggler(true));
-                }}
-              >
+                }}>
                 {t("common:btn_text_quick_registration")}
               </Buttons.Button>
             ) : null
           }
         />
-      }
-    >
+      }>
       {fetchingStatus === "loading" ? (
         <TableLoader />
       ) : raceRegistrations?.length < 1 ? (
