@@ -78,47 +78,6 @@ function ManageTarsisAppointment({
     // }
   }, [currentPage, pageSize]);
 
-  useEffect(() => {
-    if (
-      tarsisDashboardCountsFetchingStatus === "succeeded" &&
-      tarsisDashboardCounts
-    ) {
-      const items = [
-        {
-          label: t("common:tarsis_count_label_pending"),
-          value: 1,
-          count: tarsisDashboardCounts?.PendingCount,
-        },
-        {
-          label: t("common:tarsis_count_label_paid"),
-          value: 2,
-          count: tarsisDashboardCounts?.PaidCount,
-        },
-        {
-          label: t("common:tarsis_count_label_cancelled"),
-          value: 3,
-          count: tarsisDashboardCounts?.CancelledCount,
-        },
-        {
-          label: t("common:tarsis_count_label_chipinserted"),
-          value: 4,
-          count: tarsisDashboardCounts?.ChipInsertedCount,
-        },
-        {
-          label: t("common:tarsis_count_label_verified"),
-          value: 5,
-          count: tarsisDashboardCounts?.VerifiedCount,
-        },
-        {
-          label: t("common:tarsis_count_label_paymentfailed"),
-          value: 6,
-          count: tarsisDashboardCounts?.PaymentFailedCount,
-        },
-      ];
-      setcountItems(items as []);
-    }
-  }, [tarsisDashboardCountsFetchingStatus]);
-
   const fetchData = () => {
     // Calculate the beginIndex and endIndex based on the current page and pageSize
     const beginIndex = (currentPage - 1) * pageSize;
@@ -150,7 +109,7 @@ function ManageTarsisAppointment({
   return (
     <Fragment>
       <CountContent
-        items={countItems}
+        items={tarsisDashboardCounts?.DashboardCounts}
         selectedCountItem={selectedTarsisStatusName}
         setSelectedCountItem={setSelectedTarsisStatusName}
         countType="tarsis"
@@ -168,15 +127,13 @@ function ManageTarsisAppointment({
             <Fragment>
               <Buttons.Button
                 filled={false}
-                onClick={() => dispatch(formModalToggler(true))}
-              >
+                onClick={() => dispatch(formModalToggler(true))}>
                 {t("common:btn_text_manage_schedule")}
               </Buttons.Button>
 
               <Buttons.Button
                 filled={false}
-                onClick={() => dispatch(formModalThreeToggler(true))}
-              >
+                onClick={() => dispatch(formModalThreeToggler(true))}>
                 {t("common:btn_text_update_location")}
               </Buttons.Button>
             </Fragment>

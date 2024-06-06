@@ -269,6 +269,7 @@
   "races_label_NeckNumberStart": "Start Neck Number",
   "races_label_MinimumRequiredRegistartion": "Minimum Req. Registration",
   "races_label_FineAmount": "Fine Amount",
+  "races_label_PaidAmount": "Paid Amount",
   "races_placeholder_RaceNameA": "Enter race name arabic",
   "races_placeholder_RaceNameE": "Enter race name english",
   "races_placeholder_RegStartDate": "Select reg start date",

@@ -43,6 +43,9 @@ const prizeSearchSlice = createSlice({
     setFilters: (state, action) => {
       state.filters = action?.payload;
     },
+    resetPrizeSearchList: (state) => {
+      state.prizeSearchList = [];
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -69,4 +72,4 @@ const prizeSearchSlice = createSlice({
 
 export default prizeSearchSlice.reducer;
 
-export const { setFilters } = prizeSearchSlice.actions;
+export const { setFilters, resetPrizeSearchList } = prizeSearchSlice.actions;

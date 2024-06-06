@@ -1,4 +1,4 @@
-import React, { Fragment } from "react";
+import React, { Fragment, useState } from "react";
 import Card from "../../../../components/CustomCard";
 import CardTitle from "../../../CustomCard/CardTitle";
 import { useTranslation } from "react-i18next";
@@ -9,26 +9,53 @@ import NotFound from "../../../NotFound";
 import Table from "../../../../components/CustomTable";
 import { fineDetailPaymentDetailsColumns } from "../../../../lib/columns";
 import Buttons from "../../../Buttons";
-import { formModalTwoToggler } from "../../../../store/slices/commonSlice";
+import {
+  formModalTwoToggler,
+  getLocalizedStringByCode,
+} from "../../../../store/slices/commonSlice";
 import { createNotification } from "../../../../store/slices/toastNotificationSlice";
 import {
   deleteFinePayments,
   getFineDetailById,
 } from "../../../../store/slices/fineSlice";
 import FinePaymentFormModal from "./FinePaymentFormModal";
+import _ from "lodash";
+import useCreateEditDeleteAccess from "../../../../hooks/useCreateEditDeleteAccess";
+import PopConfirmModal from "../../../PopConfirmModal";
 
 function PaymentDetails() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
-  const { locale, query } = useRouter();
+  const { locale, query, pathname } = useRouter();
+
+  const [
+    confirmDeletePaymentModalVisible,
+    setConfirmDeletePaymentModalVisible,
+  ] = useState(false);
+  const [recordToDelete, setRecordToDelete] = useState(null);
+  const [btnLoading, setBtnLoading] = useState(false);
 
   const { fineSummaryDetails, fineSummaryDetailsStatus } = useSelector(
     (state: any) => state.fine
   );
+  const { localizedStringByCode, localizedStringByCodeStatus } = useSelector(
+    (state: any) => state.common
+  );
 
   const handlePaymentDelete = async (payment: any) => {
+    setConfirmDeletePaymentModalVisible(true);
+    setRecordToDelete(payment?.Id);
+    await dispatch(
+      getLocalizedStringByCode({
+        resourceCode: "SMR_RCS_FND_CNF_DELETE_PAYMENT",
+      }) as any
+    );
+  };
+
+  const handleConfirmPaymentDelete = async () => {
+    setBtnLoading(true);
     const resultAction = await dispatch(
-      deleteFinePayments({ Id: payment?.Id }) as any
+      deleteFinePayments({ Id: recordToDelete }) as any
     );
     if (deleteFinePayments.fulfilled.match(resultAction)) {
       dispatch(
@@ -43,6 +70,9 @@ function PaymentDetails() {
         }) as any
       );
     }
+    setBtnLoading(false);
+    setRecordToDelete(null);
+    setConfirmDeletePaymentModalVisible(false);
   };
 
   return (
@@ -55,15 +85,19 @@ function PaymentDetails() {
           />
         }
         extra={
-          <Buttons.Button
-            onClick={() => {
-              dispatch(formModalTwoToggler(true));
-            }}
-          >
-            {t("common:btn_text_new_fine_payment")}
-          </Buttons.Button>
-        }
-      >
+          useCreateEditDeleteAccess(
+            _.join(_.slice(_.split(pathname, "/"), 1, 3), "/"),
+            "Edit"
+          ) &&
+          fineSummaryDetails?.FineAmount > fineSummaryDetails?.PaidAmount ? (
+            <Buttons.Button
+              onClick={() => {
+                dispatch(formModalTwoToggler(true));
+              }}>
+              {t("common:btn_text_new_fine_payment")}
+            </Buttons.Button>
+          ) : null
+        }>
         {fineSummaryDetailsStatus === "loading" ? (
           <TableLoader />
         ) : fineSummaryDetails?.PaymentDetails?.length < 1 ? (
@@ -73,6 +107,7 @@ function PaymentDetails() {
             columns={fineDetailPaymentDetailsColumns(
               t,
               locale,
+              pathname,
               handlePaymentDelete
             )}
             dataSource={fineSummaryDetails?.PaymentDetails}
@@ -83,6 +118,19 @@ function PaymentDetails() {
         )}
       </Card>
       <FinePaymentFormModal />
+      <PopConfirmModal
+        open={confirmDeletePaymentModalVisible}
+        loading={localizedStringByCodeStatus === "loading"}
+        btnLoading={btnLoading}
+        setOpen={setConfirmDeletePaymentModalVisible}
+        onClick={() => {
+          handleConfirmPaymentDelete();
+        }}
+        message={
+          localizedStringByCode ||
+          t("common:fine_detail_fine_appointment_delete_confirm_text")
+        }
+      />
     </Fragment>
   );
 }

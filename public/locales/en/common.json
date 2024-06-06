@@ -23,6 +23,7 @@
   "table_tooltip_inactive": "Inactive",
   "table_tooltip_re_rank": "Re Rank",
   "table_tooltip_reciept": "Reciept",
+  "table_tooltip_revert": "Revert",
   "price_text_with_value": "AED {{price}}",
   "button_text_customize_columns": "Costumize Columns",
   "button_text_download": "Download",
@@ -63,6 +64,8 @@
   "btn_text_un_register": "Unregister",
   "btn_text_banned": "Banned",
   "btn_text_new_attachment": "New Attachment",
+  "btn_text_payment_voucher": "Payment Voucher",
+  "btn_text_generate_payment_link": "Generate Payment Link",
   "button_text_clear": "Clear",
   "button_text_download_failed_result": "Download Failed Result",
   "button_text_pass_all": "Pass All",
@@ -642,6 +645,7 @@
   "events_table_column_modified_by": "Modified By",
   "events_table_column_modified_date": "Modified Date",
   "events_card_title": "Event Management",
+  "events_delete_successfully": "Event deleted successfully",
   "races_table_column_Race": "Race",
   "races_table_column_RaceExecutiondate": "Execution Date",
   "races_table_column_age": "Age",
@@ -1010,5 +1014,10 @@
   "error_page_404_sub_title": "Sorry, the page not found.The link you followed probably broken or page has been removed.",
   "error_page_400_sub_title": "Bad request.",
   "button_text_please_try_again": "Try Again",
-  "error_page_compile_error_sub_title": "Runtime Exceptions"
+  "error_page_compile_error_sub_title": "Runtime Exceptions",
+
+  "__comment_tahjeen_list_page": "TahjeenHoldResults",
+  "bread_crumb_title_TahjeenHoldResults": "TahjeenHoldResults",
+  "tahjeen_hold_results_card_title": "Tahjeen Hold Results",
+  "no_tahjeen_hold_results": "No Tahjeen Hold Results"
 }

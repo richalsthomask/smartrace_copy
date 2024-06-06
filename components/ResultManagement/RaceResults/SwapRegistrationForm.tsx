@@ -22,7 +22,10 @@ import {
 } from "../../../store/slices/raceResultSlice";
 import { DetailItem, Label, Value } from "../../Camel/style";
 import Buttons from "../../Buttons";
-import { formModalTwoToggler } from "../../../store/slices/commonSlice";
+import {
+  formModalTwoToggler,
+  getLocalizedStringByCode,
+} from "../../../store/slices/commonSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 
 function SwapRegistrationForm({
@@ -51,13 +54,25 @@ function SwapRegistrationForm({
     const resultAction = await dispatch(swapRegistration(data) as any);
     setSubmitting(false);
     if (swapRegistration.fulfilled.match(resultAction)) {
-      resetForm();
+      const messageCode =
+        resultAction?.payload?.data > 0
+          ? "SMR_RCS_RES_CFM_SWAP_SUCCESS"
+          : "SMR_RCS_RES_CFM_SWAP_FAILED";
+      const message = await dispatch(
+        getLocalizedStringByCode({ resourceCode: messageCode }) as any
+      );
       dispatch(
         createNotification({
-          message: t("common:race_result_round_swap_successfully"),
-          type: "success",
+          message:
+            message?.payload?.data ||
+            t("common:race_result_round_swap_successfully"),
+          type:
+            messageCode === "SMR_RCS_RES_CFM_SWAP_SUCCESS"
+              ? "success"
+              : "error",
         })
       );
+      resetForm();
       dispatch(formModalTwoToggler(false));
       dispatch(resetRegistrationByNeckNumber());
     } else {
@@ -83,8 +98,7 @@ function SwapRegistrationForm({
           RoundId: selectedRound?.IdLong,
         };
         saveData(payload, setErrors, resetForm, setSubmitting);
-      }}
-    >
+      }}>
       {({ submitForm, values, isSubmitting }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -116,16 +130,14 @@ function SwapRegistrationForm({
                 )}
                 placeholder={t(
                   "form:race_result_update_create_result_placeholder_MoveFromRound"
-                )}
-              >
+                )}>
                 {roundListByRace?.map((item: any, index: any) => (
                   <SelectOption.Option
                     disabled={selectedRound?.IdLong == item?.IdLong}
                     key={`rounds-for-race-list-item-${
                       item?.Id + "-" + item?.RoundNameA + index
                     }`}
-                    value={item?.IdLong}
-                  >
+                    value={item?.IdLong}>
                     {locale === "ar" ? item?.RoundNameA : item?.RoundNameE}
                   </SelectOption.Option>
                 ))}
@@ -230,8 +242,7 @@ function SwapRegistrationForm({
                   onClick={() => {
                     dispatch(formModalTwoToggler(false));
                     dispatch(resetRegistrationByNeckNumber());
-                  }}
-                >
+                  }}>
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>

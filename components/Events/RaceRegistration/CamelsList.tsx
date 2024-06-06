@@ -33,7 +33,6 @@ function CamelsList({ selectedRoundId }: { selectedRoundId: any }) {
     );
 
     if (registerRace.fulfilled.match(resultAction)) {
-      console.log("resultAction", resultAction);
       const messageCode =
         resultAction?.payload?.data > 0
           ? "SMR_RCS_REG_MSG_REG_SUCCESS"
@@ -42,9 +41,6 @@ function CamelsList({ selectedRoundId }: { selectedRoundId: any }) {
       const message = await dispatch(
         getLocalizedStringByCode({ resourceCode: messageCode }) as any
       );
-
-      console.log("message", message);
-
       dispatch(
         createNotification({
           message:

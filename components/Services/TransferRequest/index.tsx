@@ -114,51 +114,10 @@ function TransferRequestContent({
     showSizeChanger: true,
   };
 
-  useEffect(() => {
-    if (
-      transferRequestDashboardCountsFetchingStatus === "succeeded" &&
-      transferRequestDashboardCounts
-    ) {
-      const items = [
-        {
-          label: t("common:transfer_request_count_label_pending"),
-          value: 1,
-          count: transferRequestDashboardCounts?.PendingCount,
-        },
-        {
-          label: t("common:transfer_request_count_label_approved"),
-          value: 2,
-          count: transferRequestDashboardCounts?.ApprovedCount,
-        },
-        {
-          label: t("common:transfer_request_count_label_rejected"),
-          value: 3,
-          count: transferRequestDashboardCounts?.RejectedCount,
-        },
-        {
-          label: t("common:transfer_request_count_label_success"),
-          value: 4,
-          count: transferRequestDashboardCounts?.SuccessCount,
-        },
-        {
-          label: t("common:transfer_request_count_label_failed"),
-          value: 5,
-          count: transferRequestDashboardCounts?.FailedCount,
-        },
-        {
-          label: t("common:transfer_request_count_label_paid"),
-          value: 6,
-          count: transferRequestDashboardCounts?.PaidCount,
-        },
-      ];
-      setcountItems(items as []);
-    }
-  }, [transferRequestDashboardCountsFetchingStatus]);
-
   return (
     <Fragment>
       <CountContent
-        items={countItems}
+        items={transferRequestDashboardCounts}
         selectedCountItem={selectedTransferName}
         setSelectedCountItem={setSelectedTransferName}
         countType="transfer"
@@ -179,8 +138,7 @@ function TransferRequestContent({
                 onClick={() => {
                   dispatch(formModalSevenToggler(true));
                   dispatch(getTransferRequestType({}) as any);
-                }}
-              >
+                }}>
                 {t("common:btn_text_manage_configuration")}
               </Buttons.Button>
             </Fragment>

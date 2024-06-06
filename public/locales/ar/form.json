@@ -269,6 +269,7 @@
   "races_label_NeckNumberStart": "رقم الرقبة يبدأ من",
   "races_label_MinimumRequiredRegistartion": "",
   "races_label_FineAmount": "مبلغ الغرامه",
+  "races_label_PaidAmount": "المبلغ المدفوع",
   "races_placeholder_RaceNameA": "ادخل اسم السباق",
   "races_placeholder_RaceNameE": "ادخل اسم السباق E",
   "races_placeholder_RegStartDate": "اختر تاريخ البداية للتسجل",

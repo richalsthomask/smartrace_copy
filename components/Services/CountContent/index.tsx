@@ -6,6 +6,7 @@ import { getTarsisList } from "../../../store/slices/tarsisAppointmentSlice";
 import { getProofingList } from "../../../store/slices/proofingRequestSlice";
 import { getTransferRequestList } from "../../../store/slices/transferRequestSlice";
 import { getRegistrationRenewalList } from "../../../store/slices/registrationRenewalSlice";
+import { useRouter } from "next/router";
 
 function CountContent({
   items,
@@ -19,19 +20,21 @@ function CountContent({
   countType: string;
 }) {
   const dispatch = useDispatch();
+  const { locale } = useRouter();
+
   return (
     <CountContentContainer noPadding={false}>
       {_.map(items, (item) => (
         <BoxItem
-          active={selectedCountItem === item.value}
+          active={selectedCountItem === item.statusId}
           onClick={() => {
-            setSelectedCountItem(item.value);
+            setSelectedCountItem(item.statusId);
             if (countType === "tarsis") {
               dispatch(
                 getTarsisList({
                   beginIndex: 0,
                   endIndex: 9,
-                  status: item.value,
+                  status: item.statusId,
                 }) as any
               );
             } else if (countType === "proofing") {
@@ -39,7 +42,7 @@ function CountContent({
                 getProofingList({
                   beginIndex: 0,
                   endIndex: 9,
-                  type: item.value,
+                  type: item.statusId,
                 }) as any
               );
             } else if (countType === "transfer") {
@@ -47,7 +50,7 @@ function CountContent({
                 getTransferRequestList({
                   beginIndex: 0,
                   endIndex: 9,
-                  status: item.value,
+                  status: item.statusId,
                 }) as any
               );
             } else if (countType === "renewal") {
@@ -55,14 +58,15 @@ function CountContent({
                 getRegistrationRenewalList({
                   beginIndex: 0,
                   endIndex: 9,
-                  status: item.value,
+                  status: item.statusId,
                 }) as any
               );
             }
-          }}
-        >
-          <Value>{item?.count}</Value>
-          <Label>{item?.label}</Label>
+          }}>
+          <Value>{item?.dataCount}</Value>
+          <Label>
+            {locale === "ar" ? item?.statusNameA : item?.statusNameE}
+          </Label>
         </BoxItem>
       ))}
     </CountContentContainer>

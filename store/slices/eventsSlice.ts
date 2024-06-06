@@ -792,6 +792,33 @@ export const updateRoundTemplate = createAsyncThunk(
   }
 );
 
+export const deleteEvents = createAsyncThunk(
+  "events/deleteEvents",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post("Events/deleteEvents", data);
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
 const eventsSlice = createSlice({
   name: "events",
   initialState,
@@ -1462,7 +1489,24 @@ const eventsSlice = createSlice({
           state.error = action?.payload;
           state.message = action?.payload?.Message;
         }
-      );
+      )
+      .addCase(deleteEvents.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        deleteEvents.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            const Id = action?.meta?.arg?.Id;
+            _.remove(state.events, (item) => item.Id == Id);
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(deleteEvents.rejected, (state, action: PayloadAction<any>) => {
+        state.error = action?.payload;
+        state.message = action?.payload?.Message;
+      });
   },
 });
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { Fragment, useEffect, useState } from "react";
 import { TableLoader } from "../../Loaders";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
@@ -23,10 +23,12 @@ import { createNotification } from "../../../store/slices/toastNotificationSlice
 import {
   formModalToggler,
   formModalTwoToggler,
+  getLocalizedStringByCode,
 } from "../../../store/slices/commonSlice";
 import _ from "lodash";
 import Buttons from "../../Buttons";
 import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import PopConfirmModal from "../../PopConfirmModal";
 
 function RaceResultList({
   currentPage,
@@ -45,9 +47,29 @@ function RaceResultList({
   const { t } = useTranslation();
   const dispatch = useDispatch();
 
+  const [recordToDelete, setRecordToDelete] = useState(null);
+  const [btnLoading, setBtnLoading] = useState(false);
+  const [confirmDeleteRaceModalVisible, setConfirmDeleteRaceModalVisible] =
+    useState(false);
+
+  const { localizedStringByCode, localizedStringByCodeStatus } = useSelector(
+    (state: any) => state.common
+  );
+
   const handleDeleteRaceResult = async (result: any) => {
+    setRecordToDelete(result?.Id);
+    setConfirmDeleteRaceModalVisible(true);
+    await dispatch(
+      getLocalizedStringByCode({
+        resourceCode: "SMR_RCS_RES_CFM_CANCEL_RANK",
+      }) as any
+    );
+  };
+
+  const handleConfirmDeleteRaceResult = async () => {
+    setBtnLoading(true);
     const resultAction = await dispatch(
-      deleteResult({ Id: result?.Id }) as any
+      deleteResult({ Id: recordToDelete }) as any
     );
     if (deleteResult.fulfilled.match(resultAction)) {
       dispatch(
@@ -57,6 +79,7 @@ function RaceResultList({
         })
       );
     }
+    setBtnLoading(false);
   };
 
   const handleUpdateResult = async (result: any) => {
@@ -68,6 +91,7 @@ function RaceResultList({
     raceResultColumns(
       t,
       router?.locale,
+      router?.pathname,
       handleDeleteRaceResult,
       handleUpdateResult
     )
@@ -125,59 +149,76 @@ function RaceResultList({
   };
 
   return (
-    <Card
-      title={
-        <CardTitle
-          title={t("common:race_results_card_title")}
-          subTitle={false}
-        />
-      }
-      extra={
-        <ExtraContent
-          columns={columns}
-          setColumns={setColumns}
-          handleExportClick={handleExportClick}
-          additionalColumns={raceResultAdditionalColumns(t, router?.locale)}
-          additionalButtons={
-            useCreateEditDeleteAccess(
-              _.trimStart(router.pathname, "/"),
-              "Create"
-            ) &&
-            _.filter(
-              raceResults,
-              (entry) =>
-                _.get(entry, "RegistartionDetails.Round.RaceResultStatus") === 1
-            ).length > 0 ? (
-              <Buttons.Button
-                onClick={() => {
-                  dispatch(formModalTwoToggler(true));
-                }}>
-                {t("common:btn_text_swap_registration")}
-              </Buttons.Button>
-            ) : (
-              false
-            )
-          }
-        />
-      }>
-      {raceResultsStatus === "loading" ? (
-        <TableLoader />
-      ) : raceResults?.length < 1 ? (
-        <NotFound description={t("common:no_race_results")} />
-      ) : (
-        <Table
-          columns={columns}
-          dataSource={raceResults}
-          scroll={{ x: 1000 }}
-          currentPage={currentPage}
-          onChange={handleTableChange}
-          rowKey={(row: { RegistrationId: any; RegistartionDetails: any }) =>
-            row.RegistrationId ? row.RegistrationId : row.RegistartionDetails.Id
-          }
-          pagination={paginationConfig}
-        />
-      )}
-    </Card>
+    <Fragment>
+      <Card
+        title={
+          <CardTitle
+            title={t("common:race_results_card_title")}
+            subTitle={false}
+          />
+        }
+        extra={
+          <ExtraContent
+            columns={columns}
+            setColumns={setColumns}
+            handleExportClick={handleExportClick}
+            additionalColumns={raceResultAdditionalColumns(t, router?.locale)}
+            additionalButtons={
+              useCreateEditDeleteAccess(
+                _.trimStart(router.pathname, "/"),
+                "Create"
+              ) &&
+              _.filter(
+                raceResults,
+                (entry) =>
+                  _.get(entry, "RegistartionDetails.Round.RaceResultStatus") ===
+                  1
+              ).length > 0 ? (
+                <Buttons.Button
+                  onClick={() => {
+                    dispatch(formModalTwoToggler(true));
+                  }}>
+                  {t("common:btn_text_swap_registration")}
+                </Buttons.Button>
+              ) : (
+                false
+              )
+            }
+          />
+        }>
+        {raceResultsStatus === "loading" ? (
+          <TableLoader />
+        ) : raceResults?.length < 1 ? (
+          <NotFound description={t("common:no_race_results")} />
+        ) : (
+          <Table
+            columns={columns}
+            dataSource={raceResults}
+            scroll={{ x: 1000 }}
+            currentPage={currentPage}
+            onChange={handleTableChange}
+            rowKey={(row: { RegistrationId: any; RegistartionDetails: any }) =>
+              row.RegistrationId
+                ? row.RegistrationId
+                : row.RegistartionDetails.Id
+            }
+            pagination={paginationConfig}
+          />
+        )}
+      </Card>
+      <PopConfirmModal
+        open={confirmDeleteRaceModalVisible}
+        loading={localizedStringByCodeStatus === "loading"}
+        btnLoading={btnLoading}
+        setOpen={setConfirmDeleteRaceModalVisible}
+        onClick={() => {
+          handleConfirmDeleteRaceResult();
+        }}
+        message={
+          localizedStringByCode || t("common:race_result_delete_confirm_text")
+        }
+      />
+    </Fragment>
   );
 }
 

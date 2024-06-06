@@ -78,8 +78,6 @@ function ProofingContent({
     )
   );
 
-  const [countItems, setcountItems] = useState([]);
-
   const {
     fetchingStatus,
     TotalRecords,
@@ -106,37 +104,6 @@ function ProofingContent({
       fetchData();
     }
   }, [currentPage, pageSize]);
-
-  useEffect(() => {
-    if (
-      proofingDashboardCountFetching === "succeeded" &&
-      proofingDashboardCounts
-    ) {
-      const items = [
-        {
-          label: t("common:proofing_count_label_selftrain"),
-          value: 1,
-          count: proofingDashboardCounts?.SelfTrainingCount,
-        },
-        {
-          label: t("common:proofing_count_label_firstparticipation"),
-          value: 2,
-          count: proofingDashboardCounts?.FairstParticipationCount,
-        },
-        {
-          label: t("common:proofing_count_label_bairaqalnamusgeneral"),
-          value: 3,
-          count: proofingDashboardCounts?.BairaqAlNamusGeneralCount,
-        },
-        {
-          label: t("common:proofing_count_label_bairaqalnamusselftrain"),
-          value: 4,
-          count: proofingDashboardCounts?.BairaqAlNamusSelfTrain,
-        },
-      ];
-      setcountItems(items as []);
-    }
-  }, [proofingDashboardCountFetching]);
 
   const fetchData = () => {
     // Calculate the beginIndex and endIndex based on the current page and pageSize
@@ -169,7 +136,7 @@ function ProofingContent({
   return (
     <Fragment>
       <CountContent
-        items={countItems}
+        items={proofingDashboardCounts}
         selectedCountItem={selectedProofingName}
         setSelectedCountItem={setSelectedProofingName}
         countType="proofing"
@@ -193,8 +160,7 @@ function ProofingContent({
                   dispatch(
                     getProofingConfigDetails({ proofingType: 1 }) as any
                   );
-                }}
-              >
+                }}>
                 {t("common:btn_text_configuration")}
               </Buttons.Button>
             </Fragment>

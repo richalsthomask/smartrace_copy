@@ -1,7 +1,7 @@
 import { Col, Divider, Form, Row, Select as SelectOption, Space } from "antd";
 import { Formik } from "formik";
 import { useRouter } from "next/router";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import FormField from "../../../FormField";
@@ -16,6 +16,7 @@ import {
   formModalTwoToggler,
   getFinePaymentCategory,
   getFinePaymentType,
+  getLocalizedStringByCode,
 } from "../../../../store/slices/commonSlice";
 import Buttons from "../../../Buttons";
 import dayjs from "dayjs";
@@ -24,6 +25,9 @@ function FinePaymentForm() {
   const router = useRouter();
   const { t } = useTranslation();
   const dispatch = useDispatch();
+
+  const [paidAmountExceededModalVisible, setPaidAmountExceededModalVisible] =
+    useState(false);
 
   useEffect(() => {
     dispatch(getFinePaymentCategory({}) as any);
@@ -36,6 +40,7 @@ function FinePaymentForm() {
     finePaymentTypeList,
     finePaymentTypeListStatus,
   } = useSelector((state: any) => state.common);
+  const { fineSummaryDetails } = useSelector((state: any) => state.fine);
 
   const finePaymentSchema = Yup.object().shape({
     PaidDate: Yup.string()
@@ -53,9 +58,9 @@ function FinePaymentForm() {
     MobileNumber: Yup.number()
       .nullable()
       .typeError(() => t("validation:fine_payment_MobileNumber_type")),
-    PaidAmount: Yup.string()
+    PaidAmount: Yup.number()
       .required(() => t("validation:fine_payment_PaidAmount_required"))
-      .nullable(),
+      .typeError(() => t("validation:fine_payment_PaidAmount_type")),
   });
 
   const saveData = async (
@@ -97,13 +102,33 @@ function FinePaymentForm() {
         TransactionRef: "",
       }}
       validationSchema={finePaymentSchema}
-      onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
+      onSubmit={async (data, { setErrors, resetForm, setSubmitting }) => {
         const payload = {
           ...data,
           FineId: router?.query?.FineId,
           PaidDate: dayjs(data.PaidDate).format("YYYY-MM-DD"),
         };
-        saveData(payload, setErrors, resetForm, setSubmitting);
+        if (
+          parseInt(fineSummaryDetails?.PaidAmount) +
+            parseInt(payload.PaidAmount) >
+          parseInt(fineSummaryDetails?.FineAmount)
+        ) {
+          setSubmitting(false);
+          const message = await dispatch(
+            getLocalizedStringByCode({
+              resourceCode: "SMR_RCS_FND_MSG_PAY_AMNT_EXCEED",
+            }) as any
+          );
+          dispatch(
+            createNotification({
+              message: message?.payload?.data,
+              type: "warning",
+            })
+          );
+          return;
+        } else {
+          saveData(payload, setErrors, resetForm, setSubmitting);
+        }
       }}>
       {({ submitForm, isSubmitting }) => (
         <Form layout="vertical" autoComplete="off">
@@ -160,6 +185,7 @@ function FinePaymentForm() {
                 placeholder={t("form:fine_payment_placeholder_PaidAmount")}
                 children={undefined}
                 submitButton={undefined}
+                maxLength="6"
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>

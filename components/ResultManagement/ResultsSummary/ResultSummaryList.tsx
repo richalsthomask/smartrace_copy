@@ -24,6 +24,7 @@ import NotFound from "../../NotFound";
 import { Table as AntdTable } from "antd";
 import Buttons from "../../Buttons";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
 
 function ResultSummaryList({
   currentPage,
@@ -82,6 +83,7 @@ function ResultSummaryList({
     resultSummaryColumns(
       t,
       router?.locale,
+      router?.pathname,
       handleResultVerify,
       buttonLoader === "loading"
     )
@@ -149,20 +151,23 @@ function ResultSummaryList({
           handleExportClick={handleExportClick}
           additionalColumns={resultSummaryAdditionalColumns(t, router?.locale)}
           additionalButtons={
+            useCreateEditDeleteAccess(
+              _.trimStart(router.pathname, "/"),
+              "Edit"
+            ) &&
+            resultSummaryList?.length > 0 &&
             pendingRounds ? (
               <Buttons.Button
                 loading={buttonLoader === "loading"}
                 onClick={() => {
                   handleResultBulkVerify();
-                }}
-              >
+                }}>
                 {t("common:button_text_bulk_verify")}
               </Buttons.Button>
             ) : null
           }
         />
-      }
-    >
+      }>
       {resultSummaryListStatus === "loading" ? (
         <TableLoader />
       ) : resultSummaryList?.length < 1 ? (
@@ -220,8 +225,7 @@ function ResultSummaryList({
               <AntdTable.Summary.Row
                 style={{
                   background: colors.SATINWHITE,
-                }}
-              >
+                }}>
                 <AntdTable.Summary.Cell index={0}></AntdTable.Summary.Cell>
                 <AntdTable.Summary.Cell index={1}>
                   <p
@@ -229,8 +233,7 @@ function ResultSummaryList({
                       color: colors?.WHITEASHEAVEN,
                       fontSize: "16px",
                       fontWeight: 600,
-                    }}
-                  >
+                    }}>
                     {totalNoOfParticipants}
                   </p>
                 </AntdTable.Summary.Cell>
@@ -240,8 +243,7 @@ function ResultSummaryList({
                       color: colors?.WHITEASHEAVEN,
                       fontSize: "16px",
                       fontWeight: 600,
-                    }}
-                  >
+                    }}>
                     {totalPrizeCount}
                   </p>
                 </AntdTable.Summary.Cell>
@@ -251,8 +253,7 @@ function ResultSummaryList({
                       color: colors?.WHITEASHEAVEN,
                       fontSize: "16px",
                       fontWeight: 600,
-                    }}
-                  >
+                    }}>
                     {totalTotalRanks}
                   </p>
                 </AntdTable.Summary.Cell>
@@ -262,8 +263,7 @@ function ResultSummaryList({
                       color: colors?.WHITEASHEAVEN,
                       fontSize: "16px",
                       fontWeight: 600,
-                    }}
-                  >
+                    }}>
                     {totalLabTestCount}
                   </p>
                 </AntdTable.Summary.Cell>
@@ -273,8 +273,7 @@ function ResultSummaryList({
                       color: colors?.WHITEASHEAVEN,
                       fontSize: "16px",
                       fontWeight: 600,
-                    }}
-                  >
+                    }}>
                     {totalSuccessTest}
                   </p>
                 </AntdTable.Summary.Cell>
@@ -284,8 +283,7 @@ function ResultSummaryList({
                       color: colors?.WHITEASHEAVEN,
                       fontSize: "16px",
                       fontWeight: 600,
-                    }}
-                  >
+                    }}>
                     {totalFailedTest}
                   </p>
                 </AntdTable.Summary.Cell>
@@ -295,8 +293,7 @@ function ResultSummaryList({
                       color: colors?.WHITEASHEAVEN,
                       fontSize: "16px",
                       fontWeight: 600,
-                    }}
-                  >
+                    }}>
                     {totalPendingLabTest}
                   </p>
                 </AntdTable.Summary.Cell>
@@ -306,8 +303,7 @@ function ResultSummaryList({
                       color: colors?.WHITEASHEAVEN,
                       fontSize: "16px",
                       fontWeight: 600,
-                    }}
-                  >
+                    }}>
                     {totalCancelled}
                   </p>
                 </AntdTable.Summary.Cell>

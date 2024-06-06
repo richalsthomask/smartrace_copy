@@ -2452,7 +2452,7 @@ export let camelAgeBreedCheckColumns = (
       <Buttons.Ghost
         onClick={() =>
           useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Edit")
-            ? handleApplicationNoClick(record.Id)
+            ? handleApplicationNoClick(record?.Id)
             : null
         }
         style={{ padding: 0 }}>
@@ -4852,6 +4852,7 @@ export let newRegistrarionCamelColumns = (
 export let raceResultColumns = (
   t: any,
   locale: any,
+  pathname: string,
   handleDeleteRaceResult: any,
   handleUpdateResult: any
 ) => [
@@ -4974,32 +4975,51 @@ export let raceResultColumns = (
     dataIndex: "action",
     key: "action",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Space size={"middle"}>
-        <Tooltip placement="top" title={t("common:table_tooltip_edit")}>
-          <Buttons.Ghost
-            onClick={() => {
-              handleUpdateResult(record);
-            }}>
-            <Icons.EditTwo />
-          </Buttons.Ghost>
+    render: (text: any, record: any, index: any) => {
+      if (useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Edit")) {
+        if (
+          (record?.RegistartionDetails?.Record?.RaceResultStatus == 0 ||
+            record?.RegistartionDetails?.Record?.RaceResultStatus == 1) &&
+          !record?.IsFinanceVerfied
+        ) {
+          return (
+            <Tooltip placement="top" title={t("common:table_tooltip_edit")}>
+              <Buttons.Ghost
+                onClick={() => {
+                  handleUpdateResult(record);
+                }}>
+                <Icons.EditTwo />
+              </Buttons.Ghost>
+            </Tooltip>
+          );
+        }
+      }
+      // if (useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Delete")) {
+      //   if (
+      //     (record?.RegistartionDetails?.Record?.RaceResultStatus == 0 ||
+      //       record?.RegistartionDetails?.Record?.RaceResultStatus == 1) &&
+      //     !record?.IsFinanceVerfied
+      //   ) {
+      //     if (!_.isNull(record?.InitialRank) && record?.TestResult == 0) {
+      return (
+        <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+          <Popconfirm
+            placement="bottom"
+            title={t("common:popup_confirm_alert_text")}
+            description={t("common:race_result_delete_confirm_text")}
+            onConfirm={() => handleDeleteRaceResult(record)}
+            okText={t("common:popup_confirm_ok_text")}
+            cancelText={t("common:popup_confirm_cancel_text")}
+            loading={false}>
+            <Icons.Trash />
+          </Popconfirm>
         </Tooltip>
-        {record?.InitialRank && record?.TestResult == 0 ? (
-          <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
-            <Popconfirm
-              placement="bottom"
-              title={t("common:popup_confirm_alert_text")}
-              description={t("common:race_result_delete_confirm_text")}
-              onConfirm={() => handleDeleteRaceResult(record)}
-              okText={t("common:popup_confirm_ok_text")}
-              cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}>
-              <Icons.Trash />
-            </Popconfirm>
-          </Tooltip>
-        ) : null}
-      </Space>
-    ),
+      );
+      //       }
+      //     }
+      //   }
+      // },
+    },
   },
 ];
 
@@ -6118,6 +6138,7 @@ export let preTestResultAdditionalColumns = (t: any, locale: any) => [
 export let resultSummaryColumns = (
   t: any,
   locale: any,
+  pathname: any,
   handleResultVerify: any,
   loading: boolean
 ) => [
@@ -6151,9 +6172,37 @@ export let resultSummaryColumns = (
     title: t("common:result_summary_table_column_TotalRanks"),
     dataIndex: "TotalRanks",
     key: "TotalRanks",
-    render: (text: any, record: any, index: any) => (
-      <TableYellowText>{text || 0}</TableYellowText>
-    ),
+    render: (text: any, record: any, index: any) => {
+      let bgColorClass = "yellow-table-cell";
+      if (text === record?.PrizeCount) {
+        if (record?.PrizeCount <= 0) {
+          bgColorClass = "yellow-table-cell";
+        }
+      }
+      if (text === record?.TotalRanks) {
+        if (record?.PrizeCount > 0) {
+          if (record?.HasDuplicate) {
+            bgColorClass = "yellow-table-cell";
+          } else if (record?.NoOfParticipants >= record?.PrizeCount) {
+            if (record?.TotalRanks != record?.PrizeCount) {
+              bgColorClass = "red-table-cell";
+            }
+          } else if (record?.NoOfParticipants < record?.PrizeCount) {
+            if (record?.TotalRanks < record?.PrizeCount) {
+              bgColorClass = "red-table-cell";
+            }
+          }
+        }
+      }
+      if (text === record?.PendingLabTest) {
+        if (record?.PendingLabTest > 0) {
+          bgColorClass = "red-table-cell";
+        }
+      }
+      return (
+        <TableYellowText className={bgColorClass}>{text || 0}</TableYellowText>
+      );
+    },
   },
   {
     title: t("common:result_summary_table_column_LabTestCount"),
@@ -6183,9 +6232,39 @@ export let resultSummaryColumns = (
     title: t("common:result_summary_table_column_PendingLabTest"),
     dataIndex: "PendingLabTest",
     key: "PendingLabTest",
-    render: (text: any, record: any, index: any) => (
-      <TableBlackText noWrap={false}>{text || 0}</TableBlackText>
-    ),
+    render: (text: any, record: any, index: any) => {
+      let bgColorClass = "yellow-table-cell";
+      if (text === record?.PrizeCount) {
+        if (record?.PrizeCount <= 0) {
+          bgColorClass = "yellow-table-cell";
+        }
+      }
+      if (text === record?.TotalRanks) {
+        if (record?.PrizeCount > 0) {
+          if (record?.HasDuplicate) {
+            bgColorClass = "yellow-table-cell";
+          } else if (record?.NoOfParticipants >= record?.PrizeCount) {
+            if (record?.TotalRanks != record?.PrizeCount) {
+              bgColorClass = "red-table-cell";
+            }
+          } else if (record?.NoOfParticipants < record?.PrizeCount) {
+            if (record?.TotalRanks < record?.PrizeCount) {
+              bgColorClass = "red-table-cell";
+            }
+          }
+        }
+      }
+      if (text === record?.PendingLabTest) {
+        if (record?.PendingLabTest > 0) {
+          bgColorClass = "red-table-cell";
+        }
+      }
+      return (
+        <TableBlackText noWrap={false} className={bgColorClass}>
+          {text || 0}
+        </TableBlackText>
+      );
+    },
   },
   {
     title: t("common:result_summary_table_column_Cancelled"),
@@ -6216,7 +6295,9 @@ export let resultSummaryColumns = (
     dataIndex: "Documents",
     key: "Action",
     render: (text: any, record: any, index: any) =>
-      record?.RaceResultStatus == 1 ? (
+      useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Edit") &&
+      record?.RaceResultStatus == 1 &&
+      record?.PrizeCount > 0 ? (
         <Tooltip placement="top" title={t("common:table_tooltip_verify")}>
           <Popconfirm
             placement="bottom"
@@ -7123,7 +7204,7 @@ export let reRankColumns = (
   },
   {
     title: "",
-    dataIndex: "DeleteQualification",
+    dataIndex: "Action",
     key: "Action",
     render: (text: any, record: any, index: any) => (
       <Space>
@@ -7143,16 +7224,9 @@ export let reRankColumns = (
         record?.RegistartionDetails?.Round?.RaceResultStatus === 1 &&
         _.isNull(record?.FinalRank) ? (
           <Tooltip placement="top" title={t("common:table_tooltip_revert")}>
-            <Popconfirm
-              placement="bottom"
-              title={t("common:popup_confirm_alert_text")}
-              description={t("common:re_rank_revert_confirm_text")}
-              onConfirm={() => handelReRankRevert(record)}
-              okText={t("common:popup_confirm_ok_text")}
-              cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}>
+            <Buttons.Ghost onClick={() => handelReRankRevert(record)}>
               <Icons.Revert />
-            </Popconfirm>
+            </Buttons.Ghost>
           </Tooltip>
         ) : null}
       </Space>
@@ -7443,6 +7517,7 @@ export let fineListAdditionalColumns = (t: any, locale: any) => [
 export let fineDetailPaymentDetailsColumns = (
   t: any,
   locale: any,
+  pathname: string,
   handlePaymentDelete: any
 ) => [
   {
@@ -7576,22 +7651,16 @@ export let fineDetailPaymentDetailsColumns = (
     align: "center",
     render: (text: any, record: any, index: any) => (
       <Space size={"middle"}>
-        {record?.IsDeleted ? null : (
+        {useCreateEditDeleteAccess(
+          _.join(_.slice(_.split(pathname, "/"), 1, 3), "/"),
+          "Delete"
+        ) && !record?.IsDeleted ? (
           <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
-            <Popconfirm
-              placement="bottom"
-              title={t("common:popup_confirm_alert_text")}
-              description={t(
-                "common:fine_detail_fine_payment_delete_confirm_text"
-              )}
-              onConfirm={() => handlePaymentDelete(record)}
-              okText={t("common:popup_confirm_ok_text")}
-              cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}>
+            <Buttons.Ghost onClick={() => handlePaymentDelete(record)}>
               <Icons.Trash />
-            </Popconfirm>
+            </Buttons.Ghost>
           </Tooltip>
-        )}
+        ) : null}
         <Tooltip placement="top" title={t("common:table_tooltip_reciept")}>
           <Icons.Reciept />
         </Tooltip>
@@ -7603,6 +7672,7 @@ export let fineDetailPaymentDetailsColumns = (
 export let fineDetailAppointmentColumns = (
   t: any,
   locale: any,
+  pathname: string,
   handleAppointmentDelete: any
 ) => [
   {
@@ -7698,22 +7768,16 @@ export let fineDetailAppointmentColumns = (
     key: "action",
     align: "center",
     render: (text: any, record: any, index: any) =>
-      record?.IsDeleted ? null : (
+      useCreateEditDeleteAccess(
+        _.join(_.slice(_.split(pathname, "/"), 1, 3), "/"),
+        "Delete"
+      ) && !record?.IsDeleted ? (
         <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
-          <Popconfirm
-            placement="bottom"
-            title={t("common:popup_confirm_alert_text")}
-            description={t(
-              "common:fine_detail_fine_appointment_delete_confirm_text"
-            )}
-            onConfirm={() => handleAppointmentDelete(record)}
-            okText={t("common:popup_confirm_ok_text")}
-            cancelText={t("common:popup_confirm_cancel_text")}
-            loading={false}>
+          <Buttons.Ghost onClick={() => handleAppointmentDelete(record)}>
             <Icons.Trash />
-          </Popconfirm>
+          </Buttons.Ghost>
         </Tooltip>
-      ),
+      ) : null,
   },
 ];
 
@@ -8203,6 +8267,60 @@ export let documentListColumns = (
           </Popconfirm>
         </Tooltip>
       </Space>
+    ),
+  },
+];
+
+export let tahjeenHoldResultResultColumns = (
+  t: any,
+  locale: any,
+  pathname: any
+) => [
+  {
+    title: t("common:age_breed_check_table_column_Event"),
+    dataIndex: "Event",
+    key: "Event",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar"
+          ? record?.RegistartionDetails?.Event?.EventsNameA
+          : record?.RegistartionDetails?.Event?.EventsNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_Races"),
+    dataIndex: "Races",
+    key: "Races",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar"
+          ? record?.RegistartionDetails?.Races?.RaceNameA
+          : record?.RegistartionDetails?.Races?.RaceNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_Round"),
+    dataIndex: "Round",
+    key: "Round",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar"
+          ? record?.RegistartionDetails?.Round?.RoundNameA
+          : record?.RegistartionDetails?.Round?.RoundNameE}
+      </TableBlackText>
+    ),
+  },
+];
+
+export let tahjeenHoldResultResultAdditionalColumns = (t: any, locale: any) => [
+  {
+    title: t("common:events_table_column_AccountCode"),
+    dataIndex: "AccountCode",
+    key: "AccountCode",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>{text || "-"}</TableGreyText>
     ),
   },
 ];

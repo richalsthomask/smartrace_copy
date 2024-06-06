@@ -12,11 +12,13 @@ import { useRouter } from "next/router";
 import Buttons from "../../Buttons";
 import {
   getPrizeSearchList,
+  resetPrizeSearchList,
   setFilters,
 } from "../../../store/slices/prizeSearchSlice";
 import { getEventsListForRace } from "../../../store/slices/eventsSlice";
 import moment from "moment";
 import dayjs from "dayjs";
+import * as Yup from "yup";
 
 function FilterForm() {
   const dispatch = useDispatch();
@@ -35,6 +37,15 @@ function FilterForm() {
   const { eventListForRace, eventListForRaceStatus } = useSelector(
     (state: any) => state.events
   );
+
+  const validationSchema = Yup.object().shape({
+    eventId: Yup.number().required(() =>
+      t("validation:trophy_qualification_EventId_required")
+    ),
+    participantId: Yup.number().required(() =>
+      t("validation:trophy_qualification_participantId_required")
+    ),
+  });
 
   const handleParticipantPopupScroll = async (
     e: React.UIEvent<HTMLDivElement>
@@ -79,6 +90,7 @@ function FilterForm() {
       }) as any // Add type assertion if needed
     );
   };
+
   return (
     <Formik
       initialValues={{
@@ -88,6 +100,7 @@ function FilterForm() {
         periodFrom: null,
         periodTo: null,
       }}
+      validationSchema={validationSchema}
       onSubmit={(data) => {
         const payload = {
           eventId: data?.eventId || "",
@@ -112,13 +125,13 @@ function FilterForm() {
       {({ submitForm, resetForm, setFieldValue, values }) => (
         <Form layout="vertical">
           <Row gutter={[16, 8]}>
-            <Col xs={24} sm={24} md={24} lg={24} xl={8} xxl={8}>
+            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
               <FormField
                 showSearch
                 isSearchable
                 allowClear
                 name="participantId"
-                validateStatus={false}
+                // validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
@@ -171,7 +184,7 @@ function FilterForm() {
               <FormField
                 showSearch
                 name="eventId"
-                validateStatus={false}
+                // validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
@@ -237,6 +250,7 @@ function FilterForm() {
                   onClick={() => {
                     resetForm();
                     dispatch(setFilters({}));
+                    dispatch(resetPrizeSearchList());
                   }}
                   filled={false}>
                   {t("common:button_text_clear")}

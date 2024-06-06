@@ -29,6 +29,7 @@
   "trophy_qualification_CamelId_required": "المطية مطلوبة",
   "trophy_qualification_raceId_required": "مطلوب السباق",
   "trophy_qualification_roundId_required": "مطلوب الجولة",
+  "trophy_qualification_participantId_required": "المشارك مطلوب",
 
   "__comment_service_tarsis_schedule": "جدول الترصيص",
   "tarsis_schedule_ScheduleDate_required": "التاريخ مطلوب",
@@ -50,6 +51,7 @@
   "age_breed_check_appointment_AppointmentDate_required": "الموعد مطلوب",
   "age_breed_check_appointment_ContactPerson_required": "مطلوب جهة الاتصال",
   "age_breed_check_appointment_ContactNumber_required": "رقم الاتصال مطلوب",
+  "age_breed_check_appointment_ContactNumber_type": "يجب أن يكون رقم الاتصال رقماً",
   "age_breed_check_appointment_Comments_required": "التعليق مطلوب",
   "age_breed_check_cancel_Message_required": "الرسالة المطلوبة",
   "age_breed_check_appointment_AttendedDate_required": "تاريخ الحضور مطلوب",
@@ -115,6 +117,7 @@
   "fine_payment_PayCategory_required": "فئة الدفع مطلوبة",
   "fine_payment_PayType_required": "نوع الدفع مطلوب",
   "fine_payment_PaidAmount_required": "المبلغ المدفوع مطلوب",
+  "fine_payment_PaidAmount_type": "يجب أن يكون المبلغ المدفوع رقماً",
   "fine_payment_MobileNumber_type": "يجب أن يكون رقم الجوال رقماً",
 
   "__comment_create_camel": "Create Camel",

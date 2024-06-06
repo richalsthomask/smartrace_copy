@@ -32,9 +32,12 @@ function FineAppointmentForm() {
         t("validation:age_breed_check_appointment_ContactPerson_required")
       )
       .nullable(),
-    ContactNumber: Yup.string()
+    ContactNumber: Yup.number()
       .required(() =>
         t("validation:age_breed_check_appointment_ContactNumber_required")
+      )
+      .typeError(() =>
+        t("validation:age_breed_check_appointment_ContactNumber_type")
       )
       .nullable(),
     // Comments: Yup.string()
@@ -132,6 +135,7 @@ function FineAppointmentForm() {
                 )}
                 children={undefined}
                 submitButton={undefined}
+                maxLength="15"
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>

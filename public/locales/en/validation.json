@@ -56,6 +56,7 @@
   "trophy_qualification_CamelId_required": "Camel Required",
   "trophy_qualification_raceId_required": "Race Required",
   "trophy_qualification_roundId_required": "Round Required",
+  "trophy_qualification_participantId_required": "Participant required",
 
   "__comment_service_tarsis_schedule": "Tarsis Schedule",
   "tarsis_schedule_ScheduleDate_required": "Schedule Date Required",
@@ -77,6 +78,7 @@
   "age_breed_check_appointment_AppointmentDate_required": "Appointment Date Required",
   "age_breed_check_appointment_ContactPerson_required": "Contact Person Required",
   "age_breed_check_appointment_ContactNumber_required": "Contact Number Required",
+  "age_breed_check_appointment_ContactNumber_type": "Contact number must be a number",
   "age_breed_check_appointment_Comments_required": "Comment Required",
   "age_breed_check_cancel_Message_required": "Message required",
   "age_breed_check_appointment_AttendedDate_required": "Attended date required",
@@ -142,6 +144,7 @@
   "fine_payment_PayCategory_required": "Payment category required",
   "fine_payment_PayType_required": "Payment type required",
   "fine_payment_PaidAmount_required": "Paid amount required",
+  "fine_payment_PaidAmount_type": "Paid amount must be a number",
   "fine_payment_MobileNumber_type": "Mobile number must be a number",
 
   "__comment_document_upload": "Document Upload",

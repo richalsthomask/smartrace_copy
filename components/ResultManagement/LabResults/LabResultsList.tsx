@@ -227,7 +227,7 @@ function LabResultsList({
     onChange: handleTableChange,
     showSizeChanger: true,
   };
-  console.log("filters", filters);
+
   return (
     <Fragment>
       <Card

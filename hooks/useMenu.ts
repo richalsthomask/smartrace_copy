@@ -16,7 +16,7 @@ const useMenu = () => {
       roles = JSON.parse(userRoles);
     }
   }
-  console.log("roles: ", roles);
+
   if (roles) {
     const groupedData = roles.reduce(
       (

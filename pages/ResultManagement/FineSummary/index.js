@@ -7,10 +7,13 @@ import FineManagementContent from "../../../components/ResultManagement/FineMana
 import Buttons from "../../../components/Buttons";
 import { formModalToggler } from "../../../store/slices/commonSlice";
 import { useDispatch } from "react-redux";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import { useRouter } from "next/router";
 
 function FineManagement() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const router = useRouter();
 
   return (
     <MainLayout>
@@ -26,13 +29,17 @@ function FineManagement() {
           },
         ]}
         buttonSectionChildren={
-          <Buttons.Button
-            onClick={() => {
-              dispatch(formModalToggler(true));
-            }}
-          >
-            {t("common:btn_text_new_fine")}
-          </Buttons.Button>
+          useCreateEditDeleteAccess(
+            _.trimStart(router.pathname, "/"),
+            "Create"
+          ) ? (
+            <Buttons.Button
+              onClick={() => {
+                dispatch(formModalToggler(true));
+              }}>
+              {t("common:btn_text_new_fine")}
+            </Buttons.Button>
+          ) : null
         }
       />
       <FineManagementContent />

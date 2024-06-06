@@ -29,6 +29,7 @@ import registrationRenewalReducer from "./registrationRenewalSlice";
 import camelTransferReducer from "./camelTransferSlice";
 import preTestResultReducer from "./preTestResultSlice";
 import errorLogReducer from "./errorLogSlice";
+import tahjeenHoldResultReducer from "./tahjeenHoldResultSlice";
 
 const rootReducer = combineReducers({
   news: newsReducer,
@@ -61,6 +62,7 @@ const rootReducer = combineReducers({
   camelTransfer: camelTransferReducer,
   preTestResult: preTestResultReducer,
   errorLog: errorLogReducer,
+  tahjeenHoldResult: tahjeenHoldResultReducer,
 });
 
 export default rootReducer;

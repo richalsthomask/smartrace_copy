@@ -31,6 +31,7 @@ import {
 import {
   generateBreedCheckMessage,
   getAgeBreedCheckCamels,
+  getAgeBreedCheckDashBoard,
   setFilters,
 } from "../../../store/slices/ageBreedCheckSlice";
 import _ from "lodash";
@@ -41,6 +42,7 @@ import DocumentUpload from "../../DocumentUpload";
 import DocumentViewer from "../../DocumentViewer";
 import BreedCheckFormModal from "./BreedCheckFormModal";
 import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import AgeBreedCheckDashboardCountContent from "../AgeBreedCheckDashboardCountContent";
 
 function BreedCheck() {
   const router = useRouter();
@@ -60,6 +62,7 @@ function BreedCheck() {
     useSelector((state: any) => state.ageBreedCheck);
 
   useEffect(() => {
+    dispatch(getAgeBreedCheckDashBoard({ checkType: 2 }) as any);
     setFetchDataNow(true);
     if (typeof window !== "undefined") {
       const pageGoToDetails = localStorage.getItem("page_go_to_details");
@@ -218,6 +221,7 @@ function BreedCheck() {
 
   return (
     <Fragment>
+      <AgeBreedCheckDashboardCountContent />
       <SelectParticipantAndCamel type="breedCkeck" />
       <Card
         title={

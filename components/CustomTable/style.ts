@@ -26,9 +26,16 @@ export const CustomTableStyled = styled.div`
   .sheikh-race-row {
     background: ${(props) => props.theme.colors.HOLYWHITE};
   }
+  .blood-urine-test-result-pending {
+    background: ${(props) => props.theme.colors.CAFFEINATEDCINNAMON};
+    .ant-table-cell > p {
+      color: ${(props) => props.theme.colors.WHITE} !important;
+    }
+  }
   /* .selected-round-row {
     background: ${(props) => props.theme.colors.UNICORNSILVER};
   } */
+
   .ant-table-wrapper
     .ant-table-container
     table
@@ -97,5 +104,11 @@ export const CustomTableStyled = styled.div`
   }
   .ant-select-item-option-active {
     background: ${(props) => props.theme.colors.NOTYOCHEESEDIMMED30} !important;
+  }
+  .ant-table-cell:has(.red-table-cell) {
+    background: red !important;
+  }
+  .ant-table-cell:has(.yellow-table-cell) {
+    background: yellow !important;
   }
 `;

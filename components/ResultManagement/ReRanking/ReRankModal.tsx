@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import Modal from "../../../components/CustomModal";
 import { formModalToggler } from "../../../store/slices/commonSlice";
-import { Col, Row, Space } from "antd";
+import { Col, Row, Skeleton, Space } from "antd";
 import Buttons from "../../Buttons";
 import {
   cancelRank,
@@ -19,6 +19,9 @@ function ReRankModal({ selectedReRankResult }: { selectedReRankResult: any }) {
   const { formModalVisible } = useSelector((state: any) => state.common);
   const { reRankButtonLoader, cancelRankButtonLoader } = useSelector(
     (state: any) => state.reRank
+  );
+  const { localizedStringByCode, localizedStringByCodeStatus } = useSelector(
+    (state: any) => state.common
   );
 
   const submitreRankRound = async () => {
@@ -65,17 +68,20 @@ function ReRankModal({ selectedReRankResult }: { selectedReRankResult: any }) {
       }}
       width={550}
       destroyOnClose
-      maskClosable={false}
-    >
+      maskClosable={false}>
       <Row gutter={[16, 8]}>
         <Col span={24}>
-          <div
-            style={{
-              margin: "15px 0",
-            }}
-          >
-            {t("common:re_rank_re_rank_confirm_text")}
-          </div>
+          {localizedStringByCodeStatus === "loading" ? (
+            <Skeleton paragraph active />
+          ) : (
+            <div
+              style={{
+                margin: "15px 0",
+              }}>
+              {localizedStringByCode ||
+                t("common:re_rank_re_rank_confirm_text")}
+            </div>
+          )}
         </Col>
       </Row>
       <Row justify="end">
@@ -85,8 +91,7 @@ function ReRankModal({ selectedReRankResult }: { selectedReRankResult: any }) {
               filled={false}
               onClick={() => {
                 dispatch(formModalToggler(false));
-              }}
-            >
+              }}>
               {t("common:button_text_cancel")}
             </Buttons.Button>
 
@@ -94,8 +99,7 @@ function ReRankModal({ selectedReRankResult }: { selectedReRankResult: any }) {
               onClick={() => {
                 submitCancelRank();
               }}
-              loading={cancelRankButtonLoader === "loading"}
-            >
+              loading={cancelRankButtonLoader === "loading"}>
               {t("common:button_text_cancel_rank")}
             </Buttons.Button>
 
@@ -103,8 +107,7 @@ function ReRankModal({ selectedReRankResult }: { selectedReRankResult: any }) {
               onClick={() => {
                 submitreRankRound();
               }}
-              loading={reRankButtonLoader === "loading"}
-            >
+              loading={reRankButtonLoader === "loading"}>
               {t("common:button_text_re_rank")}
             </Buttons.Button>
           </Space>

@@ -23,10 +23,8 @@ const ErrorBoundary = ({ children }: { children: any }) => {
       console.error("ErrorBoundary caught an error", error?.message);
       dispatch(
         logError({
-          message: error?.message
-            ? _.truncate(error?.message, { length: 250 })
-            : error?.reason
-            ? _.truncate(error?.reason, { length: 250 })
+          message: error
+            ? JSON.stringify(error?.message)
             : "Unhandled Runtime Error",
         }) as any
       );

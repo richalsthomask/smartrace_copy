@@ -103,48 +103,10 @@ function RegistrationRenewalContent({
     showSizeChanger: true,
   };
 
-  useEffect(() => {
-    if (
-      registrationRenewalDashboardCountsFetchingStatus === "succeeded" &&
-      registrationRenewalDashboardCounts
-    ) {
-      const items = [
-        {
-          label: t("common:registration_renewal_request_count_label_pending"),
-          value: 1,
-          count: registrationRenewalDashboardCounts?.PendingCount,
-        },
-        {
-          label: t("common:registration_renewal_request_count_label_paid"),
-          value: 2,
-          count: registrationRenewalDashboardCounts?.PaidCount,
-        },
-        {
-          label: t("common:registration_renewal_request_count_label_verified"),
-          value: 3,
-          count: registrationRenewalDashboardCounts?.VerifiedCount,
-        },
-        {
-          label: t("common:registration_renewal_request_count_label_rejected"),
-          value: 4,
-          count: registrationRenewalDashboardCounts?.RejectedCount,
-        },
-        {
-          label: t(
-            "common:registration_renewal_request_count_label_payment_failed"
-          ),
-          value: 5,
-          count: registrationRenewalDashboardCounts?.PaymentFailedCount,
-        },
-      ];
-      setcountItems(items as []);
-    }
-  }, [registrationRenewalDashboardCountsFetchingStatus]);
-
   return (
     <Fragment>
       <CountContent
-        items={countItems}
+        items={registrationRenewalDashboardCounts}
         selectedCountItem={selectedRenewalName}
         setSelectedCountItem={setSelectedRenewalName}
         countType="renewal"

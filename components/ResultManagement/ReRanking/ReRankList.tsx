@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import React, { useEffect, useState } from "react";
+import React, { Fragment, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { reRankAdditionalColumns, reRankColumns } from "../../../lib/columns";
@@ -20,10 +20,12 @@ import NotFound from "../../NotFound";
 import {
   formModalToggler,
   formModalTwoToggler,
+  getLocalizedStringByCode,
 } from "../../../store/slices/commonSlice";
 import Buttons from "../../Buttons";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import PopConfirmModal from "../../PopConfirmModal";
 
 function ReRankList({
   currentPage,
@@ -42,20 +44,51 @@ function ReRankList({
   const { t } = useTranslation();
   const dispatch = useDispatch();
 
-  const handelReRank = (result: any) => {
+  const [recordToDelete, setRecordToDelete] = useState(null);
+  const [btnLoading, setBtnLoading] = useState(false);
+  const [confirmReRankRevertModalVisible, setConfirmReRankRevertModalVisible] =
+    useState(false);
+
+  const { localizedStringByCode, localizedStringByCodeStatus } = useSelector(
+    (state: any) => state.common
+  );
+
+  const handelReRank = async (result: any) => {
     setSelectedReRankResult(result);
     dispatch(formModalToggler(true));
+    await dispatch(
+      getLocalizedStringByCode({
+        resourceCode: "SMR_RCS_RNK_CFM__RERANK",
+      }) as any
+    );
   };
 
-  const handleBulkReRank = () => {
+  const handleBulkReRank = async () => {
     dispatch(formModalTwoToggler(true));
+    await dispatch(
+      getLocalizedStringByCode({
+        resourceCode: "SMR_RCS_RNK_CFM_BULK_RERANK",
+      }) as any
+    );
   };
 
-  const handelReRankRevert = async (payment: any) => {
+  const handelReRankRevert = async (result: any) => {
+    setConfirmReRankRevertModalVisible(true);
+    setRecordToDelete(result?.Id);
+    await dispatch(
+      getLocalizedStringByCode({
+        resourceCode: "SMR_RCS_RNK_CFM_REVERT_RERANK",
+      }) as any
+    );
+  };
+
+  const handelConfirmReRankRevert = async () => {
+    setBtnLoading(true);
     const resultAction = await dispatch(
-      revertReRank({ Id: payment?.Id }) as any
+      revertReRank({ Id: recordToDelete }) as any
     );
     if (revertReRank.fulfilled.match(resultAction)) {
+      setConfirmReRankRevertModalVisible(false);
       dispatch(
         createNotification({
           message: t("common:re_rank_revert_success"),
@@ -63,6 +96,7 @@ function ReRankList({
         })
       );
     }
+    setBtnLoading(false);
   };
 
   const [columns, setColumns] = useState(
@@ -130,52 +164,76 @@ function ReRankList({
     showSizeChanger: true,
   };
 
+  const rowClassName = (record: any) => {
+    if (record?.BloodTestResult === 3 || record?.UrineTestResult === 3) {
+      return "blood-urine-test-result-pending";
+    }
+  };
+
   return (
-    <Card
-      title={
-        <CardTitle title={t("common:re_ranking_card_title")} subTitle={false} />
-      }
-      extra={
-        <ExtraContent
-          columns={columns}
-          setColumns={setColumns}
-          handleExportClick={handleExportClick}
-          additionalColumns={reRankAdditionalColumns(t, router?.locale)}
-          additionalButtons={
-            useCreateEditDeleteAccess(
-              _.trimStart(router.pathname, "/"),
-              "Edit"
-            ) &&
-            resultListForReRank?.length > 0 &&
-            !reRankProcessStatus?.IsRunning ? (
-              <Buttons.Button
-                onClick={() => {
-                  handleBulkReRank();
-                }}>
-                {t("common:button_text_bulk_re_rank")}
-              </Buttons.Button>
-            ) : null
-          }
-        />
-      }>
-      {resultListForReRankStatus === "loading" ? (
-        <TableLoader />
-      ) : resultListForReRank?.length < 1 ? (
-        <NotFound description={t("common:no_re_rank")} />
-      ) : (
-        <Table
-          columns={columns}
-          dataSource={resultListForReRank}
-          scroll={{ x: 1000 }}
-          currentPage={currentPage}
-          onChange={handleTableChange}
-          rowKey={(row: { RegistrationId: any; RegistartionDetails: any }) =>
-            row.RegistrationId ? row.RegistrationId : row.RegistartionDetails.Id
-          }
-          pagination={paginationConfig}
-        />
-      )}
-    </Card>
+    <Fragment>
+      <Card
+        title={
+          <CardTitle
+            title={t("common:re_ranking_card_title")}
+            subTitle={false}
+          />
+        }
+        extra={
+          <ExtraContent
+            columns={columns}
+            setColumns={setColumns}
+            handleExportClick={handleExportClick}
+            additionalColumns={reRankAdditionalColumns(t, router?.locale)}
+            additionalButtons={
+              useCreateEditDeleteAccess(
+                _.trimStart(router.pathname, "/"),
+                "Edit"
+              ) &&
+              resultListForReRank?.length > 0 &&
+              !reRankProcessStatus?.IsRunning ? (
+                <Buttons.Button
+                  onClick={() => {
+                    handleBulkReRank();
+                  }}>
+                  {t("common:button_text_bulk_re_rank")}
+                </Buttons.Button>
+              ) : null
+            }
+          />
+        }>
+        {resultListForReRankStatus === "loading" ? (
+          <TableLoader />
+        ) : resultListForReRank?.length < 1 ? (
+          <NotFound description={t("common:no_re_rank")} />
+        ) : (
+          <Table
+            columns={columns}
+            dataSource={resultListForReRank}
+            scroll={{ x: 1000 }}
+            currentPage={currentPage}
+            onChange={handleTableChange}
+            rowKey={(row: { RegistrationId: any; RegistartionDetails: any }) =>
+              row.RegistrationId
+                ? row.RegistrationId
+                : row.RegistartionDetails.Id
+            }
+            pagination={paginationConfig}
+            rowClassName={rowClassName}
+          />
+        )}
+      </Card>
+      <PopConfirmModal
+        open={confirmReRankRevertModalVisible}
+        loading={localizedStringByCodeStatus === "loading"}
+        btnLoading={btnLoading}
+        setOpen={setConfirmReRankRevertModalVisible}
+        onClick={() => {
+          handelConfirmReRankRevert();
+        }}
+        message={localizedStringByCode || t("common:rounds_close_confirm_text")}
+      />
+    </Fragment>
   );
 }
 

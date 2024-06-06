@@ -96,7 +96,7 @@ function LoginSection() {
         <LoginSectionStyled>
           <LeftBlock>
             <Image
-              src="https://www.dubaicrc.ae/img/home/dcrc_banner.png"
+              src={require("../../assets/images/dcrc_banner.png")}
               width={1300}
               height={90}
               alt={"dcrc-banner"}
@@ -118,8 +118,7 @@ function LoginSection() {
                 validationSchema={loginSchema}
                 onSubmit={(data, { setErrors, setSubmitting }) => {
                   submitLogin(data, { setErrors, setSubmitting });
-                }}
-              >
+                }}>
                 {({ isSubmitting, errors, submitForm }) => (
                   <Form layout="vertical" autoComplete="off">
                     <Row gutter={24}>
@@ -152,8 +151,7 @@ function LoginSection() {
                           fullWidth
                           htmlType="submit"
                           onClick={submitForm}
-                          loading={isSubmitting}
-                        >
+                          loading={isSubmitting}>
                           {t("form:login_btn_submit")}
                         </Buttons.Button>
                       </Col>
@@ -165,8 +163,7 @@ function LoginSection() {
                 <Buttons.Ghost
                   onClick={() => {
                     dispatch(formModalToggler(true));
-                  }}
-                >
+                  }}>
                   <Link href="#" legacyBehavior>
                     <a>{t("form:login_btn_forgot_password")}</a>
                   </Link>

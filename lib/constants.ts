@@ -57,4 +57,5 @@ export const colors = {
   OROCHIMARU: "#d9d9d9",
   BLIZZARD: "#e6e9ed",
   HOLYWHITE: "#f5f5dc",
+  CAFFEINATEDCINNAMON: "#cd5c5c",
 };

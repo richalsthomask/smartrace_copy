@@ -162,9 +162,6 @@ function RoundsContent({
       getCountOfPrizeForRound({ roundId: round.IdLong }) as any
     );
     const countValue = countResult.payload.data;
-
-    console.log("countValue", countValue);
-
     const messageCode =
       countValue > 0
         ? "SMR_RCS_MRN_CFM_DEL_RND_WTH_PRZ"
@@ -173,10 +170,7 @@ function RoundsContent({
     await dispatch(
       getLocalizedStringByCode({ resourceCode: messageCode }) as any
     );
-
     setRecordToDelete(round.IdLong);
-
-    console.log("localizedStringByCode", localizedStringByCode);
   };
 
   const handleConfirmDelete = async () => {

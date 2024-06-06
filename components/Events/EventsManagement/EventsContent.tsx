@@ -14,6 +14,7 @@ import Table from "../../../components/CustomTable";
 import ExtraContent from "../../Camel/ExtraContent";
 import { eventsAdditionalColumns, eventsColumns } from "../../../lib/columns";
 import {
+  deleteEvents,
   getEventsById,
   getEventsList,
   resetEventDetail,
@@ -24,6 +25,7 @@ import {
 } from "../../../store/slices/commonSlice";
 import _ from "lodash";
 import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
 
 function EventsContent({
   currentPage,
@@ -58,10 +60,16 @@ function EventsContent({
     );
   };
 
-  const deleteEvent = (event: any) => {
-    /**
-     * TODO: Delete Event
-     */
+  const deleteEventById = async (event: any) => {
+    const resultAction = await dispatch(deleteEvents({ Id: event }) as any);
+    if (deleteEvents.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message: t("common:events_delete_successfully"),
+          type: "success",
+        })
+      );
+    }
   };
 
   const [columns, setColumns] = useState(
@@ -71,7 +79,7 @@ function EventsContent({
       router?.pathname,
       handleEventNameClick,
       handleEditEvent,
-      deleteEvent
+      deleteEventById
     )
   );
 

@@ -27,6 +27,7 @@ import moment from "moment";
 import { StyledCheckbox } from "../AgeCheck/style";
 import ReadOnlyTextField from "../../ReadOnlyTextField";
 import dayjs from "dayjs";
+import _ from "lodash";
 
 function BreedCheckEditForm() {
   const { back, locale, query } = useRouter();
@@ -88,8 +89,7 @@ function BreedCheckEditForm() {
             fontSize: "26px",
             fontWeight: 400,
             margin: 0,
-          }}
-        >
+          }}>
           {t("common:breed_check_details_title", {
             applicationNo: ageBreedCheckDetails?.ApplicationNo,
           })}
@@ -125,8 +125,7 @@ function BreedCheckEditForm() {
           };
           delete payload?.InitialDecisionBreedCheck;
           updateData(payload, setErrors, resetForm, setSubmitting);
-        }}
-      >
+        }}>
         {({
           submitForm,
           resetForm,
@@ -205,8 +204,7 @@ function BreedCheckEditForm() {
                           } else {
                             setFieldValue("IsBlocked", "False");
                           }
-                        }}
-                      >
+                        }}>
                         {t("form:age_check_label_IsBlocked")}
                       </Checkbox>
                     </StyledCheckbox>
@@ -221,8 +219,7 @@ function BreedCheckEditForm() {
                           } else {
                             setFieldValue("HoldResult", "False");
                           }
-                        }}
-                      >
+                        }}>
                         {t("form:age_check_label_HoldResult")}
                       </Checkbox>
                     </StyledCheckbox>
@@ -240,15 +237,13 @@ function BreedCheckEditForm() {
                   allowClear
                   loading={raceTrackListStatus === "loading"}
                   label={t("form:age_check_label_TrackId")}
-                  placeholder={t("form:age_check_placeholder_TrackId")}
-                >
+                  placeholder={t("form:age_check_placeholder_TrackId")}>
                   {raceTrackList?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`race-track-list-item-${
                         item?.id + "-" + item?.name + index
                       }`}
-                      value={item?.id}
-                    >
+                      value={item?.id}>
                       {item?.name}
                     </SelectOption.Option>
                   ))}
@@ -288,15 +283,13 @@ function BreedCheckEditForm() {
                   label={t("form:age_check_label_InitialDecisionAgeCheck")}
                   placeholder={t(
                     "form:age_check_placeholder_InitialDecisionAgeCheck"
-                  )}
-                >
+                  )}>
                   {breedCheckDecisionTypes?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`age-check-decision-type-list-item-${
                         item?.id + "-" + item?.name + index
                       }`}
-                      value={item?.id}
-                    >
+                      value={item?.id}>
                       {item?.name}
                     </SelectOption.Option>
                   ))}
@@ -335,19 +328,20 @@ function BreedCheckEditForm() {
                   component={Inputs.Select}
                   optionFilterProp="children"
                   allowClear
+                  disabled={
+                    !_.isNull(ageBreedCheckDetails?.FinalDecisionBreedCheck)
+                  }
                   loading={breedCheckDecisionTypeStatus === "loading"}
                   label={t("form:age_check_label_FinalDecisionAgeCheck")}
                   placeholder={t(
                     "form:age_check_placeholder_FinalDecisionAgeCheck"
-                  )}
-                >
+                  )}>
                   {breedCheckDecisionTypes?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`age-check-decision-type-list-item-${
                         item?.id + "-" + item?.name + index
                       }`}
-                      value={item?.id}
-                    >
+                      value={item?.id}>
                       {item?.name}
                     </SelectOption.Option>
                   ))}
@@ -375,14 +369,16 @@ function BreedCheckEditForm() {
                   loading={ageBreedCheckStatusListStatus === "loading"}
                   label={t("form:age_check_label_Status")}
                   placeholder={t("form:age_check_placeholder_Status")}
-                >
+                  disabled={
+                    ageBreedCheckDetails?.Status != 1 ||
+                    ageBreedCheckDetails?.Status != 2
+                  }>
                   {ageBreedCheckStatusList?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`age-breed-check-status-list-item-${
                         item?.id + "-" + item?.name + index
                       }`}
-                      value={item?.id}
-                    >
+                      value={item?.id}>
                       {item?.name}
                     </SelectOption.Option>
                   ))}
@@ -400,14 +396,12 @@ function BreedCheckEditForm() {
                         filled={false}
                         onClick={() => {
                           back();
-                        }}
-                      >
+                        }}>
                         {t("common:button_text_cancel")}
                       </Buttons.Button>
                       <Buttons.Button
                         onClick={submitForm}
-                        loading={isSubmitting}
-                      >
+                        loading={isSubmitting}>
                         {t("common:button_text_save")}
                       </Buttons.Button>
                     </Space>

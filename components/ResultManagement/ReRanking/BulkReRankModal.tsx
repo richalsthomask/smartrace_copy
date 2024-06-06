@@ -3,7 +3,7 @@ import { formModalTwoToggler } from "../../../store/slices/commonSlice";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import Modal from "../../../components/CustomModal";
-import { Col, Row, Space } from "antd";
+import { Col, Row, Skeleton, Space } from "antd";
 import Buttons from "../../Buttons";
 import {
   bulkReRank,
@@ -18,6 +18,9 @@ function BulkReRankModal() {
 
   const { reRankButtonLoader, cancelRankButtonLoader, filters } = useSelector(
     (state: any) => state.reRank
+  );
+  const { localizedStringByCode, localizedStringByCodeStatus } = useSelector(
+    (state: any) => state.common
   );
 
   const submitBulkReRankAll = async () => {
@@ -70,17 +73,20 @@ function BulkReRankModal() {
       }}
       width={550}
       destroyOnClose
-      maskClosable={false}
-    >
+      maskClosable={false}>
       <Row gutter={[16, 8]}>
         <Col span={24}>
-          <div
-            style={{
-              margin: "15px 0",
-            }}
-          >
-            {t("common:re_rank_bulk_re_rank_confirm_text")}
-          </div>
+          {localizedStringByCodeStatus === "loading" ? (
+            <Skeleton paragraph active />
+          ) : (
+            <div
+              style={{
+                margin: "15px 0",
+              }}>
+              {localizedStringByCode ||
+                t("common:re_rank_bulk_re_rank_confirm_text")}
+            </div>
+          )}
         </Col>
       </Row>
       <Row justify="end">
@@ -90,8 +96,7 @@ function BulkReRankModal() {
               filled={false}
               onClick={() => {
                 dispatch(formModalTwoToggler(false));
-              }}
-            >
+              }}>
               {t("common:button_text_cancel")}
             </Buttons.Button>
 
@@ -99,8 +104,7 @@ function BulkReRankModal() {
               onClick={() => {
                 submitBulkReRankAll();
               }}
-              loading={reRankButtonLoader === "loading"}
-            >
+              loading={reRankButtonLoader === "loading"}>
               {t("common:button_re_rank_all")}
             </Buttons.Button>
 
@@ -108,8 +112,7 @@ function BulkReRankModal() {
               onClick={() => {
                 submitBulkReRankPublicOnly();
               }}
-              loading={cancelRankButtonLoader === "loading"}
-            >
+              loading={cancelRankButtonLoader === "loading"}>
               {t("common:button_re_rank_public_only")}
             </Buttons.Button>
           </Space>

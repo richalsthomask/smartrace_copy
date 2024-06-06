@@ -12,6 +12,7 @@ import moment from "moment";
 import {
   generateAgeCheckMessage,
   getAgeBreedCheckCamels,
+  getAgeBreedCheckDashBoard,
   setFilters,
 } from "../../../store/slices/ageBreedCheckSlice";
 import SelectParticipantAndCamel from "../SelectParticipantAndCamel";
@@ -41,6 +42,7 @@ import DocumentUpload from "../../DocumentUpload";
 import AgeCheckFormModal from "./AgeCheckFormModal";
 import DocumentViewer from "../../DocumentViewer";
 import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import AgeBreedCheckDashboardCountContent from "../AgeBreedCheckDashboardCountContent";
 
 function AgeCheckContent() {
   const router = useRouter();
@@ -62,6 +64,7 @@ function AgeCheckContent() {
 
   useEffect(() => {
     setFetchDataNow(true);
+    dispatch(getAgeBreedCheckDashBoard({ checkType: 1 }) as any);
     if (typeof window !== "undefined") {
       const pageGoToDetails = localStorage.getItem("page_go_to_details");
 
@@ -219,6 +222,7 @@ function AgeCheckContent() {
 
   return (
     <Fragment>
+      <AgeBreedCheckDashboardCountContent />
       <SelectParticipantAndCamel type="ageCkeck" />
       <Card
         title={
