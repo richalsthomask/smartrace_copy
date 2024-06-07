@@ -24,6 +24,8 @@
   "table_tooltip_re_rank": "Re Rank",
   "table_tooltip_reciept": "Reciept",
   "table_tooltip_revert": "Revert",
+  "table_tooltip_claim": "Claim",
+  "table_tooltip_validate": "validate",
   "price_text_with_value": "AED {{price}}",
   "button_text_customize_columns": "Costumize Columns",
   "button_text_download": "Download",
@@ -1019,5 +1021,9 @@
   "__comment_tahjeen_list_page": "TahjeenHoldResults",
   "bread_crumb_title_TahjeenHoldResults": "TahjeenHoldResults",
   "tahjeen_hold_results_card_title": "Tahjeen Hold Results",
-  "no_tahjeen_hold_results": "No Tahjeen Hold Results"
+  "no_tahjeen_hold_results": "No Tahjeen Hold Results",
+  "tahjeen_hold_result_claim_confirm_text": "You are going to initiate a claim process. Do you want to continue?",
+  "tahjeen_hold_result_validate_confirm_text": "You are going to validate the selected prize which is currently hold. After validation you will not able to modify the prize . Do you confirm?",
+  "tahjeen_hold_result_cancel_success": "Tahjeen hold result cancelled successfully",
+  "tahjeen_hold_result_cancel_confirm_text": "The selected result is going to be cancelled. You cannot revert this operation. Do you confirm?"
 }

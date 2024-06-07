@@ -474,5 +474,9 @@
   "camel_transfer_label_transferType": "نوع النقل",
   "camel_transfer_placeholder_transferType": "اختر نوع النقل",
   "camel_transfer_label_Comment": "تعليق",
-  "camel_transfer_placeholder_Comment": "أدخل التعليق"
+  "camel_transfer_placeholder_Comment": "أدخل التعليق",
+
+  "__comment_tahjeen_hold_result": "Tahjeen holder result",
+  "tahjeen_hold_result_cancel_label_Comment": "التعليقات",
+  "tahjeen_hold_result_cancel_placeholder_Comment": "أدخل التعليقات"
 }

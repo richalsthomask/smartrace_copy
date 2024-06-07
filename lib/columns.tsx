@@ -8274,7 +8274,10 @@ export let documentListColumns = (
 export let tahjeenHoldResultResultColumns = (
   t: any,
   locale: any,
-  pathname: any
+  pathname: any,
+  handleClaimTahjeenHoldResult: any,
+  handleValidateTahjeenHoldResult: any,
+  handleCancelTahjeenHoldResult: any
 ) => [
   {
     title: t("common:age_breed_check_table_column_Event"),
@@ -8310,6 +8313,52 @@ export let tahjeenHoldResultResultColumns = (
           ? record?.RegistartionDetails?.Round?.RoundNameA
           : record?.RegistartionDetails?.Round?.RoundNameE}
       </TableBlackText>
+    ),
+  },
+  {
+    title: "",
+    dataIndex: "action",
+    key: "action",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Space size={"middle"}>
+        <Tooltip placement="top" title={t("common:table_tooltip_claim")}>
+          <Popconfirm
+            placement="bottom"
+            title={t("common:popup_confirm_alert_text")}
+            description={t("common:tahjeen_hold_result_claim_confirm_text")}
+            onConfirm={() => {
+              handleClaimTahjeenHoldResult(record?.Id);
+            }}
+            okText={t("common:popup_confirm_ok_text")}
+            cancelText={t("common:popup_confirm_cancel_text")}
+            loading={false}>
+            <Icons.Claim />
+          </Popconfirm>
+        </Tooltip>
+        <Tooltip placement="top" title={t("common:table_tooltip_validate")}>
+          <Popconfirm
+            placement="bottom"
+            title={t("common:popup_confirm_alert_text")}
+            description={t("common:tahjeen_hold_result_validate_confirm_text")}
+            onConfirm={() => {
+              handleValidateTahjeenHoldResult(record?.Id);
+            }}
+            okText={t("common:popup_confirm_ok_text")}
+            cancelText={t("common:popup_confirm_cancel_text")}
+            loading={false}>
+            <Icons.Validate />
+          </Popconfirm>
+        </Tooltip>
+        <Tooltip placement="top" title={t("common:table_tooltip_cancel")}>
+          <Buttons.Ghost
+            onClick={() => {
+              handleCancelTahjeenHoldResult(record?.Id);
+            }}>
+            <Icons.Cancel />
+          </Buttons.Ghost>
+        </Tooltip>
+      </Space>
     ),
   },
 ];

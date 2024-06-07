@@ -154,5 +154,8 @@
   "__comment_fine_summary": "Fine Summary",
   "fine_summary_Reason_required": "Fine reason required",
   "fine_summary_Category_required": "Fine category required",
-  "fine_summary_FineAmount_required": "Fine amount required"
+  "fine_summary_FineAmount_required": "Fine amount required",
+
+  "__comment_tahjeen_hold_result": "Tahjeen holder result",
+  "tahjeen_hold_result_cancel_Comment_required": "Comment required"
 }

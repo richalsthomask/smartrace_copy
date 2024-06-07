@@ -55,13 +55,13 @@ function EditBreedCheck() {
           getAgeBreedCheckAppointments({ checkId: ageBreedCheckDetails?.Id })
         );
       }
-      if (ageBreedCheckDetails.InProgressResultsCount > 0) {
-        dispatch(
-          getAgeBreedCheckInProgressResults({
-            camelId: ageBreedCheckDetails?.CamelId,
-          })
-        );
-      }
+      // if (ageBreedCheckDetails.InProgressResultsCount > 0) {
+      //   dispatch(
+      //     getAgeBreedCheckInProgressResults({
+      //       camelId: ageBreedCheckDetails?.CamelId,
+      //     })
+      //   );
+      // }
       setLoading(false);
     }
   }, [ageBreedCheckDetails, ageBreedCheckDetailsFetchingStatus, dispatch]);

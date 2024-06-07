@@ -56,6 +56,8 @@ import MinusSquareIcon from "./MinusSquare";
 import UploadIcon from "./UploadIcon";
 import DownloadingIcon from "./DownloadingIcon";
 import LogoutIcon from "./LogoutIcon";
+import ClaimIcon from "./Claim";
+import ValidateIcon from "./Validate";
 
 const Icons = {
   CPU: CPUIcon,
@@ -121,6 +123,8 @@ const Icons = {
   Upload: UploadIcon,
   Downloading: DownloadingIcon,
   Logout: LogoutIcon,
+  Claim: ClaimIcon,
+  Validate: ValidateIcon,
 };
 
 export default Icons;

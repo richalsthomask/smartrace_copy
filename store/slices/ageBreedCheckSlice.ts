@@ -474,6 +474,8 @@ const ageBreedCheckSlice = createSlice({
           if (action.payload) {
             state.ageBreedCheckDetails =
               action.payload.data.AgeBreedCheckDetails || null;
+            state.ageBreedCheckInProgressResults =
+              action.payload.data.InProgressResult || [];
             state.message = action.payload.message;
           }
         }

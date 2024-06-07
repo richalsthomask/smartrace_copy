@@ -474,5 +474,9 @@
   "camel_transfer_label_transferType": "Transfer Type",
   "camel_transfer_placeholder_transferType": "Select transfer type",
   "camel_transfer_label_Comment": "Comment",
-  "camel_transfer_placeholder_Comment": "Enter comment"
+  "camel_transfer_placeholder_Comment": "Enter comment",
+
+  "__comment_tahjeen_hold_result": "Tahjeen holder result",
+  "tahjeen_hold_result_cancel_label_Comment": "Comments",
+  "tahjeen_hold_result_cancel_placeholder_Comment": "Enter comments"
 }

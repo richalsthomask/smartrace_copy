@@ -24,6 +24,8 @@
   "table_tooltip_re_rank": "ترفيع",
   "table_tooltip_reciept": "المبلغ",
   "table_tooltip_revert": "تراجع",
+  "table_tooltip_claim": "مطالبة",
+  "table_tooltip_validate": "تحقق",
   "price_text_with_value": "{{ price }} درهم",
   "button_text_customize_columns": "تخصيص الأعمدة",
   "button_text_download": "تنزيل",
@@ -985,6 +987,7 @@
   "pre_test_results_card_title": "نتائج الاختبار المسبق",
   "no_pre_test_results": "لا توجد نتائج الاختبار المسبق",
   "pre_test_result_bulk_fine_success": "لقد قمت بفرض غرامة جماعية على {{noOfResults}} نتيجة. سيستغرق الأمر بعض الوقت لإكمال هذه العملية. يرجى تحديث الشبكة بعد فترة من الزمن.",
+  "pre_test_result_bulk_pass_success": "لقد قمت بتمرير جماعي لـ {{noOfResults}} نتيجة. سيستغرق الأمر بعض الوقت لإكمال هذه العملية. يرجى تحديث الشبكة بعد فترة من الزمن.",
   "pre_test_results_bulk_fine_confirm_text": "سيتم إنشاء الغرامة لجميع النتائج الفاشلة. هل تؤكد؟",
   "pre_test_results_bulk_pass_confirm_text": "سوف تقوم بتمرير جميع النتائج المعلقة. هل تؤكد؟",
 
@@ -1013,5 +1016,14 @@
   "error_page_404_sub_title": "عذرًا، الصفحة غير موجودة. الرابط الذي اتبعته ربما تالف أو تمت إزالة الصفحة.",
   "error_page_400_sub_title": "طلب غير صالح.",
   "button_text_please_try_again": "حاول مرة أخرى",
-  "error_page_compile_error_sub_title": "استثناءات تشغيل البرنامج"
+  "error_page_compile_error_sub_title": "استثناءات تشغيل البرنامج",
+
+  "__comment_tahjeen_list_page": "TahjeenHoldResults",
+  "bread_crumb_title_TahjeenHoldResults": "نتائج التحجين المحجوزة",
+  "tahjeen_hold_results_card_title": "نتائج التحجين المحجوزة",
+  "no_tahjeen_hold_results": "لا توجد نتائج تحجين محجوزة",
+  "tahjeen_hold_result_claim_confirm_text": "أنت على وشك بدء عملية المطالبة. هل تريد المتابعة؟",
+  "tahjeen_hold_result_validate_confirm_text": "أنت على وشك التحقق من الجائزة المحددة التي هي حالياً محجوزة. بعد التحقق لن تتمكن من تعديل الجائزة. هل تؤكد؟",
+  "tahjeen_hold_result_cancel_success": "تم إلغاء نتيجة التحجين المحجوزة بنجاح",
+  "tahjeen_hold_result_cancel_confirm_text": "سيتم إلغاء النتيجة المحددة. لا يمكنك التراجع عن هذه العملية. هل تؤكد؟"
 }
