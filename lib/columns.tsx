@@ -8471,20 +8471,26 @@ export let tahjeenHoldResultResultColumns = (
             <Icons.Claim />
           </Popconfirm>
         </Tooltip>
-        <Tooltip placement="top" title={t("common:table_tooltip_validate")}>
-          <Popconfirm
-            placement="bottom"
-            title={t("common:popup_confirm_alert_text")}
-            description={t("common:tahjeen_hold_result_validate_confirm_text")}
-            onConfirm={() => {
-              handleValidateTahjeenHoldResult(record?.RaceResult?.Id);
-            }}
-            okText={t("common:popup_confirm_ok_text")}
-            cancelText={t("common:popup_confirm_cancel_text")}
-            loading={false}>
-            <Icons.Validate />
-          </Popconfirm>
-        </Tooltip>
+        {useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Edit") &&
+        record?.RaceResult?.ClaimStatus == 0 &&
+        record?.RaceResult?.Status == 5 ? (
+          <Tooltip placement="top" title={t("common:table_tooltip_validate")}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t(
+                "common:tahjeen_hold_result_validate_confirm_text"
+              )}
+              onConfirm={() => {
+                handleValidateTahjeenHoldResult(record?.RaceResult?.Id);
+              }}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}>
+              <Icons.Validate />
+            </Popconfirm>
+          </Tooltip>
+        ) : null}
         <Tooltip placement="top" title={t("common:table_tooltip_cancel")}>
           <Buttons.Ghost
             onClick={() => {
