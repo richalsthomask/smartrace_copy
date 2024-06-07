@@ -147,10 +147,8 @@ function TahjeenHoldResultList({
             scroll={{ x: 1000 }}
             currentPage={currentPage}
             onChange={handleTableChange}
-            rowKey={(row: { RegistrationId: any; RegistartionDetails: any }) =>
-              row.RegistrationId
-                ? row.RegistrationId
-                : row.RegistartionDetails.Id
+            rowKey={(row: { RaceResult: any; PrizeDetail: any }) =>
+              row.RaceResult ? row.RaceResult?.Id : row.PrizeDetail.Id
             }
             pagination={paginationConfig}
           />

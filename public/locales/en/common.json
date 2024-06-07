@@ -1025,5 +1025,15 @@
   "tahjeen_hold_result_claim_confirm_text": "You are going to initiate a claim process. Do you want to continue?",
   "tahjeen_hold_result_validate_confirm_text": "You are going to validate the selected prize which is currently hold. After validation you will not able to modify the prize . Do you confirm?",
   "tahjeen_hold_result_cancel_success": "Tahjeen hold result cancelled successfully",
-  "tahjeen_hold_result_cancel_confirm_text": "The selected result is going to be cancelled. You cannot revert this operation. Do you confirm?"
+  "tahjeen_hold_result_cancel_confirm_text": "The selected result is going to be cancelled. You cannot revert this operation. Do you confirm?",
+  "tahjeen_hold_result_table_column_PrizeAmount": "Prize Amount",
+  "tahjeen_hold_result_table_column_SettlementAmount": "Settlement Amount",
+  "tahjeen_hold_result_table_column_ClaimSettlementAmount": "Claim Settlement Amount",
+  "tahjeen_hold_result_table_column_PayableAmount": "Payable Amount",
+  "tahjeen_hold_result_cancel_modal_title": "Confirmation",
+  "tahjeen_hold_result_claim_success": "Claim process initiated successfully",
+  "tahjeen_hold_result_validate_success": "Prize validation process initiated successfully",
+  "tahjeen_hold_result_table_column_AccountCode": "AccountCode",
+  "tahjeen_hold_result_table_column_AgeCheckContact": "AgeCheck Contact",
+  "tahjeen_hold_result_table_column_BreedCheckContact": "BreedCheck Contact"
 }

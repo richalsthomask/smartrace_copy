@@ -8286,11 +8286,12 @@ export let tahjeenHoldResultResultColumns = (
     render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>
         {locale === "ar"
-          ? record?.RegistartionDetails?.Event?.EventsNameA
-          : record?.RegistartionDetails?.Event?.EventsNameE}
+          ? record?.RaceResult?.RegistartionDetails?.Event?.EventsNameA
+          : record?.RaceResult?.RegistartionDetails?.Event?.EventsNameE}
       </TableBlackText>
     ),
   },
+
   {
     title: t("common:age_breed_check_table_column_Races"),
     dataIndex: "Races",
@@ -8298,8 +8299,8 @@ export let tahjeenHoldResultResultColumns = (
     render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>
         {locale === "ar"
-          ? record?.RegistartionDetails?.Races?.RaceNameA
-          : record?.RegistartionDetails?.Races?.RaceNameE}
+          ? record?.RaceResult?.RegistartionDetails?.Races?.RaceNameA
+          : record?.RaceResult?.RegistartionDetails?.Races?.RaceNameE}
       </TableBlackText>
     ),
   },
@@ -8310,10 +8311,144 @@ export let tahjeenHoldResultResultColumns = (
     render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>
         {locale === "ar"
-          ? record?.RegistartionDetails?.Round?.RoundNameA
-          : record?.RegistartionDetails?.Round?.RoundNameE}
+          ? record?.RaceResult?.RegistartionDetails?.Round?.RoundNameA
+          : record?.RaceResult?.RegistartionDetails?.Round?.RoundNameE}
       </TableBlackText>
     ),
+  },
+  {
+    title: t("common:age_breed_check_table_column_CamelCategoryName"),
+    dataIndex: "CamelCategoryName",
+    key: "CamelCategoryName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.RaceResult?.RegistartionDetails?.Camel?.CamelCategoryName ||
+          "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:race_results_table_column_FinalRank"),
+    dataIndex: "FinalRank",
+    key: "FinalRank",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.RaceResult?.FinalRank || " - "}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_camel_name"),
+    dataIndex: locale === "ar" ? "CamelNameA" : "CamelNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar"
+          ? record?.RaceResult?.RegistartionDetails?.Camel?.CamelNameA
+          : record?.RaceResult?.RegistartionDetails?.Camel?.CamelNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:search_camels_table_column_microchip_number"),
+    dataIndex: "MicrochipNumber",
+    key: "microchip_number",
+    render: (text: any, record: any, index: any) => (
+      <TableGreyText>
+        {record?.RaceResult?.RegistartionDetails?.Camel?.MicrochipNumber}
+      </TableGreyText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_ParticipantNumber"),
+    dataIndex: "DisplayParticipantNumber",
+    key: "DisplayParticipantNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {
+          record?.RaceResult?.RegistartionDetails?.Participants
+            ?.DisplayParticipantNumber
+        }
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training__table_column_ParticipantName"),
+    dataIndex: locale === "ar" ? "ParticipantNameA" : "ParticipantNameE",
+    key: "camel_name",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar"
+          ? record?.RaceResult?.RegistartionDetails?.Participants
+              ?.ParticipantNameA
+          : record?.RaceResult?.RegistartionDetails?.Participants
+              ?.ParticipantNameE}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:tahjeen_hold_result_table_column_PrizeAmount"),
+    dataIndex: "OtherPrize",
+    key: "OtherPrize",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.PrizeDetail?.CashAmount || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:tahjeen_hold_result_table_column_SettlementAmount"),
+    dataIndex: "OtherPrize",
+    key: "OtherPrize",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.PrizeDetail?.SettlementAmount || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:tahjeen_hold_result_table_column_ClaimSettlementAmount"),
+    dataIndex: "OtherPrize",
+    key: "OtherPrize",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.ClaimSettlementAmount || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:tahjeen_hold_result_table_column_PayableAmount"),
+    dataIndex: "OtherPrize",
+    key: "OtherPrize",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.PrizeDetail?.PayableAmount || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:re_rank_table_column_AgeCheckPending"),
+    dataIndex: "AgeCheckPending",
+    key: "AgeCheckPending",
+    align: "center",
+    render: (text: any, record: any, index: any) =>
+      record?.RaceResult?.RegistartionDetails?.Camel?.AgeCheckPending ? (
+        <Yes />
+      ) : (
+        <No />
+      ),
+  },
+  {
+    title: t("common:re_rank_table_column_BreedCheckPending"),
+    dataIndex: "BreedCheckPending",
+    key: "BreedCheckPending",
+    align: "center",
+    render: (text: any, record: any, index: any) =>
+      record?.RaceResult?.RegistartionDetails?.Camel?.BreedCheckPending ? (
+        <Yes />
+      ) : (
+        <No />
+      ),
   },
   {
     title: "",
@@ -8328,7 +8463,7 @@ export let tahjeenHoldResultResultColumns = (
             title={t("common:popup_confirm_alert_text")}
             description={t("common:tahjeen_hold_result_claim_confirm_text")}
             onConfirm={() => {
-              handleClaimTahjeenHoldResult(record?.Id);
+              handleClaimTahjeenHoldResult(record?.RaceResult?.Id);
             }}
             okText={t("common:popup_confirm_ok_text")}
             cancelText={t("common:popup_confirm_cancel_text")}
@@ -8342,7 +8477,7 @@ export let tahjeenHoldResultResultColumns = (
             title={t("common:popup_confirm_alert_text")}
             description={t("common:tahjeen_hold_result_validate_confirm_text")}
             onConfirm={() => {
-              handleValidateTahjeenHoldResult(record?.Id);
+              handleValidateTahjeenHoldResult(record?.RaceResult?.Id);
             }}
             okText={t("common:popup_confirm_ok_text")}
             cancelText={t("common:popup_confirm_cancel_text")}
@@ -8353,7 +8488,7 @@ export let tahjeenHoldResultResultColumns = (
         <Tooltip placement="top" title={t("common:table_tooltip_cancel")}>
           <Buttons.Ghost
             onClick={() => {
-              handleCancelTahjeenHoldResult(record?.Id);
+              handleCancelTahjeenHoldResult(record?.RaceResult?.Id);
             }}>
             <Icons.Cancel />
           </Buttons.Ghost>
@@ -8365,11 +8500,34 @@ export let tahjeenHoldResultResultColumns = (
 
 export let tahjeenHoldResultResultAdditionalColumns = (t: any, locale: any) => [
   {
-    title: t("common:events_table_column_AccountCode"),
+    title: t("common:tahjeen_hold_result_table_column_AccountCode"),
     dataIndex: "AccountCode",
     key: "AccountCode",
     render: (text: any, record: any, index: any) => (
-      <TableGreyText>{text || "-"}</TableGreyText>
+      <TableBlackText noWrap={false}>
+        {record?.RaceResult?.RegistartionDetails?.Event?.AccountCode || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:tahjeen_hold_result_table_column_AgeCheckContact"),
+    dataIndex: "AgeCheckContact",
+    key: "AgeCheckContact",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.RaceResult?.RegistartionDetails?.Camel?.AgeCheckContact || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:tahjeen_hold_result_table_column_BreedCheckContact"),
+    dataIndex: "BreedCheckContact",
+    key: "BreedCheckContact",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.RaceResult?.RegistartionDetails?.Camel?.BreedCheckContact ||
+          "-"}
+      </TableBlackText>
     ),
   },
 ];

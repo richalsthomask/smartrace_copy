@@ -1025,5 +1025,15 @@
   "tahjeen_hold_result_claim_confirm_text": "أنت على وشك بدء عملية المطالبة. هل تريد المتابعة؟",
   "tahjeen_hold_result_validate_confirm_text": "أنت على وشك التحقق من الجائزة المحددة التي هي حالياً محجوزة. بعد التحقق لن تتمكن من تعديل الجائزة. هل تؤكد؟",
   "tahjeen_hold_result_cancel_success": "تم إلغاء نتيجة التحجين المحجوزة بنجاح",
-  "tahjeen_hold_result_cancel_confirm_text": "سيتم إلغاء النتيجة المحددة. لا يمكنك التراجع عن هذه العملية. هل تؤكد؟"
+  "tahjeen_hold_result_cancel_confirm_text": "سيتم إلغاء النتيجة المحددة. لا يمكنك التراجع عن هذه العملية. هل تؤكد؟",
+  "tahjeen_hold_result_table_column_PrizeAmount": "مبلغ الجائزة",
+  "tahjeen_hold_result_table_column_SettlementAmount": "مبلغ التسوية",
+  "tahjeen_hold_result_table_column_ClaimSettlementAmount": "مبلغ تسوية المطالبة",
+  "tahjeen_hold_result_table_column_PayableAmount": "المبلغ المستحق الدفع",
+  "tahjeen_hold_result_cancel_modal_title": "تأكيد",
+  "tahjeen_hold_result_claim_success": "تم بدء عملية المطالبة بنجاح",
+  "tahjeen_hold_result_validate_success": "تم بدء عملية التحقق من الجائزة بنجاح",
+  "tahjeen_hold_result_table_column_AccountCode": "رمز الحساب",
+  "tahjeen_hold_result_table_column_AgeCheckContact": "جهة اتصال التحقق من العمر",
+  "tahjeen_hold_result_table_column_BreedCheckContact": "جهة اتصال التحقق من الفصيلة"
 }

@@ -9,6 +9,7 @@ import Inputs from "../../Inputs";
 import Buttons from "../../Buttons";
 import { formModalToggler } from "../../../store/slices/commonSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
+import { colors } from "../../../lib/constants";
 
 function CancelTahjeenHoldResultForm({
   cancelTahjeenHoldResult,
@@ -65,6 +66,7 @@ function CancelTahjeenHoldResultForm({
                   margin: 0,
                   fontSize: "16px",
                   fontWeight: "bold",
+                  color: colors.GREYOFDARKNESS,
                 }}>
                 {t("common:tahjeen_hold_result_cancel_confirm_text")}
               </p>
