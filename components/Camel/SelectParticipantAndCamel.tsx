@@ -14,6 +14,9 @@ import {
   getCamelSearchList,
   getParticipantSearchList,
   getTrainerSearchList,
+  resetCamelSearchList,
+  resetParticipantSearchList,
+  resetTrainerSearchList,
 } from "../../store/slices/commonSlice";
 import {
   getSelfTrainList,
@@ -319,14 +322,15 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
           }
         }}>
         {({ submitForm, resetForm, setFieldValue, values }) => (
-          <Form>
+          <Form layout="vertical">
             <Row gutter={[16, 8]}>
-              <Col xs={24} sm={24} md={12} lg={8} xl={6} xxl={6}>
+              <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
                 <FormField
                   showSearch
                   isSearchable
                   allowClear
                   onSelect={submitForm}
+                  onClear={() => dispatch(resetParticipantSearchList({}))}
                   name="participantId"
                   validateStatus={false}
                   submitButton={undefined}
@@ -357,12 +361,13 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                   ))}
                 </FormField>
               </Col>
-              <Col xs={24} sm={24} md={12} lg={8} xl={6} xxl={6}>
+              <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
                 <FormField
                   showSearch
                   isSearchable
                   allowClear
                   onSelect={submitForm}
+                  onClear={() => dispatch(resetCamelSearchList({}))}
                   name="microchipNumber"
                   validateStatus={false}
                   submitButton={undefined}
@@ -392,12 +397,13 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                 </FormField>
               </Col>
               {type === "camels" ? (
-                <Col xs={24} sm={24} md={12} lg={8} xl={6} xxl={6}>
+                <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
                   <FormField
                     showSearch
                     isSearchable
                     allowClear
                     onSelect={submitForm}
+                    onClear={() => dispatch(resetTrainerSearchList({}))}
                     name="trainerId"
                     validateStatus={false}
                     submitButton={undefined}
@@ -430,7 +436,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                 </Col>
               ) : null}
               {type === "ageCkeck" || type === "breedCkeck" ? (
-                <Col xs={24} sm={24} md={12} lg={8} xl={6} xxl={6}>
+                <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
                   <FormField
                     component={Inputs.Input}
                     name="applicationNumber"
@@ -481,7 +487,19 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                   </Col>
                 </Fragment>
               ) : null}
-              <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
+              <Col
+                xs={24}
+                sm={24}
+                md={12}
+                lg={8}
+                xl={4}
+                xxl={4}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "flex-start",
+                  marginTop: "5px",
+                }}>
                 <Buttons.Button onClick={submitForm}>
                   {t("common:button_text_search")}
                 </Buttons.Button>

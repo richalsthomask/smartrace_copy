@@ -153,16 +153,6 @@ function AgeCheckEditForm() {
               </Col>
               <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                 <ReadOnlyTextField
-                  label={t("common:age_check_details_owner")}
-                  value={
-                    locale === "ar"
-                      ? ageBreedCheckDetails?.ParticipantNameA || "-"
-                      : ageBreedCheckDetails?.ParticipantNameE || "-"
-                  }
-                />
-              </Col>
-              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                <ReadOnlyTextField
                   label={t("common:age_check_details_old_category")}
                   value={ageBreedCheckDetails?.CamelCategoryName || "-"}
                 />
@@ -179,51 +169,66 @@ function AgeCheckEditForm() {
                   value={ageBreedCheckDetails?.CamelCategoryLiveName || "-"}
                 />
               </Col>
+            </Row>
+            <Row gutter={[16, 8]} align="middle">
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:age_check_details_owner_number")}
+                  value={ageBreedCheckDetails?.DisplayParticipantNumber || "-"}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:age_check_details_owner")}
+                  value={
+                    locale === "ar"
+                      ? ageBreedCheckDetails?.ParticipantNameA || "-"
+                      : ageBreedCheckDetails?.ParticipantNameE || "-"
+                  }
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:age_check_details_trainer_number")}
+                  value={ageBreedCheckDetails?.DisplayTrainerNumber || "-"}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:age_check_details_trainer")}
+                  value={
+                    locale === "ar"
+                      ? ageBreedCheckDetails?.TrainerNameA || "-"
+                      : ageBreedCheckDetails?.TrainerNameE || "-"
+                  }
+                />
+              </Col>
               <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                 <ReadOnlyTextField
                   label={t("common:age_check_details_label_ContactNo")}
-                  value={ageBreedCheckDetails?.ContactNo || "-"}
+                  value={ageBreedCheckDetails?.ParticipantContactNo || "-"}
                 />
               </Col>
               <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                 <ReadOnlyTextField
                   label={t("common:age_check_details_label_IdCardNo")}
-                  value={ageBreedCheckDetails?.IdCardNo || "-"}
+                  value={ageBreedCheckDetails?.ParticipantIdCardNo || "-"}
                 />
               </Col>
               <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                <Row justify="start">
-                  <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                    <StyledCheckbox>
-                      <Checkbox
-                        checked={values?.IsBlocked === "True"}
-                        onChange={(e) => {
-                          if (e.target.checked) {
-                            setFieldValue("IsBlocked", "True");
-                          } else {
-                            setFieldValue("IsBlocked", "False");
-                          }
-                        }}>
-                        {t("form:age_check_label_IsBlocked")}
-                      </Checkbox>
-                    </StyledCheckbox>
-                  </Col>
-                  <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                    <StyledCheckbox>
-                      <Checkbox
-                        checked={values?.HoldResult === "True"}
-                        onChange={(e) => {
-                          if (e.target.checked) {
-                            setFieldValue("HoldResult", "True");
-                          } else {
-                            setFieldValue("HoldResult", "False");
-                          }
-                        }}>
-                        {t("form:age_check_label_HoldResult")}
-                      </Checkbox>
-                    </StyledCheckbox>
-                  </Col>
-                </Row>
+                <StyledCheckbox>
+                  <Checkbox
+                    checked={values?.IsBlocked === "True"}
+                    onChange={(e) => {
+                      if (e.target.checked) {
+                        setFieldValue("IsBlocked", "True");
+                      } else {
+                        setFieldValue("IsBlocked", "False");
+                      }
+                    }}>
+                    {t("form:age_check_label_IsBlocked")}
+                  </Checkbox>
+                </StyledCheckbox>
               </Col>
               <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                 <FormField
@@ -248,7 +253,23 @@ function AgeCheckEditForm() {
                   ))}
                 </FormField>
               </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <StyledCheckbox>
+                  <Checkbox
+                    checked={values?.HoldResult === "True"}
+                    onChange={(e) => {
+                      if (e.target.checked) {
+                        setFieldValue("HoldResult", "True");
+                      } else {
+                        setFieldValue("HoldResult", "False");
+                      }
+                    }}>
+                    {t("form:age_check_label_HoldResult")}
+                  </Checkbox>
+                </StyledCheckbox>
+              </Col>
             </Row>
+            <Space />
             <Row gutter={[16, 8]}>
               <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                 <ReadOnlyTextField
@@ -384,30 +405,31 @@ function AgeCheckEditForm() {
                 </FormField>
               </Col>
             </Row>
-            {ageBreedCheckDetails?.Status == 3 ||
-            ageBreedCheckDetails?.Status == 4 ? null : (
-              <Fragment>
-                <Divider />
-                <Row justify="end">
-                  <Col>
-                    <Space>
-                      <Buttons.Button
-                        filled={false}
-                        onClick={() => {
-                          back();
-                        }}>
-                        {t("common:button_text_cancel")}
-                      </Buttons.Button>
+
+            <Fragment>
+              <Divider />
+              <Row justify="end">
+                <Col>
+                  <Space>
+                    <Buttons.Button
+                      filled={false}
+                      onClick={() => {
+                        back();
+                      }}>
+                      {t("common:button_text_cancel")}
+                    </Buttons.Button>
+                    {ageBreedCheckDetails?.Status == 3 ||
+                    ageBreedCheckDetails?.Status == 4 ? null : (
                       <Buttons.Button
                         onClick={submitForm}
                         loading={isSubmitting}>
                         {t("common:button_text_save")}
                       </Buttons.Button>
-                    </Space>
-                  </Col>
-                </Row>
-              </Fragment>
-            )}
+                    )}
+                  </Space>
+                </Col>
+              </Row>
+            </Fragment>
           </Form>
         )}
       </Formik>

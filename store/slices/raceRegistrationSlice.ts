@@ -78,7 +78,7 @@ export const getCamelListForRegistration = createAsyncThunk(
 
 export const getCancelledRaceRegistrations = createAsyncThunk(
   "raceRegistration/getCancelledRaceRegistrations",
-  async (params: any) => {
+  async (params: any, { dispatch }) => {
     try {
       const response = await axiosInstance.get(
         "Events/getCancelledRaceRegistrations",
@@ -86,8 +86,18 @@ export const getCancelledRaceRegistrations = createAsyncThunk(
           params,
         }
       );
+      console.log("response", response);
+      if (_.isNull(response?.data?.data)) {
+        dispatch(
+          createNotification({
+            message: response?.data?.message,
+            type: "error",
+          })
+        );
+      }
       return response?.data;
     } catch (error: any) {
+      console.log("error", error, error?.response);
       throw error; // Rethrow the error to propagate it to the rejected case
     }
   }

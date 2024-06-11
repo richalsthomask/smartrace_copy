@@ -170,10 +170,9 @@ function FilterForm() {
           }) as any
         );
         dispatch(setFilters(payload));
-      }}
-    >
+      }}>
       {({ submitForm, resetForm }) => (
-        <Form autoComplete="off">
+        <Form autoComplete="off" layout="vertical">
           <Row gutter={[16, 8]}>
             <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
               <FormField
@@ -192,15 +191,13 @@ function FilterForm() {
                 label={t("form:registration_summary_filter_label_participant")}
                 placeholder={t(
                   "form:registration_summary_filter_placeholder_participant"
-                )}
-              >
+                )}>
                 {participantsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-list-item-${
                       item?.ParticipantId + "-" + index
                     }`}
-                    value={item?.ParticipantId}
-                  >
+                    value={item?.ParticipantId}>
                     {item?.CountryOfRegistrationCode +
                       " - " +
                       item?.ParticipantNumber +
@@ -227,15 +224,13 @@ function FilterForm() {
                 label={t("form:registration_summary_filter_label_microchip")}
                 placeholder={t(
                   "form:registration_summary_filter_placeholder_microchip"
-                )}
-              >
+                )}>
                 {camelsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-list-item-${
                       item?.CamelId + "-" + item?.MicrochipNumber + "-" + index
                     }`}
-                    value={item?.MicrochipNumber}
-                  >
+                    value={item?.MicrochipNumber}>
                     {item?.MicrochipNumber + " - " + item?.CamelName}
                   </SelectOption.Option>
                 ))}
@@ -286,15 +281,13 @@ function FilterForm() {
                 )}
                 onSelect={(value: any) => {
                   dispatch(getRaceListByEvent({ eventId: value }) as any);
-                }}
-              >
+                }}>
                 {eventListForRace?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`events-for-race-list-item-${
                       item?.Id + "-" + item?.EventsNameA + index
                     }`}
-                    value={item?.Id}
-                  >
+                    value={item?.Id}>
                     {locale === "ar" ? item?.EventsNameA : item?.EventsNameE}
                   </SelectOption.Option>
                 ))}
@@ -315,15 +308,13 @@ function FilterForm() {
                 )}
                 onSelect={(value: any) => {
                   dispatch(getRoundListByRace({ raceId: value }) as any);
-                }}
-              >
+                }}>
                 {raceListByEvent?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`races-for-race-list-item-${
                       item?.Id + "-" + item?.RaceNameA + index
                     }`}
-                    value={item?.Id}
-                  >
+                    value={item?.Id}>
                     {locale === "ar" ? item?.RaceNameA : item?.RaceNameE}
                   </SelectOption.Option>
                 ))}
@@ -341,21 +332,31 @@ function FilterForm() {
                 label={t("form:registration_summary_filter_label_Round")}
                 placeholder={t(
                   "form:registration_summary_filter_placeholder_Round"
-                )}
-              >
+                )}>
                 {roundListByRace?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`rounds-for-race-list-item-${
                       item?.Id + "-" + item?.RoundNameA + index
                     }`}
-                    value={item?.IdLong}
-                  >
+                    value={item?.IdLong}>
                     {locale === "ar" ? item?.RoundNameA : item?.RoundNameE}
                   </SelectOption.Option>
                 ))}
               </FormField>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col
+              xs={24}
+              sm={24}
+              md={24}
+              lg={24}
+              xl={6}
+              xxl={6}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-start",
+                marginTop: "5px",
+              }}>
               <Space>
                 <Buttons.Button
                   onClick={() => {
@@ -363,8 +364,7 @@ function FilterForm() {
                     dispatch(setFilters({}));
                     dispatch(resetCancelledRaceRegistrations());
                   }}
-                  filled={false}
-                >
+                  filled={false}>
                   {t("common:button_text_clear")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm}>

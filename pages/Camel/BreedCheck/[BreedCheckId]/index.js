@@ -22,6 +22,7 @@ import BreedCheckAppointments from "../../../../components/Camel/BreedCheck/Bree
 import BreedCheckInProgressResults from "../../../../components/Camel/BreedCheck/BreedCheckInProgressResults";
 import BreedCheckEditForm from "../../../../components/Camel/BreedCheck/BreedCheckEditForm";
 import { FormLoader } from "../../../../components/Loaders";
+import Buttons from "../../../../components/Buttons";
 
 function EditBreedCheck() {
   const router = useRouter();
@@ -29,9 +30,14 @@ function EditBreedCheck() {
   const dispatch = useDispatch();
 
   const [loading, setLoading] = useState(true);
+  const [showInprogressResultsTable, setShowInprogressResultsTable] =
+    useState(false);
 
-  const { ageBreedCheckDetails, ageBreedCheckDetailsFetchingStatus } =
-    useSelector((state) => state.ageBreedCheck);
+  const {
+    ageBreedCheckDetails,
+    ageBreedCheckDetailsFetchingStatus,
+    ageBreedCheckInProgressResults,
+  } = useSelector((state) => state.ageBreedCheck);
 
   useEffect(() => {
     if (router.isReady) {
@@ -62,6 +68,9 @@ function EditBreedCheck() {
       //     })
       //   );
       // }
+      if (ageBreedCheckInProgressResults?.length > 0) {
+        setShowInprogressResultsTable(true);
+      }
       setLoading(false);
     }
   }, [ageBreedCheckDetails, ageBreedCheckDetailsFetchingStatus, dispatch]);
@@ -92,11 +101,20 @@ function EditBreedCheck() {
           },
           { title: t("common:bread_crumb_title_edit_breed_check") },
         ]}
+        buttonSectionChildren={
+          <Buttons.Button
+            filled={false}
+            onClick={() => {
+              router.back();
+            }}>
+            {t("common:button_text_back")}
+          </Buttons.Button>
+        }
       />
       <Card>
         <BreedCheckEditForm />
       </Card>
-      {ageBreedCheckDetails?.InProgressResultsCount > 0 && (
+      {showInprogressResultsTable && (
         <Fragment>
           <Divider />
           <BreedCheckInProgressResults />

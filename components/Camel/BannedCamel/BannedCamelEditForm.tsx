@@ -51,17 +51,17 @@ function BannedCamelEditForm() {
   }, [bannedCamel, bannedCamelFetchingStatus]);
 
   const bannedCamelSchema = Yup.object().shape({
-    periodFrom: Yup.string().required(() =>
-      t("validation:banned_camel_periodFrom_required")
+    PeriodFrom: Yup.string().required(() =>
+      t("validation:banned_camel_PeriodFrom_required")
     ),
-    periodTo: Yup.string()
-      .required(() => t("validation:banned_camel_periodTo_required"))
+    PeriodTo: Yup.string()
+      .required(() => t("validation:banned_camel_PeriodTo_required"))
       .test(
         "is-after-periodFrom",
-        () => t("validation:banned_camel_periodTo_after_periodFrom"),
+        () => t("validation:banned_camel_PeriodTo_after_PeriodFrom"),
         function (value) {
-          const { periodFrom } = this.parent;
-          return moment(value).isAfter(moment(periodFrom));
+          const { PeriodFrom } = this.parent;
+          return moment(value).isAfter(moment(PeriodFrom));
         }
       ),
   });
@@ -150,7 +150,11 @@ function BannedCamelEditForm() {
                   ? bannedCamel?.CamelId
                   : null,
               PeriodFrom: bannedCamel ? dayjs(bannedCamel?.PeriodFrom) : "",
-              PeriodTo: bannedCamel ? dayjs(bannedCamel?.PeriodTo) : "",
+              PeriodTo: bannedCamel
+                ? bannedCamel?.PeriodTo
+                  ? dayjs(bannedCamel?.PeriodTo)
+                  : null
+                : "",
               BanReasonDescription: bannedCamel
                 ? bannedCamel?.BanReasonDescription
                 : "",
@@ -163,12 +167,11 @@ function BannedCamelEditForm() {
                 ...data,
                 CamelId: bannedCamel?.CamelId,
                 Id: bannedCamel?.Id,
-                PeriodFrom: dayjs(data?.PeriodFrom).format("DD/MM/YYYY"),
-                PeriodTo: dayjs(data?.PeriodTo).format("DD/MM/YYYY"),
+                PeriodFrom: dayjs(data?.PeriodFrom).format("YYYY-MM-DD"),
+                PeriodTo: dayjs(data?.PeriodTo).format("YYYY-MM-DD"),
               };
               updateData(payload, setErrors, resetForm, setSubmitting);
-            }}
-          >
+            }}>
             {({
               submitForm,
               resetForm,
@@ -204,8 +207,7 @@ function BannedCamelEditForm() {
                       )}
                       placeholder={t(
                         "common:select_participant_and_camel_placeholder_camel"
-                      )}
-                    >
+                      )}>
                       {camelsList?.map((item: any, index: any) => (
                         <SelectOption.Option
                           key={`camel-list-item-${
@@ -215,8 +217,7 @@ function BannedCamelEditForm() {
                             "-" +
                             index
                           }`}
-                          value={item?.CamelId}
-                        >
+                          value={item?.CamelId}>
                           {item?.MicrochipNumber + " - " + item?.CamelName}
                         </SelectOption.Option>
                       ))}
@@ -230,13 +231,13 @@ function BannedCamelEditForm() {
                   </Col>
                   <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                     <ReadOnlyTextField
-                      label={t("common:breed_check_details_owner_number")}
+                      label={t("common:breed_check_details_ParticipantNumber")}
                       value={bannedCamel?.DisplayParticipantNumber || "-"}
                     />
                   </Col>
                   <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                     <ReadOnlyTextField
-                      label={t("common:age_check_details_owner")}
+                      label={t("common:age_check_details_Participant")}
                       value={
                         locale === "ar"
                           ? bannedCamel?.ParticipantNameA || "-"
@@ -252,7 +253,7 @@ function BannedCamelEditForm() {
                   </Col>
                   <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                     <ReadOnlyTextField
-                      label={t("common:breed_check_details_trainer")}
+                      label={t("common:breed_check_details_trainer_name")}
                       value={
                         locale === "ar"
                           ? bannedCamel?.TrainerNameA || "-"
@@ -323,16 +324,16 @@ function BannedCamelEditForm() {
                       allowClear
                       loading={banTransactionReasonListStatus === "loading"}
                       label={t("form:banned_camel_label_BanReason")}
-                      placeholder={t("form:banned_camel_placeholder_BanReason")}
-                    >
+                      placeholder={t(
+                        "form:banned_camel_placeholder_BanReason"
+                      )}>
                       {banTransactionReasonList?.map(
                         (item: any, index: any) => (
                           <SelectOption.Option
                             key={`camel-gender-list-item-${
                               item?.id + "-" + item?.name + index
                             }`}
-                            value={item?.id}
-                          >
+                            value={item?.id}>
                             {item?.name}
                           </SelectOption.Option>
                         )
@@ -362,14 +363,12 @@ function BannedCamelEditForm() {
                           dispatch(formModalTwoToggler(false));
                           dispatch(resetCamel());
                           dispatch(resetCamelSearchList({}));
-                        }}
-                      >
+                        }}>
                         {t("common:button_text_cancel")}
                       </Buttons.Button>
                       <Buttons.Button
                         onClick={submitForm}
-                        loading={isSubmitting}
-                      >
+                        loading={isSubmitting}>
                         {t("common:button_text_save")}
                       </Buttons.Button>
                     </Space>

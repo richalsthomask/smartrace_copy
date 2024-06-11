@@ -122,8 +122,7 @@ function SelfTrainingForm() {
               camelId: data?.camelId,
             }) as any
           );
-        }}
-      >
+        }}>
         {({ submitForm, resetForm, setFieldValue, values }) => (
           <Form layout="vertical" autoComplete="off">
             <Row gutter={[16, 8]}>
@@ -142,8 +141,7 @@ function SelfTrainingForm() {
                   onSearchClick={handleCamelSearchClick}
                   loading={camelListStatus === "loading"}
                   label={t("form:age_check_and_camel_label_camel")}
-                  placeholder={t("form:age_check_and_camel_placeholder_camel")}
-                >
+                  placeholder={t("form:age_check_and_camel_placeholder_camel")}>
                   {camelsList?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`camel-list-item-${
@@ -153,8 +151,7 @@ function SelfTrainingForm() {
                         "-" +
                         index
                       }`}
-                      value={item?.CamelId}
-                    >
+                      value={item?.CamelId}>
                       {item?.MicrochipNumber + " - " + item?.CamelName}
                     </SelectOption.Option>
                   ))}
@@ -182,12 +179,11 @@ function SelfTrainingForm() {
               CamelId: camel?.Id,
             };
             saveData(payload, setErrors, resetForm, setSubmitting);
-          }}
-        >
+          }}>
           {({ submitForm, resetForm, setFieldValue, values, isSubmitting }) => (
             <Form layout="vertical" autoComplete="off">
               <Row gutter={[16, 8]}>
-                <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
                   <ReadOnlyTextField
                     label={t("common:local_camels_camel_name")}
                     value={
@@ -213,13 +209,13 @@ function SelfTrainingForm() {
                 </Col>
                 <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                   <ReadOnlyTextField
-                    label={t("common:breed_check_details_owner_number")}
+                    label={t("common:breed_check_details_ParticipantNumber")}
                     value={camel?.DisplayParticipantNumber || "-"}
                   />
                 </Col>
                 <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                   <ReadOnlyTextField
-                    label={t("common:age_check_details_owner")}
+                    label={t("common:age_check_details_Participant")}
                     value={
                       locale === "ar"
                         ? camel?.ParticipantA || "-"
@@ -235,7 +231,7 @@ function SelfTrainingForm() {
                 </Col>
                 <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                   <ReadOnlyTextField
-                    label={t("common:breed_check_details_trainer")}
+                    label={t("common:breed_check_details_trainer_name")}
                     value={
                       locale === "ar"
                         ? camel?.TrainerNameA || "-"
@@ -278,8 +274,7 @@ function SelfTrainingForm() {
                       onClick={() => {
                         dispatch(formModalToggler(false));
                         dispatch(resetCamel());
-                      }}
-                    >
+                      }}>
                       {t("common:button_text_cancel")}
                     </Buttons.Button>
                     <Buttons.Button onClick={submitForm} loading={isSubmitting}>

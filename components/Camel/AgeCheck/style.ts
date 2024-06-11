@@ -29,7 +29,7 @@ export const RadioGroupWrapper = styled.div`
 `;
 
 export const StyledCheckbox = styled.div`
-  /* margin-bottom: 20px; */
+  margin-bottom: 20px;
   .ant-checkbox-checked .ant-checkbox-inner {
     background-color: ${(props) => props.theme.colors.NOTYOCHEESE} !important;
     border-color: ${(props) => props.theme.colors.NOTYOCHEESE} !important;

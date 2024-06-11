@@ -1,3 +1,4 @@
+import { message } from "antd";
 import axios from "axios";
 import Router from "next/router";
 import { toast } from "react-toastify";
@@ -78,22 +79,64 @@ axiosInstance.interceptors.response?.use(
 
       return Promise.reject(error?.response?.data);
     } else if (error?.code === "ERR_NETWORK") {
-      Router.push({
-        pathname: "/error",
-        query: {
-          ErrorCode: "ERR_NETWORK",
-        },
+      setTimeout(() => {
+        Router.push({
+          pathname: "/error",
+          query: {
+            ErrorCode: JSON.stringify(error),
+          },
+        });
+      }, 5000);
+      toast.error(error?.response?.data?.Message, {
+        position: "top-right",
+        autoClose: 30000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
       });
     } else if (error?.response?.status === 422 && error?.response?.data) {
       return Promise.reject(error?.response?.data);
     } else if (error?.response?.status === 500) {
-      Router.push({
-        pathname: "/500",
+      setTimeout(() => {
+        Router.push({
+          pathname: "/500",
+          query: {
+            ErrorCode: JSON.stringify(error),
+          },
+        });
+      }, 5000);
+      toast.error(error?.response?.data?.Message, {
+        position: "top-right",
+        autoClose: 30000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
       });
+      return Promise.reject(error?.response?.data);
     } else if (error?.response?.status === 400) {
-      Router.push({
-        pathname: "/400",
+      console.log("error===>", error);
+      // Call another API in this block
+      try {
+        const response = await axiosInstance.post("EventLog/logError", {
+          message: JSON.stringify(error),
+        });
+      } catch (newError) {
+        console.error("Error calling another API:", newError);
+      }
+      toast.error(error?.response?.data?.Message, {
+        position: "top-right",
+        autoClose: 30000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
       });
+      return Promise.reject(error?.response?.data);
     } else {
       Router.push({
         pathname: "/error",

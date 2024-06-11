@@ -58,6 +58,7 @@ import DownloadingIcon from "./DownloadingIcon";
 import LogoutIcon from "./LogoutIcon";
 import ClaimIcon from "./Claim";
 import ValidateIcon from "./Validate";
+import AppsMoreIcon from "./AppsMore";
 
 const Icons = {
   CPU: CPUIcon,
@@ -125,6 +126,7 @@ const Icons = {
   Logout: LogoutIcon,
   Claim: ClaimIcon,
   Validate: ValidateIcon,
+  AppsMore: AppsMoreIcon,
 };
 
 export default Icons;

@@ -117,6 +117,36 @@ export const bulkQualificationStatusUpdate = createAsyncThunk(
   }
 );
 
+export const qualificationStatusUpdate = createAsyncThunk(
+  "qualification/qualificationStatusUpdate",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Camel/qualificationStatusUpdate",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
 export const deleteQualification = createAsyncThunk(
   "qualification/deleteQualification",
   async (data: any, { dispatch, rejectWithValue }) => {
@@ -229,6 +259,44 @@ const qualificationSlice = createSlice({
       )
       .addCase(
         bulkQualificationStatusUpdate.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      )
+      .addCase(qualificationStatusUpdate.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        qualificationStatusUpdate.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+            const Id = action?.meta?.arg?.Id;
+            const existingQualificationCamelIndex = _.findIndex(
+              state.qualificationCamels,
+              {
+                Id,
+              }
+            );
+            if (existingQualificationCamelIndex > -1) {
+              const tempQualificationCamelList = [...state.qualificationCamels];
+              const updatedObj = {
+                ...tempQualificationCamelList[existingQualificationCamelIndex],
+                Status:
+                  tempQualificationCamelList[existingQualificationCamelIndex]
+                    .Status === 1
+                    ? 0
+                    : 1,
+              };
+              state.qualificationCamels[existingQualificationCamelIndex] =
+                updatedObj;
+            }
+          }
+        }
+      )
+      .addCase(
+        qualificationStatusUpdate.rejected,
         (state, action: PayloadAction<any>) => {
           state.error = action?.payload;
           state.message = action?.payload?.Message;

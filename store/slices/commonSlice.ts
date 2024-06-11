@@ -505,6 +505,12 @@ const commonSlice = createSlice({
     resetCamelSearchList: (state, action) => {
       state.camelsList = [];
     },
+    resetParticipantSearchList: (state, action) => {
+      state.participantsList = [];
+    },
+    resetTrainerSearchList: (state, action) => {
+      state.trainersList = [];
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -1061,4 +1067,6 @@ export const {
   setFilteredCamelsList,
   setFilteredParticipantsList,
   resetCamelSearchList,
+  resetParticipantSearchList,
+  resetTrainerSearchList,
 } = commonSlice.actions;

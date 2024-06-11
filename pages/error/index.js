@@ -19,15 +19,10 @@ function ErrorPage() {
 
   useEffect(() => {
     if (router.isReady) {
-      if (router.query.ErrorCode === "ERR_NETWORK") {
-        dispatch(
-          logError({
-            message:
-              "Currentlty unable to handle your request! Please be patient or try again later.",
-          })
-        );
-      } else if (router.query.ErrorCode === "SERVER_ERROR") {
+      if (router.query.ErrorCode === "SERVER_ERROR") {
         dispatch(logError({ message: "Server unavailable" }));
+      } else {
+        dispatch(logError({ message: router.query.ErrorCode }));
       }
     }
   }, [dispatch, router]);
@@ -41,8 +36,7 @@ function ErrorPage() {
         alignItems: "center",
         justifyContent: "center",
         background: "#fff",
-      }}
-    >
+      }}>
       <Result
         icon={
           <Image

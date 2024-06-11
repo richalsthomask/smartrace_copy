@@ -13,12 +13,16 @@ import SelfTrainingFormModal from "./SelfTrainingFormModal";
 import React, { Fragment, useEffect, useState } from "react";
 import { exportTableToExcel } from "../../../lib/exportUtils";
 import SelectParticipantAndCamel from "../SelectParticipantAndCamel";
-import { getSelfTrainList } from "../../../store/slices/selfTrainingSlice";
+import {
+  deleteSelfTrainCamel,
+  getSelfTrainList,
+} from "../../../store/slices/selfTrainingSlice";
 import {
   selfTrainingCamelsAdditionalColumns,
   selfTrainingCamelsColumns,
 } from "../../../lib/columns";
 import _ from "lodash";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
 
 function SelfTraining() {
   const router = useRouter();
@@ -28,8 +32,30 @@ function SelfTraining() {
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [fetchDataNow, setFetchDataNow] = useState(false);
+
+  const deleteSelfTrainById = async (id: any) => {
+    const resultAction = await dispatch(
+      deleteSelfTrainCamel({ Id: id }) as any
+    );
+    if (deleteSelfTrainCamel.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message:
+            resultAction?.payload?.message ||
+            t("common:self_train_single_deleted_successfully"),
+          type: "success",
+        })
+      );
+    }
+  };
+
   const [columns, setColumns] = useState(
-    selfTrainingCamelsColumns(t, router?.locale)
+    selfTrainingCamelsColumns(
+      t,
+      router?.locale,
+      router?.pathname,
+      deleteSelfTrainById
+    )
   );
 
   const {
@@ -111,8 +137,7 @@ function SelfTraining() {
             )}
             additionalButtons={false}
           />
-        }
-      >
+        }>
         {fetchingStatus === "loading" ? (
           <TableLoader />
         ) : selfTrainCamels?.length < 1 ? (

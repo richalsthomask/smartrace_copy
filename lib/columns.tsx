@@ -448,7 +448,12 @@ export let searchCamelsAdditionalColumns = (t: any, locale: any) => [
   },
 ];
 
-export let selfTrainingCamelsColumns = (t: any, locale: any) => [
+export let selfTrainingCamelsColumns = (
+  t: any,
+  locale: any,
+  pathname: string,
+  deleteSelfTrainById: any
+) => [
   {
     title: t("common:self_training__table_column_camel_name"),
     dataIndex: locale === "ar" ? "CamelNameA" : "CamelNameE",
@@ -513,9 +518,8 @@ export let selfTrainingCamelsColumns = (t: any, locale: any) => [
     title: t("common:self_training__table_table_StatusName"),
     dataIndex: "StatusName",
     key: "StatusName",
-    render: (text: any, record: any, index: any) => (
-      <TableBlackText noWrap={false}>{text}</TableBlackText>
-    ),
+    render: (text: any, record: any, index: any) =>
+      record?.Status === 1 ? <Active /> : <Inactive />,
   },
   {
     title: t("common:self_training__table_column_Lock"),
@@ -550,6 +554,28 @@ export let selfTrainingCamelsColumns = (t: any, locale: any) => [
     render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>{text || " - "}</TableBlackText>
     ),
+  },
+  {
+    title: "",
+    dataIndex: "DeleteQualification",
+    key: "Action",
+    render: (text: any, record: any, index: any) =>
+      useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Delete") &&
+      record?.Status == 1 &&
+      record?.Source === "DXB" ? (
+        <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+          <Popconfirm
+            placement="bottom"
+            title={t("common:popup_confirm_alert_text")}
+            description={t("common:self_train_single_delete_confirm_text")}
+            onConfirm={() => deleteSelfTrainById(record?.Id)}
+            okText={t("common:popup_confirm_ok_text")}
+            cancelText={t("common:popup_confirm_cancel_text")}
+            loading={false}>
+            <Icons.Trash />
+          </Popconfirm>
+        </Tooltip>
+      ) : null,
   },
 ];
 
@@ -602,7 +628,8 @@ export let qualificationCamelsColumns = (
   t: any,
   locale: any,
   pathname: any,
-  deleteQualificationById: any
+  deleteQualificationById: any,
+  handleQualifiedCamelStatus: any
 ) => [
   {
     title: t("common:self_training__table_column_camel_name"),
@@ -661,7 +688,33 @@ export let qualificationCamelsColumns = (
     dataIndex: "Status",
     key: "Status",
     render: (text: any, record: any, index: any) =>
-      text == 1 ? <Active /> : <Inactive />,
+      record?.Status === 1 ? (
+        <Tooltip placement="top" title={record?.StatusName}>
+          <Popconfirm
+            placement="bottom"
+            title={t("common:popup_confirm_alert_text")}
+            description={t("common:qualified_camel_deactivate_confirm_text")}
+            onConfirm={() => handleQualifiedCamelStatus(record)}
+            okText={t("common:popup_confirm_ok_text")}
+            cancelText={t("common:popup_confirm_cancel_text")}
+            loading={false}>
+            <Icons.SuccessFilled />
+          </Popconfirm>
+        </Tooltip>
+      ) : (
+        <Tooltip placement="top" title={record?.StatusName}>
+          <Popconfirm
+            placement="bottom"
+            title={t("common:popup_confirm_alert_text")}
+            description={t("common:qualified_camel_activate_confirm_text")}
+            onConfirm={() => handleQualifiedCamelStatus(record)}
+            okText={t("common:popup_confirm_ok_text")}
+            cancelText={t("common:popup_confirm_cancel_text")}
+            loading={false}>
+            <Icons.CloseFilled />
+          </Popconfirm>
+        </Tooltip>
+      ),
   },
   {
     title: t("common:self_training__table_column_source"),

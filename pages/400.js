@@ -21,7 +21,7 @@ function Custom404Page() {
     if (router.isReady) {
       dispatch(
         logError({
-          message: "Bad request",
+          message: router.query.ErrorCode,
         })
       );
     }
@@ -36,8 +36,7 @@ function Custom404Page() {
         alignItems: "center",
         justifyContent: "center",
         background: "#fff",
-      }}
-    >
+      }}>
       <Result
         icon={
           <Image
@@ -54,7 +53,11 @@ function Custom404Page() {
             {errorLogSubmitting ? (
               <Skeleton.Button active block />
             ) : (
-              <p>{t("common:error_page_reference_number", { ref: message })}</p>
+              <div>
+                <p>
+                  {t("common:error_page_reference_number", { ref: message })}
+                </p>
+              </div>
             )}
           </div>
         }

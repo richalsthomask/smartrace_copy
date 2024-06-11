@@ -21,8 +21,7 @@ function Custom500Page() {
     if (router.isReady) {
       dispatch(
         logError({
-          message:
-            "The server encountered an unexpected condition that prevented it from fulfilling the request",
+          message: router.query.ErrorCode,
         })
       );
     }
@@ -37,8 +36,7 @@ function Custom500Page() {
         alignItems: "center",
         justifyContent: "center",
         background: "#fff",
-      }}
-    >
+      }}>
       <Result
         icon={
           <Image

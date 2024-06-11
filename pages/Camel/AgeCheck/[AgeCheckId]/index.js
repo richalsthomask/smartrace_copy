@@ -22,6 +22,7 @@ import {
 import AgeCheckAppointments from "../../../../components/Camel/AgeCheck/AgeCheckAppointments";
 import AgeCheckInProgressResults from "../../../../components/Camel/AgeCheck/AgeCheckInProgressResults";
 import { FormLoader } from "../../../../components/Loaders";
+import Buttons from "../../../../components/Buttons";
 
 function EditAgeCheck() {
   const router = useRouter();
@@ -29,9 +30,14 @@ function EditAgeCheck() {
   const dispatch = useDispatch();
 
   const [loading, setLoading] = useState(true);
+  const [showInprogressResultsTable, setShowInprogressResultsTable] =
+    useState(false);
 
-  const { ageBreedCheckDetails, ageBreedCheckDetailsFetchingStatus } =
-    useSelector((state) => state.ageBreedCheck);
+  const {
+    ageBreedCheckDetails,
+    ageBreedCheckDetailsFetchingStatus,
+    ageBreedCheckInProgressResults,
+  } = useSelector((state) => state.ageBreedCheck);
 
   useEffect(() => {
     if (router.isReady) {
@@ -62,6 +68,9 @@ function EditAgeCheck() {
       //     })
       //   );
       // }
+      if (ageBreedCheckInProgressResults?.length > 0) {
+        setShowInprogressResultsTable(true);
+      }
       setLoading(false);
     }
   }, [ageBreedCheckDetails, ageBreedCheckDetailsFetchingStatus, dispatch]);
@@ -75,7 +84,11 @@ function EditAgeCheck() {
       </Layout>
     );
   }
-
+  console.log(
+    "ageBreedCheckInProgressResults",
+    ageBreedCheckInProgressResults?.length > 0,
+    showInprogressResultsTable
+  );
   return (
     <MainLayout>
       <ContentHeader
@@ -92,11 +105,20 @@ function EditAgeCheck() {
           },
           { title: t("common:bread_crumb_title_edit_age_check") },
         ]}
+        buttonSectionChildren={
+          <Buttons.Button
+            filled={false}
+            onClick={() => {
+              router.back();
+            }}>
+            {t("common:button_text_back")}
+          </Buttons.Button>
+        }
       />
       <Card>
         <AgeCheckEditForm />
       </Card>
-      {ageBreedCheckDetails?.InProgressResultsCount > 0 && (
+      {showInprogressResultsTable && (
         <Fragment>
           <Divider />
           <AgeCheckInProgressResults />

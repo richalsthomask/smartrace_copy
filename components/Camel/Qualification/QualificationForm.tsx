@@ -93,9 +93,9 @@ function QualificationForm() {
       resetForm();
       dispatch(
         createNotification({
-          message: t(
-            "common:qualification_new_qualification_created_successfully"
-          ),
+          message:
+            resultAction?.payload?.message ||
+            t("common:qualification_new_qualification_created_successfully"),
           type: "success",
         })
       );
@@ -119,8 +119,7 @@ function QualificationForm() {
             }) as any
           );
           dispatch(getEventsListForRace({}) as any);
-        }}
-      >
+        }}>
         {({ submitForm, resetForm, setFieldValue, values }) => (
           <Form layout="vertical" autoComplete="off">
             <Row gutter={[16, 8]}>
@@ -139,8 +138,7 @@ function QualificationForm() {
                   onSearchClick={handleCamelSearchClick}
                   loading={camelListStatus === "loading"}
                   label={t("form:age_check_and_camel_label_camel")}
-                  placeholder={t("form:age_check_and_camel_placeholder_camel")}
-                >
+                  placeholder={t("form:age_check_and_camel_placeholder_camel")}>
                   {camelsList?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`camel-list-item-${
@@ -150,8 +148,7 @@ function QualificationForm() {
                         "-" +
                         index
                       }`}
-                      value={item?.CamelId}
-                    >
+                      value={item?.CamelId}>
                       {item?.MicrochipNumber + " - " + item?.CamelName}
                     </SelectOption.Option>
                   ))}
@@ -176,12 +173,11 @@ function QualificationForm() {
               CamelId: camel?.Id,
             };
             saveData(payload, setErrors, resetForm, setSubmitting);
-          }}
-        >
+          }}>
           {({ submitForm, resetForm, setFieldValue, values, isSubmitting }) => (
             <Form layout="vertical" autoComplete="off">
               <Row gutter={[16, 8]}>
-                <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
                   <FormField
                     showSearch
                     name="EventId"
@@ -191,15 +187,13 @@ function QualificationForm() {
                     optionFilterProp="children"
                     loading={eventListForRaceStatus === "loading"}
                     label={t("form:qualification_label_EventId")}
-                    placeholder={t("form:qualification_placeholder_EventId")}
-                  >
+                    placeholder={t("form:qualification_placeholder_EventId")}>
                     {eventListForRace?.map((item: any, index: any) => (
                       <SelectOption.Option
                         key={`events-for-race-list-item-${
                           item?.Id + "-" + item?.EventsNameA + index
                         }`}
-                        value={item?.Id}
-                      >
+                        value={item?.Id}>
                         {locale === "ar"
                           ? item?.EventsNameA
                           : item?.EventsNameE}
@@ -239,13 +233,13 @@ function QualificationForm() {
                 </Col>
                 <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                   <ReadOnlyTextField
-                    label={t("common:breed_check_details_owner_number")}
+                    label={t("common:breed_check_details_ParticipantNumber")}
                     value={camel?.DisplayParticipantNumber || "-"}
                   />
                 </Col>
                 <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                   <ReadOnlyTextField
-                    label={t("common:age_check_details_owner")}
+                    label={t("common:age_check_details_Participant")}
                     value={
                       locale === "ar"
                         ? camel?.ParticipantA || "-"
@@ -261,7 +255,7 @@ function QualificationForm() {
                 </Col>
                 <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                   <ReadOnlyTextField
-                    label={t("common:breed_check_details_trainer")}
+                    label={t("common:breed_check_details_trainer_name")}
                     value={
                       locale === "ar"
                         ? camel?.TrainerNameA || "-"
@@ -279,8 +273,7 @@ function QualificationForm() {
                       onClick={() => {
                         dispatch(formModalToggler(false));
                         dispatch(resetCamel());
-                      }}
-                    >
+                      }}>
                       {t("common:button_text_cancel")}
                     </Buttons.Button>
                     <Buttons.Button onClick={submitForm} loading={isSubmitting}>

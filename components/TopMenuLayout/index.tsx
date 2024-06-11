@@ -9,6 +9,7 @@ import { RightBlock, TopMenuStyled } from "./style";
 import useMenu from "../../hooks/useMenu";
 import { getOpenKeys } from "../../lib/utils";
 import { Url } from "next/dist/shared/lib/router/router";
+import Icons from "../Icons";
 
 const { Header, Content, Footer } = Layout;
 
@@ -26,8 +27,7 @@ function TopMenuLayout({ children }: { children: React.ReactNode }) {
             height: 76,
             display: "flex",
             alignItems: "center",
-          }}
-        >
+          }}>
           <div className="logo-vertical">
             <Image
               src={"/footer-logo 2.svg"}
@@ -77,6 +77,7 @@ const TopMenu = () => {
         className="custom-topbar-menu"
         items={menus}
         onClick={handleMenuClick}
+        overflowedIndicator={<Icons.AppsMore />}
         // defaultOpenKeys={getOpenKeys(router.pathname)}
       />
     </TopMenuStyled>

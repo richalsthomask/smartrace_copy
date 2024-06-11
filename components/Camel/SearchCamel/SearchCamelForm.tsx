@@ -226,7 +226,7 @@ function SearchCamelForm() {
       initialValues={{
         CamelNameE: camel ? camel?.CamelNameE : "",
         CamelNameA: camel ? camel?.CamelNameA : "",
-        MicrochipNumber: camel ? camel?.MicrochipNumber : "",
+        MicrochipNumber: camel ? camel?.MicrochipNumber : null,
         Category: camel ? (camel?.Category > 0 ? camel?.Category : null) : null,
         CamelAge: camel ? camel?.CamelAge : null,
         Gender: camel ? camel?.Gender : null,
@@ -286,8 +286,7 @@ function SearchCamelForm() {
               ),
             };
         saveData(payload, setErrors, resetForm, setSubmitting);
-      }}
-    >
+      }}>
       {({ isSubmitting, errors, submitForm, values, setFieldValue }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -331,15 +330,13 @@ function SearchCamelForm() {
                 label={t("form:search_camel_label_ParticipantNumber")}
                 placeholder={t(
                   "form:search_camel_placeholder_ParticipantNumber"
-                )}
-              >
+                )}>
                 {participantsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-list-item-${
                       item?.ParticipantId + "-" + index
                     }`}
-                    value={item?.ParticipantId}
-                  >
+                    value={item?.ParticipantId}>
                     {item?.CountryOfRegistrationCode +
                       " - " +
                       item?.ParticipantNumber +
@@ -363,15 +360,13 @@ function SearchCamelForm() {
                 loading={trainerListStatus === "loading"}
                 label={t("form:search_camel_label_TrainerNumber")}
                 placeholder={t("form:search_camel_placeholder_TrainerNumber")}
-                validateStatus={false}
-              >
+                validateStatus={false}>
                 {trainersList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-list-item-${
                       item?.ParticipantId + "-" + index
                     }`}
-                    value={item?.ParticipantId}
-                  >
+                    value={item?.ParticipantId}>
                     {item?.CountryOfRegistrationCode +
                       " - " +
                       item?.ParticipantNumber +
@@ -401,16 +396,14 @@ function SearchCamelForm() {
                   span={24}
                   style={{
                     marginTop: "-25px",
-                  }}
-                >
+                  }}>
                   {camel && camel?.LinkedMicroChipNumbers ? (
                     <div
                       style={{
                         maxWidth: "100%",
                         display: "flex",
                         flexWrap: "wrap",
-                      }}
-                    >
+                      }}>
                       {_.map(
                         _.split(camel?.LinkedMicroChipNumbers, ","),
                         (linkedMicroChip) => (
@@ -422,8 +415,7 @@ function SearchCamelForm() {
                               borderRadius: "15px",
                               color: colors.MIDNIGHTPINES,
                               margin: "2px",
-                            }}
-                          >
+                            }}>
                             {linkedMicroChip}
                           </span>
                         )
@@ -444,14 +436,13 @@ function SearchCamelForm() {
                 label={t("form:search_camel_label_CategoryId")}
                 placeholder={t("form:search_camel_placeholder_CategoryId")}
                 validateStatus={false}
-              >
+                allowClear>
                 {camelCategoryList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-category-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -466,15 +457,13 @@ function SearchCamelForm() {
                 optionFilterProp="children"
                 loading={camelAgeListStatus === "loading"}
                 label={t("form:search_camel_label_CamelAgeId")}
-                placeholder={t("form:search_camel_placeholder_CamelAgeId")}
-              >
+                placeholder={t("form:search_camel_placeholder_CamelAgeId")}>
                 {camelAgeList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-age-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -489,15 +478,13 @@ function SearchCamelForm() {
                 optionFilterProp="children"
                 loading={camelGenderListStatus === "loading"}
                 label={t("form:search_camel_label_Gender")}
-                placeholder={t("form:search_camel_placeholder_Gender")}
-              >
+                placeholder={t("form:search_camel_placeholder_Gender")}>
                 {camelGenderList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-gender-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -527,14 +514,13 @@ function SearchCamelForm() {
                 label={t("form:search_camel_label_CamelStatus")}
                 validateStatus={false}
                 placeholder={t("form:search_camel_placeholder_CamelStatus")}
-              >
+                allowClear>
                 {camelStatusList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-gender-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -622,8 +608,7 @@ function SearchCamelForm() {
                   onClick={() => {
                     dispatch(formModalToggler(false));
                     dispatch(resetCamel());
-                  }}
-                >
+                  }}>
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>

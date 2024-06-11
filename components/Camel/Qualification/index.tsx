@@ -25,6 +25,7 @@ import {
   bulkDeleteQualification,
   deleteQualification,
   getQualifiedCamelList,
+  qualificationStatusUpdate,
 } from "../../../store/slices/qualificationSlice";
 import moment from "moment";
 import { exportTableToExcel } from "../../../lib/exportUtils";
@@ -50,12 +51,30 @@ function Qualification() {
     }
   };
 
+  const handleQualifiedCamelStatus = async (camel: any) => {
+    const resultAction = await dispatch(
+      qualificationStatusUpdate({ Id: camel?.Id }) as any
+    );
+    if (qualificationStatusUpdate.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message:
+            camel?.Status === 1
+              ? t("common:qualification_camel_deactivate_success")
+              : t("common:qualification_camel_activate_success"),
+          type: "success",
+        })
+      );
+    }
+  };
+
   const [columns, setColumns] = useState(
     qualificationCamelsColumns(
       t,
       router?.locale,
       router.pathname,
-      deleteQualificationById
+      deleteQualificationById,
+      handleQualifiedCamelStatus
     )
   );
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
