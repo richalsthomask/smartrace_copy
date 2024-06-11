@@ -1516,7 +1516,13 @@ export let participantsAdditionalColumns = (t: any, locale: any) => [
   },
 ];
 
-export let bannedParticipantsColumns = (t: any, locale: any) => [
+export let bannedParticipantsColumns = (
+  t: any,
+  locale: any,
+  pathname: any,
+  handleEditBannedParticipant: any,
+  handleDeleteBannedParticipant: any
+) => [
   {
     title: t("common:participant_table_column_ParticipantNumber"),
     dataIndex: "DisplayParticipantNumber",
@@ -1610,6 +1616,41 @@ export let bannedParticipantsColumns = (t: any, locale: any) => [
     align: "center",
     render: (text: any, record: any, index: any) =>
       record?.IsActive ? <Active /> : <Inactive />,
+  },
+  {
+    title: "",
+    dataIndex: "DeleteQualification",
+    key: "Action",
+    render: (text: any, record: any, index: any) => (
+      <Space>
+        {useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Edit") &&
+        record?.Source === "DXB" ? (
+          <Tooltip placement="top" title={t("common:table_tooltip_edit")}>
+            <Buttons.Ghost
+              onClick={() => {
+                handleEditBannedParticipant(record);
+              }}>
+              <Icons.EditTwo />
+            </Buttons.Ghost>
+          </Tooltip>
+        ) : null}
+        {useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Delete") &&
+        record?.Source === "DXB" ? (
+          <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+            <Popconfirm
+              placement="bottom"
+              title={t("common:popup_confirm_alert_text")}
+              description={t("common:banned_participant_delete_confirm_text")}
+              onConfirm={() => handleDeleteBannedParticipant(record)}
+              okText={t("common:popup_confirm_ok_text")}
+              cancelText={t("common:popup_confirm_cancel_text")}
+              loading={false}>
+              <Icons.Trash />
+            </Popconfirm>
+          </Tooltip>
+        ) : null}
+      </Space>
+    ),
   },
 ];
 
@@ -2633,7 +2674,7 @@ export let camelAgeBreedCheckColumns = (
     dataIndex: "InProgressResultsCount",
     key: "InProgressResultsCount",
     render: (text: any, record: any, index: any) => (
-      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+      <TableBlackText noWrap={false}>{text || 0}</TableBlackText>
     ),
   },
   {

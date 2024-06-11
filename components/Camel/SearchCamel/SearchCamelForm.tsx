@@ -20,6 +20,8 @@ import {
   getCamelStatus,
   getParticipantSearchList,
   getTrainerSearchList,
+  resetParticipantSearchList,
+  resetTrainerSearchList,
 } from "../../../store/slices/commonSlice";
 import _ from "lodash";
 import {
@@ -326,6 +328,7 @@ function SearchCamelForm() {
                 onSearch={handleParticipantSearch}
                 onPopupScroll={handleParticipantPopupScroll}
                 onSearchClick={handleParticipantSearchClick}
+                onClear={() => dispatch(resetParticipantSearchList({}))}
                 loading={participantListStatus === "loading"}
                 label={t("form:search_camel_label_ParticipantNumber")}
                 placeholder={t(
@@ -357,6 +360,7 @@ function SearchCamelForm() {
                 onSearch={handleTrainerSearch}
                 onPopupScroll={handleTrainerPopupScroll}
                 onSearchClick={handleTrainerSearchClick}
+                onClear={() => dispatch(resetTrainerSearchList({}))}
                 loading={trainerListStatus === "loading"}
                 label={t("form:search_camel_label_TrainerNumber")}
                 placeholder={t("form:search_camel_placeholder_TrainerNumber")}

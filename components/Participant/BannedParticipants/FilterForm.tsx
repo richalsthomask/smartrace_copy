@@ -92,12 +92,11 @@ function FilterForm() {
             endIndex: 9,
           }) as any
         );
-      }}
-    >
+      }}>
       {({ submitForm, resetForm, setFieldValue, values }) => (
-        <Form>
+        <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
-            <Col xs={24} sm={24} md={24} lg={24} xl={8} xxl={8}>
+            <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
               <FormField
                 showSearch
                 isSearchable
@@ -117,15 +116,13 @@ function FilterForm() {
                 )}
                 placeholder={t(
                   "common:select_participant_and_camel_placeholder_participant"
-                )}
-              >
+                )}>
                 {participantsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-list-item-${
                       item?.ParticipantId + "-" + index
                     }`}
-                    value={item?.ParticipantId}
-                  >
+                    value={item?.ParticipantId}>
                     {item?.CountryOfRegistrationCode +
                       " - " +
                       item?.ParticipantNumber +
@@ -135,7 +132,7 @@ function FilterForm() {
                 ))}
               </FormField>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={12} xl={5} xxl={5}>
+            <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
               <FormField
                 format="DD/MM/YYYY"
                 name="createdDateFrom"
@@ -149,7 +146,7 @@ function FilterForm() {
                 validateStatus={false}
               />
             </Col>
-            <Col xs={24} sm={24} md={24} lg={12} xl={5} xxl={5}>
+            <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
               <FormField
                 format="DD/MM/YYYY"
                 name="createdDateTo"
@@ -163,7 +160,19 @@ function FilterForm() {
                 validateStatus={false}
               />
             </Col>
-            <Col xs={24} sm={24} md={24} lg={4} xl={4} xxl={4}>
+            <Col
+              xs={24}
+              sm={24}
+              md={12}
+              lg={8}
+              xl={4}
+              xxl={4}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-start",
+                marginTop: "5px",
+              }}>
               <Buttons.Button onClick={submitForm}>
                 {t("common:button_text_search")}
               </Buttons.Button>

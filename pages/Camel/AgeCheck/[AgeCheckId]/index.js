@@ -84,11 +84,7 @@ function EditAgeCheck() {
       </Layout>
     );
   }
-  console.log(
-    "ageBreedCheckInProgressResults",
-    ageBreedCheckInProgressResults?.length > 0,
-    showInprogressResultsTable
-  );
+
   return (
     <MainLayout>
       <ContentHeader

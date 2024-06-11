@@ -1,6 +1,7 @@
 import axiosInstance from "../../apis";
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { createNotification } from "./toastNotificationSlice";
+import dayjs from "dayjs";
 
 // Define a type for the slice state
 export interface CamelTransferState {
@@ -17,7 +18,14 @@ const initialState: CamelTransferState = {
   TotalRecords: 1,
   fetchingStatus: "idle",
   message: null,
-  filters: {},
+  filters: {
+    transferType: "",
+    microchipNumber: "",
+    fromOwnerId: "",
+    toOwnerId: "",
+    periodFrom: dayjs().subtract(1, "months"),
+    periodTo: dayjs(),
+  },
   error: null,
 };
 

@@ -5,6 +5,7 @@ import {
   isUserLoggedIn,
   validateUserToken,
 } from "../../lib/auth";
+import PageLoader from "../PageLoader";
 
 function RouteGuard({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -49,15 +50,19 @@ function RouteGuard({ children }: { children: React.ReactNode }) {
             // query: { returnUrl: router.asPath },
           });
         } else {
-          setAuthorized(true);
+          setTimeout(() => {
+            setAuthorized(true);
+          }, 1000);
         }
       });
     } else {
-      setAuthorized(true);
+      setTimeout(() => {
+        setAuthorized(true);
+      }, 1000);
     }
   }
 
-  return authorized && children;
+  return authorized ? children : <PageLoader />;
 }
 
 export default RouteGuard;

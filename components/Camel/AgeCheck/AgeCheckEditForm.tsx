@@ -351,7 +351,8 @@ function AgeCheckEditForm() {
                   loading={ageCheckDecisionTypeStatus === "loading"}
                   label={t("form:age_check_label_FinalDecisionAgeCheck")}
                   disabled={
-                    !_.isNull(ageBreedCheckDetails?.FinalDecisionAgeCheck)
+                    !_.isNull(ageBreedCheckDetails?.FinalDecisionAgeCheck) &&
+                    ageBreedCheckDetails?.FinalDecisionAgeCheck !== 0
                   }
                   placeholder={t(
                     "form:age_check_placeholder_FinalDecisionAgeCheck"
@@ -390,7 +391,7 @@ function AgeCheckEditForm() {
                   label={t("form:age_check_label_Status")}
                   placeholder={t("form:age_check_placeholder_Status")}
                   disabled={
-                    ageBreedCheckDetails?.Status != 1 ||
+                    ageBreedCheckDetails?.Status != 1 &&
                     ageBreedCheckDetails?.Status != 2
                   }>
                   {ageBreedCheckStatusList?.map((item: any, index: any) => (

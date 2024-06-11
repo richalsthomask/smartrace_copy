@@ -350,7 +350,8 @@ function BreedCheckEditForm() {
                   optionFilterProp="children"
                   allowClear
                   disabled={
-                    !_.isNull(ageBreedCheckDetails?.FinalDecisionBreedCheck)
+                    !_.isNull(ageBreedCheckDetails?.FinalDecisionBreedCheck) &&
+                    ageBreedCheckDetails?.FinalDecisionBreedCheck !== 0
                   }
                   loading={breedCheckDecisionTypeStatus === "loading"}
                   label={t("form:age_check_label_FinalDecisionAgeCheck")}
@@ -391,7 +392,7 @@ function BreedCheckEditForm() {
                   label={t("form:age_check_label_Status")}
                   placeholder={t("form:age_check_placeholder_Status")}
                   disabled={
-                    ageBreedCheckDetails?.Status != 1 ||
+                    ageBreedCheckDetails?.Status != 1 &&
                     ageBreedCheckDetails?.Status != 2
                   }>
                   {ageBreedCheckStatusList?.map((item: any, index: any) => (

@@ -8,7 +8,10 @@ import FormField from "../../FormField";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { Col, Form, Row, Select as SelectOption } from "antd";
-import { getTrophyQualifiedCamelList } from "../../../store/slices/trophyQualificationSlice";
+import {
+  getTrophyQualifiedCamelList,
+  setFilters,
+} from "../../../store/slices/trophyQualificationSlice";
 import dayjs from "dayjs";
 import { getCamelSearchList } from "../../../store/slices/commonSlice";
 import { ENDINDEX } from "../../../lib/constants";
@@ -104,14 +107,26 @@ function FilterForm() {
           microchipNumber: data?.microchipNumber || "",
           ageId: data?.ageId ? data?.ageId : "",
           beginIndex: 0,
-          endIndex: 100,
+          endIndex: 9,
         };
+        dispatch(
+          setFilters({
+            raceDateFrom: data?.raceDateFrom
+              ? dayjs(data?.raceDateFrom).format("YYYY-MM-DD")
+              : "",
+            raceDateTo: data?.raceDateTo
+              ? dayjs(data?.raceDateTo).format("YYYY-MM-DD")
+              : "",
+            microchipNumber: data?.microchipNumber || "",
+            ageId: data?.ageId ? data?.ageId : "",
+          })
+        );
         dispatch(getTrophyQualifiedCamelList(payload) as any);
       }}>
       {({ isSubmitting, errors, submitForm, values, setFieldValue }) => (
-        <Form autoComplete="off">
+        <Form autoComplete="off" layout="vertical">
           <Row gutter={[16, 8]}>
-            <Col xs={24} sm={24} md={24} lg={12} xl={5} xxl={5}>
+            <Col xs={24} sm={24} md={24} lg={12} xl={4} xxl={4}>
               <FormField
                 format="DD/MM/YYYY"
                 name="raceDateFrom"
@@ -125,7 +140,7 @@ function FilterForm() {
                 validateStatus={false}
               />
             </Col>
-            <Col xs={24} sm={24} md={24} lg={12} xl={5} xxl={5}>
+            <Col xs={24} sm={24} md={24} lg={12} xl={4} xxl={4}>
               <FormField
                 format="DD/MM/YYYY"
                 name="raceDateTo"
@@ -139,7 +154,7 @@ function FilterForm() {
                 validateStatus={false}
               />
             </Col>
-            <Col xs={24} sm={24} md={24} lg={10} xl={5} xxl={5}>
+            <Col xs={24} sm={24} md={24} lg={10} xl={4} xxl={4}>
               <FormField
                 showSearch
                 name="ageId"
@@ -161,7 +176,7 @@ function FilterForm() {
                 ))}
               </FormField>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={10} xl={5} xxl={5}>
+            <Col xs={24} sm={24} md={24} lg={10} xl={4} xxl={4}>
               <FormField
                 showSearch
                 isSearchable
@@ -191,7 +206,19 @@ function FilterForm() {
                 ))}
               </FormField>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={4} xl={4} xxl={4}>
+            <Col
+              xs={24}
+              sm={24}
+              md={24}
+              lg={4}
+              xl={4}
+              xxl={4}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-start",
+                marginTop: "5px",
+              }}>
               <Buttons.Button onClick={submitForm}>
                 {t("common:button_text_search")}
               </Buttons.Button>

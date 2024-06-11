@@ -6,6 +6,8 @@ import {
   getCamelSearchList,
   getFineTeams,
   getParticipantSearchList,
+  resetCamelSearchList,
+  resetParticipantSearchList,
 } from "../../../store/slices/commonSlice";
 import { ENDINDEX } from "../../../lib/constants";
 import { Formik } from "formik";
@@ -128,7 +130,10 @@ function FilterForm() {
     <Formik
       initialValues={{
         referenceNumber: "",
-        microchipNumber: "",
+        microchipNumber:
+          !_.isEmpty(camelFilters) && camelFilters?.microchipNumber
+            ? camelFilters?.microchipNumber
+            : null,
         participantId:
           !_.isEmpty(camelFilters) && camelFilters?.participantId
             ? camelFilters?.participantId
@@ -165,12 +170,11 @@ function FilterForm() {
           getFineList({ ...payload, beginIndex: 0, endIndex: 9 }) as any
         );
         localStorage.setItem("camel_fine_filter", JSON.stringify(payload));
-      }}
-    >
+      }}>
       {({ submitForm, resetForm, setFieldValue, values }) => (
-        <Form layout="horizontal" autoComplete="off">
+        <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
               <FormField
                 format="DD/MM/YYYY"
                 name="periodFrom"
@@ -182,7 +186,7 @@ function FilterForm() {
                 submitButton={undefined}
               />
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
               <FormField
                 format="DD/MM/YYYY"
                 name="periodTo"
@@ -194,7 +198,7 @@ function FilterForm() {
                 submitButton={undefined}
               />
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
               <FormField
                 showSearch
                 name="teamId"
@@ -204,19 +208,17 @@ function FilterForm() {
                 optionFilterProp="children"
                 loading={fineTeamsListStatus === "loading"}
                 label={t("form:fine_filter_label_teamId")}
-                placeholder={t("form:fine_filter_placeholder_teamId")}
-              >
+                placeholder={t("form:fine_filter_placeholder_teamId")}>
                 {fineTeamsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`fine-teams-list-item-${item?.id + "-" + index}`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
               </FormField>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
               <FormField
                 showSearch
                 isSearchable
@@ -230,21 +232,20 @@ function FilterForm() {
                 onSearch={handleParticipantSearch}
                 onPopupScroll={handleParticipantPopupScroll}
                 onSearchClick={handleParticipantSearchClick}
+                onClear={() => dispatch(resetParticipantSearchList({}))}
                 loading={participantListStatus === "loading"}
                 label={t(
                   "common:select_participant_and_camel_label_participant"
                 )}
                 placeholder={t(
                   "common:select_participant_and_camel_placeholder_participant"
-                )}
-              >
+                )}>
                 {participantsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-list-item-${
                       item?.ParticipantId + "-" + index
                     }`}
-                    value={item?.ParticipantId}
-                  >
+                    value={item?.ParticipantId}>
                     {item?.CountryOfRegistrationCode +
                       " - " +
                       item?.ParticipantNumber +
@@ -254,7 +255,7 @@ function FilterForm() {
                 ))}
               </FormField>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
               <FormField
                 showSearch
                 isSearchable
@@ -268,25 +269,24 @@ function FilterForm() {
                 onSearch={handleCamelSearch}
                 onPopupScroll={handleCamelPopupScroll}
                 onSearchClick={handleCamelSearchClick}
+                onClear={() => dispatch(resetCamelSearchList({}))}
                 loading={camelListStatus === "loading"}
                 label={t("common:select_participant_and_camel_label_camel")}
                 placeholder={t(
                   "common:select_participant_and_camel_placeholder_camel"
-                )}
-              >
+                )}>
                 {camelsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-list-item-${
                       item?.CamelId + "-" + item?.MicrochipNumber + "-" + index
                     }`}
-                    value={item?.MicrochipNumber}
-                  >
+                    value={item?.MicrochipNumber}>
                     {item?.MicrochipNumber + " - " + item?.CamelName}
                   </SelectOption.Option>
                 ))}
               </FormField>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
               <FormField
                 component={Inputs.Input}
                 name="referenceNumber"
@@ -300,7 +300,19 @@ function FilterForm() {
                 submitButton={undefined}
               />
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col
+              xs={24}
+              sm={24}
+              md={12}
+              lg={8}
+              xl={4}
+              xxl={4}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-start",
+                marginTop: "5px",
+              }}>
               <Space>
                 {/* <Buttons.Button
                   onClick={() => {

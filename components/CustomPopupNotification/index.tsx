@@ -28,7 +28,7 @@ function CustomPopNotification() {
         const message: ToastContent = notification.message;
         (toast as any)[toastType](message, {
           position: "top-right",
-          autoClose: notification.type == "error" ? 10000 : 50000,
+          autoClose: notification.type == "error" ? 50000 : 50000,
           hideProgressBar: false,
           closeOnClick: true,
           pauseOnHover: true,

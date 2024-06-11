@@ -42,6 +42,7 @@
   "participant_ParticipantType_required": "Participant type required",
   "participant_LocationType_required": "Location type required",
   "participant_CountryOfRegistration_required": "Registration country required",
+  "participant_RegistrationPlace_required": "Registration place required",
 
   "__comment_banned_camel": "Banned Camel",
   "banned_camel_PeriodFrom_required": "Period From Required",
@@ -112,6 +113,9 @@
   "races_MinimumRequiredRegistartion_type": "Minimum required registration must be a number",
   "races_TrackId_required": "Track required",
   "races_Category_required": "Category required",
+  "races_Reason_required": "Reason required",
+  "races_BanPeriodFrom_required": "Period from required",
+  "races_BanPeriodTo_required": "Period to required",
 
   "__comment_round": "Round",
   "rounds_RoundNameA_required": "Round Name Arabic Required",

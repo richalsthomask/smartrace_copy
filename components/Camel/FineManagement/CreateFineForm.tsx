@@ -20,6 +20,8 @@ import {
   getFineCategory,
   getFineReason,
   getParticipantSearchList,
+  resetCamelSearchList,
+  resetParticipantSearchList,
 } from "../../../store/slices/commonSlice";
 import { ENDINDEX } from "../../../lib/constants";
 import Buttons from "../../Buttons";
@@ -30,6 +32,8 @@ import dayjs from "dayjs";
 import { createFine, getFineList } from "../../../store/slices/fineSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import * as Yup from "yup";
+import ReadOnlyTextField from "../../ReadOnlyTextField";
+import _ from "lodash";
 
 function CreateFineForm() {
   const dispatch = useDispatch();
@@ -209,8 +213,7 @@ function CreateFineForm() {
           LabResultId: "",
         };
         saveData(payload, setErrors, resetForm, setSubmitting);
-      }}
-    >
+      }}>
       {({ submitForm, resetForm, setFieldValue, values, isSubmitting }) => (
         <Form layout="vertical">
           <Row gutter={[16, 8]}>
@@ -219,7 +222,7 @@ function CreateFineForm() {
                 showSearch
                 isSearchable
                 allowClear
-                name="participantId"
+                name="ParticipantId"
                 validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
@@ -227,17 +230,16 @@ function CreateFineForm() {
                 onSearch={handleParticipantSearch}
                 onPopupScroll={handleParticipantPopupScroll}
                 onSearchClick={handleParticipantSearchClick}
+                onClear={() => dispatch(resetParticipantSearchList({}))}
                 loading={participantListStatus === "loading"}
                 label={t("common:create_fine_label_participant")}
-                placeholder={t("common:create_fine_placeholder_participant")}
-              >
+                placeholder={t("common:create_fine_placeholder_participant")}>
                 {participantsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-list-item-${
                       item?.ParticipantId + "-" + index
                     }`}
-                    value={item?.ParticipantId}
-                  >
+                    value={item?.ParticipantId}>
                     {item?.CountryOfRegistrationCode +
                       " - " +
                       item?.ParticipantNumber +
@@ -246,6 +248,18 @@ function CreateFineForm() {
                   </SelectOption.Option>
                 ))}
               </FormField>
+            </Col>
+            <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+              <ReadOnlyTextField
+                label={t("form:lab_test_update_label_RegistrationCountry")}
+                value={
+                  _.find(
+                    participantsList,
+                    (participant) =>
+                      participant.ParticipantId == values?.ParticipantId
+                  )?.CountryOfRegistration || "-"
+                }
+              />
             </Col>
             <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
               <FormField
@@ -259,17 +273,16 @@ function CreateFineForm() {
                 onSearch={handleCamelSearch}
                 onPopupScroll={handleCamelPopupScroll}
                 onSearchClick={handleCamelSearchClick}
+                onClear={() => dispatch(resetCamelSearchList({}))}
                 loading={camelListStatus === "loading"}
                 label={t("form:age_check_and_camel_label_camel")}
-                placeholder={t("form:age_check_and_camel_placeholder_camel")}
-              >
+                placeholder={t("form:age_check_and_camel_placeholder_camel")}>
                 {camelsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-list-item-${
                       item?.CamelId + "-" + item?.MicrochipNumber + "-" + index
                     }`}
-                    value={item?.CamelId}
-                  >
+                    value={item?.CamelId}>
                     {item?.MicrochipNumber + " - " + item?.CamelName}
                   </SelectOption.Option>
                 ))}
@@ -285,67 +298,72 @@ function CreateFineForm() {
                 allowClear
                 loading={fineCategoryListStatus === "loading"}
                 label={t("form:fine_payment_label_Category")}
-                placeholder={t("form:fine_payment_placeholder_Category")}
-              >
+                placeholder={t("form:fine_payment_placeholder_Category")}>
                 {fineCategoryList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`fine-payment-category-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
               </FormField>
             </Col>
+          </Row>
+          <Row gutter={[16, 8]} align="middle">
             <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-              <FormField
-                showSearch
-                name="Reason"
-                submitButton={undefined}
-                component={Inputs.Select}
-                optionFilterProp="children"
-                allowClear
-                loading={fineReasonListStatus === "loading"}
-                label={t("form:fine_payment_label_Reason")}
-                placeholder={t("form:fine_payment_placeholder_Reason")}
-              >
-                {fineReasonList?.map((item: any, index: any) => (
-                  <SelectOption.Option
-                    key={`fine-payment-category-list-item-${
-                      item?.id + "-" + item?.name + index
-                    }`}
-                    value={item?.id}
-                  >
-                    {item?.name}
-                  </SelectOption.Option>
-                ))}
-              </FormField>
+              <StyledCheckbox>
+                <Checkbox
+                  checked={values?.HoldResult === "True"}
+                  onChange={(e) => {
+                    if (e.target.checked) {
+                      setFieldValue("HoldResult", "True");
+                    } else {
+                      setFieldValue("HoldResult", "False");
+                    }
+                  }}>
+                  {t("form:lab_test_update_label_HoldResult")}
+                </Checkbox>
+              </StyledCheckbox>
+            </Col>
+          </Row>
+          <Row gutter={[16, 8]} align="middle">
+            <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+              <StyledCheckbox
+                style={{
+                  margin: 0,
+                }}>
+                <Checkbox
+                  checked={values?.IscamelBanned === "True"}
+                  onChange={(e) => {
+                    if (e.target.checked) {
+                      setFieldValue("IscamelBanned", "True");
+                    } else {
+                      setFieldValue("IscamelBanned", "False");
+                    }
+                  }}>
+                  {t("form:lab_test_update_label_IscamelBanned")}
+                </Checkbox>
+              </StyledCheckbox>
             </Col>
             <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-              <FormField
-                format="DD/MM/YYYY"
-                name="BanPeriodFrom"
-                component={Inputs.Datepicker}
-                label={t("form:banned_camel_label_PeriodFrom")}
-                placeholder={t("form:banned_camel_placeholder_PeriodFrom")}
-                children={undefined}
-                submitButton={undefined}
-                validateStatus={false}
-              />
-            </Col>
-            <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-              <FormField
-                format="DD/MM/YYYY"
-                name="BanPeriodTo"
-                component={Inputs.Datepicker}
-                label={t("form:banned_camel_label_PeriodTo")}
-                placeholder={t("form:banned_camel_placeholder_PeriodTo")}
-                children={undefined}
-                submitButton={undefined}
-                validateStatus={false}
-              />
+              <StyledCheckbox
+                style={{
+                  margin: 0,
+                }}>
+                <Checkbox
+                  checked={values?.IsOwnerBanned === "True"}
+                  onChange={(e) => {
+                    if (e.target.checked) {
+                      setFieldValue("IsOwnerBanned", "True");
+                    } else {
+                      setFieldValue("IsOwnerBanned", "False");
+                    }
+                  }}>
+                  {t("form:lab_test_update_label_IsOwnerBanned")}
+                </Checkbox>
+              </StyledCheckbox>
             </Col>
             <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
               <FormField
@@ -373,6 +391,52 @@ function CreateFineForm() {
                 validateStatus={false}
               />
             </Col>
+            <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+              <FormField
+                showSearch
+                name="Reason"
+                submitButton={undefined}
+                component={Inputs.Select}
+                optionFilterProp="children"
+                allowClear
+                loading={fineReasonListStatus === "loading"}
+                label={t("form:fine_payment_label_Reason")}
+                placeholder={t("form:fine_payment_placeholder_Reason")}>
+                {fineReasonList?.map((item: any, index: any) => (
+                  <SelectOption.Option
+                    key={`fine-payment-category-list-item-${
+                      item?.id + "-" + item?.name + index
+                    }`}
+                    value={item?.id}>
+                    {item?.name}
+                  </SelectOption.Option>
+                ))}
+              </FormField>
+            </Col>
+            {/* <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+              <FormField
+                format="DD/MM/YYYY"
+                name="BanPeriodFrom"
+                component={Inputs.Datepicker}
+                label={t("form:banned_camel_label_PeriodFrom")}
+                placeholder={t("form:banned_camel_placeholder_PeriodFrom")}
+                children={undefined}
+                submitButton={undefined}
+                validateStatus={false}
+              />
+            </Col>
+            <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+              <FormField
+                format="DD/MM/YYYY"
+                name="BanPeriodTo"
+                component={Inputs.Datepicker}
+                label={t("form:banned_camel_label_PeriodTo")}
+                placeholder={t("form:banned_camel_placeholder_PeriodTo")}
+                children={undefined}
+                submitButton={undefined}
+                validateStatus={false}
+              />
+            </Col> */}
           </Row>
           <Row gutter={[16, 8]}>
             <Col xs={24} sm={24} md={24} lg={12} xl={24} xxl={24}>
@@ -387,64 +451,6 @@ function CreateFineForm() {
               />
             </Col>
           </Row>
-          <Row gutter={[16, 8]}>
-            <Col xs={24} sm={24} md={24} lg={12} xl={8} xxl={8}>
-              <StyledCheckbox>
-                <Checkbox
-                  checked={values?.HoldResult === "True"}
-                  onChange={(e) => {
-                    if (e.target.checked) {
-                      setFieldValue("HoldResult", "True");
-                    } else {
-                      setFieldValue("HoldResult", "False");
-                    }
-                  }}
-                >
-                  {t("form:lab_test_update_label_HoldResult")}
-                </Checkbox>
-              </StyledCheckbox>
-            </Col>
-            <Col xs={24} sm={24} md={24} lg={12} xl={8} xxl={8}>
-              <StyledCheckbox
-                style={{
-                  margin: 0,
-                }}
-              >
-                <Checkbox
-                  checked={values?.IscamelBanned === "True"}
-                  onChange={(e) => {
-                    if (e.target.checked) {
-                      setFieldValue("IscamelBanned", "True");
-                    } else {
-                      setFieldValue("IscamelBanned", "False");
-                    }
-                  }}
-                >
-                  {t("form:lab_test_update_label_IscamelBanned")}
-                </Checkbox>
-              </StyledCheckbox>
-            </Col>
-            <Col xs={24} sm={24} md={24} lg={12} xl={8} xxl={8}>
-              <StyledCheckbox
-                style={{
-                  margin: 0,
-                }}
-              >
-                <Checkbox
-                  checked={values?.IsOwnerBanned === "True"}
-                  onChange={(e) => {
-                    if (e.target.checked) {
-                      setFieldValue("IsOwnerBanned", "True");
-                    } else {
-                      setFieldValue("IsOwnerBanned", "False");
-                    }
-                  }}
-                >
-                  {t("form:lab_test_update_label_IsOwnerBanned")}
-                </Checkbox>
-              </StyledCheckbox>
-            </Col>
-          </Row>
           <Divider />
           <Row justify="end">
             <Col>
@@ -453,8 +459,7 @@ function CreateFineForm() {
                   filled={false}
                   onClick={() => {
                     dispatch(formModalToggler(false));
-                  }}
-                >
+                  }}>
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>

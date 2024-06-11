@@ -86,7 +86,6 @@ export const getCancelledRaceRegistrations = createAsyncThunk(
           params,
         }
       );
-      console.log("response", response);
       if (_.isNull(response?.data?.data)) {
         dispatch(
           createNotification({
@@ -97,7 +96,6 @@ export const getCancelledRaceRegistrations = createAsyncThunk(
       }
       return response?.data;
     } catch (error: any) {
-      console.log("error", error, error?.response);
       throw error; // Rethrow the error to propagate it to the rejected case
     }
   }

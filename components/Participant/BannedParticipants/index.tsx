@@ -25,10 +25,20 @@ function BannedParticipants() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
 
+  const handleEditBannedParticipant = (bannedParticipant: any) => {};
+
+  const handleDeleteBannedParticipant = async (bannedParticipant: any) => {};
+
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [columns, setColumns] = useState(
-    bannedParticipantsColumns(t, router?.locale)
+    bannedParticipantsColumns(
+      t,
+      router?.locale,
+      router?.pathname,
+      handleEditBannedParticipant,
+      handleDeleteBannedParticipant
+    )
   );
 
   const {

@@ -160,8 +160,7 @@ function TrophyQualificationForm() {
             RoundId: data?.RoundId,
           };
           saveData(payload, setErrors, resetForm, setSubmitting);
-        }}
-      >
+        }}>
         {({ submitForm, resetForm, setFieldValue, values, isSubmitting }) => (
           <Form layout="vertical">
             <Row gutter={[16, 8]}>
@@ -177,15 +176,13 @@ function TrophyQualificationForm() {
                   placeholder={t("form:qualification_placeholder_EventId")}
                   onSelect={(value: any) => {
                     dispatch(getRaceListByEvent({ eventId: value }) as any);
-                  }}
-                >
+                  }}>
                   {eventListForRace?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`events-for-race-list-item-${
                         item?.Id + "-" + item?.EventsNameA + index
                       }`}
-                      value={item?.Id}
-                    >
+                      value={item?.Id}>
                       {locale === "ar" ? item?.EventsNameA : item?.EventsNameE}
                     </SelectOption.Option>
                   ))}
@@ -203,15 +200,13 @@ function TrophyQualificationForm() {
                   placeholder={t("form:trophy_qualification_placeholder_Race")}
                   onSelect={(value: any) => {
                     dispatch(getRoundListByRace({ raceId: value }) as any);
-                  }}
-                >
+                  }}>
                   {raceListByEvent?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`races-for-race-list-item-${
                         item?.Id + "-" + item?.RaceNameA + index
                       }`}
-                      value={item?.Id}
-                    >
+                      value={item?.Id}>
                       {locale === "ar" ? item?.RaceNameA : item?.RaceNameE}
                     </SelectOption.Option>
                   ))}
@@ -226,15 +221,15 @@ function TrophyQualificationForm() {
                   optionFilterProp="children"
                   loading={roundListByRaceStatus === "loading"}
                   label={t("form:trophy_qualification_label_Round")}
-                  placeholder={t("form:trophy_qualification_placeholder_Round")}
-                >
+                  placeholder={t(
+                    "form:trophy_qualification_placeholder_Round"
+                  )}>
                   {roundListByRace?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`rounds-for-race-list-item-${
                         item?.Id + "-" + item?.RoundNameA + index
                       }`}
-                      value={item?.IdLong}
-                    >
+                      value={item?.IdLong}>
                       {locale === "ar" ? item?.RoundNameA : item?.RoundNameE}
                     </SelectOption.Option>
                   ))}
@@ -260,8 +255,9 @@ function TrophyQualificationForm() {
                   onSearchClick={handleCamelSearchClick}
                   loading={camelListStatus === "loading"}
                   label={t("form:trophy_qualification_label_camel")}
-                  placeholder={t("form:trophy_qualification_placeholder_camel")}
-                >
+                  placeholder={t(
+                    "form:trophy_qualification_placeholder_camel"
+                  )}>
                   {camelsList?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`camel-list-item-${
@@ -271,8 +267,7 @@ function TrophyQualificationForm() {
                         "-" +
                         index
                       }`}
-                      value={item?.CamelId}
-                    >
+                      value={item?.CamelId}>
                       {item?.MicrochipNumber + " - " + item?.CamelName}
                     </SelectOption.Option>
                   ))}
@@ -308,13 +303,13 @@ function TrophyQualificationForm() {
               </Col>
               <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                 <ReadOnlyTextField
-                  label={t("common:breed_check_details_owner_number")}
+                  label={t("common:breed_check_details_ParticipantNumber")}
                   value={camel?.DisplayParticipantNumber || "-"}
                 />
               </Col>
               <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                 <ReadOnlyTextField
-                  label={t("common:age_check_details_owner")}
+                  label={t("common:age_check_details_Participant")}
                   value={
                     locale === "ar"
                       ? camel?.ParticipantA || "-"
@@ -330,7 +325,7 @@ function TrophyQualificationForm() {
               </Col>
               <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                 <ReadOnlyTextField
-                  label={t("common:breed_check_details_trainer")}
+                  label={t("common:breed_check_details_trainer_name")}
                   value={
                     locale === "ar"
                       ? camel?.TrainerNameA || "-"
@@ -348,8 +343,7 @@ function TrophyQualificationForm() {
                     onClick={() => {
                       dispatch(formModalToggler(false));
                       dispatch(resetCamel());
-                    }}
-                  >
+                    }}>
                     {t("common:button_text_cancel")}
                   </Buttons.Button>
                   <Buttons.Button onClick={submitForm} loading={isSubmitting}>

@@ -37,11 +37,11 @@ function AgeCheckAppointmentForm() {
         t("validation:age_breed_check_appointment_ContactNumber_required")
       )
       .nullable(),
-    Comments: Yup.string()
-      .required(() =>
-        t("validation:age_breed_check_appointment_Comments_required")
-      )
-      .nullable(),
+    // Comments: Yup.string()
+    //   .required(() =>
+    //     t("validation:age_breed_check_appointment_Comments_required")
+    //   )
+    //   .nullable(),
   });
 
   const saveData = async (
@@ -94,8 +94,7 @@ function AgeCheckAppointmentForm() {
           AppointmentDate: dayjs(data.AppointmentDate).format("YYYY-MM-DD"),
         };
         saveData(payload, setErrors, resetForm, setSubmitting);
-      }}
-    >
+      }}>
       {({ submitForm, isSubmitting }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -163,8 +162,7 @@ function AgeCheckAppointmentForm() {
                   filled={false}
                   onClick={() => {
                     dispatch(formModalToggler(false));
-                  }}
-                >
+                  }}>
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>

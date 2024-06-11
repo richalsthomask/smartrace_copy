@@ -5,7 +5,10 @@ import FormField from "../../FormField";
 import Inputs from "../../Inputs";
 import { useDispatch, useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
-import { getParticipantSearchList } from "../../../store/slices/commonSlice";
+import {
+  getParticipantSearchList,
+  resetParticipantSearchList,
+} from "../../../store/slices/commonSlice";
 import { ENDINDEX } from "../../../lib/constants";
 import Buttons from "../../Buttons";
 import {
@@ -83,12 +86,11 @@ function FilterForm() {
             endIndex: 9,
           }) as any
         );
-      }}
-    >
+      }}>
       {({ submitForm, resetForm, setFieldValue, values }) => (
-        <Form>
+        <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
-            <Col xs={24} sm={24} md={24} lg={24} xl={8} xxl={8}>
+            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
               <FormField
                 showSearch
                 isSearchable
@@ -102,21 +104,20 @@ function FilterForm() {
                 onSearch={handleParticipantSearch}
                 onPopupScroll={handleParticipantPopupScroll}
                 onSearchClick={handleParticipantSearchClick}
+                onClear={() => dispatch(resetParticipantSearchList({}))}
                 loading={participantListStatus === "loading"}
                 label={t(
                   "common:select_participant_and_camel_label_participant"
                 )}
                 placeholder={t(
                   "common:select_participant_and_camel_placeholder_participant"
-                )}
-              >
+                )}>
                 {participantsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-list-item-${
                       item?.ParticipantId + "-" + index
                     }`}
-                    value={item?.ParticipantId}
-                  >
+                    value={item?.ParticipantId}>
                     {item?.CountryOfRegistrationCode +
                       " - " +
                       item?.ParticipantNumber +
@@ -126,7 +127,19 @@ function FilterForm() {
                 ))}
               </FormField>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={4} xl={4} xxl={4}>
+            <Col
+              xs={24}
+              sm={24}
+              md={24}
+              lg={4}
+              xl={4}
+              xxl={4}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-start",
+                marginTop: "5px",
+              }}>
               <Buttons.Button onClick={submitForm}>
                 {t("common:button_text_search")}
               </Buttons.Button>

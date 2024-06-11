@@ -7,6 +7,8 @@ import {
   getCamelTransferType,
   getParticipantSearchList,
   getTrainerSearchList,
+  resetParticipantSearchList,
+  resetTrainerSearchList,
 } from "../../../store/slices/commonSlice";
 import dayjs from "dayjs";
 import {
@@ -128,13 +130,14 @@ function FilterForm() {
   return (
     <Formik
       initialValues={{
-        periodFrom: null,
-        periodTo: null,
+        periodFrom: dayjs().subtract(1, "months"),
+        periodTo: dayjs(),
         transferType: null,
         microchipNumber: "",
         fromOwnerId: null,
         toOwnerId: null,
       }}
+      enableReinitialize
       onSubmit={(data) => {
         const payload = {
           transferType: data?.transferType || "",
@@ -156,12 +159,11 @@ function FilterForm() {
             endIndex: 9,
           }) as any
         );
-      }}
-    >
+      }}>
       {({ submitForm, resetForm, setFieldValue, values }) => (
-        <Form layout="horizontal" autoComplete="off">
+        <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
               <FormField
                 format="DD/MM/YYYY"
                 name="periodFrom"
@@ -173,7 +175,7 @@ function FilterForm() {
                 submitButton={undefined}
               />
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
               <FormField
                 format="DD/MM/YYYY"
                 name="periodTo"
@@ -185,7 +187,7 @@ function FilterForm() {
                 submitButton={undefined}
               />
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
               <FormField
                 showSearch
                 name="transferType"
@@ -195,21 +197,19 @@ function FilterForm() {
                 optionFilterProp="children"
                 loading={camelTransferTypeListStatus === "loading"}
                 label={t("form:camel_transfer_label_transferType")}
-                placeholder={t("form:camel_transfer_placeholder_transferType")}
-              >
+                placeholder={t("form:camel_transfer_placeholder_transferType")}>
                 {camelTransferTypeList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-transfer-type-list-item-${
                       item?.id + "-" + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
               </FormField>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
               <FormField
                 showSearch
                 isSearchable
@@ -223,17 +223,18 @@ function FilterForm() {
                 onSearch={handleParticipantSearch}
                 onPopupScroll={handleParticipantPopupScroll}
                 onSearchClick={handleParticipantSearchClick}
+                onClear={() => dispatch(resetParticipantSearchList({}))}
                 loading={participantListStatus === "loading"}
                 label={t("common:camel_transfer_label_participant")}
-                placeholder={t("common:camel_transfer_placeholder_participant")}
-              >
+                placeholder={t(
+                  "common:camel_transfer_placeholder_participant"
+                )}>
                 {participantsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-list-item-${
                       item?.ParticipantId + "-" + index
                     }`}
-                    value={item?.ParticipantId}
-                  >
+                    value={item?.ParticipantId}>
                     {item?.CountryOfRegistrationCode +
                       " - " +
                       item?.ParticipantNumber +
@@ -243,7 +244,7 @@ function FilterForm() {
                 ))}
               </FormField>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
               <FormField
                 showSearch
                 isSearchable
@@ -257,17 +258,16 @@ function FilterForm() {
                 onSearch={handleTrainerSearch}
                 onPopupScroll={handleTrainerPopupScroll}
                 onSearchClick={handleTrainerSearchClick}
+                onClear={() => dispatch(resetTrainerSearchList({}))}
                 loading={trainerListStatus === "loading"}
                 label={t("common:camel_transfer_label_trainer")}
-                placeholder={t("common:camel_transfer_placeholder_trainer")}
-              >
+                placeholder={t("common:camel_transfer_placeholder_trainer")}>
                 {trainersList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-list-item-${
                       item?.ParticipantId + "-" + index
                     }`}
-                    value={item?.ParticipantId}
-                  >
+                    value={item?.ParticipantId}>
                     {item?.CountryOfRegistrationCode +
                       " - " +
                       item?.ParticipantNumber +
@@ -277,7 +277,19 @@ function FilterForm() {
                 ))}
               </FormField>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col
+              xs={24}
+              sm={24}
+              md={12}
+              lg={8}
+              xl={4}
+              xxl={4}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-start",
+                marginTop: "5px",
+              }}>
               <Buttons.Button onClick={submitForm}>
                 {t("common:button_text_search")}
               </Buttons.Button>

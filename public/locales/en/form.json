@@ -420,6 +420,7 @@
   "lab_test_update_label_IsOwnerBanned": "Owner Banned",
   "lab_test_update_label_FineComment": "Remarks",
   "lab_test_update_placeholder_FineComment": "Enter remarks",
+  "lab_test_update_label_RegistrationCountry": "Registration Country",
 
   "__comment_news": "News",
   "news_management_add_label_NewsTitle": "Title",

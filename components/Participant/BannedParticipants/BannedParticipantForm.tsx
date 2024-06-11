@@ -8,6 +8,7 @@ import {
   formModalToggler,
   getBanTransactionReason,
   getParticipantSearchList,
+  resetParticipantSearchList,
 } from "../../../store/slices/commonSlice";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
@@ -24,6 +25,7 @@ import moment from "moment";
 import { createBanParticipant } from "../../../store/slices/bannedParticipantSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import dayjs from "dayjs";
+import ReadOnlyTextField from "../../ReadOnlyTextField";
 
 function BannedParticipantForm() {
   const { locale } = useRouter();
@@ -140,10 +142,9 @@ function BannedParticipantForm() {
             }) as any
           );
           dispatch(getBanTransactionReason({}) as any);
-        }}
-      >
+        }}>
         {({ submitForm, resetForm, setFieldValue, values }) => (
-          <Form>
+          <Form layout="vertical" autoComplete="off">
             <Row gutter={[16, 8]}>
               <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
                 <FormField
@@ -164,15 +165,13 @@ function BannedParticipantForm() {
                   )}
                   placeholder={t(
                     "common:select_participant_and_camel_placeholder_participant"
-                  )}
-                >
+                  )}>
                   {participantsList?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`participant-list-item-${
                         item?.ParticipantId + "-" + index
                       }`}
-                      value={item?.ParticipantId}
-                    >
+                      value={item?.ParticipantId}>
                       {item?.CountryOfRegistrationCode +
                         " - " +
                         item?.ParticipantNumber +
@@ -191,32 +190,6 @@ function BannedParticipantForm() {
           <ParticipantDetailsLoader />
         </ParticipantDetails>
       ) : participant ? (
-        <ParticipantDetails>
-          <DetailItem>
-            <Label>
-              {t("common:banned_participant_details_label_ParticipantID")}
-            </Label>
-            <Value>{participant?.Id || "-"}</Value>
-          </DetailItem>
-          <DetailItem>
-            <Label>
-              {t("common:banned_participant_details_label_ParticipantName")}
-            </Label>
-            <Value>
-              {locale === "ar"
-                ? participant?.ParticipantNameA || "-"
-                : participant?.ParticipantNameE || "-"}
-            </Value>
-          </DetailItem>
-          <DetailItem>
-            <Label>
-              {t("common:banned_participant_details_label_NationalityName")}
-            </Label>
-            <Value>{participant?.NationalityName || "-"}</Value>
-          </DetailItem>
-        </ParticipantDetails>
-      ) : null}
-      {participant ? (
         <Formik
           initialValues={{
             PeriodFrom: "",
@@ -233,8 +206,7 @@ function BannedParticipantForm() {
               PeriodTo: dayjs(data?.PeriodTo).format("DD/MM/YYYY"),
             };
             saveData(payload, setErrors, resetForm, setSubmitting);
-          }}
-        >
+          }}>
           {({
             submitForm,
             resetForm,
@@ -244,6 +216,32 @@ function BannedParticipantForm() {
             isSubmitting,
           }) => (
             <Form layout="vertical" autoComplete="off">
+              <Row gutter={[16, 8]}>
+                <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
+                  <ReadOnlyTextField
+                    label={t("common:breed_check_details_ParticipantNumber")}
+                    value={participant?.DisplayParticipantNumber || "-"}
+                  />
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
+                  <ReadOnlyTextField
+                    label={t("common:age_check_details_Participant")}
+                    value={
+                      locale === "ar"
+                        ? participant?.ParticipantNameA || "-"
+                        : participant?.ParticipantNameE || "-"
+                    }
+                  />
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
+                  <ReadOnlyTextField
+                    label={t(
+                      "common:banned_participant_details_label_NationalityName"
+                    )}
+                    value={participant?.NationalityName || "-"}
+                  />
+                </Col>
+              </Row>
               <Row gutter={[16, 8]}>
                 <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
                   <FormField
@@ -278,15 +276,13 @@ function BannedParticipantForm() {
                     allowClear
                     loading={banTransactionReasonListStatus === "loading"}
                     label={t("form:banned_camel_label_BanReason")}
-                    placeholder={t("form:banned_camel_placeholder_BanReason")}
-                  >
+                    placeholder={t("form:banned_camel_placeholder_BanReason")}>
                     {banTransactionReasonList?.map((item: any, index: any) => (
                       <SelectOption.Option
                         key={`camel-gender-list-item-${
                           item?.id + "-" + item?.name + index
                         }`}
-                        value={item?.id}
-                      >
+                        value={item?.id}>
                         {item?.name}
                       </SelectOption.Option>
                     ))}
@@ -314,8 +310,8 @@ function BannedParticipantForm() {
                       onClick={() => {
                         dispatch(formModalToggler(false));
                         dispatch(resetParticipant());
-                      }}
-                    >
+                        dispatch(resetParticipantSearchList({}));
+                      }}>
                       {t("common:button_text_cancel")}
                     </Buttons.Button>
                     <Buttons.Button onClick={submitForm} loading={isSubmitting}>

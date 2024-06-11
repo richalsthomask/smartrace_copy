@@ -29,18 +29,16 @@ function App({ component }: { component: React.ReactNode }) {
 
   return (
     <ThemeProvider
-      theme={{ colors: colors, dir: router.locale === "ar" ? "rtl" : "ltr" }}
-    >
+      theme={{ colors: colors, dir: router.locale === "ar" ? "rtl" : "ltr" }}>
       <ConfigProvider
         locale={router.locale === "en" ? en_US : ar_EG}
-        direction={router.locale === "en" ? "ltr" : "rtl"}
-      >
+        direction={router.locale === "en" ? "ltr" : "rtl"}>
         <ToastContainer />
         <SessionTimeout timeoutInMinutes={15} redirectPath="/login">
           <Head>
             <title>{title + " | Dubai Camel Racing Club"}</title>
           </Head>
-          <NextNProgress color="#FAC02C" />
+          {/* <NextNProgress color="#FAC02C" /> */}
           {component}
         </SessionTimeout>
       </ConfigProvider>

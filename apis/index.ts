@@ -118,7 +118,6 @@ axiosInstance.interceptors.response?.use(
       });
       return Promise.reject(error?.response?.data);
     } else if (error?.response?.status === 400) {
-      console.log("error===>", error);
       // Call another API in this block
       try {
         const response = await axiosInstance.post("EventLog/logError", {

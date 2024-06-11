@@ -47,24 +47,26 @@ function ParticipantForm() {
     ParticipantNameA: Yup.string().required(() =>
       t("validation:participant_ParticipantNameA_required")
     ),
-    ParticipantNumber: Yup.string().required(() =>
-      t("validation:participant_ParticipantNumber_required")
-    ),
+    // ParticipantNumber: Yup.string().required(() =>
+    //   t("validation:participant_ParticipantNumber_required")
+    // ),
     ExpiryDate: Yup.string().nullable(),
     RegistrationDate: Yup.string().nullable(),
-    DOB: Yup.string().required(() => t("validation:participant_DOB_required")),
-    Email: Yup.string()
-      .email(() => t("validation:participant_Email_valid"))
-      .required(() => t("validation:participant_Email_required")),
+    // DOB: Yup.string().required(() => t("validation:participant_DOB_required")),
+    DOB: Yup.string().nullable(),
+    Email: Yup.string().email(() => t("validation:participant_Email_valid")),
     ParticipantType: Yup.string().required(() =>
       t("validation:participant_ParticipantType_required")
     ),
     LocationType: Yup.string().required(() =>
       t("validation:participant_LocationType_required")
     ),
-    CountryOfRegistration: Yup.string().required(() =>
-      t("validation:participant_CountryOfRegistration_required")
+    RegistrationPlace: Yup.string().required(() =>
+      t("validation:participant_RegistrationPlace_required")
     ),
+    // CountryOfRegistration: Yup.string().required(() =>
+    //   t("validation:participant_CountryOfRegistration_required")
+    // ),
   });
 
   const saveData = async (
@@ -83,8 +85,8 @@ function ParticipantForm() {
           type: "success",
         })
       );
-      dispatch(formModalToggler(false));
       dispatch(resetParticipant());
+      router.back();
     } else {
       setErrors(resultAction?.payload);
     }
@@ -108,8 +110,8 @@ function ParticipantForm() {
           type: "success",
         })
       );
-      dispatch(formModalToggler(false));
       dispatch(resetParticipant());
+      router.back();
     } else {
       setErrors(resultAction?.payload);
     }
@@ -174,8 +176,7 @@ function ParticipantForm() {
         participant
           ? updateData(payload, setErrors, resetForm, setSubmitting)
           : saveData(payload, setErrors, resetForm, setSubmitting);
-      }}
-    >
+      }}>
       {({ isSubmitting, errors, submitForm, values, setFieldValue }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -189,6 +190,8 @@ function ParticipantForm() {
                 )}
                 children={undefined}
                 submitButton={undefined}
+                maxLength="100"
+                validateStatus={false}
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
@@ -196,21 +199,21 @@ function ParticipantForm() {
                 showSearch
                 name="CountryOfRegistration"
                 submitButton={undefined}
+                validateStatus={false}
+                allowClear
                 component={Inputs.Select}
                 optionFilterProp="children"
                 loading={countryListStatus === "loading"}
                 label={t("form:participant_label_CountryOfRegistration")}
                 placeholder={t(
                   "form:participant_placeholder_CountryOfRegistration"
-                )}
-              >
+                )}>
                 {countryList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`country-list-item-${
                       item?.id + "-" + item?.countryName + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.countryName}
                   </SelectOption.Option>
                 ))}
@@ -224,6 +227,7 @@ function ParticipantForm() {
                 placeholder={t("form:participant_placeholder_ParticipantNameE")}
                 children={undefined}
                 submitButton={undefined}
+                maxLength="100"
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
@@ -235,6 +239,7 @@ function ParticipantForm() {
                 children={undefined}
                 // leftAlign
                 submitButton={undefined}
+                maxLength="100"
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
@@ -246,15 +251,13 @@ function ParticipantForm() {
                 optionFilterProp="children"
                 loading={participantTypeListStatus === "loading"}
                 label={t("form:participant_label_ParticipantType")}
-                placeholder={t("form:participant_placeholder_ParticipantType")}
-              >
+                placeholder={t("form:participant_placeholder_ParticipantType")}>
                 {participantTypeList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-type-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -269,15 +272,13 @@ function ParticipantForm() {
                 optionFilterProp="children"
                 loading={locationTypeListStatus === "loading"}
                 label={t("form:participant_label_LocationType")}
-                placeholder={t("form:participant_placeholder_LocationType")}
-              >
+                placeholder={t("form:participant_placeholder_LocationType")}>
                 {locationTypeList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`location-type-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -285,14 +286,14 @@ function ParticipantForm() {
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
               <FormField
-                // format="DD/MM/YYYY"
+                format="DD/MM/YYYY"
                 name="DOB"
                 component={Inputs.Datepicker}
                 label={t("form:participant_label_DOB")}
                 placeholder={t("form:participant_placeholder_DOB")}
                 children={undefined}
                 submitButton={undefined}
-                format="YYYY-MM-DD"
+                validateStatus={false}
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
@@ -303,17 +304,16 @@ function ParticipantForm() {
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
+                allowClear
                 loading={countryListStatus === "loading"}
                 label={t("form:participant_label_Nation")}
-                placeholder={t("form:participant_placeholder_Nation")}
-              >
+                placeholder={t("form:participant_placeholder_Nation")}>
                 {countryList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`country-list-item-${
                       item?.id + "-" + item?.countryName + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.countryName}
                   </SelectOption.Option>
                 ))}
@@ -327,6 +327,8 @@ function ParticipantForm() {
                 placeholder={t("form:participant_placeholder_MobileNumber")}
                 children={undefined}
                 submitButton={undefined}
+                maxLength="100"
+                validateStatus={false}
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
@@ -336,6 +338,7 @@ function ParticipantForm() {
                 label={t("form:participant_label_Email")}
                 placeholder={t("form:participant_placeholder_Email")}
                 children={undefined}
+                validateStatus={false}
                 submitButton={undefined}
               />
             </Col>
@@ -347,6 +350,7 @@ function ParticipantForm() {
                 placeholder={t("form:participant_placeholder_IdNumber")}
                 children={undefined}
                 submitButton={undefined}
+                validateStatus={false}
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
@@ -354,20 +358,19 @@ function ParticipantForm() {
                 showSearch
                 name="IdIssuedCountry"
                 validateStatus={false}
+                allowClear
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
                 loading={countryListStatus === "loading"}
                 label={t("form:participant_label_IdIssuedCountry")}
-                placeholder={t("form:participant_placeholder_IdIssuedCountry")}
-              >
+                placeholder={t("form:participant_placeholder_IdIssuedCountry")}>
                 {countryList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`country-list-item-${
                       item?.id + "-" + item?.countryName + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.countryName}
                   </SelectOption.Option>
                 ))}
@@ -382,6 +385,7 @@ function ParticipantForm() {
                 placeholder={t("form:participant_placeholder_RegistrationDate")}
                 children={undefined}
                 submitButton={undefined}
+                validateStatus={false}
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
@@ -393,6 +397,7 @@ function ParticipantForm() {
                 placeholder={t("form:participant_placeholder_ExpiryDate")}
                 children={undefined}
                 submitButton={undefined}
+                validateStatus={false}
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
@@ -402,6 +407,7 @@ function ParticipantForm() {
                 label={t("form:participant_label_Address")}
                 placeholder={t("form:participant_placeholder_Address")}
                 children={undefined}
+                validateStatus={false}
                 submitButton={undefined}
               />
             </Col>
@@ -413,6 +419,7 @@ function ParticipantForm() {
                 placeholder={t("form:participant_placeholder_Remarks")}
                 children={undefined}
                 submitButton={undefined}
+                validateStatus={false}
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
@@ -420,6 +427,7 @@ function ParticipantForm() {
                 showSearch
                 name="ParticipantStatus"
                 validateStatus={false}
+                allowClear
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
@@ -427,15 +435,13 @@ function ParticipantForm() {
                 label={t("form:participant_label_ParticipantStatus")}
                 placeholder={t(
                   "form:participant_placeholder_ParticipantStatus"
-                )}
-              >
+                )}>
                 {participantStatusList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-status-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -445,7 +451,6 @@ function ParticipantForm() {
               <FormField
                 showSearch
                 name="RegistrationPlace"
-                validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
@@ -453,20 +458,20 @@ function ParticipantForm() {
                 label={t("form:participant_label_RegistrationPlace")}
                 placeholder={t(
                   "form:participant_placeholder_RegistrationPlace"
-                )}
-              >
+                )}>
                 {locationTypeList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`location-type-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
               </FormField>
             </Col>
+          </Row>
+          <Row gutter={[16, 8]} align="middle">
             <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
               <Checkbox
                 checked={values?.IsTaligUser}
@@ -476,8 +481,7 @@ function ParticipantForm() {
                   } else {
                     setFieldValue("IsTaligUser", false);
                   }
-                }}
-              >
+                }}>
                 {t("form:participant_label_IsTaligUser")}
               </Checkbox>
             </Col>
@@ -488,6 +492,7 @@ function ParticipantForm() {
                 label={t("form:participant_label_TaligNeckNumber")}
                 placeholder={t("form:participant_placeholder_TaligNeckNumber")}
                 children={undefined}
+                validateStatus={false}
                 submitButton={undefined}
               />
             </Col>
@@ -500,8 +505,7 @@ function ParticipantForm() {
                   filled={false}
                   onClick={() => {
                     router.back();
-                  }}
-                >
+                  }}>
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>
