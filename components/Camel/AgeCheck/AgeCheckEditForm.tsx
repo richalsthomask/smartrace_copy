@@ -98,7 +98,7 @@ function AgeCheckEditForm() {
       <Formik
         initialValues={{
           Type: 1,
-          AgeCheckId: ageBreedCheckDetails?.Id,
+          Id: ageBreedCheckDetails?.Id,
           MicroChipNo: ageBreedCheckDetails?.MicroChipNo,
           TrackId: ageBreedCheckDetails?.TrackId,
           HoldResult: ageBreedCheckDetails?.HoldResult ? "True" : "False",

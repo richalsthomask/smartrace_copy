@@ -1,4 +1,5 @@
 import axiosInstance from "../../apis";
+import { logError } from "./errorLogSlice";
 import { createNotification } from "./toastNotificationSlice";
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 
@@ -93,6 +94,7 @@ export const updateAgeBreedCheck = createAsyncThunk(
           type: "error",
         })
       );
+      dispatch(logError({ message: JSON.stringify(response) }));
       return rejectWithValue(response?.data);
     } catch (error: any) {
       dispatch(
@@ -123,6 +125,8 @@ export const createAgeBreedCheck = createAsyncThunk(
           type: "error",
         })
       );
+      dispatch(logError({ message: JSON.stringify(response) }));
+
       return rejectWithValue(response?.data);
     } catch (error: any) {
       dispatch(
@@ -153,6 +157,8 @@ export const cancelAgeBreedCheck = createAsyncThunk(
           type: "error",
         })
       );
+      dispatch(logError({ message: JSON.stringify(response) }));
+
       return rejectWithValue(response?.data);
     } catch (error: any) {
       dispatch(
@@ -183,6 +189,8 @@ export const blockAgeBreedCheck = createAsyncThunk(
           type: "error",
         })
       );
+      dispatch(logError({ message: JSON.stringify(response) }));
+
       return rejectWithValue(response?.data);
     } catch (error: any) {
       dispatch(
@@ -213,6 +221,8 @@ export const holdUnHoldResultByAgeBreedCheck = createAsyncThunk(
           type: "error",
         })
       );
+      dispatch(logError({ message: JSON.stringify(response) }));
+
       return rejectWithValue(response?.data);
     } catch (error: any) {
       dispatch(
@@ -260,6 +270,8 @@ export const createAgeBreedCheckAppointments = createAsyncThunk(
           type: "error",
         })
       );
+      dispatch(logError({ message: JSON.stringify(response) }));
+
       return rejectWithValue(response?.data);
     } catch (error: any) {
       dispatch(
@@ -290,6 +302,8 @@ export const updateAgeBreedCheckAppointment = createAsyncThunk(
           type: "error",
         })
       );
+      dispatch(logError({ message: JSON.stringify(response) }));
+
       return rejectWithValue(response?.data);
     } catch (error: any) {
       dispatch(
@@ -337,6 +351,8 @@ export const cancelAgeBreedCheckAppointment = createAsyncThunk(
           type: "error",
         })
       );
+      dispatch(logError({ message: JSON.stringify(response) }));
+
       return rejectWithValue(response?.data);
     } catch (error: any) {
       dispatch(
@@ -401,6 +417,8 @@ export const sendAgeBreedCheckMessage = createAsyncThunk(
           type: "error",
         })
       );
+      dispatch(logError({ message: JSON.stringify(response) }));
+
       return rejectWithValue(response?.data);
     } catch (error: any) {
       dispatch(

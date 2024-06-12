@@ -67,6 +67,13 @@ axiosInstance.interceptors.response?.use(
           Router.replace("/login");
         }
       }, 5000);
+      try {
+        const response = await axiosInstance.post("EventLog/logError", {
+          message: JSON.stringify(error),
+        });
+      } catch (newError) {
+        console.error("Unauthorization Error calling another API:", newError);
+      }
       toast.error("Authentication Failed! Redirecting to sign in page.", {
         position: "top-right",
         autoClose: 3000,
@@ -97,6 +104,13 @@ axiosInstance.interceptors.response?.use(
         progress: undefined,
       });
     } else if (error?.response?.status === 422 && error?.response?.data) {
+      try {
+        const response = await axiosInstance.post("EventLog/logError", {
+          message: JSON.stringify(error),
+        });
+      } catch (newError) {
+        console.error("Error calling another API:", newError);
+      }
       return Promise.reject(error?.response?.data);
     } else if (error?.response?.status === 500) {
       setTimeout(() => {

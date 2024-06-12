@@ -47,12 +47,86 @@ export const getBannedParticipants = createAsyncThunk(
   }
 );
 
+export const getBanTransactionById = createAsyncThunk(
+  "bannedCamel/getBanTransactionById",
+  async (params: any) => {
+    try {
+      const response = await axiosInstance.get("Camel/getBanTransactionById", {
+        params,
+      });
+      return response?.data;
+    } catch (error: any) {
+      throw error; // Rethrow the error to propagate it to the rejected case
+    }
+  }
+);
+
 export const createBanParticipant = createAsyncThunk(
   "bannedParticipant/createBanParticipant",
   async (data: any, { dispatch, rejectWithValue }) => {
     try {
       const response = await axiosInstance.post(
         "Camel/createBanParticipant",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const updateBanTransaction = createAsyncThunk(
+  "bannedCamel/updateBanTransaction",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Camel/updateBanTransaction",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const deleteBanTransaction = createAsyncThunk(
+  "bannedParticipant/deleteBanTransaction",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Camel/deleteBanTransaction",
         data
       );
       if (response?.data?.success) {
@@ -109,6 +183,24 @@ const bannedParticipantSlice = createSlice({
       .addCase(getBannedParticipants.rejected, (state) => {
         state.fetchingStatus = "failed";
       })
+      .addCase(getBanTransactionById.pending, (state) => {
+        state.bannedParticipantFetchingStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getBanTransactionById.fulfilled,
+        (state, action: PayloadAction<any>) => {
+          state.bannedParticipantFetchingStatus = "succeeded";
+          if (action.payload) {
+            state.bannedParticipant =
+              action.payload.data.BanTransactionDetail || null;
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(getBanTransactionById.rejected, (state) => {
+        state.bannedParticipantFetchingStatus = "failed";
+      })
       .addCase(createBanParticipant.pending, (state) => {
         state.message = null;
       })
@@ -122,6 +214,47 @@ const bannedParticipantSlice = createSlice({
       )
       .addCase(
         createBanParticipant.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      )
+      .addCase(updateBanTransaction.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        updateBanTransaction.fulfilled,
+        (state, action: PayloadAction<any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        updateBanTransaction.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      )
+      .addCase(deleteBanTransaction.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        deleteBanTransaction.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+            const id = action?.meta?.arg?.Id;
+            _.remove(
+              state.bannedParticipants,
+              (participant) => participant.Id == id
+            );
+          }
+        }
+      )
+      .addCase(
+        deleteBanTransaction.rejected,
         (state, action: PayloadAction<any>) => {
           state.error = action?.payload;
           state.message = action?.payload?.Message;

@@ -36,13 +36,13 @@ import CancelAgeCheckFormModal from "./CancelAgeCheckFormModal";
 import BlockUnblockAgeCheckFormModal from "./BlockUnblockAgeCheckFormModal";
 import HoldUnholdAgeCheckFormModal from "./HoldUnholdAgeCheckFormModal";
 import _, { filter } from "lodash";
-import SendPendingAgeCheckMessageFormModal from "./SendPendingAgeCheckMessageFormModal";
 import Buttons from "../../Buttons";
 import DocumentUpload from "../../DocumentUpload";
-import AgeCheckFormModal from "./AgeCheckFormModal";
 import DocumentViewer from "../../DocumentViewer";
+import AgeCheckFormModal from "./AgeCheckFormModal";
 import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
 import AgeBreedCheckDashboardCountContent from "../AgeBreedCheckDashboardCountContent";
+import SendPendingAgeCheckMessageFormModal from "./SendPendingAgeCheckMessageFormModal";
 
 function AgeCheckContent() {
   const router = useRouter();
@@ -67,7 +67,6 @@ function AgeCheckContent() {
     dispatch(getAgeBreedCheckDashBoard({ checkType: 1 }) as any);
     if (typeof window !== "undefined") {
       const pageGoToDetails = localStorage.getItem("page_go_to_details");
-
       if (pageGoToDetails === "true") {
         const tempFilter = localStorage.getItem("age_breed_check_filter");
         const tempParticipantList = localStorage.getItem(

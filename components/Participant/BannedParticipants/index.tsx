@@ -11,7 +11,10 @@ import ExtraContent from "../../Camel/ExtraContent";
 import { useDispatch, useSelector } from "react-redux";
 import { ITEMS_PER_PAGE } from "../../../lib/constants";
 import { exportTableToExcel } from "../../../lib/exportUtils";
-import { getBannedParticipants } from "../../../store/slices/bannedParticipantSlice";
+import {
+  deleteBanTransaction,
+  getBannedParticipants,
+} from "../../../store/slices/bannedParticipantSlice";
 import {
   bannedParticipantsAdditionalColumns,
   bannedParticipantsColumns,
@@ -19,15 +22,43 @@ import {
 import BannedParticipantFormModal from "./BannedParticipantFormModal";
 import _ from "lodash";
 import FilterForm from "./FilterForm";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
+import { getBanTransactionById } from "../../../store/slices/bannedCamelSlice";
+import {
+  formModalTwoToggler,
+  getBanTransactionReason,
+} from "../../../store/slices/commonSlice";
 
 function BannedParticipants() {
   const router = useRouter();
   const { t } = useTranslation();
   const dispatch = useDispatch();
 
-  const handleEditBannedParticipant = (bannedParticipant: any) => {};
+  const handleEditBannedParticipant = (bannedParticipant: any) => {
+    dispatch(
+      getBanTransactionById({
+        banTransactionId: bannedParticipant?.Id,
+      }) as any
+    );
+    dispatch(getBanTransactionReason({}) as any);
+    dispatch(formModalTwoToggler(true));
+  };
 
-  const handleDeleteBannedParticipant = async (bannedParticipant: any) => {};
+  const handleDeleteBannedParticipant = async (bannedParticipant: any) => {
+    const resultAction = await dispatch(
+      deleteBanTransaction({ Id: bannedParticipant?.Id }) as any
+    );
+    if (deleteBanTransaction.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message:
+            resultAction?.payload?.message ||
+            t("common:banned_participant_delete_success"),
+          type: "success",
+        })
+      );
+    }
+  };
 
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);

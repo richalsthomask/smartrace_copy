@@ -1288,7 +1288,8 @@ export let trophyQualificationColumns = (
     dataIndex: "DeleteQualification",
     key: "Action",
     render: (text: any, record: any, index: any) =>
-      useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Delete") ? (
+      useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Delete") &&
+      record?.Source === "DXB" ? (
         <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
           <Popconfirm
             placement="bottom"

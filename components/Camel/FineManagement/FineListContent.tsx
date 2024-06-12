@@ -17,6 +17,10 @@ import { TableLoader } from "../../Loaders";
 import NotFound from "../../NotFound";
 import Card from "../../../components/CustomCard";
 import Table from "../../../components/CustomTable";
+import {
+  setFilteredCamelsList,
+  setFilteredParticipantsList,
+} from "../../../store/slices/commonSlice";
 
 function FineListContent({
   currentPage,
@@ -38,6 +42,9 @@ function FineListContent({
   const { fineList, fineListStatus, TotalRecords, camelFilters } = useSelector(
     (state: any) => state.fine
   );
+  const { camelsList, participantsList } = useSelector(
+    (state: any) => state.common
+  );
 
   useEffect(() => {
     setFetchDataNow(true);
@@ -45,6 +52,18 @@ function FineListContent({
       const pageGoToDetails = localStorage.getItem("page_go_to_details");
       if (pageGoToDetails === "true") {
         const tempFilter = localStorage.getItem("camel_fine_filter");
+        const tempParticipantList = localStorage.getItem(
+          "participants_filtered_list"
+        );
+        const tempCamelList = localStorage.getItem("camels_filtered_list");
+        if (typeof tempParticipantList === "string") {
+          const part = JSON.parse(tempParticipantList);
+          dispatch(setFilteredParticipantsList(part));
+        }
+        if (typeof tempCamelList === "string") {
+          const came = JSON.parse(tempCamelList);
+          dispatch(setFilteredCamelsList(came));
+        }
         if (typeof tempFilter === "string") {
           const fil = JSON.parse(tempFilter);
           dispatch(setCamelFilters(fil));
@@ -55,6 +74,17 @@ function FineListContent({
       }
     }
   }, []);
+
+  useEffect(() => {
+    if (!_.isEmpty(camelFilters)) {
+      localStorage.setItem("camel_fine_filter", JSON.stringify(camelFilters));
+      localStorage.setItem(
+        "participants_filtered_list",
+        JSON.stringify(participantsList)
+      );
+      localStorage.setItem("camels_filtered_list", JSON.stringify(camelsList));
+    }
+  }, [camelFilters, participantsList, camelsList]);
 
   const handleRefNoClick = (FineId: any) => {
     localStorage.setItem("page_go_to_details", "true");
@@ -102,7 +132,6 @@ function FineListContent({
       getFineList({
         beginIndex: beginIndex,
         endIndex: endIndex,
-
         ...camelFilters,
       }) as any
     );
@@ -132,8 +161,7 @@ function FineListContent({
           additionalColumns={camelFineListAdditionalColumns(t, router?.locale)}
           additionalButtons={false}
         />
-      }
-    >
+      }>
       {fineListStatus === "loading" ? (
         <TableLoader />
       ) : fineList?.length < 1 ? (

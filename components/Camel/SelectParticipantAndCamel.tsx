@@ -54,6 +54,9 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
     trainersList,
     trainerListStatus,
   } = useSelector((state: any) => state.common);
+  const { filters: ageBreedCheckFilters } = useSelector(
+    (state: any) => state.ageBreedCheck
+  );
 
   const handleCamelPopupScroll = async (e: React.UIEvent<HTMLDivElement>) => {
     const target = e.target as HTMLDivElement;
@@ -187,13 +190,30 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
     <Wrapper>
       <Formik
         initialValues={{
-          participantId: null,
-          microchipNumber: null,
-          applicationNumber: "",
-          trainerId: null,
+          participantId: !_.isEmpty(ageBreedCheckFilters)
+            ? ageBreedCheckFilters?.participantId !== ""
+              ? ageBreedCheckFilters?.participantId
+              : null
+            : null,
+          microchipNumber: !_.isEmpty(ageBreedCheckFilters)
+            ? ageBreedCheckFilters?.microchipNumber !== ""
+              ? ageBreedCheckFilters?.microchipNumber
+              : null
+            : null,
+          applicationNumber: !_.isEmpty(ageBreedCheckFilters)
+            ? ageBreedCheckFilters?.microchipNumber !== ""
+              ? ageBreedCheckFilters?.microchipNumber
+              : ""
+            : "",
+          trainerId: !_.isEmpty(ageBreedCheckFilters)
+            ? ageBreedCheckFilters?.trainerId !== ""
+              ? ageBreedCheckFilters?.trainerId
+              : null
+            : null,
           createdDateFrom: null,
           createdDateTo: null,
         }}
+        enableReinitialize
         onSubmit={(data) => {
           const payload = {
             participantId: data?.participantId || "",
@@ -447,6 +467,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                       "common:select_participant_and_camel_placeholder_applicationNumber"
                     )}
                     children={undefined}
+                    validateStatus={false}
                     submitButton={undefined}
                   />
                 </Col>
