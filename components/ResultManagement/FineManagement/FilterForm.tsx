@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -15,7 +15,7 @@ import Inputs from "../../Inputs";
 import { getFineList, setFilters } from "../../../store/slices/fineSlice";
 import Buttons from "../../Buttons";
 import dayjs from "dayjs";
-import _ from "lodash";
+import _, { debounce } from "lodash";
 
 function FilterForm() {
   const { locale } = useRouter();
@@ -57,8 +57,14 @@ function FilterForm() {
   };
 
   const handleParticipantSearch = async (value: string) => {
-    setTimeout(async () => {
-      await dispatch(
+    debouncedParticipantSearch(value);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const debouncedParticipantSearch = useCallback(
+    debounce((value) => {
+      dispatch(
         getParticipantSearchList({
           searchText: value,
           beginIndex: 0, // Update with appropriate values
@@ -66,10 +72,9 @@ function FilterForm() {
           isSearch: true,
         }) as any
       );
-    }, 1000);
-    setSearchText(value);
-    // Call your API with the search text
-  };
+    }, 500), // .5 second debounce
+    []
+  );
 
   const handleParticipantSearchClick = async () => {
     setSearchText("");
@@ -99,8 +104,14 @@ function FilterForm() {
   };
 
   const handleCamelSearch = async (value: string) => {
-    setTimeout(async () => {
-      await dispatch(
+    debouncedCamelSearch(value);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const debouncedCamelSearch = useCallback(
+    debounce((value) => {
+      dispatch(
         getCamelSearchList({
           searchText: value,
           beginIndex: 0, // Update with appropriate values
@@ -108,10 +119,9 @@ function FilterForm() {
           isSearch: true,
         }) as any
       );
-    }, 1000);
-    setSearchText(value);
-    // Call your API with the search text
-  };
+    }, 500), // .5 second debounce
+    []
+  );
 
   const handleCamelSearchClick = async () => {
     setSearchText("");

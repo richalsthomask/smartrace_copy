@@ -7,7 +7,7 @@ import FormField from "../../FormField";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
 import { ENDINDEX } from "../../../lib/constants";
-import React, { Fragment, useState } from "react";
+import React, { Fragment, useCallback, useState } from "react";
 import { CamelDetailsLoader } from "../../Loaders";
 import { useDispatch, useSelector } from "react-redux";
 import { CamelDetails, DetailItem, Label, Value } from "../style";
@@ -26,6 +26,7 @@ import {
 } from "../../../store/slices/commonSlice";
 import dayjs from "dayjs";
 import ReadOnlyTextField from "../../ReadOnlyTextField";
+import { debounce } from "lodash";
 
 function BannedCamelForm() {
   const { locale } = useRouter();
@@ -80,8 +81,14 @@ function BannedCamelForm() {
   };
 
   const handleCamelSearch = async (value: string) => {
-    setTimeout(async () => {
-      await dispatch(
+    debouncedCamelSearch(value);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const debouncedCamelSearch = useCallback(
+    debounce((value) => {
+      dispatch(
         getCamelSearchList({
           searchText: value,
           beginIndex: 0, // Update with appropriate values
@@ -89,10 +96,9 @@ function BannedCamelForm() {
           isSearch: true,
         }) as any
       );
-    }, 1000);
-    setSearchText(value);
-    // Call your API with the search text
-  };
+    }, 500), // .5 second debounce
+    []
+  );
 
   const handleCamelSearchClick = async () => {
     setSearchText("");

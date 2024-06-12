@@ -1,14 +1,14 @@
-import _ from "lodash";
+import _, { debounce } from "lodash";
 import Inputs from "../Inputs";
 import { Formik } from "formik";
 import Buttons from "../Buttons";
 import FormField from "../FormField";
 import styled from "styled-components";
-import React, { Fragment, useState } from "react";
+import React, { Fragment, useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ENDINDEX } from "../../lib/constants";
 import { useDispatch, useSelector } from "react-redux";
-import { Col, Form, Row, Select as SelectOption } from "antd";
+import { Col, Form, Row, Select as SelectOption, Table } from "antd";
 import { getCamels, setFilters } from "../../store/slices/camelSlice";
 import {
   getCamelSearchList,
@@ -39,6 +39,7 @@ import {
   setFilters as setAgeBreedCheckFilters,
 } from "../../store/slices/ageBreedCheckSlice";
 import dayjs from "dayjs";
+import Image from "next/image";
 
 function SelectParticipantAndCamel({ type }: { type: string }) {
   const dispatch = useDispatch();
@@ -53,6 +54,8 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
     participantListStatus,
     trainersList,
     trainerListStatus,
+    ageBreedCheckStatusListStatus,
+    ageBreedCheckStatusList,
   } = useSelector((state: any) => state.common);
   const { filters: ageBreedCheckFilters } = useSelector(
     (state: any) => state.ageBreedCheck
@@ -75,8 +78,14 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
   };
 
   const handleCamelSearch = async (value: string) => {
-    setTimeout(async () => {
-      await dispatch(
+    debouncedCamelSearch(value);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const debouncedCamelSearch = useCallback(
+    debounce((value) => {
+      dispatch(
         getCamelSearchList({
           searchText: value,
           beginIndex: 0, // Update with appropriate values
@@ -84,10 +93,9 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
           isSearch: true,
         }) as any
       );
-    }, 1000);
-    setSearchText(value);
-    // Call your API with the search text
-  };
+    }, 500), // .5 second debounce
+    []
+  );
 
   const handleCamelSearchClick = async () => {
     setSearchText("");
@@ -107,7 +115,8 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
     const isEndOfList =
       target.scrollTop + target.offsetHeight === target.scrollHeight;
 
-    if (isEndOfList) {
+    const { scrollTop, scrollHeight, clientHeight } = e.currentTarget;
+    if (scrollTop + clientHeight >= scrollHeight - 10) {
       await dispatch(
         getParticipantSearchList({
           searchText: searchText,
@@ -119,8 +128,14 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
   };
 
   const handleParticipantSearch = async (value: string) => {
-    setTimeout(async () => {
-      await dispatch(
+    debouncedParticipantSearch(value);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const debouncedParticipantSearch = useCallback(
+    debounce((value) => {
+      dispatch(
         getParticipantSearchList({
           searchText: value,
           beginIndex: 0, // Update with appropriate values
@@ -128,10 +143,9 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
           isSearch: true,
         }) as any
       );
-    }, 1000);
-    setSearchText(value);
-    // Call your API with the search text
-  };
+    }, 500), // .5 second debounce
+    []
+  );
 
   const handleParticipantSearchClick = async () => {
     setSearchText("");
@@ -161,8 +175,14 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
   };
 
   const handleTrainerSearch = async (value: string) => {
-    setTimeout(async () => {
-      await dispatch(
+    debouncedTrainerSearch(value);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const debouncedTrainerSearch = useCallback(
+    debounce((value) => {
+      dispatch(
         getTrainerSearchList({
           searchText: value,
           beginIndex: 0, // Update with appropriate values
@@ -170,10 +190,9 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
           isSearch: true,
         }) as any
       );
-    }, 1000);
-    setSearchText(value);
-    // Call your API with the search text
-  };
+    }, 500), // .5 second debounce
+    []
+  );
 
   const handleTrainerSearchClick = async () => {
     setSearchText("");
@@ -208,6 +227,11 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
           trainerId: !_.isEmpty(ageBreedCheckFilters)
             ? ageBreedCheckFilters?.trainerId !== ""
               ? ageBreedCheckFilters?.trainerId
+              : null
+            : null,
+          status: !_.isEmpty(ageBreedCheckFilters)
+            ? ageBreedCheckFilters?.status !== ""
+              ? ageBreedCheckFilters?.status
               : null
             : null,
           createdDateFrom: null,
@@ -304,7 +328,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
               participantId: data?.participantId || "",
               microchipNumber: data?.microchipNumber || "",
               applicationNumber: data?.applicationNumber || "",
-              status: "",
+              status: data?.status || "",
               beginIndex: 0,
               endIndex: 9,
               checkType: 1,
@@ -313,7 +337,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
               setAgeBreedCheckFilters({
                 participantId: data?.participantId || "",
                 microchipNumber: data?.microchipNumber || "",
-                status: "",
+                status: data?.status || "",
                 checkType: 1,
                 applicationNumber: data?.applicationNumber || "",
               })
@@ -324,7 +348,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
               participantId: data?.participantId || "",
               microchipNumber: data?.microchipNumber || "",
               applicationNumber: data?.applicationNumber || "",
-              status: "",
+              status: data?.status || "",
               beginIndex: 0,
               endIndex: 9,
               checkType: 2,
@@ -335,7 +359,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                 microchipNumber: data?.microchipNumber || "",
                 applicationNumber: data?.applicationNumber || "",
                 checkType: 2,
-                status: "",
+                status: data?.status || "",
               })
             );
             dispatch(getAgeBreedCheckCamels(payload) as any);
@@ -456,21 +480,47 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                 </Col>
               ) : null}
               {type === "ageCkeck" || type === "breedCkeck" ? (
-                <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
-                  <FormField
-                    component={Inputs.Input}
-                    name="applicationNumber"
-                    label={t(
-                      "common:select_participant_and_camel_label_applicationNumber"
-                    )}
-                    placeholder={t(
-                      "common:select_participant_and_camel_placeholder_applicationNumber"
-                    )}
-                    children={undefined}
-                    validateStatus={false}
-                    submitButton={undefined}
-                  />
-                </Col>
+                <Fragment>
+                  <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
+                    <FormField
+                      component={Inputs.Input}
+                      name="applicationNumber"
+                      label={t(
+                        "common:select_participant_and_camel_label_applicationNumber"
+                      )}
+                      placeholder={t(
+                        "common:select_participant_and_camel_placeholder_applicationNumber"
+                      )}
+                      children={undefined}
+                      validateStatus={false}
+                      submitButton={undefined}
+                    />
+                  </Col>
+                  <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
+                    <FormField
+                      showSearch
+                      name="status"
+                      validateStatus={false}
+                      submitButton={undefined}
+                      component={Inputs.Select}
+                      optionFilterProp="children"
+                      allowClear
+                      onSelect={submitForm}
+                      loading={ageBreedCheckStatusListStatus === "loading"}
+                      label={t("form:age_check_label_Status")}
+                      placeholder={t("form:age_check_placeholder_Status")}>
+                      {ageBreedCheckStatusList?.map((item: any, index: any) => (
+                        <SelectOption.Option
+                          key={`age-breed-check-status-list-item-${
+                            item?.id + "-" + item?.name + index
+                          }`}
+                          value={item?.id}>
+                          {item?.name}
+                        </SelectOption.Option>
+                      ))}
+                    </FormField>
+                  </Col>
+                </Fragment>
               ) : null}
               {type === "bannedcamel" ? (
                 <Fragment>

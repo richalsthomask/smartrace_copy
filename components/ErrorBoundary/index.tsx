@@ -5,10 +5,13 @@ import { Button, Result, Skeleton, message } from "antd";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import _ from "lodash";
+import useLoggedInUserDetails from "../../hooks/useLoggedInUserDetails";
 
 const ErrorBoundary = ({ children }: { children: any }) => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
+
+  const { adminDetails } = useLoggedInUserDetails();
 
   const [hasError, setHasError] = useState(false);
 
@@ -23,6 +26,7 @@ const ErrorBoundary = ({ children }: { children: any }) => {
       console.error("ErrorBoundary caught an error", error?.message);
       dispatch(
         logError({
+          userName: adminDetails?.FirstName + " " + adminDetails?.LastName,
           message: error
             ? JSON.stringify(error?.message)
             : "Unhandled Runtime Error",

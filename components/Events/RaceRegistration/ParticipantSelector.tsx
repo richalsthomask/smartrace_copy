@@ -1,6 +1,6 @@
 import { Formik } from "formik";
 import { Checkbox, Col, Form, Row, Select as SelectOption } from "antd";
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import FormField from "../../FormField";
 import Inputs from "../../Inputs";
 import { useDispatch, useSelector } from "react-redux";
@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next";
 import { getParticipantSearchList } from "../../../store/slices/commonSlice";
 import { ENDINDEX } from "../../../lib/constants";
 import { StyledCheckbox } from "../../Camel/AgeCheck/style";
-import _ from "lodash";
+import _, { debounce } from "lodash";
 
 function ParticipantSelector({
   setSelectedParticipantId,
@@ -45,8 +45,14 @@ function ParticipantSelector({
   };
 
   const handleParticipantSearch = async (value: string) => {
-    setTimeout(async () => {
-      await dispatch(
+    debouncedParticipantSearch(value);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const debouncedParticipantSearch = useCallback(
+    debounce((value) => {
+      dispatch(
         getParticipantSearchList({
           searchText: value,
           beginIndex: 0, // Update with appropriate values
@@ -54,10 +60,9 @@ function ParticipantSelector({
           isSearch: true,
         }) as any
       );
-    }, 1000);
-    setSearchText(value);
-    // Call your API with the search text
-  };
+    }, 500), // .5 second debounce
+    []
+  );
 
   const handleParticipantSearchClick = async () => {
     setSearchText("");
@@ -78,8 +83,7 @@ function ParticipantSelector({
       }}
       onSubmit={(data) => {
         setSelectedParticipantId(data?.ParticipantId);
-      }}
-    >
+      }}>
       {({ submitForm, resetForm, setFieldValue, values }) => (
         <Form>
           <Row gutter={[16, 8]}>
@@ -103,15 +107,13 @@ function ParticipantSelector({
                 )}
                 placeholder={t(
                   "common:select_participant_and_camel_placeholder_participant"
-                )}
-              >
+                )}>
                 {participantsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-list-item-${
                       item?.ParticipantId + "-" + index
                     }`}
-                    value={item?.ParticipantId}
-                  >
+                    value={item?.ParticipantId}>
                     {item?.CountryOfRegistrationCode +
                       " - " +
                       item?.ParticipantNumber +
@@ -125,8 +127,7 @@ function ParticipantSelector({
               <StyledCheckbox
                 style={{
                   marginTop: "10px",
-                }}
-              >
+                }}>
                 <Checkbox
                   checked={values?.IsTrainer}
                   onChange={(e) => {
@@ -137,8 +138,7 @@ function ParticipantSelector({
                       setFieldValue("IsTrainer", false);
                       setIsTrainer(false);
                     }
-                  }}
-                >
+                  }}>
                   {t("common:new_race_registration_is_trainer_label_IsTrainer")}
                 </Checkbox>
               </StyledCheckbox>
@@ -148,8 +148,7 @@ function ParticipantSelector({
                 style={{
                   display: "flex",
                   alignItems: "center",
-                }}
-              >
+                }}>
                 <p>{t("common:new_race_registration_label_reg_country")}</p>
                 <p>
                   {

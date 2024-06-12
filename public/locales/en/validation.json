@@ -87,6 +87,7 @@
   "age_check_FinalDecisionAgeCheck_required": "Decision type required",
   "age_check_ContactNo_required": "Contact no required",
   "age_check_ContactNo_type": "Contact no must be number",
+  "age_check_decision_mode_required": "Decision type required",
 
   "__comment_event": "Event",
   "events_EventsNameA_required": "Events Name Arabic Required",

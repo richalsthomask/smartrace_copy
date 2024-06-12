@@ -38,6 +38,9 @@ function CustomSelect({ ...props }) {
           // border: `1px solid ${colors.SATINWHITE}`,
           // boxShadow: `0px 1px 2px 0px ${colors.MIDNIGHTPINESDIMMED10}`,
         }}
+        // dropdownStyle={{
+        //   minWidth: "700px",
+        // }}
       />
     </SelectStyled>
   );

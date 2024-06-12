@@ -28,6 +28,7 @@ import {
   formModalTwoToggler,
   getBanTransactionReason,
 } from "../../../store/slices/commonSlice";
+import BannedParticipantEditFormModal from "./BannedParticipantEditFormModal";
 
 function BannedParticipants() {
   const router = useRouter();
@@ -163,6 +164,7 @@ function BannedParticipants() {
           />
         )}
         <BannedParticipantFormModal />
+        <BannedParticipantEditFormModal />
       </Card>
     </Fragment>
   );

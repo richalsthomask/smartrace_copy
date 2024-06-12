@@ -1,6 +1,6 @@
 import { Col, Form, Row, Select as SelectOption, Space } from "antd";
 import { Formik } from "formik";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import FormField from "../../FormField";
 import Inputs from "../../Inputs";
 import { ENDINDEX } from "../../../lib/constants";
@@ -24,6 +24,7 @@ import {
 } from "../../../store/slices/raceRegistrationSlice";
 import moment from "moment";
 import dayjs from "dayjs";
+import { debounce } from "lodash";
 
 function FilterForm({
   setSelectedRoundId,
@@ -76,8 +77,14 @@ function FilterForm({
   };
 
   const handleCamelSearch = async (value: string) => {
-    setTimeout(async () => {
-      await dispatch(
+    debouncedCamelSearch(value);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const debouncedCamelSearch = useCallback(
+    debounce((value) => {
+      dispatch(
         getCamelSearchList({
           searchText: value,
           beginIndex: 0, // Update with appropriate values
@@ -85,10 +92,9 @@ function FilterForm({
           isSearch: true,
         }) as any
       );
-    }, 1000);
-    setSearchText(value);
-    // Call your API with the search text
-  };
+    }, 500), // .5 second debounce
+    []
+  );
 
   const handleCamelSearchClick = async () => {
     setSearchText("");
@@ -120,8 +126,14 @@ function FilterForm({
   };
 
   const handleParticipantSearch = async (value: string) => {
-    setTimeout(async () => {
-      await dispatch(
+    debouncedParticipantSearch(value);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const debouncedParticipantSearch = useCallback(
+    debounce((value) => {
+      dispatch(
         getParticipantSearchList({
           searchText: value,
           beginIndex: 0, // Update with appropriate values
@@ -129,10 +141,9 @@ function FilterForm({
           isSearch: true,
         }) as any
       );
-    }, 1000);
-    setSearchText(value);
-    // Call your API with the search text
-  };
+    }, 500), // .5 second debounce
+    []
+  );
 
   const handleParticipantSearchClick = async () => {
     setSearchText("");

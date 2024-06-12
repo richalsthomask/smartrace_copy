@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import React, { Fragment, useEffect, useState } from "react";
+import React, { Fragment, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -11,7 +11,7 @@ import { Formik } from "formik";
 import { Col, Divider, Form, Row, Select as SelectOption, Space } from "antd";
 import FormField from "../../FormField";
 import Inputs from "../../Inputs";
-import _ from "lodash";
+import _, { debounce } from "lodash";
 import Buttons from "../../Buttons";
 import { UpdateLocationFormTarsisLocationButtonContainer } from "../style";
 import { TableLoader } from "../../Loaders";
@@ -89,8 +89,14 @@ function UpdateLocationForm() {
   };
 
   const handleParticipantSearch = async (value: string) => {
-    setTimeout(async () => {
-      await dispatch(
+    debouncedParticipantSearch(value);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const debouncedParticipantSearch = useCallback(
+    debounce((value) => {
+      dispatch(
         getParticipantSearchList({
           searchText: value,
           beginIndex: 0, // Update with appropriate values
@@ -98,10 +104,9 @@ function UpdateLocationForm() {
           isSearch: true,
         }) as any
       );
-    }, 1000);
-    setSearchText(value);
-    // Call your API with the search text
-  };
+    }, 500), // .5 second debounce
+    []
+  );
 
   const handleParticipantSearchClick = async () => {
     setSearchText("");
@@ -182,8 +187,7 @@ function UpdateLocationForm() {
               participantId: data?.participantId,
             }) as any
           );
-        }}
-      >
+        }}>
         {({
           submitForm,
           resetForm,
@@ -214,15 +218,13 @@ function UpdateLocationForm() {
                   )}
                   placeholder={t(
                     "common:select_participant_and_camel_placeholder_participant"
-                  )}
-                >
+                  )}>
                   {participantsList?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`participant-list-item-${
                         item?.ParticipantId + "-" + index
                       }`}
-                      value={item?.ParticipantId}
-                    >
+                      value={item?.ParticipantId}>
                       {item?.CountryOfRegistrationCode +
                         " - " +
                         item?.ParticipantNumber +
@@ -252,8 +254,7 @@ function UpdateLocationForm() {
                             age?.id,
                           ]);
                         }
-                      }}
-                    >
+                      }}>
                       {age?.name}
                     </Buttons.Button>
                   ))}
@@ -267,8 +268,7 @@ function UpdateLocationForm() {
                     filled={false}
                     onClick={() => {
                       dispatch(formModalThreeToggler(false));
-                    }}
-                  >
+                    }}>
                     {t("common:button_text_cancel")}
                   </Buttons.Button>
                   <Buttons.Button
@@ -287,8 +287,7 @@ function UpdateLocationForm() {
                         setSubmitting
                       );
                     }}
-                    loading={isSubmitting}
-                  >
+                    loading={isSubmitting}>
                     {t("common:button_text_save")}
                   </Buttons.Button>
                 </Space>

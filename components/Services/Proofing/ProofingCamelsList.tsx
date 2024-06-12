@@ -1,7 +1,7 @@
 import { Col, Divider, Form, Row, Select as SelectOption, Space } from "antd";
 import { Formik } from "formik";
 import { useRouter } from "next/router";
-import React, { Fragment, useState } from "react";
+import React, { Fragment, useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import FormField from "../../FormField";
@@ -16,6 +16,7 @@ import Table from "../../../components/CustomTable";
 import { proofingCamelsColumns } from "../../../lib/columns";
 import { TableLoader } from "../../Loaders";
 import NotFound from "../../NotFound";
+import { debounce } from "lodash";
 
 function ProofingCamelsList() {
   const { locale } = useRouter();
@@ -48,8 +49,14 @@ function ProofingCamelsList() {
   };
 
   const handleCamelSearch = async (value: string) => {
-    setTimeout(async () => {
-      await dispatch(
+    debouncedCamelSearch(value);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const debouncedCamelSearch = useCallback(
+    debounce((value) => {
+      dispatch(
         getCamelSearchList({
           searchText: value,
           beginIndex: 0, // Update with appropriate values
@@ -57,10 +64,9 @@ function ProofingCamelsList() {
           isSearch: true,
         }) as any
       );
-    }, 1000);
-    setSearchText(value);
-    // Call your API with the search text
-  };
+    }, 500), // .5 second debounce
+    []
+  );
 
   const handleCamelSearchClick = async () => {
     setSearchText("");
@@ -79,8 +85,7 @@ function ProofingCamelsList() {
         initialValues={{
           camelId: null,
         }}
-        onSubmit={(data) => {}}
-      >
+        onSubmit={(data) => {}}>
         {({ submitForm, resetForm, setFieldValue, values, isSubmitting }) => (
           <Form>
             <Row gutter={[16, 8]}>
@@ -101,8 +106,7 @@ function ProofingCamelsList() {
                   label={t("common:select_participant_and_camel_label_camel")}
                   placeholder={t(
                     "common:select_participant_and_camel_placeholder_camel"
-                  )}
-                >
+                  )}>
                   {camelsList?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`camel-list-item-${
@@ -112,8 +116,7 @@ function ProofingCamelsList() {
                         "-" +
                         index
                       }`}
-                      value={item?.CamelId}
-                    >
+                      value={item?.CamelId}>
                       {item?.MicrochipNumber + " - " + item?.CamelName}
                     </SelectOption.Option>
                   ))}
@@ -127,8 +130,7 @@ function ProofingCamelsList() {
                     filled={false}
                     onClick={() => {
                       dispatch(formModalFourToggler(false));
-                    }}
-                  >
+                    }}>
                     {t("common:button_text_cancel")}
                   </Buttons.Button>
                   <Buttons.Button onClick={submitForm} loading={isSubmitting}>

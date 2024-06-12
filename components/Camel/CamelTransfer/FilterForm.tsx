@@ -1,6 +1,6 @@
 import { Formik } from "formik";
 import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -20,6 +20,7 @@ import FormField from "../../FormField";
 import Inputs from "../../Inputs";
 import Buttons from "../../Buttons";
 import { ENDINDEX } from "../../../lib/constants";
+import { debounce } from "lodash";
 
 function FilterForm() {
   const { locale } = useRouter();
@@ -60,8 +61,14 @@ function FilterForm() {
   };
 
   const handleParticipantSearch = async (value: string) => {
-    setTimeout(async () => {
-      await dispatch(
+    debouncedParticipantSearch(value);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const debouncedParticipantSearch = useCallback(
+    debounce((value) => {
+      dispatch(
         getParticipantSearchList({
           searchText: value,
           beginIndex: 0, // Update with appropriate values
@@ -69,10 +76,9 @@ function FilterForm() {
           isSearch: true,
         }) as any
       );
-    }, 1000);
-    setSearchText(value);
-    // Call your API with the search text
-  };
+    }, 500), // .5 second debounce
+    []
+  );
 
   const handleParticipantSearchClick = async () => {
     setSearchText("");
@@ -102,8 +108,14 @@ function FilterForm() {
   };
 
   const handleTrainerSearch = async (value: string) => {
-    setTimeout(async () => {
-      await dispatch(
+    debouncedTrainerSearch(value);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const debouncedTrainerSearch = useCallback(
+    debounce((value) => {
+      dispatch(
         getTrainerSearchList({
           searchText: value,
           beginIndex: 0, // Update with appropriate values
@@ -111,10 +123,9 @@ function FilterForm() {
           isSearch: true,
         }) as any
       );
-    }, 1000);
-    setSearchText(value);
-    // Call your API with the search text
-  };
+    }, 500), // .5 second debounce
+    []
+  );
 
   const handleTrainerSearchClick = async () => {
     setSearchText("");
@@ -215,7 +226,7 @@ function FilterForm() {
                 isSearchable
                 allowClear
                 onSelect={submitForm}
-                name="participantId"
+                name="fromOwnerId"
                 validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
@@ -250,7 +261,7 @@ function FilterForm() {
                 isSearchable
                 allowClear
                 onSelect={submitForm}
-                name="trainerId"
+                name="toOwnerId"
                 validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}

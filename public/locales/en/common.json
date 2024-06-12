@@ -432,6 +432,7 @@
   "banned_participant_new_baneed_participant_created_successfully": "New Participant Ban Created Successfully",
   "banned_participant_card_title": "Banned Participants",
   "banned_participant_card_sub_title": "Easily to search the banned participants",
+  "banned_participant_modal_title_edit_participant_ban": "Edit Participant Ban",
 
   "__comment_services_page": "Services",
   "services_content_header_title": "Services",

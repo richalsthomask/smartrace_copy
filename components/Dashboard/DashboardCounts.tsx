@@ -9,6 +9,7 @@ import { useSelector } from "react-redux";
 import { Skeleton } from "antd";
 import _ from "lodash";
 import { useTranslation } from "react-i18next";
+import Image from "next/image";
 
 function DashboardCounts({ placeToShow }: { placeToShow: string }) {
   const { t } = useTranslation();
@@ -19,38 +20,16 @@ function DashboardCounts({ placeToShow }: { placeToShow: string }) {
 
   return dashboardCountStatus === "loading" ? (
     <CountContentContainer noPadding>
-      <Skeleton.Button
-        style={{
-          padding: "30px",
-          margin: "10px",
-          width: "355px",
-          height: "120px",
-        }}
-      />
-      <Skeleton.Button
-        style={{
-          padding: "30px",
-          margin: "10px",
-          width: "355px",
-          height: "120px",
-        }}
-      />
-      <Skeleton.Button
-        style={{
-          padding: "30px",
-          margin: "10px",
-          width: "355px",
-          height: "120px",
-        }}
-      />
-      <Skeleton.Button
-        style={{
-          padding: "30px",
-          margin: "10px",
-          width: "355px",
-          height: "120px",
-        }}
-      />
+      {_.times(4, (index) => (
+        <BoxItem active={false}>
+          <Image
+            src={require("../../assets/images/count_loader.gif")}
+            alt="loader"
+            width="30"
+            height="30"
+          />
+        </BoxItem>
+      ))}
     </CountContentContainer>
   ) : placeToShow === "top" ? (
     <CountContentContainer noPadding>

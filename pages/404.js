@@ -7,11 +7,13 @@ import { Button, Result, Skeleton } from "antd";
 import Image from "next/image";
 import Link from "next/link";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import useLoggedInUserDetails from "../hooks/useLoggedInUserDetails";
 
 function Custom404Page() {
   const router = useRouter();
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const { adminDetails } = useLoggedInUserDetails();
 
   const { message, errorLogSubmitting } = useSelector(
     (state) => state.errorLog
@@ -21,6 +23,7 @@ function Custom404Page() {
     if (router.isReady) {
       dispatch(
         logError({
+          userName: adminDetails?.FirstName + " " + adminDetails?.LastName,
           message: `The requested page "${router.pathname}" is not found.`,
         })
       );
@@ -36,8 +39,7 @@ function Custom404Page() {
         alignItems: "center",
         justifyContent: "center",
         background: "#fff",
-      }}
-    >
+      }}>
       <Result
         icon={
           <Image

@@ -2,7 +2,7 @@ import { Formik } from "formik";
 import Inputs from "../../Inputs";
 import FormField from "../../FormField";
 import { useTranslation } from "react-i18next";
-import React, { Fragment, useState } from "react";
+import React, { Fragment, useCallback, useState } from "react";
 import { ENDINDEX } from "../../../lib/constants";
 import { useDispatch, useSelector } from "react-redux";
 import { Col, Form, Row, Select as SelectOption, Space } from "antd";
@@ -22,6 +22,7 @@ import { createNewSelfTrain } from "../../../store/slices/selfTrainingSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import ReadOnlyTextField from "../../ReadOnlyTextField";
 import * as Yup from "yup";
+import { debounce } from "lodash";
 
 function SelfTrainingForm() {
   const { locale } = useRouter();
@@ -60,8 +61,14 @@ function SelfTrainingForm() {
   };
 
   const handleCamelSearch = async (value: string) => {
-    setTimeout(async () => {
-      await dispatch(
+    debouncedCamelSearch(value);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const debouncedCamelSearch = useCallback(
+    debounce((value) => {
+      dispatch(
         getCamelSearchList({
           searchText: value,
           beginIndex: 0, // Update with appropriate values
@@ -69,10 +76,9 @@ function SelfTrainingForm() {
           isSearch: true,
         }) as any
       );
-    }, 1000);
-    setSearchText(value);
-    // Call your API with the search text
-  };
+    }, 500), // .5 second debounce
+    []
+  );
 
   const handleCamelSearchClick = async () => {
     setSearchText("");

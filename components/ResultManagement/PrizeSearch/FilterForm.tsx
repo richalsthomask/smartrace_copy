@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { getParticipantSearchList } from "../../../store/slices/commonSlice";
@@ -19,6 +19,7 @@ import { getEventsListForRace } from "../../../store/slices/eventsSlice";
 import moment from "moment";
 import dayjs from "dayjs";
 import * as Yup from "yup";
+import { debounce } from "lodash";
 
 function FilterForm() {
   const dispatch = useDispatch();
@@ -66,8 +67,14 @@ function FilterForm() {
   };
 
   const handleParticipantSearch = async (value: string) => {
-    setTimeout(async () => {
-      await dispatch(
+    debouncedParticipantSearch(value);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const debouncedParticipantSearch = useCallback(
+    debounce((value) => {
+      dispatch(
         getParticipantSearchList({
           searchText: value,
           beginIndex: 0, // Update with appropriate values
@@ -75,10 +82,9 @@ function FilterForm() {
           isSearch: true,
         }) as any
       );
-    }, 1000);
-    setSearchText(value);
-    // Call your API with the search text
-  };
+    }, 500), // .5 second debounce
+    []
+  );
 
   const handleParticipantSearchClick = async () => {
     setSearchText("");

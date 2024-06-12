@@ -7,11 +7,13 @@ import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { logError } from "../../store/slices/errorLogSlice";
+import useLoggedInUserDetails from "../../hooks/useLoggedInUserDetails";
 
 function ErrorPage() {
   const router = useRouter();
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const { adminDetails } = useLoggedInUserDetails();
 
   const { message, errorLogSubmitting } = useSelector(
     (state) => state.errorLog
@@ -20,9 +22,19 @@ function ErrorPage() {
   useEffect(() => {
     if (router.isReady) {
       if (router.query.ErrorCode === "SERVER_ERROR") {
-        dispatch(logError({ message: "Server unavailable" }));
+        dispatch(
+          logError({
+            message: "Server unavailable",
+            userName: adminDetails?.FirstName + " " + adminDetails?.LastName,
+          })
+        );
       } else {
-        dispatch(logError({ message: router.query.ErrorCode }));
+        dispatch(
+          logError({
+            message: router.query.ErrorCode,
+            userName: adminDetails?.FirstName + " " + adminDetails?.LastName,
+          })
+        );
       }
     }
   }, [dispatch, router]);

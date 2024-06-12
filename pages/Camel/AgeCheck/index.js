@@ -1,4 +1,4 @@
-import React, { Fragment } from "react";
+import React, { Fragment, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import MainLayout from "../../../components/MainLayout";
 import ContentHeader from "../../../components/ContentHeader";
@@ -11,6 +11,7 @@ import { useRouter } from "next/router";
 import {
   formModalFiveToggler,
   formModalFourToggler,
+  getAgeBreedCheckStatus,
 } from "../../../store/slices/commonSlice";
 import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
 import _ from "lodash";
@@ -18,6 +19,12 @@ function AgeCheck() {
   const router = useRouter();
   const { t } = useTranslation();
   const dispatch = useDispatch();
+
+  useEffect(() => {
+    if (router.isReady) {
+      dispatch(getAgeBreedCheckStatus({}));
+    }
+  }, [dispatch, router]);
 
   return (
     <MainLayout>

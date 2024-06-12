@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import * as Yup from "yup";
 import moment from "moment";
 import { Formik } from "formik";
@@ -15,6 +15,7 @@ import {
 import dayjs from "dayjs";
 import { getCamelSearchList } from "../../../store/slices/commonSlice";
 import { ENDINDEX } from "../../../lib/constants";
+import { debounce } from "lodash";
 
 function FilterForm() {
   const dispatch = useDispatch();
@@ -62,8 +63,14 @@ function FilterForm() {
   };
 
   const handleCamelSearch = async (value: string) => {
-    setTimeout(async () => {
-      await dispatch(
+    debouncedCamelSearch(value);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const debouncedCamelSearch = useCallback(
+    debounce((value) => {
+      dispatch(
         getCamelSearchList({
           searchText: value,
           beginIndex: 0, // Update with appropriate values
@@ -71,10 +78,9 @@ function FilterForm() {
           isSearch: true,
         }) as any
       );
-    }, 1000);
-    setSearchText(value);
-    // Call your API with the search text
-  };
+    }, 500), // .5 second debounce
+    []
+  );
 
   const handleCamelSearchClick = async () => {
     setSearchText("");

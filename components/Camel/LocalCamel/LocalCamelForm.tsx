@@ -5,7 +5,7 @@ import { useRouter } from "next/router";
 import FormField from "../../FormField";
 import { useTranslation } from "react-i18next";
 import { ENDINDEX } from "../../../lib/constants";
-import React, { Fragment, useState } from "react";
+import React, { Fragment, useCallback, useState } from "react";
 import { CamelDetailsLoader } from "../../Loaders";
 import { useDispatch, useSelector } from "react-redux";
 import { CamelDetails, DetailItem, Label, Value } from "../style";
@@ -21,6 +21,7 @@ import {
   getCamelSearchList,
 } from "../../../store/slices/commonSlice";
 import ReadOnlyTextField from "../../ReadOnlyTextField";
+import { debounce } from "lodash";
 
 function LocalCamelForm() {
   const { locale } = useRouter();
@@ -53,8 +54,14 @@ function LocalCamelForm() {
   };
 
   const handleCamelSearch = async (value: string) => {
-    setTimeout(async () => {
-      await dispatch(
+    debouncedCamelSearch(value);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const debouncedCamelSearch = useCallback(
+    debounce((value) => {
+      dispatch(
         getCamelSearchList({
           searchText: value,
           beginIndex: 0, // Update with appropriate values
@@ -62,10 +69,9 @@ function LocalCamelForm() {
           isSearch: true,
         }) as any
       );
-    }, 1000);
-    setSearchText(value);
-    // Call your API with the search text
-  };
+    }, 500), // .5 second debounce
+    []
+  );
 
   const handleCamelSearchClick = async () => {
     setSearchText("");

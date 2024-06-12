@@ -1,11 +1,14 @@
 import { Col, Form, Row, Select as SelectOption } from "antd";
 import { Formik } from "formik";
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import FormField from "../../FormField";
 import Inputs from "../../Inputs";
 import { useDispatch, useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
-import { getParticipantSearchList } from "../../../store/slices/commonSlice";
+import {
+  getParticipantSearchList,
+  resetParticipantSearchList,
+} from "../../../store/slices/commonSlice";
 import { ENDINDEX } from "../../../lib/constants";
 import Buttons from "../../Buttons";
 import {
@@ -13,6 +16,7 @@ import {
   setFilters,
 } from "../../../store/slices/bannedParticipantSlice";
 import dayjs from "dayjs";
+import { debounce } from "lodash";
 
 function FilterForm() {
   const dispatch = useDispatch();
@@ -43,8 +47,14 @@ function FilterForm() {
   };
 
   const handleParticipantSearch = async (value: string) => {
-    setTimeout(async () => {
-      await dispatch(
+    debouncedParticipantSearch(value);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const debouncedParticipantSearch = useCallback(
+    debounce((value) => {
+      dispatch(
         getParticipantSearchList({
           searchText: value,
           beginIndex: 0, // Update with appropriate values
@@ -52,10 +62,9 @@ function FilterForm() {
           isSearch: true,
         }) as any
       );
-    }, 1000);
-    setSearchText(value);
-    // Call your API with the search text
-  };
+    }, 500), // .5 second debounce
+    []
+  );
 
   const handleParticipantSearchClick = async () => {
     setSearchText("");
@@ -110,6 +119,7 @@ function FilterForm() {
                 onSearch={handleParticipantSearch}
                 onPopupScroll={handleParticipantPopupScroll}
                 onSearchClick={handleParticipantSearchClick}
+                onClear={() => dispatch(resetParticipantSearchList({}))}
                 loading={participantListStatus === "loading"}
                 label={t(
                   "common:select_participant_and_camel_label_participant"

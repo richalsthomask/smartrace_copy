@@ -4,7 +4,7 @@ import { Formik } from "formik";
 import Inputs from "../../Inputs";
 import Buttons from "../../Buttons";
 import FormField from "../../FormField";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { FormLoader } from "../../Loaders";
 import { useTranslation } from "react-i18next";
 import { Label, SwitchWrapper } from "../style";
@@ -23,7 +23,7 @@ import {
   resetParticipantSearchList,
   resetTrainerSearchList,
 } from "../../../store/slices/commonSlice";
-import _ from "lodash";
+import _, { debounce } from "lodash";
 import {
   createUpdateCamel,
   resetCamel,
@@ -130,8 +130,14 @@ function SearchCamelForm() {
   };
 
   const handleParticipantSearch = async (value: string) => {
-    setTimeout(async () => {
-      await dispatch(
+    debouncedParticipantSearch(value);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const debouncedParticipantSearch = useCallback(
+    debounce((value) => {
+      dispatch(
         getParticipantSearchList({
           searchText: value,
           beginIndex: 0, // Update with appropriate values
@@ -139,10 +145,9 @@ function SearchCamelForm() {
           isSearch: true,
         }) as any
       );
-    }, 1000);
-    setSearchText(value);
-    // Call your API with the search text
-  };
+    }, 500), // .5 second debounce
+    []
+  );
 
   const handleParticipantSearchClick = async () => {
     setSearchText("");
@@ -172,8 +177,14 @@ function SearchCamelForm() {
   };
 
   const handleTrainerSearch = async (value: string) => {
-    setTimeout(async () => {
-      await dispatch(
+    debouncedTrainerSearch(value);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const debouncedTrainerSearch = useCallback(
+    debounce((value) => {
+      dispatch(
         getTrainerSearchList({
           searchText: value,
           beginIndex: 0, // Update with appropriate values
@@ -181,10 +192,9 @@ function SearchCamelForm() {
           isSearch: true,
         }) as any
       );
-    }, 1000);
-    setSearchText(value);
-    // Call your API with the search text
-  };
+    }, 500), // .5 second debounce
+    []
+  );
 
   const handleTrainerSearchClick = async () => {
     setSearchText("");

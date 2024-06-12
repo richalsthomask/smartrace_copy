@@ -40,6 +40,10 @@ export const SelectStyled = styled.div`
   .ant-select:hover .ant-select-selector {
     border-color: ${(props) => props.theme.colors.NOTYOCHEESE} !important;
   }
+  .ant-select-dropdown {
+    width: 600px !important; /* Adjust width as needed */
+    min-width: 600px !important; /* Adjust width as needed */
+  }
 `;
 
 export const DatePickerStyled = styled.div`

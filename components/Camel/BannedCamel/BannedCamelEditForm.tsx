@@ -4,7 +4,7 @@ import { Formik } from "formik";
 import Inputs from "../../Inputs";
 import Buttons from "../../Buttons";
 import { useRouter } from "next/router";
-import React, { Fragment, useEffect, useState } from "react";
+import React, { Fragment, useCallback, useEffect, useState } from "react";
 import FormField from "../../FormField";
 import { useTranslation } from "react-i18next";
 import { CamelDetailsLoader } from "../../Loaders";
@@ -26,6 +26,7 @@ import dayjs from "dayjs";
 import ReadOnlyTextField from "../../ReadOnlyTextField";
 import { ENDINDEX } from "../../../lib/constants";
 import { getCamelDetailById } from "../../../store/slices/camelSlice";
+import { debounce } from "lodash";
 
 function BannedCamelEditForm() {
   const { locale } = useRouter();
@@ -109,8 +110,14 @@ function BannedCamelEditForm() {
   };
 
   const handleCamelSearch = async (value: string) => {
-    setTimeout(async () => {
-      await dispatch(
+    debouncedCamelSearch(value);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const debouncedCamelSearch = useCallback(
+    debounce((value) => {
+      dispatch(
         getCamelSearchList({
           searchText: value,
           beginIndex: 0, // Update with appropriate values
@@ -118,10 +125,9 @@ function BannedCamelEditForm() {
           isSearch: true,
         }) as any
       );
-    }, 1000);
-    setSearchText(value);
-    // Call your API with the search text
-  };
+    }, 500), // .5 second debounce
+    []
+  );
 
   const handleCamelSearchClick = async () => {
     setSearchText("");

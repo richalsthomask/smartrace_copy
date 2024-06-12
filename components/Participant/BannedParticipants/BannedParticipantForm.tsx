@@ -1,5 +1,5 @@
 import { Formik } from "formik";
-import React, { Fragment, useState } from "react";
+import React, { Fragment, useCallback, useState } from "react";
 import {
   getParticipantsDetailById,
   resetParticipant,
@@ -26,6 +26,7 @@ import { createBanParticipant } from "../../../store/slices/bannedParticipantSli
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import dayjs from "dayjs";
 import ReadOnlyTextField from "../../ReadOnlyTextField";
+import { debounce } from "lodash";
 
 function BannedParticipantForm() {
   const { locale } = useRouter();
@@ -79,8 +80,14 @@ function BannedParticipantForm() {
   };
 
   const handleParticipantSearch = async (value: string) => {
-    setTimeout(async () => {
-      await dispatch(
+    debouncedParticipantSearch(value);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const debouncedParticipantSearch = useCallback(
+    debounce((value) => {
+      dispatch(
         getParticipantSearchList({
           searchText: value,
           beginIndex: 0, // Update with appropriate values
@@ -88,10 +95,9 @@ function BannedParticipantForm() {
           isSearch: true,
         }) as any
       );
-    }, 1000);
-    setSearchText(value);
-    // Call your API with the search text
-  };
+    }, 500), // .5 second debounce
+    []
+  );
 
   const handleParticipantSearchClick = async () => {
     setSearchText("");

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -13,6 +13,7 @@ import Inputs from "../../Inputs";
 import Buttons from "../../Buttons";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import { registerRace } from "../../../store/slices/raceRegistrationSlice";
+import { debounce } from "lodash";
 
 function QuickRegistrationForm() {
   const dispatch = useDispatch();
@@ -46,8 +47,14 @@ function QuickRegistrationForm() {
   };
 
   const handleParticipantSearch = async (value: string) => {
-    setTimeout(async () => {
-      await dispatch(
+    debouncedParticipantSearch(value);
+    setSearchText(value);
+    // Call your API with the search text
+  };
+
+  const debouncedParticipantSearch = useCallback(
+    debounce((value) => {
+      dispatch(
         getParticipantSearchList({
           searchText: value,
           beginIndex: 0, // Update with appropriate values
@@ -55,10 +62,9 @@ function QuickRegistrationForm() {
           isSearch: true,
         }) as any
       );
-    }, 1000);
-    setSearchText(value);
-    // Call your API with the search text
-  };
+    }, 500), // .5 second debounce
+    []
+  );
 
   const handleParticipantSearchClick = async () => {
     setSearchText("");
@@ -103,8 +109,7 @@ function QuickRegistrationForm() {
           ...data,
         };
         saveData(payload, setErrors, resetForm, setSubmitting);
-      }}
-    >
+      }}>
       {({ submitForm, resetForm, setFieldValue, isSubmitting, values }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -126,8 +131,7 @@ function QuickRegistrationForm() {
                 label={t("form:race_quick_registration_label_participant")}
                 placeholder={t(
                   "form:race_quick_registration_placeholder_participant"
-                )}
-              >
+                )}>
                 {participantsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-list-item-${
@@ -137,8 +141,7 @@ function QuickRegistrationForm() {
                       item?.CountryOfRegistrationCode +
                       "-" +
                       item?.ParticipantNumber
-                    }
-                  >
+                    }>
                     {item?.CountryOfRegistrationCode +
                       " - " +
                       item?.ParticipantNumber +
@@ -160,15 +163,13 @@ function QuickRegistrationForm() {
                 label={t("form:race_quick_registration_label_camelId")}
                 placeholder={t(
                   "form:race_quick_registration_placeholder_camelId"
-                )}
-              >
+                )}>
                 {camelListForRegistration?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-gender-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -206,8 +207,7 @@ function QuickRegistrationForm() {
                   filled={false}
                   onClick={() => {
                     dispatch(formModalToggler(false));
-                  }}
-                >
+                  }}>
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>

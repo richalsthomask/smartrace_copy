@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import MainLayout from "../../../components/MainLayout";
 import ContentHeader from "../../../components/ContentHeader";
 import Buttons from "../../../components/Buttons";
@@ -8,7 +8,10 @@ import { useRouter } from "next/router";
 import BreedCheckContent from "../../../components/Camel/BreedCheck";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import { resetAgeBreedCheckDetails } from "../../../store/slices/ageBreedCheckSlice";
-import { formModalFiveToggler } from "../../../store/slices/commonSlice";
+import {
+  formModalFiveToggler,
+  getAgeBreedCheckStatus,
+} from "../../../store/slices/commonSlice";
 import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
 import _ from "lodash";
 
@@ -16,6 +19,12 @@ function BreedCheck() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const router = useRouter();
+
+  useEffect(() => {
+    if (router.isReady) {
+      dispatch(getAgeBreedCheckStatus({}));
+    }
+  }, [dispatch, router]);
 
   return (
     <MainLayout>
