@@ -66,7 +66,7 @@ export const createBanParticipant = createAsyncThunk(
   async (data: any, { dispatch, rejectWithValue }) => {
     try {
       const response = await axiosInstance.post(
-        "Camel/createBanParticipant",
+        "Participants/createBanParticipant",
         data
       );
       if (response?.data?.success) {
@@ -96,7 +96,7 @@ export const updateBanTransaction = createAsyncThunk(
   async (data: any, { dispatch, rejectWithValue }) => {
     try {
       const response = await axiosInstance.post(
-        "Camel/updateBanTransaction",
+        "Participants/updateBanTransaction",
         data
       );
       if (response?.data?.success) {
@@ -126,7 +126,7 @@ export const deleteBanTransaction = createAsyncThunk(
   async (data: any, { dispatch, rejectWithValue }) => {
     try {
       const response = await axiosInstance.post(
-        "Camel/deleteBanTransaction",
+        "Participants/deleteBanTransaction",
         data
       );
       if (response?.data?.success) {

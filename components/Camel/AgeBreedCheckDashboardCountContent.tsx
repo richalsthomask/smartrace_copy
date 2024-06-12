@@ -9,6 +9,7 @@ import {
 } from "./style";
 import { useRouter } from "next/router";
 import { Col, Row, Skeleton } from "antd";
+import Image from "next/image";
 
 function AgeBreedCheckDashboardCountContent() {
   const { locale } = useRouter();
@@ -21,12 +22,11 @@ function AgeBreedCheckDashboardCountContent() {
     <CountContentContainer noPadding={true}>
       {_.times(4, (index) => (
         <BoxItem active={false}>
-          <Skeleton.Button
-            active
-            block
-            style={{
-              height: "100px",
-            }}
+          <Image
+            src={require("../../assets/images/count_loader.gif")}
+            alt="loader"
+            width="30"
+            height="30"
           />
         </BoxItem>
       ))}
