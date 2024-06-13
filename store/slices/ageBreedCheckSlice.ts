@@ -3,6 +3,17 @@ import { logError } from "./errorLogSlice";
 import { createNotification } from "./toastNotificationSlice";
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 
+let adminDetails: any;
+if (typeof window !== "undefined") {
+  try {
+    adminDetails = window.sessionStorage.getItem("smart_race_admin_details");
+    if (typeof adminDetails === "string") {
+      adminDetails = JSON.parse(adminDetails);
+    }
+  } catch (e) {
+    adminDetails = null;
+  }
+}
 // Define a type for the slice state
 export interface AgeBreedCheckCamelState {
   ageBreedCheckCamels: any[];
@@ -94,7 +105,12 @@ export const updateAgeBreedCheck = createAsyncThunk(
           type: "error",
         })
       );
-      dispatch(logError({ message: JSON.stringify(response) }));
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
       return rejectWithValue(response?.data);
     } catch (error: any) {
       dispatch(
@@ -125,7 +141,12 @@ export const createAgeBreedCheck = createAsyncThunk(
           type: "error",
         })
       );
-      dispatch(logError({ message: JSON.stringify(response) }));
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
 
       return rejectWithValue(response?.data);
     } catch (error: any) {
@@ -157,7 +178,12 @@ export const cancelAgeBreedCheck = createAsyncThunk(
           type: "error",
         })
       );
-      dispatch(logError({ message: JSON.stringify(response) }));
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
 
       return rejectWithValue(response?.data);
     } catch (error: any) {
@@ -189,7 +215,12 @@ export const blockAgeBreedCheck = createAsyncThunk(
           type: "error",
         })
       );
-      dispatch(logError({ message: JSON.stringify(response) }));
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
 
       return rejectWithValue(response?.data);
     } catch (error: any) {
@@ -221,7 +252,12 @@ export const holdUnHoldResultByAgeBreedCheck = createAsyncThunk(
           type: "error",
         })
       );
-      dispatch(logError({ message: JSON.stringify(response) }));
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
 
       return rejectWithValue(response?.data);
     } catch (error: any) {
@@ -270,7 +306,12 @@ export const createAgeBreedCheckAppointments = createAsyncThunk(
           type: "error",
         })
       );
-      dispatch(logError({ message: JSON.stringify(response) }));
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
 
       return rejectWithValue(response?.data);
     } catch (error: any) {
@@ -302,7 +343,12 @@ export const updateAgeBreedCheckAppointment = createAsyncThunk(
           type: "error",
         })
       );
-      dispatch(logError({ message: JSON.stringify(response) }));
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
 
       return rejectWithValue(response?.data);
     } catch (error: any) {
@@ -351,7 +397,12 @@ export const cancelAgeBreedCheckAppointment = createAsyncThunk(
           type: "error",
         })
       );
-      dispatch(logError({ message: JSON.stringify(response) }));
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
 
       return rejectWithValue(response?.data);
     } catch (error: any) {
@@ -417,7 +468,12 @@ export const sendAgeBreedCheckMessage = createAsyncThunk(
           type: "error",
         })
       );
-      dispatch(logError({ message: JSON.stringify(response) }));
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
 
       return rejectWithValue(response?.data);
     } catch (error: any) {

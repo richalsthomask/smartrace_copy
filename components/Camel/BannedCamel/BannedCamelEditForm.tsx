@@ -201,6 +201,7 @@ function BannedCamelEditForm() {
                       }}
                       name="CamelId"
                       validateStatus={false}
+                      allowClear
                       submitButton={undefined}
                       component={Inputs.Select}
                       optionFilterProp="children"

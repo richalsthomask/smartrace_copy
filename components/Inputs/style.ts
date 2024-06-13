@@ -44,6 +44,9 @@ export const SelectStyled = styled.div`
     width: 600px !important; /* Adjust width as needed */
     min-width: 600px !important; /* Adjust width as needed */
   }
+  .loading-select .ant-select-clear {
+    display: none;
+  }
 `;
 
 export const DatePickerStyled = styled.div`

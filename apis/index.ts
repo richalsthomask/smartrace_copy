@@ -5,6 +5,18 @@ import { toast } from "react-toastify";
 
 let accessToken: string | null = null;
 
+let adminDetails: any;
+if (typeof window !== "undefined") {
+  try {
+    adminDetails = window.sessionStorage.getItem("smart_race_admin_details");
+    if (typeof adminDetails === "string") {
+      adminDetails = JSON.parse(adminDetails);
+    }
+  } catch (e) {
+    adminDetails = null;
+  }
+}
+
 const axiosInstance = axios.create({
   baseURL: `${process.env.NEXT_PUBLIC_API_URL}`,
   headers: {
@@ -70,6 +82,7 @@ axiosInstance.interceptors.response?.use(
       try {
         const response = await axiosInstance.post("EventLog/logError", {
           message: JSON.stringify(error),
+          userName: adminDetails?.UserName,
         });
       } catch (newError) {
         console.error("Unauthorization Error calling another API:", newError);
@@ -107,6 +120,7 @@ axiosInstance.interceptors.response?.use(
       try {
         const response = await axiosInstance.post("EventLog/logError", {
           message: JSON.stringify(error),
+          userName: adminDetails?.UserName,
         });
       } catch (newError) {
         console.error("Error calling another API:", newError);
@@ -136,6 +150,7 @@ axiosInstance.interceptors.response?.use(
       try {
         const response = await axiosInstance.post("EventLog/logError", {
           message: JSON.stringify(error),
+          userName: adminDetails?.UserName,
         });
       } catch (newError) {
         console.error("Error calling another API:", newError);

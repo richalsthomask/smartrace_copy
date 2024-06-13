@@ -25,14 +25,14 @@ function ErrorPage() {
         dispatch(
           logError({
             message: "Server unavailable",
-            userName: adminDetails?.FirstName + " " + adminDetails?.LastName,
+            userName: adminDetails?.UserName,
           })
         );
       } else {
         dispatch(
           logError({
             message: router.query.ErrorCode,
-            userName: adminDetails?.FirstName + " " + adminDetails?.LastName,
+            userName: adminDetails?.UserName,
           })
         );
       }

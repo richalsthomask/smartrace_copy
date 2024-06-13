@@ -3,6 +3,7 @@ import { formModalTwoToggler } from "../../../store/slices/commonSlice";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import Modal from "../../CustomModal";
+import BannedParticipantEditForm from "./BannedParticipantEditForm";
 
 function BannedParticipantEditFormModal() {
   const { t } = useTranslation();
@@ -19,7 +20,7 @@ function BannedParticipantEditFormModal() {
       width={800}
       destroyOnClose
       maskClosable={false}>
-      udfsg
+      <BannedParticipantEditForm />
     </Modal>
   );
 }

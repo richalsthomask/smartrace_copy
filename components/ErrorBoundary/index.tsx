@@ -26,7 +26,7 @@ const ErrorBoundary = ({ children }: { children: any }) => {
       console.error("ErrorBoundary caught an error", error?.message);
       dispatch(
         logError({
-          userName: adminDetails?.FirstName + " " + adminDetails?.LastName,
+          userName: adminDetails?.UserName,
           message: error
             ? JSON.stringify(error?.message)
             : "Unhandled Runtime Error",

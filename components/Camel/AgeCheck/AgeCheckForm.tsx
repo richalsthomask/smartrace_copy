@@ -274,7 +274,6 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                     submitButton={undefined}
                     component={Inputs.Select}
                     optionFilterProp="children"
-                    allowClear
                     loading={raceTrackListStatus === "loading"}
                     label={t("form:age_check_label_TrackId")}
                     placeholder={t("form:age_check_placeholder_TrackId")}>
@@ -402,7 +401,6 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                       submitButton={undefined}
                       component={Inputs.Select}
                       optionFilterProp="children"
-                      allowClear
                       loading={ageCheckDecisionTypeStatus === "loading"}
                       label={t("form:age_check_label_DecisionType")}
                       placeholder={t(
@@ -428,7 +426,6 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                       submitButton={undefined}
                       component={Inputs.Select}
                       optionFilterProp="children"
-                      allowClear
                       loading={ageCheckDecisionTypeStatus === "loading"}
                       label={t("form:age_check_label_DecisionType")}
                       placeholder={t(

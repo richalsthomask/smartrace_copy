@@ -13,6 +13,7 @@ import { ITEMS_PER_PAGE } from "../../../lib/constants";
 import { exportTableToExcel } from "../../../lib/exportUtils";
 import {
   deleteBanTransaction,
+  getBanTransactionById,
   getBannedParticipants,
 } from "../../../store/slices/bannedParticipantSlice";
 import {
@@ -23,7 +24,6 @@ import BannedParticipantFormModal from "./BannedParticipantFormModal";
 import _ from "lodash";
 import FilterForm from "./FilterForm";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
-import { getBanTransactionById } from "../../../store/slices/bannedCamelSlice";
 import {
   formModalTwoToggler,
   getBanTransactionReason,

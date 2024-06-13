@@ -195,6 +195,7 @@ function BreedCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                   onSelect={submitForm}
                   name="camelId"
                   validateStatus={false}
+                  allowClear
                   submitButton={undefined}
                   component={Inputs.Select}
                   optionFilterProp="children"

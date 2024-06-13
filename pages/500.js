@@ -23,7 +23,7 @@ function Custom500Page() {
     if (router.isReady) {
       dispatch(
         logError({
-          userName: adminDetails?.FirstName + " " + adminDetails?.LastName,
+          userName: adminDetails?.UserName,
           message: router.query.ErrorCode,
         })
       );

@@ -16,11 +16,12 @@ function CustomSelect({ ...props }) {
   return (
     <SelectStyled>
       <Select
+        className={props.loading ? "loading-select" : ""}
         {...props}
         suffixIcon={
           props.loading ? (
             <LoadingOutlined
-              style={{ fontSize: "16px", color: colors.BLACKSWAN }}
+              style={{ fontSize: "20px", color: colors.NOTYOCHEESE }}
             />
           ) : props.isSearchable ? (
             <Buttons.Ghost onClick={handleSearchClick} style={{ padding: 0 }}>

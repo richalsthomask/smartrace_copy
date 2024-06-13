@@ -23,7 +23,7 @@ function Custom404Page() {
     if (router.isReady) {
       dispatch(
         logError({
-          userName: adminDetails?.FirstName + " " + adminDetails?.LastName,
+          userName: adminDetails?.UserName,
           message: `The requested page "${router.pathname}" is not found.`,
         })
       );
