@@ -118,7 +118,6 @@ function QuickRegistrationForm() {
                 showSearch
                 isSearchable
                 allowClear
-                onSelect={submitForm}
                 name="participantId"
                 validateStatus={false}
                 submitButton={undefined}

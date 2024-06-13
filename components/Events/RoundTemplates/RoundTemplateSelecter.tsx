@@ -61,7 +61,7 @@ function RoundTemplateSelecter({
           {({ submitForm }) => (
             <Form layout="vertical">
               <Row gutter={[16, 8]}>
-                <Col xs={24} sm={24} md={24} lg={24} xl={8} xxl={8}>
+                <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
                   <FormField
                     showSearch
                     allowClear

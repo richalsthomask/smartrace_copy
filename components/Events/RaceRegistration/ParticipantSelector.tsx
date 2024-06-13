@@ -85,9 +85,9 @@ function ParticipantSelector({
         setSelectedParticipantId(data?.ParticipantId);
       }}>
       {({ submitForm, resetForm, setFieldValue, values }) => (
-        <Form>
+        <Form layout="vertical">
           <Row gutter={[16, 8]}>
-            <Col xs={24} sm={24} md={24} lg={24} xl={8} xxl={8}>
+            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
               <FormField
                 showSearch
                 isSearchable
@@ -123,7 +123,19 @@ function ParticipantSelector({
                 ))}
               </FormField>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
+            <Col
+              xs={24}
+              sm={24}
+              md={24}
+              lg={24}
+              xl={4}
+              xxl={4}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-start",
+                marginTop: "10px",
+              }}>
               <StyledCheckbox
                 style={{
                   marginTop: "10px",
@@ -143,7 +155,19 @@ function ParticipantSelector({
                 </Checkbox>
               </StyledCheckbox>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={8} xxl={8}>
+            <Col
+              xs={24}
+              sm={24}
+              md={24}
+              lg={24}
+              xl={4}
+              xxl={4}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-start",
+                marginTop: "10px",
+              }}>
               <div
                 style={{
                   display: "flex",

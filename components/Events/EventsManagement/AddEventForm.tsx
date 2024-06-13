@@ -165,8 +165,7 @@ function AddEventForm({ setCurrentPage }: { setCurrentPage: any }) {
         eventDetail
           ? updateData(payload, setErrors, resetForm, setSubmitting)
           : saveData(payload, setErrors, resetForm, setSubmitting);
-      }}
-    >
+      }}>
       {({ submitForm, isSubmitting, setFieldValue, values, errors }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -223,15 +222,13 @@ function AddEventForm({ setCurrentPage }: { setCurrentPage: any }) {
                 allowClear
                 loading={eventTypesStatus === "loading"}
                 label={t("form:events_label_EventType")}
-                placeholder={t("form:events_placeholder_EventType")}
-              >
+                placeholder={t("form:events_placeholder_EventType")}>
                 {eventTypes?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`add-event-event-type-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -248,19 +245,34 @@ function AddEventForm({ setCurrentPage }: { setCurrentPage: any }) {
                 allowClear
                 loading={eventStatusesStatus === "loading"}
                 label={t("form:events_label_EventStatus")}
-                placeholder={t("form:events_placeholder_EventStatus")}
-              >
+                placeholder={t("form:events_placeholder_EventStatus")}>
                 {eventStatuses?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`add-event-event-status-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
               </FormField>
+            </Col>
+          </Row>
+          <Row gutter={[16, 8]} align="middle">
+            <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+              <StyledCheckbox>
+                <Checkbox
+                  checked={values?.IsMultiRegistration === "1" ? true : false}
+                  onChange={(e: any) => {
+                    if (e.target.checked) {
+                      setFieldValue("IsMultiRegistration", "1");
+                    } else {
+                      setFieldValue("IsMultiRegistration", "0");
+                    }
+                  }}>
+                  {t("form:events_label_IsMultiRegistration")}
+                </Checkbox>
+              </StyledCheckbox>
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
               <FormField
@@ -274,24 +286,8 @@ function AddEventForm({ setCurrentPage }: { setCurrentPage: any }) {
               />
             </Col>
           </Row>
-          <Row gutter={[16, 8]}>
-            <Col xs={24} sm={24} md={24} lg={12} xl={8} xxl={8}>
-              <StyledCheckbox>
-                <Checkbox
-                  checked={values?.IsMultiRegistration === "1" ? true : false}
-                  onChange={(e: any) => {
-                    if (e.target.checked) {
-                      setFieldValue("IsMultiRegistration", "1");
-                    } else {
-                      setFieldValue("IsMultiRegistration", "0");
-                    }
-                  }}
-                >
-                  {t("form:events_label_IsMultiRegistration")}
-                </Checkbox>
-              </StyledCheckbox>
-            </Col>
-            <Col xs={24} sm={24} md={24} lg={12} xl={8} xxl={8}>
+          <Row gutter={[16, 8]} align="middle">
+            <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
               <StyledCheckbox>
                 <Checkbox
                   checked={
@@ -303,13 +299,12 @@ function AddEventForm({ setCurrentPage }: { setCurrentPage: any }) {
                     } else {
                       setFieldValue("TransferVerificationRequired", "0");
                     }
-                  }}
-                >
+                  }}>
                   {t("form:events_label_TransferVerificationRequired")}
                 </Checkbox>
               </StyledCheckbox>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={12} xl={8} xxl={8}>
+            <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
               <StyledCheckbox>
                 <Checkbox
                   checked={values?.LocalRegistrationOnly === "1" ? true : false}
@@ -319,8 +314,7 @@ function AddEventForm({ setCurrentPage }: { setCurrentPage: any }) {
                     } else {
                       setFieldValue("LocalRegistrationOnly", "0");
                     }
-                  }}
-                >
+                  }}>
                   {t("form:events_label_LocalRegistrationOnly")}
                 </Checkbox>
               </StyledCheckbox>
@@ -334,8 +328,7 @@ function AddEventForm({ setCurrentPage }: { setCurrentPage: any }) {
                   filled={false}
                   onClick={() => {
                     dispatch(formModalToggler(false));
-                  }}
-                >
+                  }}>
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>

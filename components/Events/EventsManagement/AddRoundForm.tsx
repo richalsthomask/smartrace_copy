@@ -194,6 +194,8 @@ function AddRoundForm({
                 maxLength="3"
               />
             </Col>
+          </Row>
+          <Row gutter={[16, 8]}>
             <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
               <FormField
                 showSearch
@@ -238,7 +240,7 @@ function AddRoundForm({
             </Col>
           </Row>
           <Row gutter={[16, 8]}>
-            <Col xs={24} sm={24} md={24} lg={12} xl={8} xxl={8}>
+            <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
               <StyledCheckbox>
                 <Checkbox
                   checked={values?.IsSelfTrained === 1 ? true : false}
@@ -253,7 +255,7 @@ function AddRoundForm({
                 </Checkbox>
               </StyledCheckbox>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={12} xl={8} xxl={8}>
+            <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
               <StyledCheckbox>
                 <Checkbox
                   checked={values?.IsLocalCamel === 1 ? true : false}
@@ -268,7 +270,7 @@ function AddRoundForm({
                 </Checkbox>
               </StyledCheckbox>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={12} xl={8} xxl={8}>
+            <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
               <StyledCheckbox>
                 <Checkbox
                   checked={

@@ -2,6 +2,19 @@ import _ from "lodash";
 import axiosInstance from "../../apis";
 import { createNotification } from "./toastNotificationSlice";
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { logError } from "./errorLogSlice";
+
+let adminDetails: any;
+if (typeof window !== "undefined") {
+  try {
+    adminDetails = window.sessionStorage.getItem("smart_race_admin_details");
+    if (typeof adminDetails === "string") {
+      adminDetails = JSON.parse(adminDetails);
+    }
+  } catch (e) {
+    adminDetails = null;
+  }
+}
 
 // Define a type for the slice state
 export interface RaceRegistrationState {
@@ -44,7 +57,7 @@ const initialState: RaceRegistrationState = {
 
 export const getRaceRegistrationList = createAsyncThunk(
   "raceRegistration/getRaceRegistrationList",
-  async (params: any) => {
+  async (params: any, { dispatch }) => {
     try {
       const response = await axiosInstance.get(
         "Events/getRaceRegistrationList",
@@ -52,7 +65,24 @@ export const getRaceRegistrationList = createAsyncThunk(
           params,
         }
       );
-      return response?.data;
+      console.log(response);
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      if (_.isNull(response?.data?.data)) {
+        dispatch(
+          createNotification({
+            message: response?.data?.message,
+            type: "error",
+          })
+        );
+        dispatch(
+          logError({
+            message: JSON.stringify(response),
+            userName: adminDetails?.UserName,
+          })
+        );
+      }
     } catch (error: any) {
       throw error; // Rethrow the error to propagate it to the rejected case
     }
@@ -91,6 +121,12 @@ export const getCancelledRaceRegistrations = createAsyncThunk(
           createNotification({
             message: response?.data?.message,
             type: "error",
+          })
+        );
+        dispatch(
+          logError({
+            message: JSON.stringify(response),
+            userName: adminDetails?.UserName,
           })
         );
       }
@@ -147,6 +183,12 @@ export const registerRace = createAsyncThunk(
         createNotification({
           message: response?.data?.message,
           type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
         })
       );
       return rejectWithValue(response?.data);

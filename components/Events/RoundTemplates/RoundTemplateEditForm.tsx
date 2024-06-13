@@ -42,9 +42,9 @@ function RoundTemplateEditForm({
     TemplateName: Yup.string()
       .required(() => t("validation:round_template_TemplateName_required"))
       .nullable(),
-    SerailNumber: Yup.number()
-      .required(() => t("validation:round_template_SerailNumber_required"))
-      .typeError(() => t("validation:round_template_SerailNumber_type")),
+    // SerailNumber: Yup.number()
+    //   .required(() => t("validation:round_template_SerailNumber_required"))
+    //   .typeError(() => t("validation:round_template_SerailNumber_type")),
     Category: Yup.string().required(() =>
       t("validation:round_template_Category_required")
     ),

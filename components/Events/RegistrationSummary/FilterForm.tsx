@@ -191,9 +191,9 @@ function FilterForm({
         dispatch(setFilters(payload));
       }}>
       {({ submitForm, resetForm, setFieldValue, values }) => (
-        <Form autoComplete="off">
+        <Form autoComplete="off" layout="vertical">
           <Row gutter={[16, 8]}>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
               <FormField
                 showSearch
                 isSearchable
@@ -231,7 +231,7 @@ function FilterForm({
                 ))}
               </FormField>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
               <FormField
                 showSearch
                 isSearchable
@@ -261,7 +261,9 @@ function FilterForm({
                 ))}
               </FormField>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+          </Row>
+          <Row gutter={[16, 8]}>
+            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
               <FormField
                 format="DD/MM/YYYY"
                 name="raceDateFrom"
@@ -275,7 +277,7 @@ function FilterForm({
                 submitButton={undefined}
               />
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
               <FormField
                 format="DD/MM/YYYY"
                 name="raceDateTo"
@@ -291,7 +293,7 @@ function FilterForm({
             </Col>
           </Row>
           <Row gutter={[16, 8]}>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
               <FormField
                 showSearch
                 name="eventId"
@@ -319,7 +321,7 @@ function FilterForm({
                 ))}
               </FormField>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
               <FormField
                 showSearch
                 name="raceId"
@@ -342,12 +344,14 @@ function FilterForm({
                       item?.Id + "-" + item?.RaceNameA + index
                     }`}
                     value={item?.Id}>
-                    {locale === "ar" ? item?.RaceNameA : item?.RaceNameE}
+                    {item?.RaceDisplayName || locale === "ar"
+                      ? item?.RaceDisplayName
+                      : item?.RaceNameE}
                   </SelectOption.Option>
                 ))}
               </FormField>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
               <FormField
                 showSearch
                 name="roundId"
@@ -375,7 +379,19 @@ function FilterForm({
                 ))}
               </FormField>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col
+              xs={24}
+              sm={24}
+              md={24}
+              lg={24}
+              xl={4}
+              xxl={4}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-start",
+                marginTop: "5px",
+              }}>
               <Space>
                 <Buttons.Button
                   onClick={() => {
