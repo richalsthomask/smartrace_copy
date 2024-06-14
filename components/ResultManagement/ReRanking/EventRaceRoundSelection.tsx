@@ -74,7 +74,7 @@ function EventRaceRoundSelection() {
       {({ submitForm, resetForm, setFieldValue, values }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
               <FormField
                 showSearch
                 name="eventId"
@@ -100,7 +100,7 @@ function EventRaceRoundSelection() {
                 ))}
               </FormField>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
               <FormField
                 showSearch
                 name="raceId"
@@ -127,7 +127,7 @@ function EventRaceRoundSelection() {
                 ))}
               </FormField>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
               <FormField
                 showSearch
                 name="roundId"

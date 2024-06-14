@@ -228,6 +228,12 @@ function LabResultsList({
     showSizeChanger: true,
   };
 
+  const rowClassName = (record: any) => {
+    if (record?.BloodTestResult === 3 || record?.UrineTestResult === 3) {
+      return "lab-test-red-row";
+    }
+  };
+
   return (
     <Fragment>
       <Card
@@ -307,6 +313,7 @@ function LabResultsList({
             onChange={handleTableChange}
             rowKey={(row: { Id: any }) => row.Id}
             pagination={paginationConfig}
+            rowClassName={rowClassName}
           />
         )}
       </Card>

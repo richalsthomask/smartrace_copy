@@ -4,29 +4,56 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   formModalToggler,
   getParticipantSearchList,
+  resetParticipantSearchList,
 } from "../../../store/slices/commonSlice";
 import { ENDINDEX } from "../../../lib/constants";
 import { Formik } from "formik";
-import { Col, Divider, Form, Row, Select as SelectOption, Space } from "antd";
+import {
+  Checkbox,
+  Col,
+  Divider,
+  Form,
+  Row,
+  Select as SelectOption,
+  Space,
+} from "antd";
 import FormField from "../../FormField";
 import Inputs from "../../Inputs";
 import Buttons from "../../Buttons";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
-import { registerRace } from "../../../store/slices/raceRegistrationSlice";
-import { debounce } from "lodash";
+import {
+  getCamelListForRegistration,
+  registerRace,
+} from "../../../store/slices/raceRegistrationSlice";
+import _, { debounce } from "lodash";
+import * as Yup from "yup";
+import { StyledCheckbox } from "../../Camel/AgeCheck/style";
+import ReadOnlyTextField from "../../ReadOnlyTextField";
 
-function QuickRegistrationForm() {
+function QuickRegistrationForm({ selectedRoundId }: { selectedRoundId: any }) {
   const dispatch = useDispatch();
   const { t } = useTranslation();
 
   const [searchText, setSearchText] = useState<string | null>(null);
-
+  const [selectedCamelId, setSelectedCamelId] = useState<string | null>(null);
   const { participantsList, participantListStatus } = useSelector(
     (state: any) => state.common
   );
 
   const { camelListForRegistration, camelListForRegistrationStatus } =
     useSelector((state: any) => state.raceRegistrations);
+
+  const validationSchema = Yup.object().shape({
+    // CamelName: Yup.string().required(() =>
+    //   t("validation:quick_registration_CamelName_required")
+    // ),
+    CamelId: Yup.string().required(() =>
+      t("validation:quick_registration_CamelId_required")
+    ),
+    NeckNumber: Yup.string().required(() =>
+      t("validation:quick_registration_NeckNumber_required")
+    ),
+  });
 
   const handleParticipantPopupScroll = async (
     e: React.UIEvent<HTMLDivElement>
@@ -99,11 +126,30 @@ function QuickRegistrationForm() {
     }
   };
 
+  console.log(
+    "fidhidsg",
+    _.find(
+      camelListForRegistration,
+      (camel) => camel?.Camel?.Id == selectedCamelId
+    )
+  );
+
   return (
     <Formik
       initialValues={{
         participantId: null,
+        IsTrainer: false,
+        NeckNumber: "",
+        // CamelName: selectedCamelId
+        //   ? _.find(
+        //       camelListForRegistration,
+        //       (camel) => camel?.Camel?.Id == selectedCamelId
+        //     )?.CamelDisplayName
+        //   : "",
+        CamelId: null,
       }}
+      enableReinitialize
+      validationSchema={validationSchema}
       onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
         const payload = {
           ...data,
@@ -114,47 +160,83 @@ function QuickRegistrationForm() {
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
             <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
-              <FormField
-                showSearch
-                isSearchable
-                allowClear
-                name="participantId"
-                validateStatus={false}
-                submitButton={undefined}
-                component={Inputs.Select}
-                optionFilterProp="children"
-                onSearch={handleParticipantSearch}
-                onPopupScroll={handleParticipantPopupScroll}
-                onSearchClick={handleParticipantSearchClick}
-                loading={participantListStatus === "loading"}
-                label={t("form:race_quick_registration_label_participant")}
-                placeholder={t(
-                  "form:race_quick_registration_placeholder_participant"
-                )}>
-                {participantsList?.map((item: any, index: any) => (
-                  <SelectOption.Option
-                    key={`participant-list-item-${
-                      item?.ParticipantId + "-" + index
-                    }`}
-                    value={
-                      item?.CountryOfRegistrationCode +
-                      "-" +
-                      item?.ParticipantNumber
-                    }>
-                    {item?.CountryOfRegistrationCode +
-                      " - " +
-                      item?.ParticipantNumber +
-                      " - " +
-                      item?.ParticipantName}
-                  </SelectOption.Option>
-                ))}
-              </FormField>
+              <Row gutter={[16, 8]}>
+                <Col span={18}>
+                  <FormField
+                    showSearch
+                    isSearchable
+                    allowClear
+                    name="participantId"
+                    validateStatus={false}
+                    submitButton={undefined}
+                    component={Inputs.Select}
+                    optionFilterProp="children"
+                    onSearch={handleParticipantSearch}
+                    onPopupScroll={handleParticipantPopupScroll}
+                    onSearchClick={handleParticipantSearchClick}
+                    onClear={() => dispatch(resetParticipantSearchList({}))}
+                    loading={participantListStatus === "loading"}
+                    onSelect={(value: any) =>
+                      dispatch(
+                        getCamelListForRegistration({
+                          participantId: value,
+                          roundId: selectedRoundId,
+                          asTrainer: values?.IsTrainer ? "True" : "False",
+                        }) as any
+                      )
+                    }
+                    label={t("form:race_quick_registration_label_participant")}
+                    placeholder={t(
+                      "form:race_quick_registration_placeholder_participant"
+                    )}>
+                    {participantsList?.map((item: any, index: any) => (
+                      <SelectOption.Option
+                        key={`participant-list-item-${
+                          item?.ParticipantId + "-" + index
+                        }`}
+                        value={item?.ParticipantId}>
+                        {item?.CountryOfRegistrationCode +
+                          " - " +
+                          item?.ParticipantNumber +
+                          " - " +
+                          item?.ParticipantName}
+                      </SelectOption.Option>
+                    ))}
+                  </FormField>
+                </Col>
+                <Col
+                  span={6}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "flex-start",
+                    marginTop: "10px",
+                  }}>
+                  <StyledCheckbox
+                    style={{
+                      marginTop: "10px",
+                    }}>
+                    <Checkbox
+                      checked={values?.IsTrainer}
+                      onChange={(e) => {
+                        if (e.target.checked) {
+                          setFieldValue("IsTrainer", true);
+                        } else {
+                          setFieldValue("IsTrainer", false);
+                        }
+                      }}>
+                      {t(
+                        "common:new_race_registration_is_trainer_label_IsTrainer"
+                      )}
+                    </Checkbox>
+                  </StyledCheckbox>
+                </Col>
+              </Row>
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
               <FormField
                 showSearch
-                name="camelId"
-                validateStatus={false}
+                name="CamelId"
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
@@ -166,16 +248,16 @@ function QuickRegistrationForm() {
                 {camelListForRegistration?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-gender-list-item-${
-                      item?.id + "-" + item?.name + index
+                      item?.Camel?.Id + "-" + item?.CamelDisplayName + index
                     }`}
-                    value={item?.id}>
-                    {item?.name}
+                    value={item?.Camel?.Id}>
+                    {item?.Camel?.CamelDisplayName}
                   </SelectOption.Option>
                 ))}
               </FormField>
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
-              <FormField
+              {/* <FormField
                 component={Inputs.Input}
                 name="CamelName"
                 label={t("form:race_quick_registration_label_CamelName")}
@@ -184,6 +266,15 @@ function QuickRegistrationForm() {
                 )}
                 children={undefined}
                 submitButton={undefined}
+              /> */}
+              <ReadOnlyTextField
+                label={t("form:race_quick_registration_label_CamelName")}
+                value={
+                  _.find(
+                    camelListForRegistration,
+                    (camel) => camel?.Camel?.Id == values?.CamelId
+                  )?.CamelDisplayName || "-"
+                }
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
@@ -206,6 +297,7 @@ function QuickRegistrationForm() {
                   filled={false}
                   onClick={() => {
                     dispatch(formModalToggler(false));
+                    dispatch(resetParticipantSearchList({}));
                   }}>
                   {t("common:button_text_cancel")}
                 </Buttons.Button>

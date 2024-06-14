@@ -30,6 +30,8 @@
   "trophy_qualification_raceId_required": "مطلوب السباق",
   "trophy_qualification_roundId_required": "مطلوب الجولة",
   "trophy_qualification_participantId_required": "المشارك مطلوب",
+  "trophy_qualification_VideoURL_required": "معرف الفيديو مطلوب",
+  "trophy_qualification_VideoDecsription_required": "وصف الفيديو مطلوب",
 
   "__comment_service_tarsis_schedule": "جدول الترصيص",
   "tarsis_schedule_ScheduleDate_required": "التاريخ مطلوب",
@@ -59,6 +61,7 @@
   "age_check_FinalDecisionAgeCheck_required": "نوع القرار مطلوب",
   "age_check_ContactNo_required": "الاتصال غير مطلوب",
   "age_check_ContactNo_type": "يجب أن يكون رقم الاتصال رقماً",
+  "age_check_decision_mode_required": "نوع القرار مطلوب",
 
   "__comment_event": "الفعالية",
   "events_EventsNameA_required": "اسم الفعالية عربي مطلوب",
@@ -85,6 +88,9 @@
   "races_MinimumRequiredRegistartion_type": "يجب أن يكون الحد الأدنى للتسجيل رقماً",
   "races_TrackId_required": "المسار مطلوب",
   "races_Category_required": "الفئة مطلوبة",
+  "races_Reason_required": "السبب مطلوب",
+  "races_BanPeriodFrom_required": "الفترة من مطلوبة",
+  "races_BanPeriodTo_required": "الفترة إلى مطلوبة",
 
   "__comment_round": "الشوط",
   "rounds_RoundNameA_required": "الشوط باللغة العربية مطلوب",
@@ -146,6 +152,7 @@
   "participant_ParticipantType_required": "نوع المشارك مطلوب",
   "participant_LocationType_required": "نوع الموقع مطلوب",
   "participant_CountryOfRegistration_required": "بلد التسجيل مطلوبة",
+  "participant_RegistrationPlace_required": "مكان التسجيل مطلوب",
 
   "__comment_document_upload": "Document Upload",
   "document_upload_DocType_required": "نوع الوثيقة مطلوب",
@@ -157,5 +164,14 @@
   "fine_summary_FineAmount_required": "مطلوب مبلغ جيد",
 
   "__comment_tahjeen_hold_result": "Tahjeen holder result",
-  "tahjeen_hold_result_cancel_Comment_required": "التعليق مطلوب"
+  "tahjeen_hold_result_cancel_Comment_required": "التعليق مطلوب",
+
+  "__comment_quick_registration": "Quick Registration",
+  "quick_registration_CamelName_required": "اسم الجمل مطلوب",
+  "quick_registration_NeckNumber_required": "رقم الرقبة مطلوب",
+  "quick_registration_CamelId_required": "الجمل مطلوب",
+
+  "__comment_news_management": "News Management",
+  "news_management_NewsTitle_required": "عنوان الخبر مطلوب",
+  "news_management_NewsDescription_required": "وصف الخبر مطلوب"
 }

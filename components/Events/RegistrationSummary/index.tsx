@@ -31,7 +31,7 @@ function RegistrationSummary() {
         selectedEventId={selectedEventId}
         selectedRaceId={selectedRaceId}
       />
-      <QuickRegistrationFormModal />
+      <QuickRegistrationFormModal selectedRoundId={selectedRoundId} />
     </div>
   );
 }

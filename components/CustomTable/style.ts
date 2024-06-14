@@ -26,6 +26,12 @@ export const CustomTableStyled = styled.div`
   .sheikh-race-row {
     background: ${(props) => props.theme.colors.HOLYWHITE};
   }
+  .lab-test-red-row {
+    background: ${(props) => props.theme.colors.CAFFEINATEDCINNAMON};
+    .ant-table-cell > p {
+      color: ${(props) => props.theme.colors.WHITE} !important;
+    }
+  }
   .blood-urine-test-result-pending {
     background: ${(props) => props.theme.colors.CAFFEINATEDCINNAMON};
     .ant-table-cell > p {

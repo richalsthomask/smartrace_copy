@@ -6,6 +6,8 @@ import {
   getCamelSearchList,
   getFineTeams,
   getParticipantSearchList,
+  resetCamelSearchList,
+  resetParticipantSearchList,
 } from "../../../store/slices/commonSlice";
 import { ENDINDEX } from "../../../lib/constants";
 import { Formik } from "formik";
@@ -162,6 +164,8 @@ function FilterForm() {
       onSubmit={(data) => {
         const payload = {
           participantId: data?.participantId || "",
+          referenceNumber: data?.referenceNumber || "",
+          microchipNumber: data?.microchipNumber || "",
           teamId: data?.teamId || "",
           periodFrom: data?.periodFrom
             ? dayjs(data?.periodFrom).format("YYYY-MM-DD")
@@ -179,7 +183,7 @@ function FilterForm() {
       {({ submitForm, resetForm, setFieldValue, values }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
               <FormField
                 format="DD/MM/YYYY"
                 name="periodFrom"
@@ -191,7 +195,7 @@ function FilterForm() {
                 submitButton={undefined}
               />
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
               <FormField
                 format="DD/MM/YYYY"
                 name="periodTo"
@@ -203,7 +207,7 @@ function FilterForm() {
                 submitButton={undefined}
               />
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
               <FormField
                 showSearch
                 name="teamId"
@@ -223,7 +227,7 @@ function FilterForm() {
                 ))}
               </FormField>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
               <FormField
                 showSearch
                 isSearchable
@@ -236,6 +240,7 @@ function FilterForm() {
                 onSearch={handleParticipantSearch}
                 onPopupScroll={handleParticipantPopupScroll}
                 onSearchClick={handleParticipantSearchClick}
+                onClear={() => dispatch(resetParticipantSearchList({}))}
                 loading={participantListStatus === "loading"}
                 label={t("form:registration_summary_filter_label_participant")}
                 placeholder={t(
@@ -256,7 +261,7 @@ function FilterForm() {
                 ))}
               </FormField>
             </Col>{" "}
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
               <FormField
                 showSearch
                 isSearchable
@@ -270,6 +275,7 @@ function FilterForm() {
                 onSearch={handleCamelSearch}
                 onPopupScroll={handleCamelPopupScroll}
                 onSearchClick={handleCamelSearchClick}
+                onClear={() => dispatch(resetCamelSearchList({}))}
                 loading={camelListStatus === "loading"}
                 label={t("common:select_participant_and_camel_label_camel")}
                 placeholder={t(
@@ -286,7 +292,7 @@ function FilterForm() {
                 ))}
               </FormField>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
               <FormField
                 component={Inputs.Input}
                 name="referenceNumber"

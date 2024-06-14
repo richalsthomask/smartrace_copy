@@ -243,53 +243,72 @@ function FineDetails() {
                 <Form layout="vertical" autoComplete="off">
                   <Row gutter={[16, 8]}>
                     <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                      <DetailItem>
-                        <DetailLabel>
-                          {t("form:lab_test_update_label_CamelName")}
-                        </DetailLabel>
-                        <DetailValue>
-                          {locale === "ar"
+                      <FormField
+                        showSearch
+                        name="Category"
+                        validateStatus={false}
+                        submitButton={undefined}
+                        component={Inputs.Select}
+                        optionFilterProp="children"
+                        // allowClear
+                        loading={fineCategoryListStatus === "loading"}
+                        label={t("form:fine_payment_label_Category")}
+                        placeholder={t(
+                          "form:fine_payment_placeholder_Category"
+                        )}>
+                        {fineCategoryList?.map((item: any, index: any) => (
+                          <SelectOption.Option
+                            key={`fine-payment-category-list-item-${
+                              item?.id + "-" + item?.name + index
+                            }`}
+                            value={item?.id}>
+                            {item?.name}
+                          </SelectOption.Option>
+                        ))}
+                      </FormField>
+                    </Col>
+                  </Row>
+                  <Row gutter={[16, 8]}>
+                    <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                      <ReadOnlyTextField
+                        label={t("form:lab_test_update_label_CamelName")}
+                        value={
+                          locale === "ar"
                             ? fineSummaryDetails?.CamelDetails?.CamelNameA
-                            : fineSummaryDetails?.CamelDetails?.CamelNameE}
-                        </DetailValue>
-                      </DetailItem>
+                            : fineSummaryDetails?.CamelDetails?.CamelNameE
+                        }
+                      />
                     </Col>
                     <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                      <DetailItem>
-                        <DetailLabel>
-                          {t("form:lab_test_update_label_MicrochipNumber")}
-                        </DetailLabel>
-                        <DetailValue>
-                          {fineSummaryDetails?.CamelDetails?.MicroChipNo}
-                        </DetailValue>
-                      </DetailItem>
+                      <ReadOnlyTextField
+                        label={t("common:age_check_details_micropchipNumber")}
+                        value={
+                          fineSummaryDetails?.CamelDetails?.MicroChipNo || "-"
+                        }
+                      />
                     </Col>
                     <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                      <DetailItem>
-                        <DetailLabel>
-                          {t("form:lab_test_update_label_ParticipantName")}
-                        </DetailLabel>
-                        <DetailValue>
-                          {locale === "ar"
+                      <ReadOnlyTextField
+                        label={t("common:age_check_details_Participant")}
+                        value={
+                          locale === "ar"
                             ? fineSummaryDetails?.ParticipantDetails
                                 ?.ParticipantNameA
                             : fineSummaryDetails?.ParticipantDetails
-                                ?.ParticipantNameE}
-                        </DetailValue>
-                      </DetailItem>
+                                ?.ParticipantNameE
+                        }
+                      />
                     </Col>
                     <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                      <DetailItem>
-                        <DetailLabel>
-                          {t("form:lab_test_update_label_ParticipantNumber")}
-                        </DetailLabel>
-                        <DetailValue>
-                          {
-                            fineSummaryDetails?.ParticipantDetails
-                              ?.ParticipantNumber
-                          }
-                        </DetailValue>
-                      </DetailItem>
+                      <ReadOnlyTextField
+                        label={t(
+                          "common:breed_check_details_ParticipantNumber"
+                        )}
+                        value={
+                          fineSummaryDetails?.ParticipantDetails
+                            ?.DisplayParticipantNumber || ""
+                        }
+                      />
                     </Col>
                   </Row>
                   <Row gutter={[16, 8]}>
@@ -316,6 +335,8 @@ function FineDetails() {
                         </DetailValue>
                       </DetailItem>
                     </Col>
+                  </Row>
+                  <Row gutter={[16, 8]}>
                     <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                       <DetailItem>
                         <DetailLabel>
@@ -363,33 +384,7 @@ function FineDetails() {
                       </DetailItem>
                     </Col>
                   </Row>
-                  <Row gutter={[16, 8]}>
-                    <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                      <FormField
-                        showSearch
-                        name="Category"
-                        validateStatus={false}
-                        submitButton={undefined}
-                        component={Inputs.Select}
-                        optionFilterProp="children"
-                        // allowClear
-                        loading={fineCategoryListStatus === "loading"}
-                        label={t("form:fine_payment_label_Category")}
-                        placeholder={t(
-                          "form:fine_payment_placeholder_Category"
-                        )}>
-                        {fineCategoryList?.map((item: any, index: any) => (
-                          <SelectOption.Option
-                            key={`fine-payment-category-list-item-${
-                              item?.id + "-" + item?.name + index
-                            }`}
-                            value={item?.id}>
-                            {item?.name}
-                          </SelectOption.Option>
-                        ))}
-                      </FormField>
-                    </Col>
-                  </Row>
+
                   <Row gutter={[16, 8]}>
                     <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                       <FormField

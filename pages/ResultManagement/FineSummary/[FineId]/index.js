@@ -8,6 +8,7 @@ import FineSummaryDetailsContent from "../../../../components/ResultManagement/F
 import { getFineDetailById } from "../../../../store/slices/fineSlice";
 import Link from "next/link";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import Buttons from "../../../../components/Buttons";
 
 function FineSummaryDetails() {
   const router = useRouter();
@@ -39,8 +40,7 @@ function FineSummaryDetails() {
             title: (
               <Link
                 href="/ResultManagement/FineSummary/"
-                locale={router?.locale}
-              >
+                locale={router?.locale}>
                 {t("common:bread_crumb_title_fine_management")}
               </Link>
             ),
@@ -49,6 +49,15 @@ function FineSummaryDetails() {
             title: t("common:bread_crumb_title_edit_fine"),
           },
         ]}
+        buttonSectionChildren={
+          <Buttons.Button
+            filled={false}
+            onClick={() => {
+              router.back();
+            }}>
+            {t("common:button_text_back")}
+          </Buttons.Button>
+        }
       />
       <FineSummaryDetailsContent />
     </MainLayout>

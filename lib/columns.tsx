@@ -5061,7 +5061,7 @@ export let raceResultColumns = (
     key: "StatusString",
     render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>
-        {(record?.TestResult != 0 && record?.TestResultString) || " - "}
+        {(record?.Status != 0 && record?.StatusString) || " - "}
       </TableBlackText>
     ),
   },
@@ -6268,7 +6268,7 @@ export let resultSummaryColumns = (
     dataIndex: "TotalRanks",
     key: "TotalRanks",
     render: (text: any, record: any, index: any) => {
-      let bgColorClass = "yellow-table-cell";
+      let bgColorClass = "";
       if (text === record?.PrizeCount) {
         if (record?.PrizeCount <= 0) {
           bgColorClass = "yellow-table-cell";
@@ -6328,7 +6328,7 @@ export let resultSummaryColumns = (
     dataIndex: "PendingLabTest",
     key: "PendingLabTest",
     render: (text: any, record: any, index: any) => {
-      let bgColorClass = "yellow-table-cell";
+      let bgColorClass = "";
       if (text === record?.PrizeCount) {
         if (record?.PrizeCount <= 0) {
           bgColorClass = "yellow-table-cell";

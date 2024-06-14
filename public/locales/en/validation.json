@@ -58,6 +58,8 @@
   "trophy_qualification_raceId_required": "Race Required",
   "trophy_qualification_roundId_required": "Round Required",
   "trophy_qualification_participantId_required": "Participant required",
+  "trophy_qualification_VideoURL_required": "Video id required",
+  "trophy_qualification_VideoDecsription_required": "Video description required",
 
   "__comment_service_tarsis_schedule": "Tarsis Schedule",
   "tarsis_schedule_ScheduleDate_required": "Schedule Date Required",
@@ -162,5 +164,14 @@
   "fine_summary_FineAmount_required": "Fine amount required",
 
   "__comment_tahjeen_hold_result": "Tahjeen holder result",
-  "tahjeen_hold_result_cancel_Comment_required": "Comment required"
+  "tahjeen_hold_result_cancel_Comment_required": "Comment required",
+
+  "__comment_quick_registration": "Quick Registration",
+  "quick_registration_CamelName_required": "Camel name required",
+  "quick_registration_NeckNumber_required": "Neck number required",
+  "quick_registration_CamelId_required": "Camel required",
+
+  "__comment_news_management": "News Management",
+  "news_management_NewsTitle_required": "News title required",
+  "news_management_NewsDescription_required": "News description required"
 }

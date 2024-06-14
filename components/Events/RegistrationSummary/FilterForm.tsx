@@ -261,8 +261,8 @@ function FilterForm({
                 ))}
               </FormField>
             </Col>
-          </Row>
-          <Row gutter={[16, 8]}>
+            {/* </Row>
+          <Row gutter={[16, 8]}> */}
             <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
               <FormField
                 format="DD/MM/YYYY"

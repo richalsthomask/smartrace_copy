@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import Buttons from "../Buttons";
 
 export const TabButtonSection = styled.div`
   display: flex;
@@ -7,3 +8,5 @@ export const TabButtonSection = styled.div`
   border-radius: 8px;
   margin-bottom: 5px;
 `;
+
+export const StepButton = styled(Buttons.Button)``;

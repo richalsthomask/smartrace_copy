@@ -131,7 +131,7 @@ function FilterForm() {
       {({ submitForm, resetForm, setFieldValue, values }) => (
         <Form layout="vertical">
           <Row gutter={[16, 8]}>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
               <FormField
                 showSearch
                 isSearchable
@@ -186,7 +186,7 @@ function FilterForm() {
             </Col>
           </Row>
           <Row gutter={[16, 8]}>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
               <FormField
                 showSearch
                 name="eventId"
@@ -210,7 +210,7 @@ function FilterForm() {
                 ))}
               </FormField>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
               <FormField
                 format="DD/MM/YYYY"
                 name="periodFrom"
@@ -224,7 +224,7 @@ function FilterForm() {
                 submitButton={undefined}
               />
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
               <FormField
                 format="DD/MM/YYYY"
                 name="periodTo"
@@ -243,8 +243,8 @@ function FilterForm() {
               sm={24}
               md={24}
               lg={24}
-              xl={6}
-              xxl={6}
+              xl={4}
+              xxl={4}
               style={{
                 display: "flex",
                 alignItems: "center",

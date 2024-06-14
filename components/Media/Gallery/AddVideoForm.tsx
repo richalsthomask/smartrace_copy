@@ -22,6 +22,7 @@ import { createNotification } from "../../../store/slices/toastNotificationSlice
 import Buttons from "../../Buttons";
 import dayjs from "dayjs";
 import moment from "moment";
+import * as Yup from "yup";
 
 function AddVideoForm() {
   const { locale } = useRouter();
@@ -49,6 +50,34 @@ function AddVideoForm() {
     roundListByRace,
     roundListByRaceStatus,
   } = useSelector((state: any) => state.events);
+
+  const validationSchema = Yup.object().shape({
+    EventId: Yup.number().required(() =>
+      t("validation:trophy_qualification_EventId_required")
+    ),
+    VideoURL: Yup.string().required(() =>
+      t("validation:trophy_qualification_VideoURL_required")
+    ),
+    VideoDecsription: Yup.string().required(() =>
+      t("validation:trophy_qualification_VideoDecsription_required")
+    ),
+    RaceId: Yup.number().test({
+      name: "required",
+      test: function (value) {
+        const eventId = this.resolve(Yup.ref("EventId")) as number | null;
+        return eventId !== null ? value !== undefined : true;
+      },
+      message: () => t("validation:trophy_qualification_RaceId_required"),
+    }),
+    RoundId: Yup.number().test({
+      name: "required",
+      test: function (value) {
+        const raceId = this.resolve(Yup.ref("RaceId")) as number | null;
+        return raceId !== null ? value !== undefined : true;
+      },
+      message: () => t("validation:trophy_qualification_RoundId_required"),
+    }),
+  });
 
   const saveData = async (
     data: any,
@@ -110,7 +139,7 @@ function AddVideoForm() {
   return (
     <Formik
       initialValues={{
-        eventId: selectedVideo ? selectedVideo?.EventId : null,
+        EventId: selectedVideo ? selectedVideo?.EventId : null,
         RaceId: selectedVideo ? selectedVideo?.RaceId : null,
         RoundId: selectedVideo ? selectedVideo?.RoundId : null,
         VideoURL: selectedVideo ? selectedVideo?.VideoURL : "",
@@ -121,6 +150,7 @@ function AddVideoForm() {
           ? dayjs(moment().format("YYYY-MM-DD") + " " + selectedVideo?.Duration)
           : "",
       }}
+      validationSchema={validationSchema}
       onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
         const payload = selectedVideo
           ? {
@@ -146,15 +176,14 @@ function AddVideoForm() {
           ? updateData(payload, setErrors, resetForm, setSubmitting)
           : saveData(payload, setErrors, resetForm, setSubmitting);
       }}
-      enableReinitialize={selectedVideo}
-    >
+      enableReinitialize={selectedVideo}>
       {({ submitForm, resetForm, setFieldValue, values, isSubmitting }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
             <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
               <FormField
                 showSearch
-                name="eventId"
+                name="EventId"
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
@@ -165,15 +194,13 @@ function AddVideoForm() {
                 )}
                 onSelect={(value: any) => {
                   dispatch(getRaceListByEvent({ eventId: value }) as any);
-                }}
-              >
+                }}>
                 {eventListForRace?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`events-for-race-list-item-${
                       item?.Id + "-" + item?.EventsNameA + index
                     }`}
-                    value={item?.Id}
-                  >
+                    value={item?.Id}>
                     {locale === "ar" ? item?.EventsNameA : item?.EventsNameE}
                   </SelectOption.Option>
                 ))}
@@ -193,15 +220,13 @@ function AddVideoForm() {
                 )}
                 onSelect={(value: any) => {
                   dispatch(getRoundListByRace({ raceId: value }) as any);
-                }}
-              >
+                }}>
                 {raceListByEvent?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`races-for-race-result-list-item-${
                       item?.Id + "-" + item?.RaceNameA + index
                     }`}
-                    value={item?.Id}
-                  >
+                    value={item?.Id}>
                     {item?.RaceDisplayName}
                   </SelectOption.Option>
                 ))}
@@ -218,15 +243,13 @@ function AddVideoForm() {
                 label={t("form:registration_summary_filter_label_Round")}
                 placeholder={t(
                   "form:registration_summary_filter_placeholder_Round"
-                )}
-              >
+                )}>
                 {roundListByRace?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`rounds-for-race-list-item-${
                       item?.Id + "-" + item?.RoundNameA + index
                     }`}
-                    value={item?.IdLong}
-                  >
+                    value={item?.IdLong}>
                     {locale === "ar" ? item?.RoundNameA : item?.RoundNameE}
                   </SelectOption.Option>
                 ))}
@@ -297,8 +320,7 @@ function AddVideoForm() {
                   onClick={() => {
                     dispatch(formModalToggler(false));
                     dispatch(setSelectedVideo(null));
-                  }}
-                >
+                  }}>
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>

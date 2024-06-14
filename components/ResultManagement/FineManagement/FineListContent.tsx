@@ -18,7 +18,11 @@ import NotFound from "../../NotFound";
 import Card from "../../../components/CustomCard";
 import Table from "../../../components/CustomTable";
 import DocumentViewer from "../../DocumentViewer";
-import { documentViewerToggler } from "../../../store/slices/commonSlice";
+import {
+  documentViewerToggler,
+  setFilteredCamelsList,
+  setFilteredParticipantsList,
+} from "../../../store/slices/commonSlice";
 
 function FineListContent({
   currentPage,
@@ -35,15 +39,34 @@ function FineListContent({
   const { t } = useTranslation();
   const dispatch = useDispatch();
 
+  const { participantsList, camelsList } = useSelector(
+    (state: any) => state.common
+  );
+  const { fineList, fineListStatus, TotalRecords, filters } = useSelector(
+    (state: any) => state.fine
+  );
+
   useEffect(() => {
     setFetchDataNow(true);
     if (typeof window !== "undefined") {
       const pageGoToDetails = localStorage.getItem("page_go_to_details");
       if (pageGoToDetails === "true") {
         const tempFilter = localStorage.getItem("lab_fine_filter");
+        const tempParticipantList = localStorage.getItem(
+          "participants_filtered_list"
+        );
+        const tempCamelList = localStorage.getItem("camels_filtered_list");
         if (typeof tempFilter === "string") {
           const fil = JSON.parse(tempFilter);
           dispatch(setFilters(fil));
+        }
+        if (typeof tempParticipantList === "string") {
+          const part = JSON.parse(tempParticipantList);
+          dispatch(setFilteredParticipantsList(part));
+        }
+        if (typeof tempCamelList === "string") {
+          const came = JSON.parse(tempCamelList);
+          dispatch(setFilteredCamelsList(came));
         }
         localStorage.removeItem("page_go_to_details");
       } else {
@@ -52,9 +75,17 @@ function FineListContent({
     }
   }, []);
 
-  const { fineList, fineListStatus, TotalRecords, filters } = useSelector(
-    (state: any) => state.fine
-  );
+  useEffect(() => {
+    if (!_.isEmpty(filters)) {
+      localStorage.setItem("lab_fine_filter", JSON.stringify(filters));
+      localStorage.setItem(
+        "participants_filtered_list",
+        JSON.stringify(participantsList)
+      );
+      localStorage.setItem("camels_filtered_list", JSON.stringify(camelsList));
+    }
+  }, [filters, participantsList, camelsList, fineList]);
+
   const [fetchDataNow, setFetchDataNow] = useState(false);
   const [selectedFineId, setSelectedFineId] = useState<any>(null);
 
@@ -144,8 +175,7 @@ function FineListContent({
             additionalColumns={fineListAdditionalColumns(t, router?.locale)}
             additionalButtons={false}
           />
-        }
-      >
+        }>
         {fineListStatus === "loading" ? (
           <TableLoader />
         ) : fineList?.length < 1 ? (

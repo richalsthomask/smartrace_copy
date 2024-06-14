@@ -69,9 +69,10 @@ function EventRaceSelection() {
       {({ submitForm, resetForm, setFieldValue, values }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
               <FormField
                 showSearch
+                allowClear
                 name="eventId"
                 submitButton={undefined}
                 component={Inputs.Select}
@@ -95,9 +96,10 @@ function EventRaceSelection() {
                 ))}
               </FormField>
             </Col>
-            <Col xs={24} sm={24} md={24} lg={24} xl={6} xxl={6}>
+            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
               <FormField
                 showSearch
+                allowClear
                 name="raceId"
                 submitButton={undefined}
                 component={Inputs.Select}

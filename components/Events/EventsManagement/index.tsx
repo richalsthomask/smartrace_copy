@@ -1,9 +1,8 @@
 import { Card } from "antd";
 import Icons from "../../Icons";
-import Buttons from "../../Buttons";
 import { useRouter } from "next/router";
 import RacesContent from "./RacesContent";
-import { TabButtonSection } from "../style";
+import { StepButton, TabButtonSection } from "../style";
 import RoundsContent from "./RoundsContent";
 import EventsContent from "./EventsContent";
 import { useTranslation } from "react-i18next";
@@ -28,7 +27,8 @@ function EventsManagement() {
   return (
     <Fragment>
       <TabButtonSection>
-        <Buttons.Button
+        <StepButton
+          className="breadcrumbs__item"
           filled={!isRaceTabActive}
           onClick={() => {
             setIsRaceTabActive(false);
@@ -39,11 +39,11 @@ function EventsManagement() {
               ? selectedEvent?.EventsNameA
               : selectedEvent?.EventsNameE
             : t("common:events_management_tab_title_event")}
-        </Buttons.Button>
+        </StepButton>
         {isRaceTabActive ? (
           <Fragment>
             <Icons.DoubleArrowRight />
-            <Buttons.Button
+            <StepButton
               filled={!isRoundTabActive}
               onClick={() => {
                 setIsRoundTabActive(false);
@@ -53,15 +53,15 @@ function EventsManagement() {
                   ? selectedRace?.RaceNameA
                   : selectedRace?.RaceNameE
                 : t("common:events_management_tab_title_race")}
-            </Buttons.Button>
+            </StepButton>
           </Fragment>
         ) : null}
         {isRoundTabActive ? (
           <Fragment>
             <Icons.DoubleArrowRight />
-            <Buttons.Button>
+            <StepButton>
               {t("common:events_management_tab_title_round")}
-            </Buttons.Button>
+            </StepButton>
           </Fragment>
         ) : null}
       </TabButtonSection>

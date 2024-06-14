@@ -420,6 +420,7 @@
   "lab_test_update_label_IsOwnerBanned": "حظر المالك",
   "lab_test_update_label_FineComment": "الملاحظات",
   "lab_test_update_placeholder_FineComment": "ادخل الملاحظات",
+  "lab_test_update_label_RegistrationCountry": "بلد التسجيل",
 
   "__comment_news": "الإعلام",
   "news_management_add_label_NewsTitle": "العنوان",

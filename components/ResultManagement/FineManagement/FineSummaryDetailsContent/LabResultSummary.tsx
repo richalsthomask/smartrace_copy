@@ -11,6 +11,7 @@ import {
 } from "../../style";
 import { useRouter } from "next/router";
 import { useSelector } from "react-redux";
+import ReadOnlyTextField from "../../../ReadOnlyTextField";
 
 function LabResultSummary() {
   const { t } = useTranslation();
@@ -27,50 +28,41 @@ function LabResultSummary() {
           title={t("common:fine_sumary_lab_result_summary_card_title")}
           subTitle={false}
         />
-      }
-    >
+      }>
       <FormContainer>
         <Row gutter={[16, 8]}>
           <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-            <DetailItem>
-              <DetailLabel>
-                {t("form:lab_test_update_label_EventName")}
-              </DetailLabel>
-              <DetailValue>
-                {locale === "ar"
+            <ReadOnlyTextField
+              label={t("form:lab_test_update_label_EventName")}
+              value={
+                locale === "ar"
                   ? fineSummaryDetails?.LabResultDetails?.RaceResult
                       ?.RegistartionDetails?.Event?.EventsNameA
                   : fineSummaryDetails?.LabResultDetails?.RaceResult
-                      ?.RegistartionDetails?.Event?.EventsNameE}
-              </DetailValue>
-            </DetailItem>
+                      ?.RegistartionDetails?.Event?.EventsNameE
+              }
+            />
           </Col>
           <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-            <DetailItem>
-              <DetailLabel>
-                {t("form:lab_test_update_label_RaceName")}
-              </DetailLabel>
-              <DetailValue>
-                {
-                  fineSummaryDetails?.LabResultDetails?.RaceResult
-                    ?.RegistartionDetails?.Races?.RaceDisplayName
-                }
-              </DetailValue>
-            </DetailItem>
+            <ReadOnlyTextField
+              label={t("form:lab_test_update_label_RaceName")}
+              value={
+                fineSummaryDetails?.LabResultDetails?.RaceResult
+                  ?.RegistartionDetails?.Races?.RaceDisplayName
+              }
+            />
           </Col>
           <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-            <DetailItem>
-              <DetailLabel>
-                {t("form:lab_test_update_label_RoundName")}
-              </DetailLabel>
-              <DetailValue>
-                {locale === "ar"
+            <ReadOnlyTextField
+              label={t("form:lab_test_update_label_RoundName")}
+              value={
+                locale === "ar"
                   ? fineSummaryDetails?.LabResultDetails?.RaceResult
                       ?.RegistartionDetails?.Round?.RoundNameA
                   : fineSummaryDetails?.LabResultDetails?.RaceResult
-                      ?.RegistartionDetails?.Round?.RoundNameE}
-              </DetailValue>
-            </DetailItem>
+                      ?.RegistartionDetails?.Round?.RoundNameE
+              }
+            />
           </Col>
         </Row>
       </FormContainer>

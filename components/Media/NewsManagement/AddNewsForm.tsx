@@ -18,6 +18,7 @@ import {
   updateNews,
 } from "../../../store/slices/newsSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
+import * as Yup from "yup";
 
 function AddNewsForm() {
   const { locale } = useRouter();
@@ -32,7 +33,9 @@ function AddNewsForm() {
 
   useEffect(() => {
     if (selectedNews) {
-      dispatch(getRaceListByEvent({ eventId: selectedNews?.EventId }) as any);
+      dispatch(
+        getRaceListByEvent({ eventId: selectedNews?.EventId || "" }) as any
+      );
     }
   }, [selectedNews]);
 
@@ -42,6 +45,15 @@ function AddNewsForm() {
     raceListByEvent,
     raceListByEventStatus,
   } = useSelector((state: any) => state.events);
+
+  const validationSchema = Yup.object().shape({
+    NewsTitle: Yup.string().required(() =>
+      t("validation:news_management_NewsTitle_required")
+    ),
+    NewsDescription: Yup.string().required(() =>
+      t("validation:news_management_NewsDescription_required")
+    ),
+  });
 
   const saveData = async (
     data: any,
@@ -125,7 +137,7 @@ function AddNewsForm() {
           : saveData(payload, setErrors, resetForm, setSubmitting);
       }}
       enableReinitialize={selectedNews}
-    >
+      validationSchema={validationSchema}>
       {({ submitForm, resetForm, setFieldValue, values, isSubmitting }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -144,15 +156,13 @@ function AddNewsForm() {
                 )}
                 onSelect={(value: any) => {
                   dispatch(getRaceListByEvent({ eventId: value }) as any);
-                }}
-              >
+                }}>
                 {eventListForRace?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`events-for-race-list-item-${
                       item?.Id + "-" + item?.EventsNameA + index
                     }`}
-                    value={item?.Id}
-                  >
+                    value={item?.Id}>
                     {locale === "ar" ? item?.EventsNameA : item?.EventsNameE}
                   </SelectOption.Option>
                 ))}
@@ -170,15 +180,13 @@ function AddNewsForm() {
                 label={t("form:registration_summary_filter_label_Race")}
                 placeholder={t(
                   "form:registration_summary_filter_placeholder_Race"
-                )}
-              >
+                )}>
                 {raceListByEvent?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`races-for-race-result-list-item-${
                       item?.Id + "-" + item?.RaceNameA + index
                     }`}
-                    value={item?.Id}
-                  >
+                    value={item?.Id}>
                     {item?.RaceDisplayName}
                   </SelectOption.Option>
                 ))}
@@ -194,6 +202,7 @@ function AddNewsForm() {
                 )}
                 children={undefined}
                 submitButton={undefined}
+                maxLength="200"
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
@@ -217,8 +226,7 @@ function AddNewsForm() {
                   filled={false}
                   onClick={() => {
                     dispatch(formModalToggler(false));
-                  }}
-                >
+                  }}>
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>
