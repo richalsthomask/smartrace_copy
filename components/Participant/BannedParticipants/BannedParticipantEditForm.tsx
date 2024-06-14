@@ -81,12 +81,6 @@ function BannedParticipantEditForm() {
       setErrors(resultAction?.payload);
     }
   };
-  console.log("participant", participant);
-  console.log("bannedParticipant", bannedParticipant);
-  console.log(
-    "bannedParticipantFetchingStatus",
-    bannedParticipantFetchingStatus
-  );
 
   return (
     <Fragment>

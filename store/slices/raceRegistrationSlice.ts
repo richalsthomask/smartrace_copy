@@ -65,7 +65,6 @@ export const getRaceRegistrationList = createAsyncThunk(
           params,
         }
       );
-      console.log(response);
       if (response?.data?.success) {
         return response?.data;
       }
@@ -167,6 +166,42 @@ export const getRoundForRegistration = createAsyncThunk(
       return response?.data;
     } catch (error: any) {
       throw error; // Rethrow the error to propagate it to the rejected case
+    }
+  }
+);
+
+export const quickRegisterRace = createAsyncThunk(
+  "events/quickRegisterRace",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Events/quickRegisterRace",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
     }
   }
 );
@@ -341,6 +376,24 @@ const raceRegistrationSlice = createSlice({
       .addCase(getRoundForRegistration.rejected, (state) => {
         state.roundListForRegistrationStatus = "failed";
       })
+      .addCase(quickRegisterRace.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        quickRegisterRace.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        quickRegisterRace.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      )
       .addCase(registerRace.pending, (state) => {
         state.message = null;
       })

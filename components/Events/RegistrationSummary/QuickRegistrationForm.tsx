@@ -23,6 +23,7 @@ import Buttons from "../../Buttons";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import {
   getCamelListForRegistration,
+  quickRegisterRace,
   registerRace,
 } from "../../../store/slices/raceRegistrationSlice";
 import _, { debounce } from "lodash";
@@ -110,9 +111,9 @@ function QuickRegistrationForm({ selectedRoundId }: { selectedRoundId: any }) {
     resetForm: () => void,
     setSubmitting: (arg0: boolean) => void
   ) => {
-    const resultAction = await dispatch(registerRace(data) as any);
+    const resultAction = await dispatch(quickRegisterRace(data) as any);
     setSubmitting(false);
-    if (registerRace.fulfilled.match(resultAction)) {
+    if (quickRegisterRace.fulfilled.match(resultAction)) {
       resetForm();
       dispatch(
         createNotification({
@@ -125,14 +126,6 @@ function QuickRegistrationForm({ selectedRoundId }: { selectedRoundId: any }) {
       setErrors(resultAction?.payload);
     }
   };
-
-  console.log(
-    "fidhidsg",
-    _.find(
-      camelListForRegistration,
-      (camel) => camel?.Camel?.Id == selectedCamelId
-    )
-  );
 
   return (
     <Formik
@@ -152,7 +145,9 @@ function QuickRegistrationForm({ selectedRoundId }: { selectedRoundId: any }) {
       validationSchema={validationSchema}
       onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
         const payload = {
-          ...data,
+          CamelId: data?.CamelId,
+          NeckNumber: data?.NeckNumber,
+          RoundId: selectedRoundId,
         };
         saveData(payload, setErrors, resetForm, setSubmitting);
       }}>
