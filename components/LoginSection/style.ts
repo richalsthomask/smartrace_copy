@@ -41,4 +41,7 @@ export const FormContainer = styled.div`
 
 export const ForgotPasswordContainer = styled.div`
   margin: 20px 0;
+  a {
+    color: ${(props) => props.theme.colors.MIDNIGHTPINES};
+  }
 `;

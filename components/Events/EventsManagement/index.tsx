@@ -28,7 +28,7 @@ function EventsManagement() {
     <Fragment>
       <TabButtonSection>
         <StepButton
-          className="breadcrumbs__item"
+          active={!isRaceTabActive}
           filled={!isRaceTabActive}
           onClick={() => {
             setIsRaceTabActive(false);
@@ -42,8 +42,14 @@ function EventsManagement() {
         </StepButton>
         {isRaceTabActive ? (
           <Fragment>
-            <Icons.DoubleArrowRight />
+            <div
+              style={{
+                padding: "0px 10px 0px 10px",
+              }}>
+              <Icons.FaCaretRight />
+            </div>
             <StepButton
+              active={!isRoundTabActive}
               filled={!isRoundTabActive}
               onClick={() => {
                 setIsRoundTabActive(false);
@@ -58,8 +64,8 @@ function EventsManagement() {
         ) : null}
         {isRoundTabActive ? (
           <Fragment>
-            <Icons.DoubleArrowRight />
-            <StepButton>
+            <Icons.FaCaretRight />
+            <StepButton active={isRoundTabActive}>
               {t("common:events_management_tab_title_round")}
             </StepButton>
           </Fragment>

@@ -164,9 +164,7 @@ function LoginSection() {
                   onClick={() => {
                     dispatch(formModalToggler(true));
                   }}>
-                  <Link href="#" legacyBehavior>
-                    <a>{t("form:login_btn_forgot_password")}</a>
-                  </Link>
+                  <a>{t("form:login_btn_forgot_password")}</a>
                 </Buttons.Ghost>
               </ForgotPasswordContainer>
             </FormContainer>

@@ -1,7 +1,7 @@
 import { TabTitle } from "../Titles";
 import { useRouter } from "next/router";
 import React, { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import Tab from "../../components/CustomTab";
 import { useTranslation } from "react-i18next";
 import Card from "../../components/CustomCard";
@@ -40,16 +40,18 @@ function ServicesTabList() {
   const [pageSizeForProofing, setPageSizeForProofing] = useState(10);
   const [currentPageForTransfer, setCurrentPageForTransfer] = useState(1);
   const [pageSizeForTransfer, setPageSizeForTransfer] = useState(10);
-
   const [selectedTarsisStatusName, setSelectedTarsisStatusName] =
-    useState<any>(1);
+    useState<any>(null);
   const [selectedProofingName, setSelectedProofingName] = useState<any>(1);
   const [selectedTransferName, setSelectedTransferName] = useState<any>(1);
   const [selectedRenewalName, setSelectedRenewalName] = useState<any>(1);
-
   const [activeTabKey, setActiveTabKey] = useState<number>(1);
 
+  const { tarsisDashboardCounts, tarsisDashboardCountsFetchingStatus } =
+    useSelector((state: any) => state.tarsisAppointment);
+
   useEffect(() => {
+    dispatch(getTarsisDashBoard({}) as any);
     setActiveTabKey(1);
   }, []);
 
@@ -57,18 +59,30 @@ function ServicesTabList() {
     setActiveTabKey(key);
   };
 
+  console.log("tarsisDashboardCounts", tarsisDashboardCounts);
+  console.log("selectedTarsisStatusName", selectedTarsisStatusName);
+  useEffect(() => {
+    if (tarsisDashboardCountsFetchingStatus === "succeeded") {
+      if (tarsisDashboardCounts?.DashboardCounts?.length > 0) {
+        const selected = tarsisDashboardCounts?.DashboardCounts[0];
+        console.log("selected", selected);
+        setSelectedTarsisStatusName(selected?.statusId);
+      }
+    }
+  }, [tarsisDashboardCountsFetchingStatus, tarsisDashboardCounts]);
+
   useEffect(() => {
     if (activeTabKey === 1) {
-      setCurrentPageForTarsis(1);
-      setSelectedTarsisStatusName(1);
-      dispatch(
-        getTarsisList({
-          beginIndex: 0,
-          endIndex: 9,
-          status: 1,
-        }) as any
-      );
-      dispatch(getTarsisDashBoard({}) as any);
+      if (selectedTarsisStatusName) {
+        setCurrentPageForTarsis(1);
+        dispatch(
+          getTarsisList({
+            beginIndex: 0,
+            endIndex: 9,
+            status: selectedTarsisStatusName,
+          }) as any
+        );
+      }
     } else if (activeTabKey === 2) {
       setCurrentPageForProofing(1);
       setSelectedProofingName(1);
@@ -103,14 +117,13 @@ function ServicesTabList() {
       );
       dispatch(getRenewalDashBoard({}) as any);
     }
-  }, [dispatch, activeTabKey]);
+  }, [dispatch, activeTabKey, selectedTarsisStatusName]);
 
   return (
     <Card
       title={
         <CardTitle title={t("common:services_card_title")} subTitle={false} />
-      }
-    >
+      }>
       <Tab
         defaultActiveKey="1"
         onChange={onChange}

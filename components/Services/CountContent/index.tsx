@@ -7,22 +7,38 @@ import { getProofingList } from "../../../store/slices/proofingRequestSlice";
 import { getTransferRequestList } from "../../../store/slices/transferRequestSlice";
 import { getRegistrationRenewalList } from "../../../store/slices/registrationRenewalSlice";
 import { useRouter } from "next/router";
+import Image from "next/image";
 
 function CountContent({
   items,
   selectedCountItem,
   setSelectedCountItem,
   countType,
+  loading,
 }: {
   items: [] | any;
   selectedCountItem: any;
   setSelectedCountItem: any;
   countType: string;
+  loading: boolean;
 }) {
   const dispatch = useDispatch();
   const { locale } = useRouter();
 
-  return (
+  return loading ? (
+    <CountContentContainer noPadding={true}>
+      {_.times(4, (index) => (
+        <BoxItem active={false}>
+          <Image
+            src={require("../../../assets/images/count_loader.gif")}
+            alt="loader"
+            width="30"
+            height="30"
+          />
+        </BoxItem>
+      ))}
+    </CountContentContainer>
+  ) : (
     <CountContentContainer noPadding={false}>
       {_.map(items, (item) => (
         <BoxItem

@@ -59,6 +59,9 @@ import LogoutIcon from "./LogoutIcon";
 import ClaimIcon from "./Claim";
 import ValidateIcon from "./Validate";
 import AppsMoreIcon from "./AppsMore";
+import FaCaretRightIcon from "./FaCaretRight";
+import SkippedAppointmentIcon from "./SkippedAppointment";
+import ADInvoiceIcon from "./ADInvoice";
 
 const Icons = {
   CPU: CPUIcon,
@@ -127,6 +130,9 @@ const Icons = {
   Claim: ClaimIcon,
   Validate: ValidateIcon,
   AppsMore: AppsMoreIcon,
+  FaCaretRight: FaCaretRightIcon,
+  SkippedAppointment: SkippedAppointmentIcon,
+  ADInvoice: ADInvoiceIcon,
 };
 
 export default Icons;

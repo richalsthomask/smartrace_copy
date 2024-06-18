@@ -46,10 +46,12 @@ function ManageTarsisAppointment({
   const dispatch = useDispatch();
 
   const [columns, setColumns] = useState(
-    tarsisAppointmensColumns(t, router?.locale)
+    tarsisAppointmensColumns(
+      t,
+      router?.locale,
+      "SupportServices/ManageTarsisAppointment"
+    )
   );
-
-  const [countItems, setcountItems] = useState([]);
 
   const {
     TotalRecords,
@@ -73,9 +75,9 @@ function ManageTarsisAppointment({
   };
 
   useEffect(() => {
-    // if (currentPage !== 1) {
-    fetchData();
-    // }
+    if (selectedTarsisStatusName) {
+      fetchData();
+    }
   }, [currentPage, pageSize]);
 
   const fetchData = () => {
@@ -113,6 +115,7 @@ function ManageTarsisAppointment({
         selectedCountItem={selectedTarsisStatusName}
         setSelectedCountItem={setSelectedTarsisStatusName}
         countType="tarsis"
+        loading={tarsisDashboardCountsFetchingStatus === "loading"}
       />
       <ExtraContentContainer>
         <ExtraContent

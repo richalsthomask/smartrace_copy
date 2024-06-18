@@ -26,11 +26,13 @@ export const BoxItem = styled.button<BoxItemProps>`
   align-items: center;
   border: none;
   transition: background-color 0.3s ease;
+  max-height: 120px;
+  min-height: 120px;
   ${(props) =>
     props.active &&
     css`
       background-color: ${(props) => props.theme.colors.NOTYOCHEESE};
-    `}
+    `};
 `;
 
 export const Value = styled.h4`

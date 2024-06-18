@@ -28,6 +28,7 @@ import {
 import _ from "lodash";
 import { colors } from "./constants";
 import useCreateEditDeleteAccess from "../hooks/useCreateEditDeleteAccess";
+import dayjs from "dayjs";
 
 export const cardRenewalRequestsColumns = (t: any) => [
   {
@@ -1696,7 +1697,11 @@ export let bannedParticipantsAdditionalColumns = (t: any, locale: any) => [
   },
 ];
 
-export let tarsisAppointmensColumns = (t: any, locale: any) => [
+export let tarsisAppointmensColumns = (
+  t: any,
+  locale: any,
+  pathname: string
+) => [
   {
     title: t("common:tarsis_appointment_table_column_AppointmentReference"),
     dataIndex: "AppointmentReference",
@@ -1781,21 +1786,74 @@ export let tarsisAppointmensColumns = (t: any, locale: any) => [
     dataIndex: "Amount",
     key: "Amount",
     render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "0.00"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:tarsis_appointment_table_column_AdjustedAmount"),
+    dataIndex: "AdjustedAmount",
+    key: "AdjustedAmount",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "0.00"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:tarsis_appointment_table_column_SourceApplicationString"),
+    dataIndex: "SourceApplicationString",
+    key: "SourceApplicationString",
+    render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
     ),
   },
   {
-    title: t("common:search_camels_table_column_microchip_number"),
-    dataIndex: "MicrochipNumber",
-    key: "microchip_number",
+    title: t("common:tarsis_appointment_table_column_PaymentTypeString"),
+    dataIndex: "PaymentTypeString",
+    key: "PaymentTypeString",
     render: (text: any, record: any, index: any) => (
-      <TableGreyText>{record?.MicrochipNumber}</TableGreyText>
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
     ),
   },
   {
     title: t("common:tarsis_appointment_table_column_TarseesStatusName"),
     dataIndex: "TarseesStatusName",
     key: "TarseesStatusName",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:tarsis_appointment_table_column_PaymentStatusString"),
+    dataIndex: "PaymentStatusString",
+    key: "PaymentStatusString",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:tarsis_appointment_table_column_PaidDate"),
+    dataIndex: "PaidDate",
+    key: "PaidDate",
+    render: (text: any, record: any, index: any) =>
+      text ? (
+        <TableBlackText noWrap={false}>
+          {moment(text).format("DD/MM/YYYY") || " - "}
+        </TableBlackText>
+      ) : (
+        "-"
+      ),
+  },
+  {
+    title: t("common:tarsis_appointment_table_column_ADCamelId"),
+    dataIndex: "ADCamelId",
+    key: "ADCamelId",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
+    ),
+  },
+  {
+    title: t("common:tarsis_appointment_table_column_MicrochipNumber"),
+    dataIndex: "MicrochipNumber",
+    key: "MicrochipNumber",
     render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
     ),
@@ -1812,6 +1870,40 @@ export let tarsisAppointmensColumns = (t: any, locale: any) => [
       ) : (
         "-"
       ),
+  },
+  {
+    title: "",
+    dataIndex: "Action",
+    key: "Action",
+    render: (text: any, record: any, index: any) => {
+      return (
+        <Fragment>
+          {useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Edit") &&
+          record?.TarseesStatus === 2 &&
+          dayjs().isAfter(dayjs(record?.AppointmentDate)) ? (
+            <Tooltip
+              placement="top"
+              title={t("common:table_tooltip_update_skipped_appointments")}>
+              <Buttons.Ghost onClick={() => {}}>
+                <Icons.SkippedAppointment />
+              </Buttons.Ghost>
+            </Tooltip>
+          ) : null}
+          {useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Edit") &&
+          ((record?.TarseesStatus === 2 &&
+            dayjs().isBefore(dayjs(record?.AppointmentDate))) ||
+            (record?.TarseesStatus === 4 && _.isNull(record?.ADCamelId))) ? (
+            <Tooltip
+              placement="top"
+              title={t("common:table_tooltip_update_ad_invoice")}>
+              <Buttons.Ghost onClick={() => {}}>
+                <Icons.ADInvoice />
+              </Buttons.Ghost>
+            </Tooltip>
+          ) : null}
+        </Fragment>
+      );
+    },
   },
 ];
 
