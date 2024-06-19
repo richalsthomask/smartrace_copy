@@ -8,14 +8,19 @@ import NotFound from "../../NotFound";
 import { useDispatch, useSelector } from "react-redux";
 import { newRegistrarionRaceColumns } from "../../../lib/columns";
 import { useRouter } from "next/router";
-import { getRoundForRegistration } from "../../../store/slices/raceRegistrationSlice";
+import {
+  getRoundForRegistration,
+  resetCamelListForRegistration,
+} from "../../../store/slices/raceRegistrationSlice";
 import _ from "lodash";
 
 function RacesList({
   setSelectedRaceId,
+  setSelectedRoundId,
   selectedRaceId,
 }: {
   setSelectedRaceId: any;
+  setSelectedRoundId: any;
   selectedRaceId: any;
 }) {
   const router = useRouter();
@@ -33,7 +38,7 @@ function RacesList({
       return "sheikh-race-row";
     }
   };
-  console.log("raceListForRegistration", raceListForRegistration);
+
   return (
     <Card
       title={
@@ -57,6 +62,8 @@ function RacesList({
           onRow={(record: any, rowIndex: number) => {
             return {
               onClick: (event: any) => {
+                setSelectedRoundId(null);
+                dispatch(resetCamelListForRegistration());
                 setSelectedRaceId(record?.Id);
                 dispatch(
                   getRoundForRegistration({

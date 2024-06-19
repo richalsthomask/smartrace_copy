@@ -26,6 +26,9 @@ export const CustomTableStyled = styled.div`
   .sheikh-race-row {
     background: ${(props) => props.theme.colors.HOLYWHITE};
   }
+  .mix-public-only-race-row {
+    background: ${(props) => props.theme.colors.LIGHTCYAN};
+  }
   .lab-test-red-row {
     background: ${(props) => props.theme.colors.CAFFEINATEDCINNAMON};
     .ant-table-cell > p {

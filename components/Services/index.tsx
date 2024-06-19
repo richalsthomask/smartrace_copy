@@ -59,13 +59,10 @@ function ServicesTabList() {
     setActiveTabKey(key);
   };
 
-  console.log("tarsisDashboardCounts", tarsisDashboardCounts);
-  console.log("selectedTarsisStatusName", selectedTarsisStatusName);
   useEffect(() => {
     if (tarsisDashboardCountsFetchingStatus === "succeeded") {
       if (tarsisDashboardCounts?.DashboardCounts?.length > 0) {
         const selected = tarsisDashboardCounts?.DashboardCounts[0];
-        console.log("selected", selected);
         setSelectedTarsisStatusName(selected?.statusId);
       }
     }

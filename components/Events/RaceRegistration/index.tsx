@@ -31,6 +31,7 @@ function RaceRegistration() {
         <RacesList
           setSelectedRaceId={setSelectedRaceId}
           selectedRaceId={selectedRaceId}
+          setSelectedRoundId={setSelectedRoundId}
         />
       </Col>
       <Col span={12}>

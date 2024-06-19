@@ -10,11 +10,15 @@ function CustomTable({ ...props }) {
     <CustomTableStyled>
       <Table
         {...props}
-        pagination={{
-          ...props.pagination,
-          showTotal: (total: any) =>
-            `${total} ${t("common:pagination_label_items")}`,
-        }}
+        pagination={
+          props.pagination
+            ? {
+                ...props.pagination,
+                showTotal: (total: any) =>
+                  `${total} ${t("common:pagination_label_items")}`,
+              }
+            : false
+        }
       />
     </CustomTableStyled>
   );

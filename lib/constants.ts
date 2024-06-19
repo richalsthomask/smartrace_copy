@@ -59,4 +59,5 @@ export const colors = {
   BLIZZARD: "#e6e9ed",
   HOLYWHITE: "#f5f5dc",
   CAFFEINATEDCINNAMON: "#cd5c5c",
+  LIGHTCYAN: "#e0ffff",
 };

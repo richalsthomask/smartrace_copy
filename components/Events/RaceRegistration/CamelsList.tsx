@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import React from "react";
+import React, { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import Card from "../../../components/CustomCard";
@@ -108,49 +108,46 @@ function CamelsList({
   };
 
   return (
-    <Card
-      title={
-        <CardTitle
-          title={t("common:new_registration_camels_card_title")}
-          subTitle={false}
-        />
-      }
-      extra={
-        useCreateEditDeleteAccess(
-          _.trimStart(router.pathname, "/"),
-          "Create"
-        ) &&
-        selectedParticipantId !== "" &&
-        !_.isNull(selectedParticipantId) &&
-        selectedRoundId !== "" &&
-        !_.isNull(selectedRoundId) ? (
-          <ButtonContainer>
-            <Buttons.Button onClick={() => {}}>
-              {t("common:btn_text_print_report")}
-            </Buttons.Button>
-          </ButtonContainer>
-        ) : null
-      }>
-      {camelListForRegistrationStatus === "loading" ? (
-        <TableLoader />
-      ) : camelListForRegistration?.length < 1 ? (
-        <NotFound description={t("common:no_camels_for_registration")} />
-      ) : (
-        <Table
-          columns={newRegistrarionCamelColumns(
-            t,
-            router?.locale,
-            router?.pathname,
-            handleRaceRegistration,
-            handleRaceUnRegistration
-          )}
-          dataSource={camelListForRegistration}
-          scroll={{ x: 1000 }}
-          rowKey={(row: { Id: any }) => row.Id}
-          pagination={false}
-        />
-      )}
-    </Card>
+    <Fragment>
+      {useCreateEditDeleteAccess(_.trimStart(router.pathname, "/"), "Create") &&
+      selectedParticipantId !== "" &&
+      !_.isNull(selectedParticipantId) &&
+      selectedRoundId !== "" &&
+      !_.isNull(selectedRoundId) ? (
+        <ButtonContainer>
+          <Buttons.Button onClick={() => {}}>
+            {t("common:btn_text_print_report")}
+          </Buttons.Button>
+        </ButtonContainer>
+      ) : null}
+      <Card
+        title={
+          <CardTitle
+            title={t("common:new_registration_camels_card_title")}
+            subTitle={false}
+          />
+        }>
+        {camelListForRegistrationStatus === "loading" ? (
+          <TableLoader />
+        ) : camelListForRegistration?.length < 1 ? (
+          <NotFound description={t("common:no_camels_for_registration")} />
+        ) : (
+          <Table
+            columns={newRegistrarionCamelColumns(
+              t,
+              router?.locale,
+              router?.pathname,
+              handleRaceRegistration,
+              handleRaceUnRegistration
+            )}
+            dataSource={camelListForRegistration}
+            scroll={{ x: 1000 }}
+            rowKey={(row: { Id: any }) => row.Id}
+            pagination={false}
+          />
+        )}
+      </Card>
+    </Fragment>
   );
 }
 
