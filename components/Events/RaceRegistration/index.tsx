@@ -45,6 +45,7 @@ function RaceRegistration() {
         <CamelsList
           selectedRoundId={selectedRoundId}
           selectedParticipantId={selectedParticipantId}
+          isTrainer={isTrainer}
         />
       </Col>
     </Row>

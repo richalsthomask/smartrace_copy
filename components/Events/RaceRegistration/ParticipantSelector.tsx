@@ -5,10 +5,14 @@ import FormField from "../../FormField";
 import Inputs from "../../Inputs";
 import { useDispatch, useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
-import { getParticipantSearchList } from "../../../store/slices/commonSlice";
+import {
+  getParticipantSearchList,
+  resetParticipantSearchList,
+} from "../../../store/slices/commonSlice";
 import { ENDINDEX } from "../../../lib/constants";
 import { StyledCheckbox } from "../../Camel/AgeCheck/style";
 import _, { debounce } from "lodash";
+import { resetCamelListForRegistration } from "../../../store/slices/raceRegistrationSlice";
 
 function ParticipantSelector({
   setSelectedParticipantId,
@@ -102,6 +106,11 @@ function ParticipantSelector({
                 onPopupScroll={handleParticipantPopupScroll}
                 onSearchClick={handleParticipantSearchClick}
                 loading={participantListStatus === "loading"}
+                onClear={() => {
+                  setSelectedParticipantId(null);
+                  dispatch(resetCamelListForRegistration());
+                  dispatch(resetParticipantSearchList({}));
+                }}
                 label={t(
                   "common:select_participant_and_camel_label_participant"
                 )}

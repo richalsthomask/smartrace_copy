@@ -4978,44 +4978,22 @@ export let newRegistrarionCamelColumns = (
               okText={t("common:popup_confirm_ok_text")}
               cancelText={t("common:popup_confirm_cancel_text")}
               loading={false}>
-              {/* <Icons.SuccessFilled /> */}
-              <Buttons.Ghost>
-                <span
-                  style={{
-                    color: colors.NOTYOCHEESE,
-                  }}>
-                  {t("common:btn_text_register")}
-                </span>
-              </Buttons.Ghost>
+              <Icons.SuccessFilled />
             </Popconfirm>
           </Tooltip>
-        ) : record?.IsForbidden ? (
+        ) : null}
+        {record?.IsForbidden ? (
           <Tooltip placement="top" title={record?.ForbiddenMessage}>
-            {/* <Icons.ForbiddenCircle /> */}
-
-            <Buttons.Ghost>
-              <span
-                style={{
-                  color: colors.SILVERSNIPPET,
-                }}>
-                {t("common:btn_text_banned")}
-              </span>
-            </Buttons.Ghost>
+            <Icons.ForbiddenCircle />
           </Tooltip>
-        ) : record?.IsLocked ? (
+        ) : null}
+        {record?.IsLocked ? (
           <Tooltip placement="top" title={record?.LockMessage}>
-            {/* <Icons.LockLinear /> */}
-            <Buttons.Ghost>
-              <span
-                style={{
-                  color: colors.SILVERSNIPPET,
-                }}>
-                {t("common:btn_text_register")}
-              </span>
-            </Buttons.Ghost>
+            <Icons.LockLinear />
           </Tooltip>
-        ) : useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Create") &&
-          record?.HasUnRegistrationAllowed ? (
+        ) : null}
+        {useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Create") &&
+        record?.HasUnRegistrationAllowed ? (
           <Tooltip
             placement="top"
             title={t("common:table_tooltip_un_register")}>
@@ -5031,27 +5009,10 @@ export let newRegistrarionCamelColumns = (
               okText={t("common:popup_confirm_ok_text")}
               cancelText={t("common:popup_confirm_cancel_text")}
               loading={false}>
-              {/* <Icons.CloseFilled /> */}
-              <Buttons.Ghost>
-                <span
-                  style={{
-                    color: colors.NOTYOCHEESE,
-                  }}>
-                  {t("common:btn_text_un_register")}
-                </span>
-              </Buttons.Ghost>
+              <Icons.CloseFilled />
             </Popconfirm>
           </Tooltip>
-        ) : (
-          <Buttons.Ghost>
-            <span
-              style={{
-                color: colors.SILVERSNIPPET,
-              }}>
-              {t("common:btn_text_register")}
-            </span>
-          </Buttons.Ghost>
-        )}
+        ) : null}
       </Space>
     ),
   },

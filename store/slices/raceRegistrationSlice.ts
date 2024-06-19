@@ -253,6 +253,12 @@ export const unRegisterRace = createAsyncThunk(
           type: "error",
         })
       );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
       return rejectWithValue(response?.data);
     } catch (error: any) {
       dispatch(
@@ -278,6 +284,9 @@ const raceRegistrationSlice = createSlice({
     },
     resetCancelledRaceRegistrations: (state) => {
       state.cancelledRaceRegistrations = [];
+    },
+    resetCamelListForRegistration: (state) => {
+      state.camelListForRegistration = [];
     },
     setFilters: (state, action) => {
       state.filters = action?.payload;
@@ -433,4 +442,5 @@ export const {
   resetRegistration,
   resetCancelledRaceRegistrations,
   setFilters,
+  resetCamelListForRegistration,
 } = raceRegistrationSlice.actions;

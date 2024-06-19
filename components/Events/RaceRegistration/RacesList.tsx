@@ -9,6 +9,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { newRegistrarionRaceColumns } from "../../../lib/columns";
 import { useRouter } from "next/router";
 import { getRoundForRegistration } from "../../../store/slices/raceRegistrationSlice";
+import _ from "lodash";
 
 function RacesList({
   setSelectedRaceId,
@@ -25,14 +26,14 @@ function RacesList({
     useSelector((state: any) => state.raceRegistrations);
 
   const rowClassName = (record: any) => {
-    if (record?.Category === 1) {
-      return "sheikh-race-row";
-    }
     if (record.Id == selectedRaceId) {
       return "selected-race-row";
     }
+    if (record?.Category === 1) {
+      return "sheikh-race-row";
+    }
   };
-
+  console.log("raceListForRegistration", raceListForRegistration);
   return (
     <Card
       title={
@@ -48,7 +49,7 @@ function RacesList({
       ) : (
         <Table
           columns={newRegistrarionRaceColumns(t, router?.locale)}
-          dataSource={raceListForRegistration}
+          dataSource={_.sortBy(raceListForRegistration, ["Category"])}
           scroll={{ x: 1000 }}
           rowKey={(row: { Id: any }) => row.Id}
           pagination={false}

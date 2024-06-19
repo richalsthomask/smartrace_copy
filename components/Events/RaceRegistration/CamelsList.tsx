@@ -15,13 +15,20 @@ import {
 } from "../../../store/slices/raceRegistrationSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import { getLocalizedStringByCode } from "../../../store/slices/commonSlice";
+import ExtraContent from "../../Camel/ExtraContent";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import _ from "lodash";
+import Buttons from "../../Buttons";
+import { ButtonContainer } from "../../Services/style";
 
 function CamelsList({
   selectedRoundId,
   selectedParticipantId,
+  isTrainer,
 }: {
   selectedRoundId: any;
   selectedParticipantId: any;
+  isTrainer: boolean;
 }) {
   const router = useRouter();
   const dispatch = useDispatch();
@@ -32,7 +39,7 @@ function CamelsList({
 
   const handleRaceRegistration = async (camel: any) => {
     const resultAction = await dispatch(
-      registerRace({ camelId: camel?.Id, roundId: 38519 }) as any
+      registerRace({ camelId: camel?.Id, roundId: selectedRoundId }) as any
     );
 
     if (registerRace.fulfilled.match(resultAction)) {
@@ -57,7 +64,7 @@ function CamelsList({
         getCamelListForRegistration({
           participantId: selectedParticipantId,
           roundId: selectedRoundId,
-          asTrainer: "False",
+          asTrainer: isTrainer ? "True" : "False",
         }) as any
       );
     }
@@ -65,7 +72,7 @@ function CamelsList({
 
   const handleRaceUnRegistration = async (camel: any) => {
     const resultAction = await dispatch(
-      unRegisterRace({ camelId: camel?.Id, roundId: 38519 }) as any
+      unRegisterRace({ camelId: camel?.Id, roundId: selectedRoundId }) as any
     );
     if (unRegisterRace.fulfilled.match(resultAction)) {
       const messageCode =
@@ -94,7 +101,7 @@ function CamelsList({
         getCamelListForRegistration({
           participantId: selectedParticipantId,
           roundId: selectedRoundId,
-          asTrainer: "False",
+          asTrainer: isTrainer ? "True" : "False",
         }) as any
       );
     }
@@ -107,6 +114,22 @@ function CamelsList({
           title={t("common:new_registration_camels_card_title")}
           subTitle={false}
         />
+      }
+      extra={
+        useCreateEditDeleteAccess(
+          _.trimStart(router.pathname, "/"),
+          "Create"
+        ) &&
+        selectedParticipantId !== "" &&
+        !_.isNull(selectedParticipantId) &&
+        selectedRoundId !== "" &&
+        !_.isNull(selectedRoundId) ? (
+          <ButtonContainer>
+            <Buttons.Button onClick={() => {}}>
+              {t("common:btn_text_print_report")}
+            </Buttons.Button>
+          </ButtonContainer>
+        ) : null
       }>
       {camelListForRegistrationStatus === "loading" ? (
         <TableLoader />

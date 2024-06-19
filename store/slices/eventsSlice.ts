@@ -2,6 +2,19 @@ import axiosInstance from "../../apis";
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { createNotification } from "./toastNotificationSlice";
 import _ from "lodash";
+import { logError } from "./errorLogSlice";
+
+let adminDetails: any;
+if (typeof window !== "undefined") {
+  try {
+    adminDetails = window.sessionStorage.getItem("smart_race_admin_details");
+    if (typeof adminDetails === "string") {
+      adminDetails = JSON.parse(adminDetails);
+    }
+  } catch (e) {
+    adminDetails = null;
+  }
+}
 
 // Define a type for the slice state
 export interface EventsState {
@@ -218,6 +231,12 @@ export const createEvent = createAsyncThunk(
           type: "error",
         })
       );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
       return rejectWithValue(response?.data);
     } catch (error: any) {
       dispatch(
@@ -243,6 +262,12 @@ export const updateEvents = createAsyncThunk(
         createNotification({
           message: response?.data?.message,
           type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
         })
       );
       return rejectWithValue(response?.data);
@@ -272,6 +297,12 @@ export const createRaces = createAsyncThunk(
           type: "error",
         })
       );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
       return rejectWithValue(response?.data);
     } catch (error: any) {
       dispatch(
@@ -297,6 +328,12 @@ export const updateRaces = createAsyncThunk(
         createNotification({
           message: response?.data?.message,
           type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
         })
       );
       return rejectWithValue(response?.data);
@@ -326,6 +363,12 @@ export const cancelRace = createAsyncThunk(
           type: "error",
         })
       );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
       return rejectWithValue(response?.data);
     } catch (error: any) {
       dispatch(
@@ -351,6 +394,12 @@ export const openRace = createAsyncThunk(
         createNotification({
           message: response?.data?.message,
           type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
         })
       );
       return rejectWithValue(response?.data);
@@ -380,6 +429,12 @@ export const closeRace = createAsyncThunk(
           type: "error",
         })
       );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
       return rejectWithValue(response?.data);
     } catch (error: any) {
       dispatch(
@@ -405,6 +460,12 @@ export const deleteRace = createAsyncThunk(
         createNotification({
           message: response?.data?.message,
           type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
         })
       );
       return rejectWithValue(response?.data);
@@ -437,6 +498,12 @@ export const deleteRoundTemplateDetails = createAsyncThunk(
           type: "error",
         })
       );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
       return rejectWithValue(response?.data);
     } catch (error: any) {
       dispatch(
@@ -465,6 +532,12 @@ export const deleteRoundTemplate = createAsyncThunk(
         createNotification({
           message: response?.data?.message,
           type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
         })
       );
       return rejectWithValue(response?.data);
@@ -496,6 +569,12 @@ export const showHideRace = createAsyncThunk(
           type: "error",
         })
       );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
       return rejectWithValue(response?.data);
     } catch (error: any) {
       dispatch(
@@ -521,6 +600,12 @@ export const createRounds = createAsyncThunk(
         createNotification({
           message: response?.data?.message,
           type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
         })
       );
       return rejectWithValue(response?.data);
@@ -550,6 +635,12 @@ export const updateRounds = createAsyncThunk(
           type: "error",
         })
       );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
       return rejectWithValue(response?.data);
     } catch (error: any) {
       dispatch(
@@ -577,6 +668,12 @@ export const openRound = createAsyncThunk(
           type: "error",
         })
       );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
       return rejectWithValue(response?.data);
     } catch (error: any) {
       dispatch(
@@ -602,6 +699,12 @@ export const closeRound = createAsyncThunk(
         createNotification({
           message: response?.data?.message,
           type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
         })
       );
       return rejectWithValue(response?.data);
@@ -633,6 +736,12 @@ export const showHideRound = createAsyncThunk(
           type: "error",
         })
       );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
       return rejectWithValue(response?.data);
     } catch (error: any) {
       dispatch(
@@ -660,6 +769,12 @@ export const deleteRound = createAsyncThunk(
           type: "error",
         })
       );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
       return rejectWithValue(response?.data);
     } catch (error: any) {
       dispatch(
@@ -685,6 +800,12 @@ export const cancelRound = createAsyncThunk(
         createNotification({
           message: response?.data?.message,
           type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
         })
       );
       return rejectWithValue(response?.data);
@@ -719,6 +840,12 @@ export const enableDisableVoteForRound = createAsyncThunk(
           type: "error",
         })
       );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
       return rejectWithValue(response?.data);
     } catch (error: any) {
       dispatch(
@@ -747,6 +874,12 @@ export const createRoundTemplate = createAsyncThunk(
         createNotification({
           message: response?.data?.message,
           type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
         })
       );
       return rejectWithValue(response?.data);
@@ -779,6 +912,12 @@ export const updateRoundTemplate = createAsyncThunk(
           type: "error",
         })
       );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
       return rejectWithValue(response?.data);
     } catch (error: any) {
       dispatch(
@@ -804,6 +943,12 @@ export const deleteEvents = createAsyncThunk(
         createNotification({
           message: response?.data?.message,
           type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
         })
       );
       return rejectWithValue(response?.data);
