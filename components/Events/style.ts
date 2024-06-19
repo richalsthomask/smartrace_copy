@@ -11,7 +11,7 @@ export const TabButtonSection = styled.div`
 `;
 
 export const StepButton = styled(Buttons.Ghost)<StepButtonProps>`
-  color: ${(props) => props.theme.colors.MANGO} !important;
+  color: ${(props) => props.theme.colors.MELLOWEDGOLD} !important;
   font-size: 16px !important;
   ${(props) =>
     props.active &&

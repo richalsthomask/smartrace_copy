@@ -42,7 +42,10 @@ function RaceRegistration() {
         />
       </Col>
       <Col span={12}>
-        <CamelsList selectedRoundId={selectedRoundId} />
+        <CamelsList
+          selectedRoundId={selectedRoundId}
+          selectedParticipantId={selectedParticipantId}
+        />
       </Col>
     </Row>
   );

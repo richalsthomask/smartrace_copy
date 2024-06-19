@@ -173,6 +173,10 @@
   "tarsis_schedule_placeholder_Amount": "Enter Amount",
   "tarsis_schedule_label_AllowedAges": "Allowed Ages",
   "tarsis_schedule_label_Locations": "Select Locations",
+  "tarsis_schedule_label_ADInvoiceNumber": "Invoice #",
+  "tarsis_schedule_placeholder_ADInvoiceNumber": "Enter invoice number",
+  "tarsis_schedule_label_ADCamelId": "Camel ID",
+  "tarsis_schedule_placeholder_ADCamelId": "Enter camel id",
 
   "__comment_service_proofing_configuration": "Proofing Configuration",
   "proofing_configuration_label_proofing_type": "Proofing Type",

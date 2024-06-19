@@ -16,16 +16,19 @@ import {
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import { getLocalizedStringByCode } from "../../../store/slices/commonSlice";
 
-function CamelsList({ selectedRoundId }: { selectedRoundId: any }) {
+function CamelsList({
+  selectedRoundId,
+  selectedParticipantId,
+}: {
+  selectedRoundId: any;
+  selectedParticipantId: any;
+}) {
   const router = useRouter();
   const dispatch = useDispatch();
   const { t } = useTranslation();
 
   const { camelListForRegistrationStatus, camelListForRegistration } =
     useSelector((state: any) => state.raceRegistrations);
-  const { localizedStringByCode, localizedStringByCodeStatus } = useSelector(
-    (state: any) => state.common
-  );
 
   const handleRaceRegistration = async (camel: any) => {
     const resultAction = await dispatch(
@@ -50,10 +53,9 @@ function CamelsList({ selectedRoundId }: { selectedRoundId: any }) {
             messageCode === "SMR_RCS_REG_MSG_REG_SUCCESS" ? "success" : "error",
         })
       );
-
       dispatch(
         getCamelListForRegistration({
-          participantId: 3671,
+          participantId: selectedParticipantId,
           roundId: selectedRoundId,
           asTrainer: "False",
         }) as any
@@ -72,11 +74,9 @@ function CamelsList({ selectedRoundId }: { selectedRoundId: any }) {
           : resultAction?.payload?.data == 0
           ? "SMR_RCS_REG_MSG_UNREG_FAILED"
           : "SMR_RCS_REG_MSG_UNREG_SUCCESS";
-
       const message = await dispatch(
         getLocalizedStringByCode({ resourceCode: messageCode }) as any
       );
-
       dispatch(
         createNotification({
           message:
@@ -90,10 +90,9 @@ function CamelsList({ selectedRoundId }: { selectedRoundId: any }) {
               : "warning",
         })
       );
-
       dispatch(
         getCamelListForRegistration({
-          participantId: 3671,
+          participantId: selectedParticipantId,
           roundId: selectedRoundId,
           asTrainer: "False",
         }) as any

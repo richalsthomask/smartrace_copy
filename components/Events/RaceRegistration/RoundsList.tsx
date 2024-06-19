@@ -9,6 +9,7 @@ import { TableLoader } from "../../Loaders";
 import NotFound from "../../NotFound";
 import { newRegistrarionRoundColumns } from "../../../lib/columns";
 import { getCamelListForRegistration } from "../../../store/slices/raceRegistrationSlice";
+import _ from "lodash";
 
 function RoundsList({
   setSelectedRoundId,
@@ -33,7 +34,7 @@ function RoundsList({
       return "selected-round-row";
     }
   };
-
+  console.log("selectedParticipantId", selectedParticipantId);
   return (
     <Card
       title={
@@ -58,13 +59,18 @@ function RoundsList({
             return {
               onClick: (event: any) => {
                 setSelectedRoundId(record?.IdLong);
-                dispatch(
-                  getCamelListForRegistration({
-                    participantId: selectedParticipantId || "",
-                    roundId: record?.IdLong,
-                    asTrainer: isTrainer ? "True" : "False",
-                  }) as any
-                );
+                if (
+                  selectedParticipantId !== "" &&
+                  !_.isNull(selectedParticipantId)
+                ) {
+                  dispatch(
+                    getCamelListForRegistration({
+                      participantId: selectedParticipantId || "",
+                      roundId: record?.IdLong,
+                      asTrainer: isTrainer ? "True" : "False",
+                    }) as any
+                  );
+                }
               }, // click row
             };
           }}

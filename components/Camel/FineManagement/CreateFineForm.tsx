@@ -66,9 +66,9 @@ function CreateFineForm() {
     Reason: Yup.string().required(() =>
       t("validation:fine_summary_Reason_required")
     ),
-    FineAmount: Yup.number().required(() =>
-      t("validation:fine_summary_FineAmount_required")
-    ),
+    FineAmount: Yup.number()
+      .required(() => t("validation:fine_summary_FineAmount_required"))
+      .typeError(() => t("validation:races_FineAmount_type")),
   });
 
   const handleParticipantPopupScroll = async (

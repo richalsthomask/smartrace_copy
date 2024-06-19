@@ -36,12 +36,21 @@ function ScheduleForm({
     ScheduleDate: Yup.string()
       .required(() => t("validation:tarsis_schedule_ScheduleDate_required"))
       .nullable(),
+    LocationId: Yup.string().required(() =>
+      t("validation:tarsis_schedule_LocationId_required")
+    ),
+    ScheduleDescription: Yup.string().required(() =>
+      t("validation:tarsis_schedule_ScheduleDescription_required")
+    ),
     StartTime: Yup.string()
       .required(() => t("validation:tarsis_schedule_StartTime_required"))
       .nullable(),
     EndTime: Yup.string()
       .required(() => t("validation:tarsis_schedule_EndTime_required"))
       .nullable(),
+    Amount: Yup.number()
+      .required(() => t("validation:tarsis_schedule_Amount_required"))
+      .typeError(() => t("validation:tarsis_schedule_Amount_type")),
   });
 
   const [selectedAllowedAges, setSelectedAllowedAges] = useState<any>([]);
@@ -162,8 +171,7 @@ function ScheduleForm({
         tarsisSchedule
           ? updateData(payload, setErrors, resetForm, setSubmitting)
           : saveData(payload, setErrors, resetForm, setSubmitting);
-      }}
-    >
+      }}>
       {({
         submitForm,
         resetForm,
@@ -178,21 +186,18 @@ function ScheduleForm({
               <FormField
                 showSearch
                 name="LocationId"
-                validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
                 label={t("form:tarsis_schedule_label_LocationId")}
                 loading={tarsisLocationListFetchingStatus === "loading"}
-                placeholder={t("form:tarsis_schedule_placeholder_LocationId")}
-              >
+                placeholder={t("form:tarsis_schedule_placeholder_LocationId")}>
                 {tarsisLocationList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`tarsis-location-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}
-                  >
+                    value={item?.id}>
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -251,6 +256,7 @@ function ScheduleForm({
                 placeholder={t("form:tarsis_schedule_placeholder_Amount")}
                 children={undefined}
                 submitButton={undefined}
+                maxLength="12"
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
@@ -273,8 +279,7 @@ function ScheduleForm({
                           age?.id,
                         ]);
                       }
-                    }}
-                  >
+                    }}>
                     {age?.name}
                   </Buttons.Button>
                 ))}
@@ -290,8 +295,7 @@ function ScheduleForm({
                   onClick={() => {
                     dispatch(formModalTwoToggler(false));
                     dispatch(resetTarsisSchedule());
-                  }}
-                >
+                  }}>
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>

@@ -13,18 +13,31 @@ import { useDispatch, useSelector } from "react-redux";
 import { ITEMS_PER_PAGE } from "../../../lib/constants";
 import React, { Fragment, useEffect, useState } from "react";
 import { exportTableToExcel } from "../../../lib/exportUtils";
-import { getTarsisList } from "../../../store/slices/tarsisAppointmentSlice";
+import {
+  getParticipantTrainerList,
+  getTarsisList,
+  updateAbudhabiChip,
+  updateSkippedAppointments,
+} from "../../../store/slices/tarsisAppointmentSlice";
 import {
   tarsisAppointmensAdditionalColumns,
   tarsisAppointmensColumns,
 } from "../../../lib/columns";
 import {
+  formModalEightToggler,
+  formModalNineToggler,
   formModalThreeToggler,
   formModalToggler,
+  getLocalizedStringByCode,
 } from "../../../store/slices/commonSlice";
 import ManageScheduleModal from "./ManageScheduleModal";
 import ScheduleFormModal from "./ScheduleFormModal";
 import UpdateLocationFormModal from "./UpdateLocationFormModal";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import PopConfirmModal from "../../PopConfirmModal";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
+import ADInvoiceUpdateFormModal from "./ADInvoiceUpdateFormModal";
+import ManageParticipantTrainerModal from "./ManageParticipantTrainerModal";
 
 function ManageTarsisAppointment({
   currentPage,
@@ -45,11 +58,90 @@ function ManageTarsisAppointment({
   const { t } = useTranslation();
   const dispatch = useDispatch();
 
+  const [recordToDelete, setRecordToDelete] = useState(null);
+  const [btnLoading, setBtnLoading] = useState(false);
+  const [
+    confirmSkippedTarsisAppointmentModalVisible,
+    setConfirmSkippedTarsisAppointmentModalVisible,
+  ] = useState(false);
+  const [confirmADChipUpdateModalVisible, setConfirmADChipUpdateModalVisible] =
+    useState(false);
+
+  const { localizedStringByCode, localizedStringByCodeStatus } = useSelector(
+    (state: any) => state.common
+  );
+
+  const handleSkippedTarsisAppointment = async (result: any) => {
+    setConfirmSkippedTarsisAppointmentModalVisible(true);
+    setRecordToDelete(result?.Id);
+    await dispatch(
+      getLocalizedStringByCode({
+        resourceCode: "SMR_RCS_CMN_CFM_STATUS_UPDATE",
+      }) as any
+    );
+  };
+
+  const handleADChipUpdate = async (result: any) => {
+    setConfirmADChipUpdateModalVisible(true);
+    setRecordToDelete(result?.Id);
+    await dispatch(
+      getLocalizedStringByCode({
+        resourceCode: "SMR_RCS_CMN_CFM_STATUS_UPDATE",
+      }) as any
+    );
+  };
+
+  const handleADInvoiceUpdate = async (result: any) => {
+    dispatch(formModalEightToggler(true));
+    setRecordToDelete(result?.Id);
+  };
+
+  const handleConfirmSkippedTarsisAppointment = async () => {
+    setBtnLoading(true);
+    const resultAction = await dispatch(
+      updateSkippedAppointments({ CamelDetailsId: recordToDelete }) as any
+    );
+    if (updateSkippedAppointments.fulfilled.match(resultAction)) {
+      setConfirmSkippedTarsisAppointmentModalVisible(false);
+      dispatch(
+        createNotification({
+          message:
+            resultAction?.payload?.message ||
+            t("common:tarsis_appointment_skipped_tarsis_appointment_success"),
+          type: "success",
+        })
+      );
+    }
+    setBtnLoading(false);
+  };
+
+  const handleConfirmADChipUpdate = async () => {
+    setBtnLoading(true);
+    const resultAction = await dispatch(
+      updateAbudhabiChip({ CamelDetailsId: recordToDelete }) as any
+    );
+    if (updateAbudhabiChip.fulfilled.match(resultAction)) {
+      setConfirmADChipUpdateModalVisible(false);
+      dispatch(
+        createNotification({
+          message:
+            resultAction?.payload?.message ||
+            t("common:tarsis_appointment_skipped_tarsis_appointment_success"),
+          type: "success",
+        })
+      );
+    }
+    setBtnLoading(false);
+  };
+
   const [columns, setColumns] = useState(
     tarsisAppointmensColumns(
       t,
       router?.locale,
-      "SupportServices/ManageTarsisAppointment"
+      "SupportServices/ManageTarsisAppointment",
+      handleSkippedTarsisAppointment,
+      handleADChipUpdate,
+      handleADInvoiceUpdate
     )
   );
 
@@ -110,13 +202,18 @@ function ManageTarsisAppointment({
 
   return (
     <Fragment>
-      <CountContent
-        items={tarsisDashboardCounts?.DashboardCounts}
-        selectedCountItem={selectedTarsisStatusName}
-        setSelectedCountItem={setSelectedTarsisStatusName}
-        countType="tarsis"
-        loading={tarsisDashboardCountsFetchingStatus === "loading"}
-      />
+      {useCreateEditDeleteAccess(
+        _.trimStart("SupportServices/ManageTarsisAppointment", "/"),
+        "View"
+      ) ? (
+        <CountContent
+          items={tarsisDashboardCounts?.DashboardCounts}
+          selectedCountItem={selectedTarsisStatusName}
+          setSelectedCountItem={setSelectedTarsisStatusName}
+          countType="tarsis"
+          loading={tarsisDashboardCountsFetchingStatus === "loading"}
+        />
+      ) : null}
       <ExtraContentContainer>
         <ExtraContent
           columns={columns}
@@ -128,17 +225,56 @@ function ManageTarsisAppointment({
           )}
           additionalButtons={
             <Fragment>
-              <Buttons.Button
-                filled={false}
-                onClick={() => dispatch(formModalToggler(true))}>
-                {t("common:btn_text_manage_schedule")}
-              </Buttons.Button>
-
-              <Buttons.Button
-                filled={false}
-                onClick={() => dispatch(formModalThreeToggler(true))}>
-                {t("common:btn_text_update_location")}
-              </Buttons.Button>
+              {useCreateEditDeleteAccess(
+                _.trimStart("SupportServices/ManageTarsisAppointment", "/"),
+                "Create"
+              ) ||
+              useCreateEditDeleteAccess(
+                _.trimStart("SupportServices/ManageTarsisAppointment", "/"),
+                "Edit"
+              ) ? (
+                <Buttons.Button
+                  filled={false}
+                  onClick={() => dispatch(formModalToggler(true))}>
+                  {t("common:btn_text_manage_schedule")}
+                </Buttons.Button>
+              ) : null}
+              {useCreateEditDeleteAccess(
+                _.trimStart("SupportServices/ManageTarsisAppointment", "/"),
+                "Create"
+              ) ||
+              useCreateEditDeleteAccess(
+                _.trimStart("SupportServices/ManageTarsisAppointment", "/"),
+                "Edit"
+              ) ? (
+                <Buttons.Button
+                  filled={false}
+                  onClick={() => dispatch(formModalThreeToggler(true))}>
+                  {t("common:btn_text_update_location")}
+                </Buttons.Button>
+              ) : null}
+              {useCreateEditDeleteAccess(
+                _.trimStart("SupportServices/ManageTarsisAppointment", "/"),
+                "Create"
+              ) ||
+              useCreateEditDeleteAccess(
+                _.trimStart("SupportServices/ManageTarsisAppointment", "/"),
+                "Edit"
+              ) ? (
+                <Buttons.Button
+                  filled={false}
+                  onClick={() => {
+                    dispatch(formModalNineToggler(true));
+                    dispatch(
+                      getParticipantTrainerList({
+                        beginIndex: 0,
+                        endIndex: 9,
+                      }) as any
+                    );
+                  }}>
+                  {t("common:btn_text_manage_participant_trainer")}
+                </Buttons.Button>
+              ) : null}
             </Fragment>
           }
         />
@@ -157,8 +293,36 @@ function ManageTarsisAppointment({
         />
       )}
       <ManageScheduleModal />
+      <ADInvoiceUpdateFormModal cameldetailsId={recordToDelete} />
       <ScheduleFormModal selectedTarsisStatusName={selectedTarsisStatusName} />
       <UpdateLocationFormModal />
+      <ManageParticipantTrainerModal />
+      <PopConfirmModal
+        open={confirmSkippedTarsisAppointmentModalVisible}
+        loading={localizedStringByCodeStatus === "loading"}
+        btnLoading={btnLoading}
+        setOpen={setConfirmSkippedTarsisAppointmentModalVisible}
+        onClick={() => {
+          handleConfirmSkippedTarsisAppointment();
+        }}
+        message={
+          localizedStringByCode ||
+          t("common:tarsis_appointment_skipped_appointment_confirm_text")
+        }
+      />
+      <PopConfirmModal
+        open={confirmADChipUpdateModalVisible}
+        loading={localizedStringByCodeStatus === "loading"}
+        btnLoading={btnLoading}
+        setOpen={setConfirmADChipUpdateModalVisible}
+        onClick={() => {
+          handleConfirmADChipUpdate();
+        }}
+        message={
+          localizedStringByCode ||
+          t("common:tarsis_appointment_ad_chip_update_confirm_text")
+        }
+      />
     </Fragment>
   );
 }

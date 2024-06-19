@@ -61,6 +61,7 @@ function ManageSchedule() {
     tarsisManageScheduleColumns(
       t,
       router?.locale,
+      "SupportServices/ManageTarsisAppointment",
       updateTarsisScheduleById,
       updateTarsisStatus
     )
@@ -91,6 +92,7 @@ function ManageSchedule() {
     setCurrentPage(pagination.current);
     setPageSize(pagination.pageSize);
   };
+
   const paginationConfig = {
     current: currentPage,
     pageSize: pageSize,

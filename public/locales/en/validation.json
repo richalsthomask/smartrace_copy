@@ -65,6 +65,12 @@
   "tarsis_schedule_ScheduleDate_required": "Schedule Date Required",
   "tarsis_schedule_StartTime_required": "Start Time Required",
   "tarsis_schedule_EndTime_required": "End Time Required",
+  "tarsis_ad_invoice_update_ADCamelId_required": "Camle id required",
+  "tarsis_ad_invoice_update_ADInvoiceNumber_required": "Invoice number required",
+  "tarsis_schedule_LocationId_required": "Location required",
+  "tarsis_schedule_ScheduleDescription_required": "Description required",
+  "tarsis_schedule_Amount_required": "Amount required",
+  "tarsis_schedule_Amount_type": "Amount must be a number",
 
   "__comment_service_proofing_configuration": "Proofing Configuration",
   "proofing_configuration_noOfBookingPerSlot_validNumber": "No of booking per slot must be a number",

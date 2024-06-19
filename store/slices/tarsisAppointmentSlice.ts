@@ -2,6 +2,19 @@ import axiosInstance from "../../apis";
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { createNotification } from "./toastNotificationSlice";
 import _ from "lodash";
+import { logError } from "./errorLogSlice";
+
+let adminDetails: any;
+if (typeof window !== "undefined") {
+  try {
+    adminDetails = window.sessionStorage.getItem("smart_race_admin_details");
+    if (typeof adminDetails === "string") {
+      adminDetails = JSON.parse(adminDetails);
+    }
+  } catch (e) {
+    adminDetails = null;
+  }
+}
 
 // Define a type for the slice state
 export interface TarsisAppointmentState {
@@ -17,6 +30,8 @@ export interface TarsisAppointmentState {
   tarsisLocationListFetchingStatus: string;
   participantTarsisLocations: any[];
   participantTarsisLocationsFetchingStatus: string;
+  tarsisParticipantTrainerList: any[];
+  tarsisParticipantTrainerListFetchingStatus: string;
   tarsisLocationsByParticipant: null;
   tarsisLocationsByParticipantFetchingStatus: string;
   message: string | null;
@@ -35,6 +50,8 @@ const initialState: TarsisAppointmentState = {
   tarsisScheduleListFetchingStatus: "idle",
   participantTarsisLocations: [],
   participantTarsisLocationsFetchingStatus: "idle",
+  tarsisParticipantTrainerList: [],
+  tarsisParticipantTrainerListFetchingStatus: "idle",
   tarsisLocationsByParticipant: null,
   tarsisLocationsByParticipantFetchingStatus: "idle",
   tarsisDashboardCountsFetchingStatus: "idle",
@@ -153,6 +170,23 @@ export const getTarsisLocationsByParticipant = createAsyncThunk(
   }
 );
 
+export const getParticipantTrainerList = createAsyncThunk(
+  "tarsisAppointment/getParticipantTrainerList",
+  async (params: any) => {
+    try {
+      const response = await axiosInstance.get(
+        "Services/getParticipantTrainerList",
+        {
+          params,
+        }
+      );
+      return response?.data;
+    } catch (error: any) {
+      throw error; // Rethrow the error to propagate it to the rejected case
+    }
+  }
+);
+
 export const createNewTarsisSchedule = createAsyncThunk(
   "tarsisAppointment/createNewTarsisSchedule",
   async (data: any, { dispatch, rejectWithValue }) => {
@@ -168,6 +202,12 @@ export const createNewTarsisSchedule = createAsyncThunk(
         createNotification({
           message: response?.data?.message,
           type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
         })
       );
       return rejectWithValue(response?.data);
@@ -200,6 +240,12 @@ export const updateTarsisSchedule = createAsyncThunk(
           type: "error",
         })
       );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
       return rejectWithValue(response?.data);
     } catch (error: any) {
       dispatch(
@@ -228,6 +274,120 @@ export const updateParticipantTarsisLocaton = createAsyncThunk(
         createNotification({
           message: response?.data?.message,
           type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const updateSkippedAppointments = createAsyncThunk(
+  "tarsisAppointment/updateSkippedAppointments",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Services/updateSkippedAppointments",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const updateAbudhabiChip = createAsyncThunk(
+  "tarsisAppointment/updateAbudhabiChip",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Services/updateAbudhabiChip",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const updateAbudhabiInvoice = createAsyncThunk(
+  "tarsisAppointment/updateAbudhabiInvoice",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Services/updateAbudhabiInvoice",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
         })
       );
       return rejectWithValue(response?.data);
@@ -407,6 +567,60 @@ const tarsisAppointmentSlice = createSlice({
           state.message = action?.payload?.Message;
         }
       )
+      .addCase(updateSkippedAppointments.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        updateSkippedAppointments.fulfilled,
+        (state, action: PayloadAction<any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        updateSkippedAppointments.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      )
+      .addCase(updateAbudhabiChip.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        updateAbudhabiChip.fulfilled,
+        (state, action: PayloadAction<any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        updateAbudhabiChip.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      )
+      .addCase(updateAbudhabiInvoice.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        updateAbudhabiInvoice.fulfilled,
+        (state, action: PayloadAction<any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        updateAbudhabiInvoice.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      )
       .addCase(activateInactivateSchedule.pending, (state) => {
         state.message = null;
       })
@@ -496,6 +710,25 @@ const tarsisAppointmentSlice = createSlice({
       )
       .addCase(getTarsisLocationsByParticipant.rejected, (state) => {
         state.tarsisLocationsByParticipantFetchingStatus = "failed";
+      })
+      .addCase(getParticipantTrainerList.pending, (state) => {
+        state.tarsisParticipantTrainerListFetchingStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getParticipantTrainerList.fulfilled,
+        (state, action: PayloadAction<any>) => {
+          state.tarsisParticipantTrainerListFetchingStatus = "succeeded";
+          if (action.payload) {
+            state.tarsisParticipantTrainerList =
+              action.payload.data?.TarisParticipantTrainer || [];
+            state.TotalRecords = action.payload.data.TotalRecord || 10;
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(getParticipantTrainerList.rejected, (state) => {
+        state.tarsisParticipantTrainerListFetchingStatus = "failed";
       });
   },
 });

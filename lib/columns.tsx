@@ -1700,7 +1700,10 @@ export let bannedParticipantsAdditionalColumns = (t: any, locale: any) => [
 export let tarsisAppointmensColumns = (
   t: any,
   locale: any,
-  pathname: string
+  pathname: string,
+  handleSkippedTarsisAppointment: any,
+  handleADChipUpdate: any,
+  handleADInvoiceUpdate: any
 ) => [
   {
     title: t("common:tarsis_appointment_table_column_AppointmentReference"),
@@ -1884,7 +1887,10 @@ export let tarsisAppointmensColumns = (
             <Tooltip
               placement="top"
               title={t("common:table_tooltip_update_skipped_appointments")}>
-              <Buttons.Ghost onClick={() => {}}>
+              <Buttons.Ghost
+                onClick={() => {
+                  handleSkippedTarsisAppointment(record);
+                }}>
                 <Icons.SkippedAppointment />
               </Buttons.Ghost>
             </Tooltip>
@@ -1896,8 +1902,25 @@ export let tarsisAppointmensColumns = (
             <Tooltip
               placement="top"
               title={t("common:table_tooltip_update_ad_invoice")}>
-              <Buttons.Ghost onClick={() => {}}>
+              <Buttons.Ghost
+                onClick={() => {
+                  handleADInvoiceUpdate(record);
+                }}>
                 <Icons.ADInvoice />
+              </Buttons.Ghost>
+            </Tooltip>
+          ) : null}
+          {useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Edit") &&
+          record?.TarseesStatus === 5 &&
+          !_.isNull(record?.ADCamelId) ? (
+            <Tooltip
+              placement="top"
+              title={t("common:table_tooltip_update_ad_chip")}>
+              <Buttons.Ghost
+                onClick={() => {
+                  handleADChipUpdate(record);
+                }}>
+                <Icons.ADChip />
               </Buttons.Ghost>
             </Tooltip>
           ) : null}
@@ -1934,6 +1957,7 @@ export let tarsisAppointmensAdditionalColumns = (t: any, locale: any) => [
 export let tarsisManageScheduleColumns = (
   t: any,
   locale: any,
+  pathname: any,
   updateTarsisScheduleById: any,
   updateTarsisStatus: any
 ) => [
@@ -2009,15 +2033,12 @@ export let tarsisManageScheduleColumns = (
     dataIndex: "IsActive",
     key: "IsActive",
     align: "center",
-    render: (text: any, record: any, index: any) => (
-      <Switch
-        checkedChildren={t("form:switch_checked_active")}
-        unCheckedChildren={t("form:switch_unchecked_inactive")}
-        defaultChecked={record?.IsActive}
-        checked={record?.IsActive}
-        onChange={() => updateTarsisStatus(record?.Id)}
-      />
-    ),
+    render: (text: any, record: any, index: any) =>
+      useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Edit") ? (
+        <Buttons.Ghost onClick={() => updateTarsisStatus(record?.Id)}>
+          {record?.IsActive ? <Icons.SuccessFilled /> : <Icons.CloseFilled />}
+        </Buttons.Ghost>
+      ) : null,
   },
   {
     title: "",
