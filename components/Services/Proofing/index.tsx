@@ -140,6 +140,7 @@ function ProofingContent({
         selectedCountItem={selectedProofingName}
         setSelectedCountItem={setSelectedProofingName}
         countType="proofing"
+        loading={proofingDashboardCountFetching === "loading"}
       />
       <ExtraContentContainer>
         <ExtraContent

@@ -110,6 +110,7 @@ function RegistrationRenewalContent({
         selectedCountItem={selectedRenewalName}
         setSelectedCountItem={setSelectedRenewalName}
         countType="renewal"
+        loading={registrationRenewalDashboardCountsFetchingStatus === "loading"}
       />
       <ExtraContentContainer>
         <ExtraContent

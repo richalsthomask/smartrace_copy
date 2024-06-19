@@ -121,6 +121,7 @@ function TransferRequestContent({
         selectedCountItem={selectedTransferName}
         setSelectedCountItem={setSelectedTransferName}
         countType="transfer"
+        loading={transferRequestDashboardCountsFetchingStatus === "loading"}
       />
       <ExtraContentContainer>
         <ExtraContent
