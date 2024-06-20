@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import React, { Fragment } from "react";
+import React, { Fragment, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import Card from "../../../components/CustomCard";
@@ -20,6 +20,7 @@ import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess"
 import _ from "lodash";
 import Buttons from "../../Buttons";
 import { ButtonContainer } from "../../Services/style";
+import PopConfirmModal from "../../PopConfirmModal";
 
 function CamelsList({
   selectedRoundId,
@@ -34,12 +35,29 @@ function CamelsList({
   const dispatch = useDispatch();
   const { t } = useTranslation();
 
+  const [recordToDelete, setRecordToDelete] = useState(null);
+  const [btnLoading, setBtnLoading] = useState(false);
+  const [
+    confirmRaceRegistrationModalVisible,
+    setConfirmRaceRegistrationModalVisible,
+  ] = useState(false);
+  const [
+    confirmRaceUnRegistrationModalVisible,
+    setConfirmRaceUnRegistrationModalVisible,
+  ] = useState(false);
+
   const { camelListForRegistrationStatus, camelListForRegistration } =
     useSelector((state: any) => state.raceRegistrations);
 
   const handleRaceRegistration = async (camel: any) => {
+    setConfirmRaceRegistrationModalVisible(true);
+    setRecordToDelete(camel?.Id);
+  };
+
+  const handleConfirmRaceRegistration = async () => {
+    setBtnLoading(true);
     const resultAction = await dispatch(
-      registerRace({ camelId: camel?.Id, roundId: selectedRoundId }) as any
+      registerRace({ camelId: recordToDelete, roundId: selectedRoundId }) as any
     );
 
     if (registerRace.fulfilled.match(resultAction)) {
@@ -67,12 +85,23 @@ function CamelsList({
           asTrainer: isTrainer ? "True" : "False",
         }) as any
       );
+      setConfirmRaceRegistrationModalVisible(false);
+      setBtnLoading(false);
     }
   };
 
   const handleRaceUnRegistration = async (camel: any) => {
+    setConfirmRaceUnRegistrationModalVisible(true);
+    setRecordToDelete(camel?.Id);
+  };
+
+  const handleConfirmRaceUnRegistration = async () => {
+    setBtnLoading(true);
     const resultAction = await dispatch(
-      unRegisterRace({ camelId: camel?.Id, roundId: selectedRoundId }) as any
+      unRegisterRace({
+        camelId: recordToDelete,
+        roundId: selectedRoundId,
+      }) as any
     );
     if (unRegisterRace.fulfilled.match(resultAction)) {
       const messageCode =
@@ -104,6 +133,8 @@ function CamelsList({
           asTrainer: isTrainer ? "True" : "False",
         }) as any
       );
+      setBtnLoading(false);
+      setConfirmRaceUnRegistrationModalVisible(false);
     }
   };
 
@@ -147,6 +178,30 @@ function CamelsList({
           />
         )}
       </Card>
+      <PopConfirmModal
+        open={confirmRaceRegistrationModalVisible}
+        loading={false}
+        btnLoading={btnLoading}
+        setOpen={setConfirmRaceRegistrationModalVisible}
+        onClick={() => {
+          handleConfirmRaceRegistration();
+        }}
+        message={t(
+          "common:new_regisration_qualified_camel_register_confirm_text"
+        )}
+      />
+      <PopConfirmModal
+        open={confirmRaceUnRegistrationModalVisible}
+        loading={false}
+        btnLoading={btnLoading}
+        setOpen={setConfirmRaceUnRegistrationModalVisible}
+        onClick={() => {
+          handleConfirmRaceUnRegistration();
+        }}
+        message={t(
+          "common:new_regisration_qualified_camel_un_register_confirm_text"
+        )}
+      />
     </Fragment>
   );
 }

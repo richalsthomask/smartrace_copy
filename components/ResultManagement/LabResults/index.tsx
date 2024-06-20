@@ -8,14 +8,14 @@ import BulkFineModal from "./BulkFineModal";
 
 function LabResults() {
   const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize, setPageSize] = useState(10);
+  const [pageSize, setPageSize] = useState(100);
   const [selectedLabResult, setSetSelectedLabResult] = useState<any>(null);
 
   return (
     <Fragment>
       <Row gutter={[16, 8]}>
         <Col span={24}>
-          <FilterForm />
+          <FilterForm pageSize={pageSize} />
         </Col>
         <Col span={24}>
           <LabResultsList

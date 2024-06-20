@@ -20,10 +20,12 @@ function RoundTemplateSelecter({
   setSelectedTemplateId,
   handleTemplateDelete,
   setCurrentPage,
+  selectedTemplateId,
 }: {
   setSelectedTemplateId: any;
   handleTemplateDelete: any;
   setCurrentPage: any;
+  selectedTemplateId: any;
 }) {
   const dispatch = useDispatch();
   const { t } = useTranslation();
@@ -68,6 +70,7 @@ function RoundTemplateSelecter({
                     onSelect={submitForm}
                     onClear={() => {
                       dispatch(resetTemplateDetailList());
+                      setSelectedTemplateId(null);
                     }}
                     name="templateId"
                     validateStatus={false}
@@ -95,7 +98,6 @@ function RoundTemplateSelecter({
           )}
         </Formik>
       </div>
-
       <div
         style={{
           display: "flex",
@@ -108,18 +110,13 @@ function RoundTemplateSelecter({
             _.trimStart(router.pathname, "/"),
             "Delete"
           ) ? (
-            <Popconfirm
-              placement="bottom"
-              title={t("common:popup_confirm_alert_text")}
-              description={t("common:rounds_template_delete_confirm_text")}
-              onConfirm={() => handleTemplateDelete()}
-              okText={t("common:popup_confirm_ok_text")}
-              cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}>
-              <Buttons.Button filled={false}>
-                {t("common:btn_text_delete_template")}
-              </Buttons.Button>
-            </Popconfirm>
+            <Buttons.Button
+              filled={false}
+              onClick={() => {
+                if (selectedTemplateId) handleTemplateDelete();
+              }}>
+              {t("common:btn_text_delete_template")}
+            </Buttons.Button>
           ) : null}
           {useCreateEditDeleteAccess(
             _.trimStart(router.pathname, "/"),

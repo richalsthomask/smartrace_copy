@@ -245,6 +245,12 @@ export const createEvent = createAsyncThunk(
           type: "error",
         })
       );
+      dispatch(
+        logError({
+          message: JSON.stringify(error),
+          userName: adminDetails?.UserName,
+        })
+      );
       return rejectWithValue(error?.response?.data);
     }
   }
@@ -276,6 +282,12 @@ export const updateEvents = createAsyncThunk(
         createNotification({
           message: error?.response?.data?.ExceptionMessage,
           type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(error),
+          userName: adminDetails?.UserName,
         })
       );
       return rejectWithValue(error?.response?.data);

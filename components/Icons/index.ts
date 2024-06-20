@@ -63,6 +63,7 @@ import FaCaretRightIcon from "./FaCaretRight";
 import SkippedAppointmentIcon from "./SkippedAppointment";
 import ADInvoiceIcon from "./ADInvoice";
 import ADChipIcon from "./ADChip";
+import PrintIcon from "./Print";
 
 const Icons = {
   CPU: CPUIcon,
@@ -135,6 +136,7 @@ const Icons = {
   SkippedAppointment: SkippedAppointmentIcon,
   ADInvoice: ADInvoiceIcon,
   ADChip: ADChipIcon,
+  Print: PrintIcon,
 };
 
 export default Icons;

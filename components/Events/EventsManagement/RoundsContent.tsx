@@ -62,6 +62,8 @@ function RoundsContent({
   const [confirmCloseModalVisible, setConfirmCloseModalVisible] =
     useState(false);
   const [confirmOpenModalVisible, setConfirmOpenModalVisible] = useState(false);
+  const [confirmCancelModalVisible, setConfirmCancelModalVisible] =
+    useState(false);
 
   const handleEditRound = (round: any) => {
     dispatch(formModalThreeToggler(true));
@@ -144,8 +146,14 @@ function RoundsContent({
   };
 
   const handleCancelRound = async (round: any) => {
+    setRecordToDelete(round?.IdLong);
+    setConfirmCancelModalVisible(true);
+  };
+
+  const handleConfirmCancelRound = async () => {
+    setBtnLoading(true);
     const resultAction = await dispatch(
-      cancelRound({ Id: round?.IdLong }) as any
+      cancelRound({ Id: recordToDelete }) as any
     );
     if (cancelRound.fulfilled.match(resultAction)) {
       dispatch(
@@ -154,6 +162,8 @@ function RoundsContent({
           type: "success",
         })
       );
+      setBtnLoading(false);
+      setConfirmCancelModalVisible(false);
     }
   };
 
@@ -360,6 +370,16 @@ function RoundsContent({
           handleConfirmCloseRound();
         }}
         message={localizedStringByCode || t("common:rounds_close_confirm_text")}
+      />
+      <PopConfirmModal
+        open={confirmCancelModalVisible}
+        loading={false}
+        btnLoading={btnLoading}
+        setOpen={setConfirmCancelModalVisible}
+        onClick={() => {
+          handleConfirmCancelRound();
+        }}
+        message={t("common:rounds_cancel_confirm_text")}
       />
     </Card>
   );

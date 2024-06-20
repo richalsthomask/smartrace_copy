@@ -26,7 +26,7 @@ import moment from "moment";
 import dayjs from "dayjs";
 import _, { debounce } from "lodash";
 
-function FilterForm() {
+function FilterForm({ pageSize }: { pageSize: any }) {
   const { locale } = useRouter();
   const dispatch = useDispatch();
   const { t } = useTranslation();
@@ -196,7 +196,11 @@ function FilterForm() {
         };
         dispatch(setFilters(payload));
         dispatch(
-          getLabResultList({ ...payload, beginIndex: 0, endIndex: 9 }) as any
+          getLabResultList({
+            ...payload,
+            beginIndex: 0,
+            endIndex: pageSize - 1,
+          }) as any
         );
         localStorage.setItem("lab_result_filter", JSON.stringify(payload));
       }}>

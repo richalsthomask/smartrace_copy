@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import React, { useEffect, useState } from "react";
+import React, { Fragment, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -16,10 +16,18 @@ import NotFound from "../../NotFound";
 import Table from "../../../components/CustomTable";
 import { ITEMS_PER_PAGE } from "../../../lib/constants";
 import Buttons from "../../Buttons";
-import { formModalToggler } from "../../../store/slices/commonSlice";
-import { getRaceRegistrationList } from "../../../store/slices/raceRegistrationSlice";
+import {
+  formModalToggler,
+  getLocalizedStringByCode,
+} from "../../../store/slices/commonSlice";
+import {
+  getRaceRegistrationList,
+  unRegisterRace,
+} from "../../../store/slices/raceRegistrationSlice";
 import _ from "lodash";
 import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
+import PopConfirmModal from "../../PopConfirmModal";
 
 function RaceRegistrationList({
   currentPage,
@@ -45,8 +53,61 @@ function RaceRegistrationList({
   const { raceRegistrations, fetchingStatus, TotalRecords, filters } =
     useSelector((state: any) => state.raceRegistrations);
 
+  const [recordToDelete, setRecordToDelete] = useState(null);
+  const [btnLoading, setBtnLoading] = useState(false);
+  const [
+    confirmRaceUnRegistrationModalVisible,
+    setConfirmRaceUnRegistrationModalVisible,
+  ] = useState(false);
+
+  const handleUnRegistration = async (camel: any) => {
+    setConfirmRaceUnRegistrationModalVisible(true);
+    setRecordToDelete(camel?.Id);
+  };
+
+  const handleConfirmRaceUnRegistration = async () => {
+    setBtnLoading(true);
+    const resultAction = await dispatch(
+      unRegisterRace({
+        camelId: recordToDelete,
+        roundId: selectedRoundId,
+      }) as any
+    );
+    if (unRegisterRace.fulfilled.match(resultAction)) {
+      const messageCode =
+        resultAction?.payload?.data == -1
+          ? "SMR_RCS_REG_MSG_RESULT_EXIST"
+          : resultAction?.payload?.data == 0
+          ? "SMR_RCS_REG_MSG_UNREG_FAILED"
+          : "SMR_RCS_REG_MSG_UNREG_SUCCESS";
+      const message = await dispatch(
+        getLocalizedStringByCode({ resourceCode: messageCode }) as any
+      );
+      dispatch(
+        createNotification({
+          message:
+            message?.payload?.data ||
+            t("common:race_registration_successfully"),
+          type:
+            messageCode === "SMR_RCS_REG_MSG_UNREG_SUCCESS"
+              ? "success"
+              : messageCode === "SMR_RCS_REG_MSG_UNREG_FAILED"
+              ? "error"
+              : "warning",
+        })
+      );
+      setConfirmRaceUnRegistrationModalVisible(false);
+    }
+    setBtnLoading(false);
+  };
+
   const [columns, setColumns] = useState(
-    raceRegistrationColumns(t, router?.locale)
+    raceRegistrationColumns(
+      t,
+      router?.locale,
+      router?.pathname,
+      handleUnRegistration
+    )
   );
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
@@ -98,56 +159,68 @@ function RaceRegistrationList({
   };
 
   return (
-    <Card
-      title={
-        <CardTitle
-          title={t("common:race_registrations_card_title")}
-          subTitle={false}
-        />
-      }
-      extra={
-        <ExtraContent
-          columns={columns}
-          setColumns={setColumns}
-          handleExportClick={handleExportClick}
-          additionalColumns={raceRegistrationAdditionalColumns(
-            t,
-            router?.locale
-          )}
-          additionalButtons={
-            useCreateEditDeleteAccess(
-              _.trimStart(router.pathname, "/"),
-              "Create"
-            ) &&
-            selectedRoundId &&
-            selectedEventId &&
-            selectedRaceId ? (
-              <Buttons.Button
-                onClick={() => {
-                  dispatch(formModalToggler(true));
-                }}>
-                {t("common:btn_text_quick_registration")}
-              </Buttons.Button>
-            ) : null
-          }
-        />
-      }>
-      {fetchingStatus === "loading" ? (
-        <TableLoader />
-      ) : raceRegistrations?.length < 1 ? (
-        <NotFound description={t("common:no_race_registrations")} />
-      ) : (
-        <Table
-          columns={columns}
-          dataSource={raceRegistrations}
-          scroll={{ x: 1000 }}
-          currentPage={currentPage}
-          onChange={handleTableChange}
-          rowKey={(row: { Id: any }) => row.Id}
-          pagination={paginationConfig}
-        />
-      )}
-    </Card>
+    <Fragment>
+      <Card
+        title={
+          <CardTitle
+            title={t("common:race_registrations_card_title")}
+            subTitle={false}
+          />
+        }
+        extra={
+          <ExtraContent
+            columns={columns}
+            setColumns={setColumns}
+            handleExportClick={handleExportClick}
+            additionalColumns={raceRegistrationAdditionalColumns(
+              t,
+              router?.locale
+            )}
+            additionalButtons={
+              useCreateEditDeleteAccess(
+                _.trimStart(router.pathname, "/"),
+                "Create"
+              ) &&
+              selectedRoundId &&
+              selectedEventId &&
+              selectedRaceId ? (
+                <Buttons.Button
+                  onClick={() => {
+                    dispatch(formModalToggler(true));
+                  }}>
+                  {t("common:btn_text_quick_registration")}
+                </Buttons.Button>
+              ) : null
+            }
+          />
+        }>
+        {fetchingStatus === "loading" ? (
+          <TableLoader />
+        ) : raceRegistrations?.length < 1 ? (
+          <NotFound description={t("common:no_race_registrations")} />
+        ) : (
+          <Table
+            columns={columns}
+            dataSource={raceRegistrations}
+            scroll={{ x: 1000 }}
+            currentPage={currentPage}
+            onChange={handleTableChange}
+            rowKey={(row: { Id: any }) => row.Id}
+            pagination={paginationConfig}
+          />
+        )}
+      </Card>
+      <PopConfirmModal
+        open={confirmRaceUnRegistrationModalVisible}
+        loading={false}
+        btnLoading={btnLoading}
+        setOpen={setConfirmRaceUnRegistrationModalVisible}
+        onClick={() => {
+          handleConfirmRaceUnRegistration();
+        }}
+        message={t("common:regisration_summary_un_register_confirm_text")}
+      />
+    </Fragment>
   );
 }
 

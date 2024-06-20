@@ -140,6 +140,7 @@
   "round_template_SerailNumber_type": "Number of rounds must be a number",
   "round_template_Category_required": "Category required",
   "round_template_Gender_required": "Gender required",
+  "round_template_template_required": "Template is required",
 
   "__comment_create_update_result": "Create Update Result",
   "create_update_result_Duration_required": "Duration required",

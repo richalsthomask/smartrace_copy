@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { Fragment, useEffect, useState } from "react";
 import { racesAdditionalColumns, racesColumns } from "../../../lib/columns";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
@@ -27,6 +27,7 @@ import { formModalTwoToggler } from "../../../store/slices/commonSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import _ from "lodash";
 import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import PopConfirmModal from "../../PopConfirmModal";
 
 function RacesContent({
   currentPage,
@@ -50,6 +51,15 @@ function RacesContent({
   const router = useRouter();
   const { t } = useTranslation();
   const dispatch = useDispatch();
+
+  const [recordToDelete, setRecordToDelete] = useState<any>(null);
+  const [btnLoading, setBtnLoading] = useState(false);
+  const [confirmOpenRaceModalVisible, setConfirmOpenRaceModalVisible] =
+    useState(false);
+  const [confirmCloseRaceModalVisible, setConfirmCloseRaceModalVisible] =
+    useState(false);
+  const [confirmShowHideRaceModalVisible, setConfirmShowHideRaceModalVisible] =
+    useState(false);
 
   const handleRaceNameClick = (race: any) => {
     setIsRoundTabActive(true);
@@ -77,8 +87,18 @@ function RacesContent({
   };
 
   const handleCloseRace = async (race: any) => {
-    const resultAction = await dispatch(closeRace({ Id: race?.Id }) as any);
+    setConfirmCloseRaceModalVisible(true);
+    setRecordToDelete(race?.Id);
+  };
+
+  const handleConfirmCloseRace = async () => {
+    setBtnLoading(true);
+    const resultAction = await dispatch(
+      closeRace({ Id: recordToDelete }) as any
+    );
     if (closeRace.fulfilled.match(resultAction)) {
+      setBtnLoading(false);
+      setConfirmCloseRaceModalVisible(false);
       dispatch(
         createNotification({
           message: t("common:races_closed_successfully"),
@@ -89,8 +109,18 @@ function RacesContent({
   };
 
   const handleOpenRace = async (race: any) => {
-    const resultAction = await dispatch(openRace({ Id: race?.Id }) as any);
+    setConfirmOpenRaceModalVisible(true);
+    setRecordToDelete(race?.Id);
+  };
+
+  const handleConfirmOpenRace = async () => {
+    setBtnLoading(true);
+    const resultAction = await dispatch(
+      openRace({ Id: recordToDelete }) as any
+    );
     if (openRace.fulfilled.match(resultAction)) {
+      setBtnLoading(false);
+      setConfirmOpenRaceModalVisible(false);
       dispatch(
         createNotification({
           message: t("common:races_opened_successfully"),
@@ -101,11 +131,19 @@ function RacesContent({
   };
 
   const handleShowHideRace = async (race: any) => {
-    const resultAction = await dispatch(showHideRace(race) as any);
+    setConfirmShowHideRaceModalVisible(true);
+    setRecordToDelete(race);
+  };
+
+  const handleCofirmShowHideRace = async () => {
+    setBtnLoading(true);
+    const resultAction = await dispatch(showHideRace(recordToDelete) as any);
     if (showHideRace.fulfilled.match(resultAction)) {
+      setBtnLoading(false);
+      setConfirmShowHideRaceModalVisible(false);
       dispatch(
         createNotification({
-          message: race?.IsHidden
+          message: recordToDelete?.IsHidden
             ? t("common:races_hide_successfully")
             : t("common:races_show_successfully"),
           type: "success",
@@ -204,49 +242,85 @@ function RacesContent({
   };
 
   return (
-    <Card
-      title={
-        <CardTitle title={t("common:races_card_title")} subTitle={false} />
-      }
-      extra={
-        <ExtraContent
-          columns={columns}
-          setColumns={setColumns}
-          handleExportClick={handleExportClick}
-          additionalColumns={racesAdditionalColumns(t, router?.locale)}
-          additionalButtons={
-            useCreateEditDeleteAccess(
-              _.trimStart(router.pathname, "/"),
-              "Create"
-            ) ? (
-              <Buttons.Button
-                onClick={() => {
-                  setRaceViewMode(false);
-                  dispatch(formModalTwoToggler(true));
-                  dispatch(resetRaceDetail());
-                }}>
-                {t("common:btn_text_new_race")}
-              </Buttons.Button>
-            ) : null
-          }
-        />
-      }>
-      {racesStatus === "loading" ? (
-        <TableLoader />
-      ) : races?.length < 1 ? (
-        <NotFound description={t("common:no_races")} />
-      ) : (
-        <Table
-          columns={columns}
-          dataSource={races}
-          scroll={{ x: 1000 }}
-          currentPage={currentPage}
-          onChange={handleTableChange}
-          rowKey={(row: { Id: any }) => row.Id}
-          pagination={paginationConfig}
-        />
-      )}
-    </Card>
+    <Fragment>
+      <Card
+        title={
+          <CardTitle title={t("common:races_card_title")} subTitle={false} />
+        }
+        extra={
+          <ExtraContent
+            columns={columns}
+            setColumns={setColumns}
+            handleExportClick={handleExportClick}
+            additionalColumns={racesAdditionalColumns(t, router?.locale)}
+            additionalButtons={
+              useCreateEditDeleteAccess(
+                _.trimStart(router.pathname, "/"),
+                "Create"
+              ) ? (
+                <Buttons.Button
+                  onClick={() => {
+                    setRaceViewMode(false);
+                    dispatch(formModalTwoToggler(true));
+                    dispatch(resetRaceDetail());
+                  }}>
+                  {t("common:btn_text_new_race")}
+                </Buttons.Button>
+              ) : null
+            }
+          />
+        }>
+        {racesStatus === "loading" ? (
+          <TableLoader />
+        ) : races?.length < 1 ? (
+          <NotFound description={t("common:no_races")} />
+        ) : (
+          <Table
+            columns={columns}
+            dataSource={races}
+            scroll={{ x: 1000 }}
+            currentPage={currentPage}
+            onChange={handleTableChange}
+            rowKey={(row: { Id: any }) => row.Id}
+            pagination={paginationConfig}
+          />
+        )}
+      </Card>
+      <PopConfirmModal
+        open={confirmOpenRaceModalVisible}
+        loading={false}
+        btnLoading={btnLoading}
+        setOpen={setConfirmOpenRaceModalVisible}
+        onClick={() => {
+          handleConfirmOpenRace();
+        }}
+        message={t("common:races_first_open_confirm_text")}
+      />
+      <PopConfirmModal
+        open={confirmCloseRaceModalVisible}
+        loading={false}
+        btnLoading={btnLoading}
+        setOpen={setConfirmCloseRaceModalVisible}
+        onClick={() => {
+          handleConfirmCloseRace();
+        }}
+        message={t("common:races_close_confirm_text")}
+      />
+      <PopConfirmModal
+        open={confirmShowHideRaceModalVisible}
+        loading={false}
+        btnLoading={btnLoading}
+        setOpen={setConfirmShowHideRaceModalVisible}
+        onClick={() => {
+          handleCofirmShowHideRace();
+        }}
+        message={
+          recordToDelete?.IsHidden
+            ? t("common:races_hide_confirm_text")
+            : t("common:races_show_confirm_text")
+        }
+      />
+    </Fragment>
   );
 }
 

@@ -66,13 +66,13 @@ function EventRaceRoundSelection({
       }}
       validationSchema={validationSchema}
       onSubmit={(data) => {
+        dispatch(getResultList({ ...data, beginIndex: 0, endIndex: 9 }) as any);
         setSelectedRound(
           _.find(roundListByRace, { IdLong: data?.roundId }) || null
         );
         setSelectedEventId(data?.eventId);
         setSelectedRaceId(data?.raceId);
         dispatch(setFilters(data));
-        dispatch(getResultList({ ...data, beginIndex: 0, endIndex: 9 }) as any);
       }}>
       {({ submitForm, resetForm, setFieldValue, values }) => (
         <Form layout="vertical" autoComplete="off">
@@ -133,6 +133,7 @@ function EventRaceRoundSelection({
               <FormField
                 showSearch
                 name="roundId"
+                onSelect={submitForm}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
@@ -140,8 +141,7 @@ function EventRaceRoundSelection({
                 label={t("form:registration_summary_filter_label_Round")}
                 placeholder={t(
                   "form:registration_summary_filter_placeholder_Round"
-                )}
-                onSelect={submitForm}>
+                )}>
                 {roundListByRace?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`rounds-for-race-list-item-${

@@ -11,6 +11,7 @@ import RoundTemplateEditFormModal from "./RoundTemplateEditFormModal";
 import RoundTemplateAddFormModal from "./RoundTemplateAddFormModal";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import { useTranslation } from "react-i18next";
+import PopConfirmModal from "../../PopConfirmModal";
 
 function RoundTemplates() {
   const dispatch = useDispatch();
@@ -19,12 +20,20 @@ function RoundTemplates() {
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [selectedTemplateId, setSelectedTemplateId] = useState<any>(null);
+  const [btnLoading, setBtnLoading] = useState(false);
+  const [confirmDeleteModalVisible, setConfirmDeleteModalVisible] =
+    useState(false);
 
   useEffect(() => {
     dispatch(getTemplateList({}) as any);
   }, []);
 
   const handleTemplateDelete = async () => {
+    setConfirmDeleteModalVisible(true);
+  };
+
+  const handleConfirmTemplateDelete = async () => {
+    setBtnLoading(true);
     const resultAction = await dispatch(
       deleteRoundTemplate({ Id: selectedTemplateId }) as any
     );
@@ -37,6 +46,8 @@ function RoundTemplates() {
       );
       dispatch(getTemplateList({}) as any);
       dispatch(resetTemplateDetailList());
+      setConfirmDeleteModalVisible(false);
+      setBtnLoading(false);
     }
   };
 
@@ -46,6 +57,7 @@ function RoundTemplates() {
         setSelectedTemplateId={setSelectedTemplateId}
         handleTemplateDelete={handleTemplateDelete}
         setCurrentPage={setCurrentPage}
+        selectedTemplateId={selectedTemplateId}
       />
       <RoundTemplateList
         selectedTemplateId={selectedTemplateId}
@@ -56,6 +68,16 @@ function RoundTemplates() {
       />
       <RoundTemplateEditFormModal selectedTemplateId={selectedTemplateId} />
       <RoundTemplateAddFormModal />
+      <PopConfirmModal
+        open={confirmDeleteModalVisible}
+        loading={false}
+        btnLoading={btnLoading}
+        setOpen={setConfirmDeleteModalVisible}
+        onClick={() => {
+          handleConfirmTemplateDelete();
+        }}
+        message={t("common:rounds_template_delete_confirm_text")}
+      />
     </div>
   );
 }

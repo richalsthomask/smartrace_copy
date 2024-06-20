@@ -272,6 +272,42 @@ export const unRegisterRace = createAsyncThunk(
   }
 );
 
+export const cancelRegistration = createAsyncThunk(
+  "events/cancelRegistration",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Events/cancelRegistration",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
 const raceRegistrationSlice = createSlice({
   name: "raceRegistration",
   initialState,
@@ -432,7 +468,25 @@ const raceRegistrationSlice = createSlice({
       .addCase(unRegisterRace.rejected, (state, action: PayloadAction<any>) => {
         state.error = action?.payload;
         state.message = action?.payload?.Message;
-      });
+      })
+      .addCase(cancelRegistration.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        cancelRegistration.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        cancelRegistration.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      );
   },
 });
 

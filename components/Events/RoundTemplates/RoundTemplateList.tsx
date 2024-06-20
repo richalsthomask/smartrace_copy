@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { Fragment, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { roundsTemplateColumns } from "../../../lib/columns";
 import { useRouter } from "next/router";
@@ -17,6 +17,7 @@ import {
 import _ from "lodash";
 import { formModalTwoToggler } from "../../../store/slices/commonSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
+import PopConfirmModal from "../../PopConfirmModal";
 
 function RoundTemplateList({
   selectedTemplateId,
@@ -38,6 +39,11 @@ function RoundTemplateList({
   const { templateDetailList, templateDetailListStatus, TotalRecords } =
     useSelector((state: any) => state.events);
 
+  const [recordToDelete, setRecordToDelete] = useState(null);
+  const [btnLoading, setBtnLoading] = useState(false);
+  const [confirmDeleteModalVisible, setConfirmDeleteModalVisible] =
+    useState(false);
+
   useEffect(() => {
     if (selectedTemplateId) {
       fetchData();
@@ -54,8 +60,14 @@ function RoundTemplateList({
   };
 
   const handleDeleteRound = async (round: any) => {
+    setRecordToDelete(round?.Id);
+    setConfirmDeleteModalVisible(true);
+  };
+
+  const handleConfirmDeleteRound = async () => {
+    setBtnLoading(true);
     const resultAction = await dispatch(
-      deleteRoundTemplateDetails({ Id: round?.Id }) as any
+      deleteRoundTemplateDetails({ Id: recordToDelete }) as any
     );
     if (deleteRoundTemplateDetails.fulfilled.match(resultAction)) {
       dispatch(
@@ -64,6 +76,8 @@ function RoundTemplateList({
           type: "success",
         })
       );
+      setBtnLoading(false);
+      setConfirmDeleteModalVisible(false);
     }
   };
 
@@ -97,29 +111,41 @@ function RoundTemplateList({
   };
 
   return (
-    <Card title={<CardTitle title="" subTitle={false} />}>
-      {templateDetailListStatus === "loading" ? (
-        <TableLoader />
-      ) : templateDetailList?.length < 1 ? (
-        <NotFound description={t("common:no_templates")} />
-      ) : (
-        <Table
-          columns={roundsTemplateColumns(
-            t,
-            router?.locale,
-            router?.pathname,
-            handleEditRound,
-            handleDeleteRound
-          )}
-          dataSource={templateDetailList}
-          scroll={{ x: 1000 }}
-          currentPage={currentPage}
-          onChange={handleTableChange}
-          rowKey={(row: { IdLong: any }) => row.IdLong}
-          pagination={paginationConfig}
-        />
-      )}
-    </Card>
+    <Fragment>
+      <Card title={<CardTitle title="" subTitle={false} />}>
+        {templateDetailListStatus === "loading" ? (
+          <TableLoader />
+        ) : templateDetailList?.length < 1 ? (
+          <NotFound description={t("common:no_templates")} />
+        ) : (
+          <Table
+            columns={roundsTemplateColumns(
+              t,
+              router?.locale,
+              router?.pathname,
+              handleEditRound,
+              handleDeleteRound
+            )}
+            dataSource={templateDetailList}
+            scroll={{ x: 1000 }}
+            currentPage={currentPage}
+            onChange={handleTableChange}
+            rowKey={(row: { IdLong: any }) => row.IdLong}
+            pagination={paginationConfig}
+          />
+        )}
+      </Card>
+      <PopConfirmModal
+        open={confirmDeleteModalVisible}
+        loading={false}
+        btnLoading={btnLoading}
+        setOpen={setConfirmDeleteModalVisible}
+        onClick={() => {
+          handleConfirmDeleteRound();
+        }}
+        message={t("common:rounds_delete_confirm_text")}
+      />
+    </Fragment>
   );
 }
 

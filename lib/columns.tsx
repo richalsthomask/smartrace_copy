@@ -2819,7 +2819,7 @@ export let camelAgeBreedCheckColumns = (
     ),
   },
   {
-    title: t("common:dashboard_card_renewal_requests_table_column_action"),
+    title: "",
     dataIndex: "action",
     key: "action",
     align: "center",
@@ -3092,7 +3092,7 @@ export let camelAgeBreedCheckAppointmentsColumns = (
       ),
   },
   {
-    title: t("common:dashboard_card_renewal_requests_table_column_action"),
+    title: "",
     dataIndex: "action",
     key: "action",
     align: "center",
@@ -3680,55 +3680,27 @@ export let racesColumns = (
         <Fragment>
           {record?.Status === 1 ? (
             <Tooltip placement="top" title={record?.StatusName}>
-              <Popconfirm
-                placement="bottom"
-                title={t("common:popup_confirm_alert_text")}
-                description={t("common:races_first_open_confirm_text")}
-                onConfirm={() => handleOpenRace(record)}
-                okText={t("common:popup_confirm_ok_text")}
-                cancelText={t("common:popup_confirm_cancel_text")}
-                loading={false}>
+              <Buttons.Ghost onClick={() => handleOpenRace(record)}>
                 <Icons.StatusPaused />
-              </Popconfirm>
+              </Buttons.Ghost>
             </Tooltip>
           ) : record?.Status === 2 ? (
             <Tooltip placement="top" title={record?.StatusName}>
-              <Popconfirm
-                placement="bottom"
-                title={t("common:popup_confirm_alert_text")}
-                description={t("common:races_close_confirm_text")}
-                onConfirm={() => handleCloseRace(record)}
-                okText={t("common:popup_confirm_ok_text")}
-                cancelText={t("common:popup_confirm_cancel_text")}
-                loading={false}>
+              <Buttons.Ghost onClick={() => handleCloseRace(record)}>
                 <Icons.SuccessFilled />
-              </Popconfirm>
+              </Buttons.Ghost>
             </Tooltip>
           ) : record?.Status === 3 ? (
             <Tooltip placement="top" title={record?.StatusName}>
-              <Popconfirm
-                placement="bottom"
-                title={t("common:popup_confirm_alert_text")}
-                description={t("common:races_open_confirm_text")}
-                onConfirm={() => handleOpenRace(record)}
-                okText={t("common:popup_confirm_ok_text")}
-                cancelText={t("common:popup_confirm_cancel_text")}
-                loading={false}>
+              <Buttons.Ghost onClick={() => handleOpenRace(record)}>
                 <Icons.CloseFilled />
-              </Popconfirm>
+              </Buttons.Ghost>
             </Tooltip>
           ) : record?.Status === 4 ? (
             <Tooltip placement="top" title={record?.StatusName}>
-              <Popconfirm
-                placement="bottom"
-                title={t("common:popup_confirm_alert_text")}
-                description={t("common:races_open_confirm_text")}
-                onConfirm={() => handleOpenRace(record)}
-                okText={t("common:popup_confirm_ok_text")}
-                cancelText={t("common:popup_confirm_cancel_text")}
-                loading={false}>
+              <Buttons.Ghost onClick={() => handleOpenRace(record)}>
                 <Icons.ExclamationSolid />
-              </Popconfirm>
+              </Buttons.Ghost>
             </Tooltip>
           ) : (
             <TableGreyText>{record?.StatusName || "-"}</TableGreyText>
@@ -3742,7 +3714,7 @@ export let racesColumns = (
     key: "RegStartDate",
     render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>
-        {moment(text).format("DD/MM/YYYY") || " - "}
+        {moment(text).format("DD/MM/YYYY hh:mm A") || " - "}
       </TableBlackText>
     ),
   },
@@ -3752,7 +3724,7 @@ export let racesColumns = (
     key: "RegEndDate",
     render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>
-        {moment(text).format("DD/MM/YYYY") || " - "}
+        {moment(text).format("DD/MM/YYYY hh:mm A") || " - "}
       </TableBlackText>
     ),
   },
@@ -3762,7 +3734,19 @@ export let racesColumns = (
     key: "MobRegStatus",
     align: "center",
     render: (text: any, record: any, index: any) =>
-      record?.MobRegStatus ? <Yes /> : <No />,
+      record?.MobileRegistrationStatus === 1 ? (
+        <Tooltip placement="top" title={record?.MobileRegistrationStatusName}>
+          <Icons.StatusPaused />
+        </Tooltip>
+      ) : record?.MobileRegistrationStatus === 2 ? (
+        <Tooltip placement="top" title={record?.MobileRegistrationStatusName}>
+          <Icons.SuccessFilled />
+        </Tooltip>
+      ) : (
+        <Tooltip placement="top" title={record?.MobileRegistrationStatusName}>
+          <Icons.CloseFilled />
+        </Tooltip>
+      ),
   },
   {
     title: t("common:races_table_column_IsHidden"),
@@ -3771,20 +3755,9 @@ export let racesColumns = (
     align: "center",
     render: (text: any, record: any, index: any) =>
       useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Edit") ? (
-        <Popconfirm
-          placement="bottom"
-          title={t("common:popup_confirm_alert_text")}
-          description={
-            record?.IsHidden
-              ? t("common:races_hide_confirm_text")
-              : t("common:races_show_confirm_text")
-          }
-          onConfirm={() => handleShowHideRace(record)}
-          okText={t("common:popup_confirm_ok_text")}
-          cancelText={t("common:popup_confirm_cancel_text")}
-          loading={false}>
+        <Buttons.Ghost onClick={() => handleShowHideRace(record)}>
           {record?.IsHidden ? <Icons.CloseFilled /> : <Icons.SuccessFilled />}
-        </Popconfirm>
+        </Buttons.Ghost>
       ) : null,
   },
   {
@@ -4030,7 +4003,19 @@ export let roundsColumns = (
     key: "MobRegStatus",
     align: "center",
     render: (text: any, record: any, index: any) =>
-      record?.MobRegStatus ? <Yes /> : <No />,
+      record?.MobileRegistrationStatus === 1 ? (
+        <Tooltip placement="top" title={record?.MobileRegistrationStatusName}>
+          <Icons.StatusPaused />
+        </Tooltip>
+      ) : record?.MobileRegistrationStatus === 2 ? (
+        <Tooltip placement="top" title={record?.MobileRegistrationStatusName}>
+          <Icons.SuccessFilled />
+        </Tooltip>
+      ) : (
+        <Tooltip placement="top" title={record?.MobileRegistrationStatusName}>
+          <Icons.CloseFilled />
+        </Tooltip>
+      ),
   },
   {
     title: t("common:rounds_table_column_IsHidden"),
@@ -4039,20 +4024,9 @@ export let roundsColumns = (
     align: "center",
     render: (text: any, record: any, index: any) =>
       useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Edit") ? (
-        <Popconfirm
-          placement="bottom"
-          title={t("common:popup_confirm_alert_text")}
-          description={
-            record?.IsHidden
-              ? t("common:rounds_hide_confirm_text")
-              : t("common:rounds_show_confirm_text")
-          }
-          onConfirm={() => handleShowHideRound(record)}
-          okText={t("common:popup_confirm_ok_text")}
-          cancelText={t("common:popup_confirm_cancel_text")}
-          loading={false}>
+        <Buttons.Ghost onClick={() => handleShowHideRound(record)}>
           {record?.IsHidden ? <Icons.CloseFilled /> : <Icons.SuccessFilled />}
-        </Popconfirm>
+        </Buttons.Ghost>
       ) : null,
   },
   {
@@ -4062,24 +4036,13 @@ export let roundsColumns = (
     align: "center",
     render: (text: any, record: any, index: any) =>
       useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Edit") ? (
-        <Popconfirm
-          placement="bottom"
-          title={t("common:popup_confirm_alert_text")}
-          description={
-            record?.IsVoteAllowed
-              ? t("common:rounds_vote_disable_confirm_text")
-              : t("common:rounds_vote_enable_confirm_text")
-          }
-          onConfirm={() => handleEnableDisableVoteForRound(record)}
-          okText={t("common:popup_confirm_ok_text")}
-          cancelText={t("common:popup_confirm_cancel_text")}
-          loading={false}>
+        <Buttons.Ghost onClick={() => handleEnableDisableVoteForRound(record)}>
           {record?.IsVoteAllowed ? (
             <Icons.SuccessFilled />
           ) : (
             <Icons.CloseFilled />
           )}
-        </Popconfirm>
+        </Buttons.Ghost>
       ) : null,
   },
   {
@@ -4123,16 +4086,9 @@ export let roundsColumns = (
         {useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Edit") &&
         (record.Status === 1 || record.Status === 2) ? (
           <Tooltip placement="top" title={t("common:table_tooltip_cancel")}>
-            <Popconfirm
-              placement="bottom"
-              title={t("common:popup_confirm_alert_text")}
-              description={t("common:rounds_cancel_confirm_text")}
-              onConfirm={() => handleCancelRound(record)}
-              okText={t("common:popup_confirm_ok_text")}
-              cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}>
+            <Buttons.Ghost onClick={() => handleCancelRound(record)}>
               <Icons.CloseCircle />
-            </Popconfirm>
+            </Buttons.Ghost>
           </Tooltip>
         ) : null}
         {useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Delete") &&
@@ -4288,16 +4244,9 @@ export let roundsTemplateColumns = (
         ) : null}
         {useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Delete") ? (
           <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
-            <Popconfirm
-              placement="bottom"
-              title={t("common:popup_confirm_alert_text")}
-              description={t("common:rounds_delete_confirm_text")}
-              onConfirm={() => handleDeleteRound(record)}
-              okText={t("common:popup_confirm_ok_text")}
-              cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}>
+            <Buttons.Ghost onClick={() => handleDeleteRound(record)}>
               <Icons.Trash />
-            </Popconfirm>
+            </Buttons.Ghost>
           </Tooltip>
         ) : null}
       </Space>
@@ -4305,7 +4254,12 @@ export let roundsTemplateColumns = (
   },
 ];
 
-export let raceRegistrationColumns = (t: any, locale: any) => [
+export let raceRegistrationColumns = (
+  t: any,
+  locale: any,
+  pathname: any,
+  handleUnRegistration: any
+) => [
   {
     title: t("common:age_breed_check_table_column_Event"),
     dataIndex: "Event",
@@ -4452,6 +4406,37 @@ export let raceRegistrationColumns = (t: any, locale: any) => [
     align: "center",
     render: (text: any, record: any, index: any) =>
       record?.IsDeleted ? <Deleted /> : <Available />,
+  },
+  {
+    title: "",
+    dataIndex: "action",
+    key: "action",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Space size={"middle"}>
+        {useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Delete") &&
+        !record?.IsPublished &&
+        !record?.IsDeleted ? (
+          <Tooltip
+            placement="top"
+            title={t("common:table_tooltip_un_register")}>
+            <Buttons.Ghost
+              onClick={() => {
+                handleUnRegistration(record?.Camel);
+              }}>
+              <Icons.CloseFilled />
+            </Buttons.Ghost>
+          </Tooltip>
+        ) : null}
+        {useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Create") ? (
+          <Tooltip placement="top" title={t("common:table_tooltip_print")}>
+            <Buttons.Ghost onClick={() => {}}>
+              <Icons.Print />
+            </Buttons.Ghost>
+          </Tooltip>
+        ) : null}
+      </Space>
+    ),
   },
 ];
 
@@ -4966,20 +4951,12 @@ export let newRegistrarionCamelColumns = (
         {useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Create") &&
         record?.HasRegistrationAllowed ? (
           <Tooltip placement="top" title={t("common:table_tooltip_register")}>
-            <Popconfirm
-              placement="bottom"
-              title={t("common:popup_confirm_alert_text")}
-              description={t(
-                "common:new_regisration_qualified_camel_register_confirm_text"
-              )}
-              onConfirm={() => {
+            <Buttons.Ghost
+              onClick={() => {
                 handleRaceRegistration(record?.Camel);
-              }}
-              okText={t("common:popup_confirm_ok_text")}
-              cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}>
+              }}>
               <Icons.SuccessFilled />
-            </Popconfirm>
+            </Buttons.Ghost>
           </Tooltip>
         ) : null}
         {record?.IsForbidden ? (
@@ -4997,20 +4974,12 @@ export let newRegistrarionCamelColumns = (
           <Tooltip
             placement="top"
             title={t("common:table_tooltip_un_register")}>
-            <Popconfirm
-              placement="bottom"
-              title={t("common:popup_confirm_alert_text")}
-              description={t(
-                "common:new_regisration_qualified_camel_un_register_confirm_text"
-              )}
-              onConfirm={() => {
+            <Buttons.Ghost
+              onClick={() => {
                 handleRaceUnRegistration(record?.Camel);
-              }}
-              okText={t("common:popup_confirm_ok_text")}
-              cancelText={t("common:popup_confirm_cancel_text")}
-              loading={false}>
+              }}>
               <Icons.CloseFilled />
-            </Popconfirm>
+            </Buttons.Ghost>
           </Tooltip>
         ) : null}
       </Space>
@@ -5163,31 +5132,23 @@ export let raceResultColumns = (
           );
         }
       }
-      // if (useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Delete")) {
-      //   if (
-      //     (record?.RegistartionDetails?.Record?.RaceResultStatus == 0 ||
-      //       record?.RegistartionDetails?.Record?.RaceResultStatus == 1) &&
-      //     !record?.IsFinanceVerfied
-      //   ) {
-      //     if (!_.isNull(record?.InitialRank) && record?.TestResult == 0) {
-      return (
-        <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
-          <Popconfirm
-            placement="bottom"
-            title={t("common:popup_confirm_alert_text")}
-            description={t("common:race_result_delete_confirm_text")}
-            onConfirm={() => handleDeleteRaceResult(record)}
-            okText={t("common:popup_confirm_ok_text")}
-            cancelText={t("common:popup_confirm_cancel_text")}
-            loading={false}>
-            <Icons.Trash />
-          </Popconfirm>
-        </Tooltip>
-      );
-      //       }
-      //     }
-      //   }
-      // },
+      if (useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Delete")) {
+        if (
+          (record?.RegistartionDetails?.Round?.RaceResultStatus == 0 ||
+            record?.RegistartionDetails?.Round?.RaceResultStatus == 1) &&
+          !record?.IsFinanceVerfied
+        ) {
+          if (!_.isNull(record?.InitialRank) && record?.TestResult == 0) {
+            return (
+              <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+                <Buttons.Ghost onClick={() => handleDeleteRaceResult(record)}>
+                  <Icons.Trash />
+                </Buttons.Ghost>
+              </Tooltip>
+            );
+          }
+        }
+      }
     },
   },
 ];

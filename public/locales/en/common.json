@@ -745,7 +745,7 @@
   "rounds_hide_confirm_text": "The round will be hide for registration. Do you confirm?",
   "rounds_show_confirm_text": "The round will be hide for registration. Do you confirm?",
   "rounds_cancel_confirm_text": "The selected round will be cancelled. Do you want to continue?",
-  "rounds_delete_confirm_text": "You are going to permanently delete the selected round. Do you confirm?",
+  "rounds_delete_confirm_text": "Do you really want to delete the round?. Please confirm.",
   "rounds_cancel_successfully": "Round Cancelled Successfully",
   "rounds_delete_successfully": "Round Deleted Successfully",
   "races_cancel_successfully": "Race Cancelled Successfully",
@@ -769,7 +769,7 @@
   "rounds_round_template_add": "Create New Template",
   "rounds_template_delete_successfully": "Round Template Deleted Successfully",
   "round_template_created_successfully": "Round Template Created Successfully",
-  "rounds_template_delete_confirm_text": "You are going to permanently delete the selected template. Do you confirm?",
+  "rounds_template_delete_confirm_text": "Do you really want to delete the round?. Please confirm.",
 
   "__comment_registration_summary_page": "Registration Summary",
   "bread_crumb_title_registration_summary": "Registration Summary",
@@ -777,6 +777,7 @@
   "race_registrations_card_title": "Race Registrations",
   "race_quick_registration_modal_title": "Quick Registration",
   "race_register_successfully": "Race Registration Completed Successfully",
+  "regisration_summary_un_register_confirm_text": "You are going to cancel this registration. Do you confirm?",
 
   "__comment_cancelled_registrations_page": "Cancelled Registrations",
   "bread_crumb_title_cancelled_registrations": "Cancelled Registrations",

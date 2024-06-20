@@ -109,7 +109,7 @@ axiosInstance.interceptors.response?.use(
       }, 5000);
       toast.error(error?.response?.data?.Message, {
         position: "top-right",
-        autoClose: 30000,
+        autoClose: 3000,
         hideProgressBar: false,
         closeOnClick: true,
         pauseOnHover: true,
@@ -137,7 +137,7 @@ axiosInstance.interceptors.response?.use(
       }, 5000);
       toast.error(error?.response?.data?.Message, {
         position: "top-right",
-        autoClose: 30000,
+        autoClose: 3000,
         hideProgressBar: false,
         closeOnClick: true,
         pauseOnHover: true,
@@ -157,7 +157,7 @@ axiosInstance.interceptors.response?.use(
       }
       toast.error(error?.response?.data?.Message, {
         position: "top-right",
-        autoClose: 30000,
+        autoClose: 3000,
         hideProgressBar: false,
         closeOnClick: true,
         pauseOnHover: true,
