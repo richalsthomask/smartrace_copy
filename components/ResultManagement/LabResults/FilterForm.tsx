@@ -202,7 +202,6 @@ function FilterForm({ pageSize }: { pageSize: any }) {
             endIndex: pageSize - 1,
           }) as any
         );
-        localStorage.setItem("lab_result_filter", JSON.stringify(payload));
       }}>
       {({ submitForm, resetForm, setFieldValue, values }) => (
         <Form layout="vertical" autoComplete="off">

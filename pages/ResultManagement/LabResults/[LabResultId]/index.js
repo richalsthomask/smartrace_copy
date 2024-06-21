@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from "react-redux";
 import Link from "next/link";
 import { getLabTestDetailById } from "../../../../store/slices/labResultSlice";
 import LabTestDetailsContent from "../../../../components/ResultManagement/LabResults/LabTestDetailsContent";
+import Buttons from "../../../../components/Buttons";
 
 function LabResultDetails() {
   const router = useRouter();
@@ -41,8 +42,7 @@ function LabResultDetails() {
             title: (
               <Link
                 href="/ResultManagement/LabResults/"
-                locale={router?.locale}
-              >
+                locale={router?.locale}>
                 {t("common:bread_crumb_title_lab_results")}
               </Link>
             ),
@@ -51,6 +51,15 @@ function LabResultDetails() {
             title: t("common:bread_crumb_title_edit_lab_result"),
           },
         ]}
+        buttonSectionChildren={
+          <Buttons.Button
+            filled={false}
+            onClick={() => {
+              router.back();
+            }}>
+            {t("common:button_text_back")}
+          </Buttons.Button>
+        }
       />
       <LabTestDetailsContent />
     </MainLayout>

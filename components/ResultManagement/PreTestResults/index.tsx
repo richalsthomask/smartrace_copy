@@ -2,6 +2,8 @@ import { Col, Row } from "antd";
 import React, { Fragment, useState } from "react";
 import FilterForm from "./FilterForm";
 import PreTestResultsList from "./PreTestResultsList";
+import BloodTestResultUpdateFormModal from "./BloodTestResultUpdateFormModal";
+import UrineTestResultUpdateFormModal from "./UrineTestResultUpdateFormModal";
 
 function PreTestResults() {
   const [currentPage, setCurrentPage] = useState(1);
@@ -26,6 +28,12 @@ function PreTestResults() {
           />
         </Col>
       </Row>
+      <BloodTestResultUpdateFormModal
+        selectedPreTestResult={selectedPreTestResult}
+      />
+      <UrineTestResultUpdateFormModal
+        selectedPreTestResult={selectedPreTestResult}
+      />
     </Fragment>
   );
 }

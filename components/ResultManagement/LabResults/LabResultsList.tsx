@@ -28,6 +28,9 @@ import {
   formModalThreeToggler,
   formModalToggler,
   formModalTwoToggler,
+  getTestResult,
+  setFilteredCamelsList,
+  setFilteredParticipantsList,
 } from "../../../store/slices/commonSlice";
 import { Space } from "antd";
 import Buttons from "../../Buttons";
@@ -56,32 +59,59 @@ function LabResultsList({
   const { t } = useTranslation();
   const dispatch = useDispatch();
 
+  const { labResults, labResultsStatus, TotalRecords, filters, buttonLoader } =
+    useSelector((state: any) => state.labResult);
+  const { camelsList, participantsList } = useSelector(
+    (state: any) => state.common
+  );
+
+  console.log("filters", filters);
+
   useEffect(() => {
     if (typeof window !== "undefined") {
       const pageGoToDetails = localStorage.getItem("page_go_to_details");
+      console.log("page go to details", pageGoToDetails);
       if (pageGoToDetails === "true") {
-        const tempFilter = localStorage.getItem("lab_result_filter");
+        const tempFilter = localStorage.getItem("pre_test_result_filter");
+        const tempParticipantList = localStorage.getItem(
+          "participants_filtered_list"
+        );
+        const tempCamelList = localStorage.getItem("camels_filtered_list");
+        if (typeof tempParticipantList === "string") {
+          const part = JSON.parse(tempParticipantList);
+          dispatch(setFilteredParticipantsList(part));
+        }
+        if (typeof tempCamelList === "string") {
+          const came = JSON.parse(tempCamelList);
+          dispatch(setFilteredCamelsList(came));
+        }
         if (typeof tempFilter === "string") {
           const fil = JSON.parse(tempFilter);
           dispatch(setFilters(fil));
         }
+        const payload = {
+          ...filters,
+          beginIndex: 0,
+          endIndex: 9,
+        };
         if (!_.isEmpty(filters)) {
-          const payload = {
-            ...filters,
-            beginIndex: 0,
-            endIndex: 9,
-          };
           dispatch(getLabResultList(payload) as any);
         }
         localStorage.removeItem("page_go_to_details");
-      } else {
-        localStorage.removeItem("lab_result_filter");
       }
     }
   }, []);
 
-  const { labResults, labResultsStatus, TotalRecords, filters, buttonLoader } =
-    useSelector((state: any) => state.labResult);
+  useEffect(() => {
+    if (!_.isEmpty(filters)) {
+      localStorage.setItem("lab_result_filter", JSON.stringify(filters));
+      localStorage.setItem(
+        "participants_filtered_list",
+        JSON.stringify(participantsList)
+      );
+      localStorage.setItem("camels_filtered_list", JSON.stringify(camelsList));
+    }
+  }, [filters, participantsList, camelsList, labResults]);
 
   useEffect(() => {
     if (!_.isEmpty(filters)) {
@@ -104,6 +134,7 @@ function LabResultsList({
   const handleBloodTest = async (result: any) => {
     setSetSelectedLabResult(result);
     dispatch(formModalToggler(true));
+    dispatch(getTestResult({}) as any);
     dispatch(
       getLabSubstanceListByType({
         labSubstanceType: 1,
@@ -114,6 +145,7 @@ function LabResultsList({
   const handleUrineTest = async (result: any) => {
     setSetSelectedLabResult(result);
     dispatch(formModalTwoToggler(true));
+    dispatch(getTestResult({}) as any);
     dispatch(
       getLabSubstanceListByType({
         labSubstanceType: 2,

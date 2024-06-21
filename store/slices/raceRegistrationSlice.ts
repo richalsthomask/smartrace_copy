@@ -239,11 +239,77 @@ export const registerRace = createAsyncThunk(
   }
 );
 
+export const registerCamel = createAsyncThunk(
+  "events/registerCamel",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post("Events/registerCamel", data);
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
 export const unRegisterRace = createAsyncThunk(
   "events/unRegisterRace",
   async (data: any, { dispatch, rejectWithValue }) => {
     try {
-      const response = await axiosInstance.post("Events/unRegisterRace", data);
+      const response = await axiosInstance.post("Events/UnRegisterRace", data);
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const unRegisterCamel = createAsyncThunk(
+  "events/unRegisterCamel",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post("Events/unRegisterCamel", data);
       if (response?.data?.success) {
         return response?.data;
       }
@@ -454,6 +520,21 @@ const raceRegistrationSlice = createSlice({
         state.error = action?.payload;
         state.message = action?.payload?.Message;
       })
+      .addCase(registerCamel.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        registerCamel.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(registerCamel.rejected, (state, action: PayloadAction<any>) => {
+        state.error = action?.payload;
+        state.message = action?.payload?.Message;
+      })
       .addCase(unRegisterRace.pending, (state) => {
         state.message = null;
       })
@@ -469,6 +550,24 @@ const raceRegistrationSlice = createSlice({
         state.error = action?.payload;
         state.message = action?.payload?.Message;
       })
+      .addCase(unRegisterCamel.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        unRegisterCamel.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        unRegisterCamel.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      )
       .addCase(cancelRegistration.pending, (state) => {
         state.message = null;
       })

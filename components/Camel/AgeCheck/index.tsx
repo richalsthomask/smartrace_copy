@@ -67,6 +67,7 @@ function AgeCheckContent() {
     dispatch(getAgeBreedCheckDashBoard({ checkType: 1 }) as any);
     if (typeof window !== "undefined") {
       const pageGoToDetails = localStorage.getItem("page_go_to_details");
+      console.log("page go to details", pageGoToDetails);
       if (pageGoToDetails === "true") {
         const tempFilter = localStorage.getItem("age_breed_check_filter");
         const tempParticipantList = localStorage.getItem(

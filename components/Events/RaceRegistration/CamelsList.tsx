@@ -10,8 +10,8 @@ import NotFound from "../../NotFound";
 import { newRegistrarionCamelColumns } from "../../../lib/columns";
 import {
   getCamelListForRegistration,
-  registerRace,
-  unRegisterRace,
+  registerCamel,
+  unRegisterCamel,
 } from "../../../store/slices/raceRegistrationSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import { getLocalizedStringByCode } from "../../../store/slices/commonSlice";
@@ -57,10 +57,13 @@ function CamelsList({
   const handleConfirmRaceRegistration = async () => {
     setBtnLoading(true);
     const resultAction = await dispatch(
-      registerRace({ camelId: recordToDelete, roundId: selectedRoundId }) as any
+      registerCamel({
+        camelId: recordToDelete,
+        roundId: selectedRoundId,
+      }) as any
     );
 
-    if (registerRace.fulfilled.match(resultAction)) {
+    if (registerCamel.fulfilled.match(resultAction)) {
       const messageCode =
         resultAction?.payload?.data > 0
           ? "SMR_RCS_REG_MSG_REG_SUCCESS"
@@ -98,12 +101,12 @@ function CamelsList({
   const handleConfirmRaceUnRegistration = async () => {
     setBtnLoading(true);
     const resultAction = await dispatch(
-      unRegisterRace({
+      unRegisterCamel({
         camelId: recordToDelete,
         roundId: selectedRoundId,
       }) as any
     );
-    if (unRegisterRace.fulfilled.match(resultAction)) {
+    if (unRegisterCamel.fulfilled.match(resultAction)) {
       const messageCode =
         resultAction?.payload?.data == -1
           ? "SMR_RCS_REG_MSG_RESULT_EXIST"

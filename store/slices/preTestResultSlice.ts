@@ -7,6 +7,8 @@ import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 export interface PreTestResultState {
   preTestResults: any[];
   preTestResultsStatus: string;
+  preTestDetails: null;
+  preTestDetailsStatus: string;
   TotalRecords: number;
   message: string | null;
   filters: any;
@@ -17,6 +19,8 @@ export interface PreTestResultState {
 const initialState: PreTestResultState = {
   preTestResults: [],
   preTestResultsStatus: "idle",
+  preTestDetails: null,
+  preTestDetailsStatus: "idle",
   TotalRecords: 1,
   message: null,
   filters: {},
@@ -34,6 +38,50 @@ export const getPreTestResultList = createAsyncThunk(
       return response?.data;
     } catch (error: any) {
       throw error; // Rethrow the error to propagate it to the rejected case
+    }
+  }
+);
+
+export const getPreTestDetailById = createAsyncThunk(
+  "labResult/getPreTestDetailById",
+  async (params: any) => {
+    try {
+      const response = await axiosInstance.get("Result/getPreTestDetailById", {
+        params,
+      });
+      return response?.data;
+    } catch (error: any) {
+      throw error; // Rethrow the error to propagate it to the rejected case
+    }
+  }
+);
+
+export const updatePreTestDetails = createAsyncThunk(
+  "labResult/updatePreTestDetails",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Result/updatePreTestDetails",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
     }
   }
 );
@@ -129,6 +177,23 @@ const preTestResultSlice = createSlice({
       .addCase(getPreTestResultList.rejected, (state) => {
         state.preTestResultsStatus = "failed";
       })
+      .addCase(getPreTestDetailById.pending, (state) => {
+        state.preTestDetailsStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getPreTestDetailById.fulfilled,
+        (state, action: PayloadAction<any>) => {
+          state.preTestDetailsStatus = "succeeded";
+          if (action.payload) {
+            state.preTestDetails = action?.payload?.data || null;
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(getPreTestDetailById.rejected, (state) => {
+        state.preTestDetailsStatus = "failed";
+      })
       .addCase(createPretestBulkFine.pending, (state) => {
         state.message = null;
         state.buttonLoader = "loading";
@@ -169,6 +234,24 @@ const preTestResultSlice = createSlice({
           state.error = action?.payload;
           state.message = action?.payload?.Message;
           state.buttonLoader = "failed";
+        }
+      )
+      .addCase(updatePreTestDetails.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        updatePreTestDetails.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        updatePreTestDetails.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
         }
       );
   },

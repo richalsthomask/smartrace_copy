@@ -4422,7 +4422,7 @@ export let raceRegistrationColumns = (
             title={t("common:table_tooltip_un_register")}>
             <Buttons.Ghost
               onClick={() => {
-                handleUnRegistration(record?.Camel);
+                handleUnRegistration(record);
               }}>
               <Icons.CloseFilled />
             </Buttons.Ghost>

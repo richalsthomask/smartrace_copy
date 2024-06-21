@@ -61,6 +61,8 @@ export interface CommonState {
   trainerListStatus: string;
   ageBreedCheckStatusList: any[];
   ageBreedCheckStatusListStatus: string;
+  testResultList: any[];
+  testResultListStatus: string;
   localizedStringByCode: string;
   localizedStringByCodeStatus: string;
   message: string | null;
@@ -137,6 +139,8 @@ const initialState: CommonState = {
   trainerListStatus: "idle",
   ageBreedCheckStatusList: [],
   ageBreedCheckStatusListStatus: "idle",
+  testResultList: [],
+  testResultListStatus: "idle",
   localizedStringByCode: "",
   localizedStringByCodeStatus: "idle",
   message: null,
@@ -447,6 +451,16 @@ export const getAgeBreedCheckStatus = createAsyncThunk(
   "common/getAgeBreedCheckStatus",
   async (params: any) => {
     const response = await axiosInstance.get("Common/getAgeBreedCheckStatus", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
+export const getTestResult = createAsyncThunk(
+  "common/getTestResult",
+  async (params: any) => {
+    const response = await axiosInstance.get("Common/getTestResult", {
       params,
     });
     return response?.data;
@@ -1041,6 +1055,23 @@ const commonSlice = createSlice({
       )
       .addCase(getAgeBreedCheckStatus.rejected, (state) => {
         state.ageBreedCheckStatusListStatus = "failed";
+      })
+      .addCase(getTestResult.pending, (state) => {
+        state.testResultListStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getTestResult.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.testResultListStatus = "succeeded";
+          if (action.payload.data) {
+            state.testResultList = action.payload.data;
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getTestResult.rejected, (state) => {
+        state.testResultListStatus = "failed";
       })
       .addCase(getLocalizedStringByCode.pending, (state) => {
         state.localizedStringByCodeStatus = "loading";

@@ -28,6 +28,8 @@ import Buttons from "../../../Buttons";
 import Card from "../../../../components/CustomCard";
 import CardTitle from "../../../CustomCard/CardTitle";
 import { FormLoader } from "../../../Loaders";
+import ReadOnlyTextField from "../../../ReadOnlyTextField";
+import { colors } from "../../../../lib/constants";
 
 function DetailsSection() {
   const { locale, back } = useRouter();
@@ -49,7 +51,9 @@ function DetailsSection() {
     if (updateLabTestDetails.fulfilled.match(resultAction)) {
       dispatch(
         createNotification({
-          message: t("common:lab_test_updated_successfully"),
+          message:
+            resultAction?.payload?.message ||
+            t("common:lab_test_updated_successfully"),
           type: "success",
         })
       );
@@ -67,8 +71,7 @@ function DetailsSection() {
           })}
           subTitle={false}
         />
-      }
-    >
+      }>
       <FormContainer>
         {labTestDetailsStatus === "loading" ? (
           <FormLoader />
@@ -101,109 +104,86 @@ function DetailsSection() {
                 Id: labTestDetails?.Id,
               };
               saveData(payload, setErrors, resetForm, setSubmitting);
-            }}
-          >
+            }}>
             {({ submitForm, values, isSubmitting, setFieldValue }) => (
               <Form layout="vertical" autoComplete="off">
                 <Row gutter={[16, 8]}>
                   <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                    <DetailItem>
-                      <DetailLabel>
-                        {t("form:lab_test_update_label_EventName")}
-                      </DetailLabel>
-                      <DetailValue>
-                        {locale === "ar"
+                    <ReadOnlyTextField
+                      label={t("form:lab_test_update_label_EventName")}
+                      value={
+                        locale === "ar"
                           ? labTestDetails?.RaceResult?.RegistartionDetails
                               ?.Event?.EventsNameA
                           : labTestDetails?.RaceResult?.RegistartionDetails
-                              ?.Event?.EventsNameE}
-                      </DetailValue>
-                    </DetailItem>
+                              ?.Event?.EventsNameE
+                      }
+                    />
+                  </Col>
+                </Row>
+                <Row gutter={[16, 8]}>
+                  <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                    <ReadOnlyTextField
+                      label={t("form:lab_test_update_label_RaceName")}
+                      value={
+                        labTestDetails?.RaceResult?.RegistartionDetails?.Races
+                          ?.RaceDisplayName
+                      }
+                    />
                   </Col>
                   <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                    <DetailItem>
-                      <DetailLabel>
-                        {t("form:lab_test_update_label_RaceName")}
-                      </DetailLabel>
-                      <DetailValue>
-                        {
-                          labTestDetails?.RaceResult?.RegistartionDetails?.Races
-                            ?.RaceDisplayName
-                        }
-                      </DetailValue>
-                    </DetailItem>
-                  </Col>
-                  <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                    <DetailItem>
-                      <DetailLabel>
-                        {t("form:lab_test_update_label_RoundName")}
-                      </DetailLabel>
-                      <DetailValue>
-                        {locale === "ar"
+                    <ReadOnlyTextField
+                      label={t("form:lab_test_update_label_RoundName")}
+                      value={
+                        locale === "ar"
                           ? labTestDetails?.RaceResult?.RegistartionDetails
                               ?.Round?.RoundNameA
                           : labTestDetails?.RaceResult?.RegistartionDetails
-                              ?.Round?.RoundNameE}
-                      </DetailValue>
-                    </DetailItem>
+                              ?.Round?.RoundNameE
+                      }
+                    />
                   </Col>
                   <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                    <DetailItem>
-                      <DetailLabel>
-                        {t("form:lab_test_update_label_SerialNumber")}
-                      </DetailLabel>
-                      <DetailValue>{labTestDetails?.SerialNumber}</DetailValue>
-                    </DetailItem>
+                    <ReadOnlyTextField
+                      label={t("form:lab_test_update_label_SerialNumber")}
+                      value={labTestDetails?.SerialNumber || "-"}
+                    />
                   </Col>
                   <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                    <DetailItem>
-                      <DetailLabel>
-                        {t("form:lab_test_update_label_TestNumber")}
-                      </DetailLabel>
-                      <DetailValue>{labTestDetails?.TestNumber}</DetailValue>
-                    </DetailItem>
+                    <ReadOnlyTextField
+                      label={t("form:lab_test_update_label_TestNumber")}
+                      value={labTestDetails?.TestNumber || "-"}
+                    />
                   </Col>
                   <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                    <DetailItem>
-                      <DetailLabel>
-                        {t("form:lab_test_update_label_DcrcNumber")}
-                      </DetailLabel>
-                      <DetailValue>{labTestDetails?.DcrcNumber}</DetailValue>
-                    </DetailItem>
+                    <ReadOnlyTextField
+                      label={t("form:lab_test_update_label_DcrcNumber")}
+                      value={labTestDetails?.DcrcNumber || "-"}
+                    />
                   </Col>
                   <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                    <DetailItem>
-                      <DetailLabel>
-                        {t("form:lab_test_update_label_SmapleCollectedBy")}
-                      </DetailLabel>
-                      <DetailValue>
-                        {labTestDetails?.SmapleCollectedBy}
-                      </DetailValue>
-                    </DetailItem>
+                    <ReadOnlyTextField
+                      label={t("form:lab_test_update_label_SmapleCollectedBy")}
+                      value={labTestDetails?.SmapleCollectedBy || "-"}
+                    />
                   </Col>
                   <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                    <DetailItem>
-                      <DetailLabel>
-                        {t("form:lab_test_update_label_SampleCollcetdTime")}
-                      </DetailLabel>
-                      <DetailValue>
-                        {labTestDetails?.SampleCollcetdTime
+                    <ReadOnlyTextField
+                      label={t("form:lab_test_update_label_SampleCollcetdTime")}
+                      value={
+                        labTestDetails?.SampleCollcetdTime
                           ? moment(labTestDetails?.SampleCollcetdTime).format(
                               "DD/MM/YYYY HH:mm"
                             )
-                          : "-"}
-                      </DetailValue>
-                    </DetailItem>
+                          : "-"
+                      }
+                    />
                   </Col>
                   <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                    <DetailItem>
-                      <DetailLabel>
-                        {t("form:lab_test_update_label_SampleSerialNumber")}
-                      </DetailLabel>
-                      <DetailValue>
-                        {labTestDetails?.SampleSerialNumber}
-                      </DetailValue>
-                    </DetailItem>
+                    <ReadOnlyTextField
+                      label={t("form:lab_test_update_label_SampleSerialNumber")}
+                      value={labTestDetails?.SampleSerialNumber}
+                    />
                   </Col>
                 </Row>
                 <Row gutter={[16, 8]}>
@@ -216,8 +196,7 @@ function DetailsSection() {
                         <StyledCheckbox
                           style={{
                             margin: 0,
-                          }}
-                        >
+                          }}>
                           <Checkbox
                             checked={values?.BloodSampleCollected === "True"}
                             onChange={(e) => {
@@ -226,8 +205,7 @@ function DetailsSection() {
                               } else {
                                 setFieldValue("BloodSampleCollected", "False");
                               }
-                            }}
-                          ></Checkbox>
+                            }}></Checkbox>
                         </StyledCheckbox>
                       </DetailValue>
                     </DetailItem>
@@ -241,8 +219,7 @@ function DetailsSection() {
                         <StyledCheckbox
                           style={{
                             margin: 0,
-                          }}
-                        >
+                          }}>
                           <Checkbox
                             checked={values?.UrineSampleCollected === "True"}
                             onChange={(e) => {
@@ -251,8 +228,7 @@ function DetailsSection() {
                               } else {
                                 setFieldValue("UrineSampleCollected", "False");
                               }
-                            }}
-                          ></Checkbox>
+                            }}></Checkbox>
                         </StyledCheckbox>
                       </DetailValue>
                     </DetailItem>
@@ -260,88 +236,110 @@ function DetailsSection() {
                 </Row>
                 <Row gutter={[16, 8]}>
                   <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                    <DetailItem>
-                      <DetailLabel>
-                        {t("form:lab_test_update_label_BloodTestedBy")}
-                      </DetailLabel>
-                      <DetailValue>{labTestDetails?.BloodTestedBy}</DetailValue>
-                    </DetailItem>
+                    <ReadOnlyTextField
+                      label={t("form:lab_test_update_label_BloodTestedBy")}
+                      value={labTestDetails?.BloodTestedBy}
+                    />
                   </Col>
                   <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                    <DetailItem>
-                      <DetailLabel>
-                        {t("form:lab_test_update_label_UrineTestedBy")}
-                      </DetailLabel>
-                      <DetailValue>{labTestDetails?.UrineTestedBy}</DetailValue>
-                    </DetailItem>
+                    <ReadOnlyTextField
+                      label={t("form:lab_test_update_label_UrineTestedBy")}
+                      value={labTestDetails?.UrineTestedBy}
+                    />
                   </Col>
                   <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                    <DetailItem>
-                      <DetailLabel>
-                        {t("form:lab_test_update_label_BloodTestedTime")}
-                      </DetailLabel>
-                      <DetailValue>
-                        {labTestDetails?.BloodTestedTime
+                    <ReadOnlyTextField
+                      label={t("form:lab_test_update_label_BloodTestedTime")}
+                      value={
+                        labTestDetails?.BloodTestedTime
                           ? moment(labTestDetails?.BloodTestedTime).format(
                               "DD/MM/YYYY HH:mm"
                             )
-                          : "-"}
-                      </DetailValue>
-                    </DetailItem>
+                          : "-"
+                      }
+                    />
                   </Col>
                   <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                    <DetailItem>
-                      <DetailLabel>
-                        {t("form:lab_test_update_label_UrineTestedTime")}
-                      </DetailLabel>
-                      <DetailValue>
-                        {labTestDetails?.UrineTestedTime
+                    <ReadOnlyTextField
+                      label={t("form:lab_test_update_label_UrineTestedTime")}
+                      value={
+                        labTestDetails?.UrineTestedTime
                           ? moment(labTestDetails?.UrineTestedTime).format(
                               "DD/MM/YYYY HH:mm"
                             )
-                          : "-"}
-                      </DetailValue>
-                    </DetailItem>
+                          : "-"
+                      }
+                    />
                   </Col>
                   <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                    <DetailItem>
-                      <DetailLabel>
-                        {t("form:lab_test_update_label_BloodSubstance")}
-                      </DetailLabel>
-                      <DetailValue>
-                        {labTestDetails?.BloodSubstance}
-                      </DetailValue>
-                    </DetailItem>
+                    <ReadOnlyTextField
+                      label={t("form:lab_test_update_label_BloodSubstance")}
+                      value={labTestDetails?.BloodSubstance || "-"}
+                    />
                   </Col>
                   <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                    <DetailItem>
-                      <DetailLabel>
-                        {t("form:lab_test_update_label_UrineSubstance")}
-                      </DetailLabel>
-                      <DetailValue>
-                        {labTestDetails?.UrineSubstance}
-                      </DetailValue>
-                    </DetailItem>
+                    <ReadOnlyTextField
+                      label={t("form:lab_test_update_label_UrineSubstance")}
+                      value={labTestDetails?.UrineSubstance || "-"}
+                    />
                   </Col>
                   <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                    <DetailItem>
-                      <DetailLabel>
-                        {t(
-                          "form:lab_test_update_label_SampleCollectionRemarks"
-                        )}
-                      </DetailLabel>
-                      <DetailValue>
-                        {labTestDetails?.SampleCollectionRemarks}
-                      </DetailValue>
-                    </DetailItem>
+                    <ReadOnlyTextField
+                      label={t(
+                        "form:lab_test_update_label_SampleCollectionRemarks"
+                      )}
+                      value={labTestDetails?.SampleCollectionRemarks || "-"}
+                    />
                   </Col>
                   <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
-                    <DetailItem>
-                      <DetailLabel>
-                        {t("form:lab_test_update_label_ContactNumber")}
-                      </DetailLabel>
-                      <DetailValue>{labTestDetails?.ContactNumber}</DetailValue>
-                    </DetailItem>
+                    <ReadOnlyTextField
+                      label={t("form:lab_test_update_label_ContactNumber")}
+                      value={
+                        labTestDetails?.ContactNumber ? (
+                          <p style={{ margin: 0 }}>
+                            {labTestDetails?.ContactNumber}
+                            {labTestDetails?.RaceResult?.RegistartionDetails
+                              ?.Participants?.ADMobileNumber ? (
+                              <span
+                                style={{
+                                  fontWeight: "bold",
+                                  color: colors.RED,
+                                }}>
+                                {" / "}
+                                {t(
+                                  "form:lab_test_update_label_ADContactNumber"
+                                )}
+                                {" : "}
+                                {
+                                  labTestDetails?.RaceResult
+                                    ?.RegistartionDetails?.Participants
+                                    ?.ADMobileNumber
+                                }
+                              </span>
+                            ) : (
+                              <span
+                                style={{
+                                  fontWeight: "bold",
+                                  color: colors.RED,
+                                }}>
+                                {" / "}
+                                {t(
+                                  "form:lab_test_update_label_ADContactNumber"
+                                )}
+                                {" : "}
+                                {
+                                  labTestDetails?.RaceResult
+                                    ?.RegistartionDetails?.Participants
+                                    ?.MobileNumber
+                                }
+                              </span>
+                            )}
+                          </p>
+                        ) : (
+                          "-"
+                        )
+                      }
+                    />
                   </Col>
                 </Row>
                 <Row gutter={[16, 8]}>
@@ -379,8 +377,7 @@ function DetailsSection() {
                       label={t("form:lab_test_update_label_BloodTestResult")}
                       placeholder={t(
                         "form:lab_test_update_placeholder_BloodTestResult"
-                      )}
-                    >
+                      )}>
                       <SelectOption.Option value={0}>
                         {t(
                           "form:lab_result_update_blood_test_label_not_required_result"
@@ -413,8 +410,7 @@ function DetailsSection() {
                       label={t("form:lab_test_update_label_UrineTestResult")}
                       placeholder={t(
                         "form:lab_test_update_placeholder_UrineTestResult"
-                      )}
-                    >
+                      )}>
                       <SelectOption.Option value={0}>
                         {t(
                           "form:lab_result_update_blood_test_label_not_required_result"
@@ -446,14 +442,12 @@ function DetailsSection() {
                         filled={false}
                         onClick={() => {
                           back();
-                        }}
-                      >
+                        }}>
                         {t("common:button_text_cancel")}
                       </Buttons.Button>
                       <Buttons.Button
                         onClick={submitForm}
-                        loading={isSubmitting}
-                      >
+                        loading={isSubmitting}>
                         {t("common:button_text_save")}
                       </Buttons.Button>
                     </Space>

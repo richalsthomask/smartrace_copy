@@ -69,8 +69,7 @@ function RaceRegistrationList({
     setBtnLoading(true);
     const resultAction = await dispatch(
       unRegisterRace({
-        camelId: recordToDelete,
-        roundId: selectedRoundId,
+        RegistrationId: recordToDelete,
       }) as any
     );
     if (unRegisterRace.fulfilled.match(resultAction)) {

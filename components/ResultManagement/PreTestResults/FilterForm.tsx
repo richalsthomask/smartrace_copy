@@ -23,7 +23,7 @@ import {
   resetPreTestResults,
   setFilters,
 } from "../../../store/slices/preTestResultSlice";
-import { debounce } from "lodash";
+import _, { debounce } from "lodash";
 
 function FilterForm() {
   const { locale } = useRouter();
@@ -36,6 +36,7 @@ function FilterForm() {
     dispatch(getEventsListForRace({}) as any);
   }, [dispatch]);
 
+  const { filters } = useSelector((state: any) => state.preTestResult);
   const {
     camelsList,
     camelListStatus,
@@ -151,15 +152,33 @@ function FilterForm() {
   return (
     <Formik
       initialValues={{
-        eventId: null,
-        raceId: null,
-        roundId: null,
-        participantId: null,
-        microchipNumber: null,
-        sampleSerialNumber: "",
-        testingDateFrom: null,
-        testingDateTo: null,
+        eventId:
+          !_.isEmpty(filters) && filters?.eventId ? filters?.eventId : null,
+        raceId: !_.isEmpty(filters) && filters?.raceId ? filters?.raceId : null,
+        roundId:
+          !_.isEmpty(filters) && filters?.roundId ? filters?.roundId : null,
+        participantId:
+          !_.isEmpty(filters) && filters?.participantId
+            ? filters?.participantId
+            : null,
+        microchipNumber:
+          !_.isEmpty(filters) && filters?.microchipNumber
+            ? filters?.microchipNumber
+            : null,
+        sampleSerialNumber:
+          !_.isEmpty(filters) && filters?.sampleSerialNumber
+            ? filters?.sampleSerialNumber
+            : "",
+        testingDateFrom:
+          !_.isEmpty(filters) && filters?.testingDateFrom
+            ? dayjs(filters?.testingDateFrom)
+            : null,
+        testingDateTo:
+          !_.isEmpty(filters) && filters?.testingDateTo
+            ? dayjs(filters?.testingDateTo)
+            : null,
       }}
+      enableReinitialize
       onSubmit={(data) => {
         const payload = {
           eventId: data?.eventId || "",
@@ -197,6 +216,7 @@ function FilterForm() {
                 )}
                 children={undefined}
                 submitButton={undefined}
+                validateStatus={false}
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>

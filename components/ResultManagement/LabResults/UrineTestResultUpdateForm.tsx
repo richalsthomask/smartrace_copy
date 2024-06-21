@@ -25,6 +25,9 @@ function UrineTestResultUpdateForm({
   const { labSubstanceListByType, labSubstanceListByTypeStatus } = useSelector(
     (state: any) => state.labResult
   );
+  const { testResultList, testResultListStatus } = useSelector(
+    (state: any) => state.common
+  );
 
   const urineTestSchema = Yup.object().shape({
     UrineSubstanceId: Yup.array()
@@ -97,8 +100,7 @@ function UrineTestResultUpdateForm({
           BloodTestResult: "",
         };
         saveData(payload, setErrors, resetForm, setSubmitting);
-      }}
-    >
+      }}>
       {({ submitForm, values, isSubmitting }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -132,15 +134,13 @@ function UrineTestResultUpdateForm({
                 placeholder={t(
                   "form:lab_result_update_blood_test_result_placeholder_BloodSubstance"
                 )}
-                loading={labSubstanceListByTypeStatus === "loading"}
-              >
+                loading={labSubstanceListByTypeStatus === "loading"}>
                 {labSubstanceListByType?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`rounds-for-race-list-item-${
                       item?.Id + "-" + item?.LabSubstance + index
                     }`}
-                    value={item?.Id}
-                  >
+                    value={item?.Id}>
                     {item?.LabSubstance}
                   </SelectOption.Option>
                 ))}
@@ -167,19 +167,22 @@ function UrineTestResultUpdateForm({
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
+                loading={testResultListStatus === "loading"}
                 label={t(
                   "form:lab_result_update_blood_test_result_label_BloodTestResult"
                 )}
                 placeholder={t(
                   "form:lab_result_update_blood_test_result_placeholder_BloodTestResult"
-                )}
-              >
-                <SelectOption.Option value={1}>
-                  {t("form:lab_result_update_blood_test_label_passed_result")}
-                </SelectOption.Option>
-                <SelectOption.Option value={2}>
-                  {t("form:lab_result_update_blood_test_label_failed_result")}
-                </SelectOption.Option>
+                )}>
+                {testResultList?.map((item: any, index: any) => (
+                  <SelectOption.Option
+                    key={`test-result-list-item-${
+                      item?.id + "-" + item?.name + index
+                    }`}
+                    value={item?.id}>
+                    {item?.name}
+                  </SelectOption.Option>
+                ))}
               </FormField>
             </Col>
           </Row>
@@ -191,8 +194,7 @@ function UrineTestResultUpdateForm({
                   filled={false}
                   onClick={() => {
                     dispatch(formModalTwoToggler(false));
-                  }}
-                >
+                  }}>
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>

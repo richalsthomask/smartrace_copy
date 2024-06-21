@@ -9,6 +9,11 @@ import {
 import {
   documentUploadFormToggler,
   documentViewerToggler,
+  formModalToggler,
+  formModalTwoToggler,
+  getTestResult,
+  setFilteredCamelsList,
+  setFilteredParticipantsList,
 } from "../../../store/slices/commonSlice";
 import moment from "moment";
 import { exportTableToExcel } from "../../../lib/exportUtils";
@@ -18,6 +23,7 @@ import {
   bulkPretestResultPass,
   createPretestBulkFine,
   getPreTestResultList,
+  setFilters,
 } from "../../../store/slices/preTestResultSlice";
 import Card from "../../../components/CustomCard";
 import Table from "../../../components/CustomTable";
@@ -32,6 +38,8 @@ import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess"
 import Buttons from "../../Buttons";
 import Popconfirm from "../../../components/CustomPopconfirm";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
+import PopConfirmModal from "../../PopConfirmModal";
+import { getLabSubstanceListByType } from "../../../store/slices/labResultSlice";
 
 function PreTestResultsList({
   currentPage,
@@ -52,27 +60,94 @@ function PreTestResultsList({
   const { t } = useTranslation();
   const dispatch = useDispatch();
 
-  const {
-    preTestResults,
-    preTestResultsStatus,
-    TotalRecords,
-    filters,
-    buttonLoader,
-  } = useSelector((state: any) => state.preTestResult);
+  const [btnLoading, setBtnLoading] = useState(false);
+  const [confirmBulkFineModalVisible, setConfirmBulkFineModalVisible] =
+    useState(false);
+  const [confirmPassAllModalVisible, setConfirmPassAllModalVisible] =
+    useState(false);
 
-  const handleTestNoClick = (LabResultId: any) => {
+  const { preTestResults, preTestResultsStatus, TotalRecords, filters } =
+    useSelector((state: any) => state.preTestResult);
+  const { camelsList, participantsList } = useSelector(
+    (state: any) => state.common
+  );
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const pageGoToDetails = localStorage.getItem("page_go_to_details");
+      console.log("page go to details", pageGoToDetails);
+      if (pageGoToDetails === "true") {
+        const tempFilter = localStorage.getItem("pre_test_result_filter");
+        const tempParticipantList = localStorage.getItem(
+          "participants_filtered_list"
+        );
+        const tempCamelList = localStorage.getItem("camels_filtered_list");
+        if (typeof tempParticipantList === "string") {
+          const part = JSON.parse(tempParticipantList);
+          dispatch(setFilteredParticipantsList(part));
+        }
+        if (typeof tempCamelList === "string") {
+          const came = JSON.parse(tempCamelList);
+          dispatch(setFilteredCamelsList(came));
+        }
+        if (typeof tempFilter === "string") {
+          let fil = JSON.parse(tempFilter);
+          dispatch(setFilters(fil));
+        }
+        const payload = {
+          ...filters,
+          beginIndex: 0,
+          endIndex: 9,
+        };
+        if (!_.isEmpty(filters)) {
+          dispatch(getPreTestResultList(payload) as any);
+        }
+        localStorage.removeItem("page_go_to_details");
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!_.isEmpty(filters)) {
+      localStorage.setItem(
+        "participants_filtered_list",
+        JSON.stringify(participantsList)
+      );
+      localStorage.setItem("camels_filtered_list", JSON.stringify(camelsList));
+      localStorage.setItem("pre_test_result_filter", JSON.stringify(filters));
+    }
+  }, [filters, preTestResults, participantsList, camelsList]);
+
+  console.log("pre_test_result_filter", filters);
+
+  const handleTestNoClick = (PreTestResultId: any) => {
+    localStorage.setItem("page_go_to_details", "true");
     router.push({
-      pathname: "/ResultManagement/LabResults/[LabResultId]",
-      query: { LabResultId: LabResultId },
+      pathname: "/ResultManagement/PreTestResults/[PreTestResultId]",
+      query: { PreTestResultId: PreTestResultId },
     });
   };
 
   const handleBloodTest = async (result: any) => {
     setSetSelectedPreTestResult(result);
+    dispatch(formModalToggler(true));
+    dispatch(getTestResult({}) as any);
+    dispatch(
+      getLabSubstanceListByType({
+        labSubstanceType: 1,
+      }) as any
+    );
   };
 
   const handleUrineTest = async (result: any) => {
     setSetSelectedPreTestResult(result);
+    dispatch(formModalTwoToggler(true));
+    dispatch(getTestResult({}) as any);
+    dispatch(
+      getLabSubstanceListByType({
+        labSubstanceType: 2,
+      }) as any
+    );
   };
 
   const handleDocumentAddClick = (record: any) => {
@@ -137,6 +212,11 @@ function PreTestResultsList({
   };
 
   const handleBulkFine = async () => {
+    setConfirmBulkFineModalVisible(true);
+  };
+
+  const handleConfirmBulkFine = async () => {
+    setBtnLoading(true);
     const data = {
       EventId: filters?.eventId || "",
       RaceId: filters?.raceId || "",
@@ -157,10 +237,17 @@ function PreTestResultsList({
           type: "success",
         })
       );
+      setConfirmBulkFineModalVisible(false);
     }
+    setBtnLoading(false);
   };
 
   const handlePassAll = async () => {
+    setConfirmPassAllModalVisible(true);
+  };
+
+  const handleConfirmPassAll = async () => {
+    setBtnLoading(true);
     const data = {
       EventId: filters?.eventId || "",
       RaceId: filters?.raceId || "",
@@ -181,7 +268,9 @@ function PreTestResultsList({
           type: "success",
         })
       );
+      setConfirmPassAllModalVisible(false);
     }
+    setBtnLoading(false);
   };
 
   const paginationConfig = {
@@ -216,39 +305,17 @@ function PreTestResultsList({
                   _.trimStart(router.pathname, "/"),
                   "Edit"
                 ) && preTestResults?.length > 0 ? (
-                  <Popconfirm
-                    placement="bottom"
-                    title={t("common:popup_confirm_alert_text")}
-                    description={t(
-                      "common:pre_test_results_bulk_fine_confirm_text"
-                    )}
-                    onConfirm={() => handleBulkFine()}
-                    okText={t("common:popup_confirm_ok_text")}
-                    cancelText={t("common:popup_confirm_cancel_text")}
-                    loading={buttonLoader === "loading"}>
-                    <Buttons.Button>
-                      {t("common:button_text_bulk_fine")}
-                    </Buttons.Button>
-                  </Popconfirm>
+                  <Buttons.Button onClick={() => handleBulkFine()}>
+                    {t("common:button_text_bulk_fine")}
+                  </Buttons.Button>
                 ) : null}
                 {useCreateEditDeleteAccess(
                   _.trimStart(router.pathname, "/"),
                   "Edit"
                 ) && preTestResults?.length > 0 ? (
-                  <Popconfirm
-                    placement="bottom"
-                    title={t("common:popup_confirm_alert_text")}
-                    description={t(
-                      "common:pre_test_results_bulk_pass_confirm_text"
-                    )}
-                    onConfirm={() => handlePassAll()}
-                    okText={t("common:popup_confirm_ok_text")}
-                    cancelText={t("common:popup_confirm_cancel_text")}
-                    loading={buttonLoader === "loading"}>
-                    <Buttons.Button>
-                      {t("common:button_text_pass_all")}
-                    </Buttons.Button>
-                  </Popconfirm>
+                  <Buttons.Button onClick={() => handlePassAll()}>
+                    {t("common:button_text_pass_all")}
+                  </Buttons.Button>
                 ) : null}
               </Space>
             }
@@ -272,6 +339,26 @@ function PreTestResultsList({
       </Card>
       <DocumentUpload keyValue={selectedPreTestResult?.Id} docSource="PRT" />
       <DocumentViewer keyValue={selectedPreTestResult?.Id} docSource="PRT" />
+      <PopConfirmModal
+        open={confirmBulkFineModalVisible}
+        loading={false}
+        btnLoading={btnLoading}
+        setOpen={setConfirmBulkFineModalVisible}
+        onClick={() => {
+          handleConfirmBulkFine();
+        }}
+        message={t("common:pre_test_results_bulk_fine_confirm_text")}
+      />
+      <PopConfirmModal
+        open={confirmPassAllModalVisible}
+        loading={false}
+        btnLoading={btnLoading}
+        setOpen={setConfirmPassAllModalVisible}
+        onClick={() => {
+          handleConfirmPassAll();
+        }}
+        message={t("common:pre_test_results_bulk_pass_confirm_text")}
+      />
     </Fragment>
   );
 }

@@ -873,6 +873,8 @@
   "pre_test_result_bulk_pass_success": "You have doing a bulk pass of {{noOfResults}} results. It will take a while to finish this process. Please refresh the grid after sometime.",
   "pre_test_results_bulk_fine_confirm_text": "The fine is going to create for all failed results. Do you confirm?",
   "pre_test_results_bulk_pass_confirm_text": "You are going to make pass all pending result. Do you confirm?",
+  "bread_crumb_title_edit_pre_test_result": "Edit Pre Test Result",
+  "pre_test_update_card_title": "PRE TEST DETAILS - {{testNumber}}",
 
   "__comment_results_summary_page": "Results Summary",
   "bread_crumb_title_results_summary": "Results Summary",
