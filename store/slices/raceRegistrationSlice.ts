@@ -276,7 +276,7 @@ export const unRegisterRace = createAsyncThunk(
   "events/unRegisterRace",
   async (data: any, { dispatch, rejectWithValue }) => {
     try {
-      const response = await axiosInstance.post("Events/UnRegisterRace", data);
+      const response = await axiosInstance.post("Events/unRegisterRace", data);
       if (response?.data?.success) {
         return response?.data;
       }
