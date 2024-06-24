@@ -220,8 +220,8 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
               : null
             : null,
           applicationNumber: !_.isEmpty(ageBreedCheckFilters)
-            ? ageBreedCheckFilters?.microchipNumber !== ""
-              ? ageBreedCheckFilters?.microchipNumber
+            ? ageBreedCheckFilters?.applicationNumber !== ""
+              ? ageBreedCheckFilters?.applicationNumber
               : ""
             : "",
           trainerId: !_.isEmpty(ageBreedCheckFilters)

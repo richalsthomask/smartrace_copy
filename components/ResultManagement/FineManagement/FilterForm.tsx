@@ -178,7 +178,7 @@ function FilterForm() {
         dispatch(
           getFineList({ ...payload, beginIndex: 0, endIndex: 9 }) as any
         );
-        localStorage.setItem("lab_fine_filter", JSON.stringify(payload));
+        sessionStorage.setItem("lab_fine_filter", JSON.stringify(payload));
       }}>
       {({ submitForm, resetForm, setFieldValue, values }) => (
         <Form layout="vertical" autoComplete="off">

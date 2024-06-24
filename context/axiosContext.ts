@@ -17,15 +17,15 @@ export function useAxios() {
 
   const expiryDate =
     typeof window !== "undefined" &&
-    window.localStorage.getItem("tokenExpiryDate");
+    window.sessionStorage.getItem("tokenExpiryDate");
 
   // const isTokenExpired = isPast(
   //   parse(expiryDate, "yyyy/MM/dd HH:mm:ss", new Date())
   // );
 
   if (typeof window !== "undefined") {
-    // Read token for anywhere, in this case directly from localStorage
-    accessToken = window.localStorage.getItem("11d_access_token");
+    // Read token for anywhere, in this case directly from sessionStorage
+    accessToken = window.sessionStorage.getItem("11d_access_token");
   }
 
   const axiosInstance = Axios.create({
@@ -39,7 +39,7 @@ export function useAxios() {
   axiosInstance.interceptors.request.use(
     async (config) => {
       if (typeof window !== "undefined") {
-        accessToken = window.localStorage.getItem("11d_access_token");
+        accessToken = window.sessionStorage.getItem("11d_access_token");
       }
 
       if (accessToken) {
@@ -98,9 +98,9 @@ export function useAxios() {
 //     let refreshToken = null;
 
 //     if (typeof window !== 'undefined') {
-//         // Read token for anywhere, in this case directly from localStorage
-//         accessToken = window.localStorage.getItem(queryKeys?.accessToken);
-//         refreshToken = window.localStorage.getItem(queryKeys?.refreshToken);
+//         // Read token for anywhere, in this case directly from sessionStorage
+//         accessToken = window.sessionStorage.getItem(queryKeys?.accessToken);
+//         refreshToken = window.sessionStorage.getItem(queryKeys?.refreshToken);
 //     }
 
 //     const axios = useMemo(() => {
@@ -116,7 +116,7 @@ export function useAxios() {
 //         //     const requestIntercept = axiosInstance.interceptors.request.use(
 //         //         async (config) => {
 //         //             if (typeof window !== 'undefined') {
-//         //                 accessToken = window.localStorage.getItem(
+//         //                 accessToken = window.sessionStorage.getItem(
 //         //                     queryKeys?.accessToken
 //         //                 );
 //         //             }
@@ -159,7 +159,7 @@ export function useAxios() {
 //         axiosInstance.interceptors.request.use(
 //             async (config) => {
 //                 if (typeof window !== 'undefined') {
-//                     accessToken = window.localStorage.getItem(
+//                     accessToken = window.sessionStorage.getItem(
 //                         queryKeys?.accessToken
 //                     );
 //                 }
@@ -238,8 +238,8 @@ export function useAxios() {
 //       let token = "";
 
 //       if (typeof window !== "undefined") {
-//         // Read token for anywhere, in this case directly from localStorage
-//         token = window.localStorage.getItem("11d_access_token");
+//         // Read token for anywhere, in this case directly from sessionStorage
+//         token = window.sessionStorage.getItem("11d_access_token");
 //       }
 
 //       if (token) {
@@ -261,7 +261,7 @@ export function useAxios() {
 //           // alert("Internet Failure");
 //         }
 //         if (error?.response?.data?.message == "Unauthenticated.") {
-//           window.localStorage.removeItem("11d_access_token");
+//           window.sessionStorage.removeItem("11d_access_token");
 //           window.location.href = "/user/login";
 //         }
 //         // Any status codes that falls outside the range of 2xx cause this function to trigger

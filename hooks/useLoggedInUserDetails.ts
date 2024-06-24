@@ -61,7 +61,7 @@ const useLoggedInUserDetails = () => {
   };
 
   if (typeof window !== "undefined") {
-    menuLayout = window.localStorage.getItem("smart_race_web_menu_layout");
+    menuLayout = window.sessionStorage.getItem("smart_race_web_menu_layout");
     adminDetailsTemp = window.sessionStorage.getItem(
       "smart_race_admin_details"
     );

@@ -61,6 +61,9 @@ function LabResultsList({
 
   const { labResults, labResultsStatus, TotalRecords, filters, buttonLoader } =
     useSelector((state: any) => state.labResult);
+  const { eventListForRace, raceListByEvent, roundListByRace } = useSelector(
+    (state: any) => state.events
+  );
   const { camelsList, participantsList } = useSelector(
     (state: any) => state.common
   );
@@ -69,14 +72,14 @@ function LabResultsList({
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const pageGoToDetails = localStorage.getItem("page_go_to_details");
+      const pageGoToDetails = sessionStorage.getItem("page_go_to_details");
       console.log("page go to details", pageGoToDetails);
       if (pageGoToDetails === "true") {
-        const tempFilter = localStorage.getItem("pre_test_result_filter");
-        const tempParticipantList = localStorage.getItem(
+        const tempFilter = sessionStorage.getItem("lab_result_filter");
+        const tempParticipantList = sessionStorage.getItem(
           "participants_filtered_list"
         );
-        const tempCamelList = localStorage.getItem("camels_filtered_list");
+        const tempCamelList = sessionStorage.getItem("camels_filtered_list");
         if (typeof tempParticipantList === "string") {
           const part = JSON.parse(tempParticipantList);
           dispatch(setFilteredParticipantsList(part));
@@ -97,21 +100,44 @@ function LabResultsList({
         if (!_.isEmpty(filters)) {
           dispatch(getLabResultList(payload) as any);
         }
-        localStorage.removeItem("page_go_to_details");
+        sessionStorage.removeItem("page_go_to_details");
       }
     }
   }, []);
 
   useEffect(() => {
     if (!_.isEmpty(filters)) {
-      localStorage.setItem("lab_result_filter", JSON.stringify(filters));
-      localStorage.setItem(
+      sessionStorage.setItem("lab_result_filter", JSON.stringify(filters));
+      sessionStorage.setItem(
         "participants_filtered_list",
         JSON.stringify(participantsList)
       );
-      localStorage.setItem("camels_filtered_list", JSON.stringify(camelsList));
+      sessionStorage.setItem(
+        "camels_filtered_list",
+        JSON.stringify(camelsList)
+      );
+      sessionStorage.setItem(
+        "events_list_for_race_filtered_list",
+        JSON.stringify(eventListForRace)
+      );
+      sessionStorage.setItem(
+        "race_list_by_event_filtered_list",
+        JSON.stringify(raceListByEvent)
+      );
+      sessionStorage.setItem(
+        "round_list_by_race_filtered_list",
+        JSON.stringify(roundListByRace)
+      );
     }
-  }, [filters, participantsList, camelsList, labResults]);
+  }, [
+    filters,
+    participantsList,
+    camelsList,
+    eventListForRace,
+    raceListByEvent,
+    roundListByRace,
+    labResults,
+  ]);
 
   useEffect(() => {
     if (!_.isEmpty(filters)) {
@@ -154,7 +180,7 @@ function LabResultsList({
   };
 
   const handleTestNoClick = (LabResultId: any) => {
-    localStorage.setItem("page_go_to_details", "true");
+    sessionStorage.setItem("page_go_to_details", "true");
     router.push({
       pathname: "/ResultManagement/LabResults/[LabResultId]",
       query: { LabResultId: LabResultId },

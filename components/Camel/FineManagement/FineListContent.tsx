@@ -49,13 +49,13 @@ function FineListContent({
   useEffect(() => {
     setFetchDataNow(true);
     if (typeof window !== "undefined") {
-      const pageGoToDetails = localStorage.getItem("page_go_to_details");
+      const pageGoToDetails = sessionStorage.getItem("page_go_to_details");
       if (pageGoToDetails === "true") {
-        const tempFilter = localStorage.getItem("camel_fine_filter");
-        const tempParticipantList = localStorage.getItem(
+        const tempFilter = sessionStorage.getItem("camel_fine_filter");
+        const tempParticipantList = sessionStorage.getItem(
           "participants_filtered_list"
         );
-        const tempCamelList = localStorage.getItem("camels_filtered_list");
+        const tempCamelList = sessionStorage.getItem("camels_filtered_list");
         if (typeof tempParticipantList === "string") {
           const part = JSON.parse(tempParticipantList);
           dispatch(setFilteredParticipantsList(part));
@@ -68,26 +68,29 @@ function FineListContent({
           const fil = JSON.parse(tempFilter);
           dispatch(setCamelFilters(fil));
         }
-        localStorage.removeItem("page_go_to_details");
+        sessionStorage.removeItem("page_go_to_details");
       } else {
-        localStorage.removeItem("camel_fine_filter");
+        sessionStorage.removeItem("camel_fine_filter");
       }
     }
   }, []);
 
   useEffect(() => {
     if (!_.isEmpty(camelFilters)) {
-      localStorage.setItem("camel_fine_filter", JSON.stringify(camelFilters));
-      localStorage.setItem(
+      sessionStorage.setItem("camel_fine_filter", JSON.stringify(camelFilters));
+      sessionStorage.setItem(
         "participants_filtered_list",
         JSON.stringify(participantsList)
       );
-      localStorage.setItem("camels_filtered_list", JSON.stringify(camelsList));
+      sessionStorage.setItem(
+        "camels_filtered_list",
+        JSON.stringify(camelsList)
+      );
     }
   }, [camelFilters, participantsList, camelsList]);
 
   const handleRefNoClick = (FineId: any) => {
-    localStorage.setItem("page_go_to_details", "true");
+    sessionStorage.setItem("page_go_to_details", "true");
     router.push({
       pathname: "/Camel/FineSummary/[FineId]",
       query: { FineId: FineId },

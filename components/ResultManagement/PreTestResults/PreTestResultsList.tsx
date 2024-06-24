@@ -74,14 +74,14 @@ function PreTestResultsList({
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const pageGoToDetails = localStorage.getItem("page_go_to_details");
+      const pageGoToDetails = sessionStorage.getItem("page_go_to_details");
       console.log("page go to details", pageGoToDetails);
       if (pageGoToDetails === "true") {
-        const tempFilter = localStorage.getItem("pre_test_result_filter");
-        const tempParticipantList = localStorage.getItem(
+        const tempFilter = sessionStorage.getItem("pre_test_result_filter");
+        const tempParticipantList = sessionStorage.getItem(
           "participants_filtered_list"
         );
-        const tempCamelList = localStorage.getItem("camels_filtered_list");
+        const tempCamelList = sessionStorage.getItem("camels_filtered_list");
         if (typeof tempParticipantList === "string") {
           const part = JSON.parse(tempParticipantList);
           dispatch(setFilteredParticipantsList(part));
@@ -102,26 +102,29 @@ function PreTestResultsList({
         if (!_.isEmpty(filters)) {
           dispatch(getPreTestResultList(payload) as any);
         }
-        localStorage.removeItem("page_go_to_details");
+        sessionStorage.removeItem("page_go_to_details");
       }
     }
   }, []);
 
   useEffect(() => {
     if (!_.isEmpty(filters)) {
-      localStorage.setItem(
+      sessionStorage.setItem(
         "participants_filtered_list",
         JSON.stringify(participantsList)
       );
-      localStorage.setItem("camels_filtered_list", JSON.stringify(camelsList));
-      localStorage.setItem("pre_test_result_filter", JSON.stringify(filters));
+      sessionStorage.setItem(
+        "camels_filtered_list",
+        JSON.stringify(camelsList)
+      );
+      sessionStorage.setItem("pre_test_result_filter", JSON.stringify(filters));
     }
   }, [filters, preTestResults, participantsList, camelsList]);
 
   console.log("pre_test_result_filter", filters);
 
   const handleTestNoClick = (PreTestResultId: any) => {
-    localStorage.setItem("page_go_to_details", "true");
+    sessionStorage.setItem("page_go_to_details", "true");
     router.push({
       pathname: "/ResultManagement/PreTestResults/[PreTestResultId]",
       query: { PreTestResultId: PreTestResultId },

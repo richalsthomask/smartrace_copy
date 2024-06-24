@@ -49,13 +49,13 @@ function FineListContent({
   useEffect(() => {
     setFetchDataNow(true);
     if (typeof window !== "undefined") {
-      const pageGoToDetails = localStorage.getItem("page_go_to_details");
+      const pageGoToDetails = sessionStorage.getItem("page_go_to_details");
       if (pageGoToDetails === "true") {
-        const tempFilter = localStorage.getItem("lab_fine_filter");
-        const tempParticipantList = localStorage.getItem(
+        const tempFilter = sessionStorage.getItem("lab_fine_filter");
+        const tempParticipantList = sessionStorage.getItem(
           "participants_filtered_list"
         );
-        const tempCamelList = localStorage.getItem("camels_filtered_list");
+        const tempCamelList = sessionStorage.getItem("camels_filtered_list");
         if (typeof tempFilter === "string") {
           const fil = JSON.parse(tempFilter);
           dispatch(setFilters(fil));
@@ -68,21 +68,24 @@ function FineListContent({
           const came = JSON.parse(tempCamelList);
           dispatch(setFilteredCamelsList(came));
         }
-        localStorage.removeItem("page_go_to_details");
+        sessionStorage.removeItem("page_go_to_details");
       } else {
-        localStorage.removeItem("lab_fine_filter");
+        sessionStorage.removeItem("lab_fine_filter");
       }
     }
   }, []);
 
   useEffect(() => {
     if (!_.isEmpty(filters)) {
-      localStorage.setItem("lab_fine_filter", JSON.stringify(filters));
-      localStorage.setItem(
+      sessionStorage.setItem("lab_fine_filter", JSON.stringify(filters));
+      sessionStorage.setItem(
         "participants_filtered_list",
         JSON.stringify(participantsList)
       );
-      localStorage.setItem("camels_filtered_list", JSON.stringify(camelsList));
+      sessionStorage.setItem(
+        "camels_filtered_list",
+        JSON.stringify(camelsList)
+      );
     }
   }, [filters, participantsList, camelsList, fineList]);
 
@@ -90,7 +93,7 @@ function FineListContent({
   const [selectedFineId, setSelectedFineId] = useState<any>(null);
 
   const handleRefNoClick = (FineId: any) => {
-    localStorage.setItem("page_go_to_details", "true");
+    sessionStorage.setItem("page_go_to_details", "true");
     router.push({
       pathname: "/ResultManagement/FineSummary/[FineId]",
       query: { FineId: FineId },

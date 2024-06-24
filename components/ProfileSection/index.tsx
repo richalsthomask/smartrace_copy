@@ -31,16 +31,15 @@ function ProfileSection() {
         <Menu.Item
           onClick={() => {
             if (menuLayout === "side_menu") {
-              localStorage.setItem("smart_race_web_menu_layout", "top_menu");
+              sessionStorage.setItem("smart_race_web_menu_layout", "top_menu");
             } else {
-              localStorage.setItem("smart_race_web_menu_layout", "side_menu");
+              sessionStorage.setItem("smart_race_web_menu_layout", "side_menu");
             }
             router.reload();
           }}
           style={{
             fontFamily: "Inter",
-          }}
-        >
+          }}>
           <Space>
             {menuLayout === "side_menu" ? (
               <Icons.TopMenu />
@@ -65,14 +64,12 @@ function ProfileSection() {
               locale={locale}
               prefetch={false}
               hrefLang={locale}
-              href={{ pathname, query: { ...query, langSwitch: "YES" } }}
-            >
+              href={{ pathname, query: { ...query, langSwitch: "YES" } }}>
               <a>
                 <Menu.Item
                   style={{
                     fontFamily: "Inter",
-                  }}
-                >
+                  }}>
                   {locale === "en" ? (
                     <Space>
                       <Icons.English />
@@ -103,8 +100,7 @@ function ProfileSection() {
           }}
           style={{
             fontFamily: "Inter",
-          }}
-        >
+          }}>
           <Space>
             <Icons.Logout />
             {t("common:profile_dropdown_menu_label_logout")}
