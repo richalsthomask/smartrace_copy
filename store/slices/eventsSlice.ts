@@ -992,6 +992,15 @@ const eventsSlice = createSlice({
     resetTemplateDetailList: (state) => {
       state.templateDetailList = [];
     },
+    setFilteredEventListForRace: (state, action) => {
+      state.eventListForRace = action.payload;
+    },
+    setFilteredRaceListByEvent: (state, action) => {
+      state.raceListByEvent = action.payload;
+    },
+    setFilteredRoundListByRace: (state, action) => {
+      state.roundListByRace = action.payload;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -1674,4 +1683,7 @@ export const {
   resetRaceDetail,
   resetRoundDetail,
   resetTemplateDetailList,
+  setFilteredEventListForRace,
+  setFilteredRaceListByEvent,
+  setFilteredRoundListByRace,
 } = eventsSlice.actions;

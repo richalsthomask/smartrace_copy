@@ -39,6 +39,11 @@ import { createNotification } from "../../../store/slices/toastNotificationSlice
 import DocumentUpload from "../../DocumentUpload";
 import DocumentViewer from "../../DocumentViewer";
 import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import {
+  setFilteredEventListForRace,
+  setFilteredRaceListByEvent,
+  setFilteredRoundListByRace,
+} from "../../../store/slices/eventsSlice";
 
 function LabResultsList({
   currentPage,
@@ -59,6 +64,8 @@ function LabResultsList({
   const { t } = useTranslation();
   const dispatch = useDispatch();
 
+  const [fetchDataNow, setFetchDataNow] = useState(false);
+
   const { labResults, labResultsStatus, TotalRecords, filters, buttonLoader } =
     useSelector((state: any) => state.labResult);
   const { eventListForRace, raceListByEvent, roundListByRace } = useSelector(
@@ -71,15 +78,26 @@ function LabResultsList({
   console.log("filters", filters);
 
   useEffect(() => {
+    setFetchDataNow(true);
     if (typeof window !== "undefined") {
       const pageGoToDetails = sessionStorage.getItem("page_go_to_details");
       console.log("page go to details", pageGoToDetails);
       if (pageGoToDetails === "true") {
+        console.log("11");
         const tempFilter = sessionStorage.getItem("lab_result_filter");
         const tempParticipantList = sessionStorage.getItem(
           "participants_filtered_list"
         );
         const tempCamelList = sessionStorage.getItem("camels_filtered_list");
+        const tempEventListForRace = sessionStorage.getItem(
+          "events_list_for_race_filtered_list"
+        );
+        const tempRaceListByEvent = sessionStorage.getItem(
+          "race_list_by_event_filtered_list"
+        );
+        const tempRoundListByRace = sessionStorage.getItem(
+          "round_list_by_race_filtered_list"
+        );
         if (typeof tempParticipantList === "string") {
           const part = JSON.parse(tempParticipantList);
           dispatch(setFilteredParticipantsList(part));
@@ -87,6 +105,18 @@ function LabResultsList({
         if (typeof tempCamelList === "string") {
           const came = JSON.parse(tempCamelList);
           dispatch(setFilteredCamelsList(came));
+        }
+        if (typeof tempEventListForRace === "string") {
+          const evt = JSON.parse(tempEventListForRace);
+          dispatch(setFilteredEventListForRace(evt));
+        }
+        if (typeof tempRaceListByEvent === "string") {
+          const race = JSON.parse(tempRaceListByEvent);
+          dispatch(setFilteredRaceListByEvent(race));
+        }
+        if (typeof tempRoundListByRace === "string") {
+          const evt = JSON.parse(tempRoundListByRace);
+          dispatch(setFilteredRoundListByRace(evt));
         }
         if (typeof tempFilter === "string") {
           const fil = JSON.parse(tempFilter);
@@ -97,9 +127,6 @@ function LabResultsList({
           beginIndex: 0,
           endIndex: 9,
         };
-        if (!_.isEmpty(filters)) {
-          dispatch(getLabResultList(payload) as any);
-        }
         sessionStorage.removeItem("page_go_to_details");
       }
     }
@@ -255,13 +282,14 @@ function LabResultsList({
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);
     setPageSize(pagination.pageSize);
+    setFetchDataNow(true);
   };
 
   useEffect(() => {
-    if (!_.isEmpty(filters)) {
+    if (fetchDataNow) {
       fetchData();
     }
-  }, [currentPage, pageSize]);
+  }, [currentPage, pageSize, fetchDataNow]);
 
   const fetchData = () => {
     // Calculate the beginIndex and endIndex based on the current page and pageSize
@@ -269,13 +297,15 @@ function LabResultsList({
     const endIndex = currentPage * pageSize - 1;
     // Make your API call here with the beginIndex and endIndex
     // Pass any additional parameters required by your API
-    dispatch(
-      getLabResultList({
-        beginIndex: beginIndex,
-        endIndex: endIndex,
-        ...filters,
-      }) as any
-    );
+    if (!_.isEmpty(filters)) {
+      dispatch(
+        getLabResultList({
+          beginIndex: beginIndex,
+          endIndex: endIndex,
+          ...filters,
+        }) as any
+      );
+    }
   };
 
   const paginationConfig = {
