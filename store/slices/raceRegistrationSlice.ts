@@ -305,6 +305,78 @@ export const unRegisterRace = createAsyncThunk(
   }
 );
 
+export const revertRegistrationCancellation = createAsyncThunk(
+  "events/revertRegistrationCancellation",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Events/revertRegistrationCancellation",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const createNewTrophyQualification = createAsyncThunk(
+  "events/createNewTrophyQualification",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Events/createNewTrophyQualification",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
 export const unRegisterCamel = createAsyncThunk(
   "events/unRegisterCamel",
   async (data: any, { dispatch, rejectWithValue }) => {
@@ -344,6 +416,78 @@ export const cancelRegistration = createAsyncThunk(
     try {
       const response = await axiosInstance.post(
         "Events/cancelRegistration",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const sendQualifiedMessage = createAsyncThunk(
+  "events/sendQualifiedMessage",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Events/sendQualifiedMessage",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const sendDisQualifiedMessage = createAsyncThunk(
+  "events/sendDisQualifiedMessage",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Events/sendDisQualifiedMessage",
         data
       );
       if (response?.data?.success) {
@@ -550,6 +694,42 @@ const raceRegistrationSlice = createSlice({
         state.error = action?.payload;
         state.message = action?.payload?.Message;
       })
+      .addCase(revertRegistrationCancellation.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        revertRegistrationCancellation.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        revertRegistrationCancellation.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      )
+      .addCase(createNewTrophyQualification.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        createNewTrophyQualification.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        createNewTrophyQualification.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      )
       .addCase(unRegisterCamel.pending, (state) => {
         state.message = null;
       })
@@ -581,6 +761,42 @@ const raceRegistrationSlice = createSlice({
       )
       .addCase(
         cancelRegistration.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      )
+      .addCase(sendQualifiedMessage.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        sendQualifiedMessage.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        sendQualifiedMessage.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      )
+      .addCase(sendDisQualifiedMessage.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        sendDisQualifiedMessage.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        sendDisQualifiedMessage.rejected,
         (state, action: PayloadAction<any>) => {
           state.error = action?.payload;
           state.message = action?.payload?.Message;

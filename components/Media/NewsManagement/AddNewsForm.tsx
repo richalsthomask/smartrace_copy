@@ -156,6 +156,7 @@ function AddNewsForm() {
                 )}
                 onSelect={(value: any) => {
                   dispatch(getRaceListByEvent({ eventId: value }) as any);
+                  setFieldValue("RaceId", null);
                 }}>
                 {eventListForRace?.map((item: any, index: any) => (
                   <SelectOption.Option

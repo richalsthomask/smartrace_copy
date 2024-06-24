@@ -182,6 +182,7 @@ function TrophyQualificationForm() {
                   placeholder={t("form:qualification_placeholder_EventId")}
                   onSelect={(value: any) => {
                     dispatch(getRaceListByEvent({ eventId: value }) as any);
+                    setFieldValue("RaceId", null);
                   }}>
                   {eventListForRace?.map((item: any, index: any) => (
                     <SelectOption.Option
@@ -206,6 +207,7 @@ function TrophyQualificationForm() {
                   placeholder={t("form:trophy_qualification_placeholder_Race")}
                   onSelect={(value: any) => {
                     dispatch(getRoundListByRace({ raceId: value }) as any);
+                    setFieldValue("RoundId", null);
                   }}>
                   {raceListByEvent?.map((item: any, index: any) => (
                     <SelectOption.Option

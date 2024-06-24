@@ -2,6 +2,8 @@ import FilterForm from "./FilterForm";
 import React, { useState } from "react";
 import RaceRegistrationList from "./RaceRegistrationList";
 import QuickRegistrationFormModal from "./QuickRegistrationFormModal";
+import QualifiedageFormModal from "./QualifiedMessageFormModal";
+import DisqualifiedageFormModal from "./DisqualifiedMessageFormModal";
 
 function RegistrationSummary() {
   const [currentPage, setCurrentPage] = useState(1);
@@ -32,6 +34,8 @@ function RegistrationSummary() {
         selectedRaceId={selectedRaceId}
       />
       <QuickRegistrationFormModal selectedRoundId={selectedRoundId} />
+      <QualifiedageFormModal selectedRoundId={selectedRoundId} />
+      <DisqualifiedageFormModal selectedRoundId={selectedRoundId} />
     </div>
   );
 }

@@ -309,6 +309,7 @@ function FilterForm({
                 onSelect={(value: any) => {
                   setSelectedEventId(value);
                   dispatch(getRaceListByEvent({ eventId: value }) as any);
+                  setFieldValue("raceId", null);
                 }}>
                 {eventListForRace?.map((item: any, index: any) => (
                   <SelectOption.Option
@@ -337,6 +338,7 @@ function FilterForm({
                 onSelect={(value: any) => {
                   setSelectedRaceId(value);
                   dispatch(getRoundListByRace({ raceId: value }) as any);
+                  setFieldValue("roundId", null);
                 }}>
                 {raceListByEvent?.map((item: any, index: any) => (
                   <SelectOption.Option

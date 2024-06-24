@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import {
   formModalToggler,
+  getLocalizedStringByCode,
   getParticipantSearchList,
   resetParticipantSearchList,
 } from "../../../store/slices/commonSlice";
@@ -115,10 +116,19 @@ function QuickRegistrationForm({ selectedRoundId }: { selectedRoundId: any }) {
     setSubmitting(false);
     if (quickRegisterRace.fulfilled.match(resultAction)) {
       resetForm();
+      const messageCode =
+        resultAction?.payload?.data > 0
+          ? "SMR_RCS_REG_MSG_REG_SUCCESS"
+          : "SMR_RCS_REG_MSG_REG_FAILED";
+      const message = await dispatch(
+        getLocalizedStringByCode({ resourceCode: messageCode }) as any
+      );
       dispatch(
         createNotification({
-          message: t("common:race_register_successfully"),
-          type: "success",
+          message:
+            message?.payload?.data || t("common:race_register_successfully"),
+          type:
+            messageCode === "SMR_RCS_REG_MSG_REG_SUCCESS" ? "success" : "error",
         })
       );
       dispatch(formModalToggler(false));

@@ -12,14 +12,21 @@ import {
 import { ENDINDEX } from "../../../lib/constants";
 import { StyledCheckbox } from "../../Camel/AgeCheck/style";
 import _, { debounce } from "lodash";
-import { resetCamelListForRegistration } from "../../../store/slices/raceRegistrationSlice";
+import {
+  getCamelListForRegistration,
+  resetCamelListForRegistration,
+} from "../../../store/slices/raceRegistrationSlice";
 
 function ParticipantSelector({
   setSelectedParticipantId,
   setIsTrainer,
+  selectedRoundId,
+  isTrainer,
 }: {
   setSelectedParticipantId: any;
   setIsTrainer: any;
+  selectedRoundId: any;
+  isTrainer: any;
 }) {
   const dispatch = useDispatch();
   const { t } = useTranslation();
@@ -87,6 +94,15 @@ function ParticipantSelector({
       }}
       onSubmit={(data) => {
         setSelectedParticipantId(data?.ParticipantId);
+        if (selectedRoundId !== "" && !_.isNull(selectedRoundId)) {
+          dispatch(
+            getCamelListForRegistration({
+              participantId: data?.ParticipantId || "",
+              roundId: selectedRoundId,
+              asTrainer: isTrainer ? "True" : "False",
+            }) as any
+          );
+        }
       }}>
       {({ submitForm, resetForm, setFieldValue, values }) => (
         <Form layout="vertical">

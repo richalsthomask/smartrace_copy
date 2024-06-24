@@ -177,6 +177,7 @@
   "quick_registration_CamelName_required": "Camel name required",
   "quick_registration_NeckNumber_required": "Neck number required",
   "quick_registration_CamelId_required": "Camel required",
+  "race_qualified_message_message_required": "Message required",
 
   "__comment_news_management": "News Management",
   "news_management_NewsTitle_required": "News title required",

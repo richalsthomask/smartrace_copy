@@ -25,6 +25,8 @@ function RaceRegistration() {
         <ParticipantSelector
           setSelectedParticipantId={setSelectedParticipantId}
           setIsTrainer={setIsTrainer}
+          selectedRoundId={selectedRoundId}
+          isTrainer={isTrainer}
         />
       </Col>
       <Col span={24}>

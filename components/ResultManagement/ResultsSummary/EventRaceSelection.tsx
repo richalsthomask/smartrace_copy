@@ -84,6 +84,7 @@ function EventRaceSelection() {
                 )}
                 onSelect={(value: any) => {
                   dispatch(getRaceListByEvent({ eventId: value }) as any);
+                  setFieldValue("raceId", null);
                 }}>
                 {eventListForRace?.map((item: any, index: any) => (
                   <SelectOption.Option

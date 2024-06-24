@@ -17,11 +17,15 @@ import Table from "../../../components/CustomTable";
 import { ITEMS_PER_PAGE } from "../../../lib/constants";
 import Buttons from "../../Buttons";
 import {
+  formModalThreeToggler,
   formModalToggler,
+  formModalTwoToggler,
   getLocalizedStringByCode,
 } from "../../../store/slices/commonSlice";
 import {
+  createNewTrophyQualification,
   getRaceRegistrationList,
+  revertRegistrationCancellation,
   unRegisterRace,
 } from "../../../store/slices/raceRegistrationSlice";
 import _ from "lodash";
@@ -52,16 +56,32 @@ function RaceRegistrationList({
 
   const { raceRegistrations, fetchingStatus, TotalRecords, filters } =
     useSelector((state: any) => state.raceRegistrations);
+  const { localizedStringByCode, localizedStringByCodeStatus } = useSelector(
+    (state: any) => state.common
+  );
 
-  const [recordToDelete, setRecordToDelete] = useState(null);
+  const [recordToDelete, setRecordToDelete] = useState<any>(null);
   const [btnLoading, setBtnLoading] = useState(false);
   const [
     confirmRaceUnRegistrationModalVisible,
     setConfirmRaceUnRegistrationModalVisible,
   ] = useState(false);
+  const [
+    confirmRaceRevertRegistrationModalVisible,
+    setConfirmRaceRevertRegistrationModalVisible,
+  ] = useState(false);
+  const [
+    confirmRaceQualificationRegistrationModalVisible,
+    setConfirmRaceQualificationRegistrationModalVisible,
+  ] = useState(false);
 
   const handleUnRegistration = async (camel: any) => {
     setConfirmRaceUnRegistrationModalVisible(true);
+    await dispatch(
+      getLocalizedStringByCode({
+        resourceCode: "SMR_RCS_RGS_CFM_REG_CANCEL",
+      }) as any
+    );
     setRecordToDelete(camel?.Id);
   };
 
@@ -73,6 +93,8 @@ function RaceRegistrationList({
       }) as any
     );
     if (unRegisterRace.fulfilled.match(resultAction)) {
+      setConfirmRaceUnRegistrationModalVisible(false);
+
       const messageCode =
         resultAction?.payload?.data == -1
           ? "SMR_RCS_REG_MSG_RESULT_EXIST"
@@ -95,7 +117,102 @@ function RaceRegistrationList({
               : "warning",
         })
       );
+      fetchData();
+    }
+    setBtnLoading(false);
+  };
+
+  const handleRevertRegistrationCancellation = async (camel: any) => {
+    setConfirmRaceRevertRegistrationModalVisible(true);
+    await dispatch(
+      getLocalizedStringByCode({
+        resourceCode: "SMR_RCS_RGS_CFM_REG_REVERT",
+      }) as any
+    );
+    setRecordToDelete(camel?.Id);
+  };
+
+  const handleConfirmRevertRegistrationCancellation = async () => {
+    setBtnLoading(true);
+    const resultAction = await dispatch(
+      revertRegistrationCancellation({
+        Id: recordToDelete,
+      }) as any
+    );
+    if (revertRegistrationCancellation.fulfilled.match(resultAction)) {
       setConfirmRaceUnRegistrationModalVisible(false);
+      const messageCode =
+        resultAction?.payload?.data == -1
+          ? "SMR_RCS_REG_MSG_RESULT_EXIST"
+          : resultAction?.payload?.data == 0
+          ? "SMR_RCS_REG_MSG_UNREG_FAILED"
+          : "SMR_RCS_REG_MSG_UNREG_SUCCESS";
+      const message = await dispatch(
+        getLocalizedStringByCode({ resourceCode: messageCode }) as any
+      );
+      dispatch(
+        createNotification({
+          message:
+            message?.payload?.data ||
+            t("common:race_registration_successfully"),
+          type:
+            messageCode === "SMR_RCS_REG_MSG_UNREG_SUCCESS"
+              ? "success"
+              : messageCode === "SMR_RCS_REG_MSG_UNREG_FAILED"
+              ? "error"
+              : "warning",
+        })
+      );
+      fetchData();
+    }
+    setBtnLoading(false);
+  };
+
+  const handleCreateNewTrophyQualification = async (camel: any) => {
+    setConfirmRaceQualificationRegistrationModalVisible(true);
+    await dispatch(
+      getLocalizedStringByCode({
+        resourceCode: "SMR_RCS_RGS_CFM_REG_TRP_QUALIFICATION",
+      }) as any
+    );
+    setRecordToDelete(camel);
+  };
+
+  const handleCofirmCreateNewTrophyQualification = async () => {
+    setBtnLoading(true);
+    const resultAction = await dispatch(
+      createNewTrophyQualification({
+        CamelId: recordToDelete?.Camel?.Id,
+        RoundId: recordToDelete?.Round?.IdLong,
+      }) as any
+    );
+    if (createNewTrophyQualification.fulfilled.match(resultAction)) {
+      setConfirmRaceQualificationRegistrationModalVisible(false);
+      const messageCode =
+        resultAction?.payload?.data < 0
+          ? "SMR_RCS_REG_MSG_QLF_EXIST"
+          : resultAction?.payload?.data == 0
+          ? "SMR_RCS_REG_MSG_QLF_FAILED"
+          : resultAction?.payload?.data > 0
+          ? "SMR_RCS_REG_MSG_QLF_SUCCESS"
+          : "";
+      const message = await dispatch(
+        getLocalizedStringByCode({ resourceCode: messageCode }) as any
+      );
+      dispatch(
+        createNotification({
+          message:
+            message?.payload?.data ||
+            t("common:race_registration_successfully"),
+          type:
+            messageCode === "SMR_RCS_REG_MSG_QLF_SUCCESS"
+              ? "success"
+              : messageCode === "SMR_RCS_REG_MSG_QLF_FAILED"
+              ? "error"
+              : "warning",
+        })
+      );
+      fetchData();
     }
     setBtnLoading(false);
   };
@@ -105,7 +222,9 @@ function RaceRegistrationList({
       t,
       router?.locale,
       router?.pathname,
-      handleUnRegistration
+      handleUnRegistration,
+      handleRevertRegistrationCancellation,
+      handleCreateNewTrophyQualification
     )
   );
 
@@ -157,6 +276,15 @@ function RaceRegistrationList({
     );
   };
 
+  const rowClassName = (record: any) => {
+    if (!record?.IsTrophyQualified) {
+      return "lab-test-red-row";
+    }
+    if (record?.IsDeleted) {
+      return "reg-test-red-row";
+    }
+  };
+
   return (
     <Fragment>
       <Card
@@ -176,20 +304,68 @@ function RaceRegistrationList({
               router?.locale
             )}
             additionalButtons={
-              useCreateEditDeleteAccess(
-                _.trimStart(router.pathname, "/"),
-                "Create"
-              ) &&
-              selectedRoundId &&
-              selectedEventId &&
-              selectedRaceId ? (
-                <Buttons.Button
-                  onClick={() => {
-                    dispatch(formModalToggler(true));
-                  }}>
-                  {t("common:btn_text_quick_registration")}
-                </Buttons.Button>
-              ) : null
+              <Fragment>
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router.pathname, "/"),
+                  "Create"
+                ) &&
+                selectedRoundId &&
+                selectedEventId &&
+                selectedRaceId &&
+                _.filter(
+                  raceRegistrations,
+                  (raceRegister) => !raceRegister?.IsTrophyQualified
+                )?.length > 0 ? (
+                  <Buttons.Button
+                    onClick={() => {
+                      dispatch(formModalTwoToggler(true));
+                      dispatch(
+                        getLocalizedStringByCode({
+                          resourceCode: "SMR_RCS_RGS_SMS_QUALIFICATION",
+                        }) as any
+                      );
+                    }}>
+                    {t("common:btn_text_send_qualified_message")}
+                  </Buttons.Button>
+                ) : null}
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router.pathname, "/"),
+                  "Create"
+                ) &&
+                selectedRoundId &&
+                selectedEventId &&
+                selectedRaceId &&
+                _.filter(
+                  raceRegistrations,
+                  (raceRegister) => raceRegister?.IsTrophyQualified
+                )?.length > 0 ? (
+                  <Buttons.Button
+                    onClick={() => {
+                      dispatch(formModalThreeToggler(true));
+                      dispatch(
+                        getLocalizedStringByCode({
+                          resourceCode: "SMR_RCS_RGS_SMS_DISQUALIFICATION",
+                        }) as any
+                      );
+                    }}>
+                    {t("common:btn_text_send_dis_qualified_message")}
+                  </Buttons.Button>
+                ) : null}
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router.pathname, "/"),
+                  "Create"
+                ) &&
+                selectedRoundId &&
+                selectedEventId &&
+                selectedRaceId ? (
+                  <Buttons.Button
+                    onClick={() => {
+                      dispatch(formModalToggler(true));
+                    }}>
+                    {t("common:btn_text_quick_registration")}
+                  </Buttons.Button>
+                ) : null}
+              </Fragment>
             }
           />
         }>
@@ -206,18 +382,48 @@ function RaceRegistrationList({
             onChange={handleTableChange}
             rowKey={(row: { Id: any }) => row.Id}
             pagination={paginationConfig}
+            rowClassName={rowClassName}
           />
         )}
       </Card>
       <PopConfirmModal
         open={confirmRaceUnRegistrationModalVisible}
-        loading={false}
+        loading={localizedStringByCodeStatus === "loading"}
         btnLoading={btnLoading}
         setOpen={setConfirmRaceUnRegistrationModalVisible}
         onClick={() => {
           handleConfirmRaceUnRegistration();
         }}
-        message={t("common:regisration_summary_un_register_confirm_text")}
+        message={
+          localizedStringByCode ||
+          t("common:regisration_summary_un_register_confirm_text")
+        }
+      />
+      <PopConfirmModal
+        open={confirmRaceRevertRegistrationModalVisible}
+        loading={localizedStringByCodeStatus === "loading"}
+        btnLoading={btnLoading}
+        setOpen={setConfirmRaceRevertRegistrationModalVisible}
+        onClick={() => {
+          handleConfirmRevertRegistrationCancellation();
+        }}
+        message={
+          localizedStringByCode ||
+          t("common:regisration_summary_revert_register_confirm_text")
+        }
+      />
+      <PopConfirmModal
+        open={confirmRaceQualificationRegistrationModalVisible}
+        loading={localizedStringByCodeStatus === "loading"}
+        btnLoading={btnLoading}
+        setOpen={setConfirmRaceQualificationRegistrationModalVisible}
+        onClick={() => {
+          handleCofirmCreateNewTrophyQualification();
+        }}
+        message={
+          localizedStringByCode ||
+          t("common:regisration_summary_qualification_register_confirm_text")
+        }
       />
     </Fragment>
   );

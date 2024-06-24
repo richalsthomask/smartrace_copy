@@ -182,7 +182,7 @@ function FilterForm() {
         );
         dispatch(setFilters(payload));
       }}>
-      {({ submitForm, resetForm }) => (
+      {({ submitForm, resetForm, setFieldValue }) => (
         <Form autoComplete="off" layout="vertical">
           <Row gutter={[16, 8]}>
             <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
@@ -292,6 +292,7 @@ function FilterForm() {
                 )}
                 onSelect={(value: any) => {
                   dispatch(getRaceListByEvent({ eventId: value }) as any);
+                  setFieldValue("raceId", null);
                 }}>
                 {eventListForRace?.map((item: any, index: any) => (
                   <SelectOption.Option
@@ -319,6 +320,7 @@ function FilterForm() {
                 )}
                 onSelect={(value: any) => {
                   dispatch(getRoundListByRace({ raceId: value }) as any);
+                  setFieldValue("roundId", null);
                 }}>
                 {raceListByEvent?.map((item: any, index: any) => (
                   <SelectOption.Option

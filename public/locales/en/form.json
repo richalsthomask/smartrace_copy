@@ -350,6 +350,8 @@
   "race_quick_registration_placeholder_CamelName": "Enter camel name",
   "race_quick_registration_label_NeckNumber": "Neck Number",
   "race_quick_registration_placeholder_NeckNumber": "Enter neck number",
+  "race_qualified_message_label_message": "Message",
+  "race_qualified_message_placeholder_message": "Enter message",
 
   "__comment_race_result_create_update_result": "Create Update Result",
   "race_result_update_create_result_label_Duration": "Duration",

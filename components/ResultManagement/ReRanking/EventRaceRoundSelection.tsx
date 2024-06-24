@@ -88,6 +88,7 @@ function EventRaceRoundSelection() {
                 )}
                 onSelect={(value: any) => {
                   dispatch(getRaceListByEvent({ eventId: value }) as any);
+                  setFieldValue("raceId", null);
                 }}>
                 {eventListForRace?.map((item: any, index: any) => (
                   <SelectOption.Option
@@ -115,6 +116,7 @@ function EventRaceRoundSelection() {
                 )}
                 onSelect={(value: any) => {
                   dispatch(getRoundListByRace({ raceId: value }) as any);
+                  setFieldValue("roundId", null);
                 }}>
                 {raceListByEvent?.map((item: any, index: any) => (
                   <SelectOption.Option

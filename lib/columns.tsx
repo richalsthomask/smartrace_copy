@@ -4258,7 +4258,9 @@ export let raceRegistrationColumns = (
   t: any,
   locale: any,
   pathname: any,
-  handleUnRegistration: any
+  handleUnRegistration: any,
+  handleRevertRegistrationCancellation: any,
+  handleCreateNewTrophyQualification: any
 ) => [
   {
     title: t("common:age_breed_check_table_column_Event"),
@@ -4425,6 +4427,31 @@ export let raceRegistrationColumns = (
                 handleUnRegistration(record);
               }}>
               <Icons.CloseFilled />
+            </Buttons.Ghost>
+          </Tooltip>
+        ) : null}
+        {useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Delete") &&
+        !record?.IsPublished &&
+        record?.IsDeleted ? (
+          <Tooltip placement="top" title={t("common:table_tooltip_revert")}>
+            <Buttons.Ghost
+              onClick={() => {
+                handleRevertRegistrationCancellation(record);
+              }}>
+              <Icons.Revert />
+            </Buttons.Ghost>
+          </Tooltip>
+        ) : null}
+        {useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Create") &&
+        !record?.IsTrophyQualified ? (
+          <Tooltip
+            placement="top"
+            title={t("common:table_tooltip_qualification")}>
+            <Buttons.Ghost
+              onClick={() => {
+                handleCreateNewTrophyQualification(record);
+              }}>
+              <Icons.Qualification />
             </Buttons.Ghost>
           </Tooltip>
         ) : null}

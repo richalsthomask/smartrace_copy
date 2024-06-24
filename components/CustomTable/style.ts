@@ -35,6 +35,12 @@ export const CustomTableStyled = styled.div`
       color: ${(props) => props.theme.colors.WHITE} !important;
     }
   }
+  .reg-test-red-row {
+    background: ${(props) => props.theme.colors.RED};
+    .ant-table-cell > p {
+      color: ${(props) => props.theme.colors.WHITE} !important;
+    }
+  }
   .blood-urine-test-result-pending {
     background: ${(props) => props.theme.colors.CAFFEINATEDCINNAMON};
     .ant-table-cell > p {
