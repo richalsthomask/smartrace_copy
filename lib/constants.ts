@@ -60,4 +60,6 @@ export const colors = {
   HOLYWHITE: "#f5f5dc",
   CAFFEINATEDCINNAMON: "#cd5c5c",
   LIGHTCYAN: "#e0ffff",
+  LEADGLASS: "#fffbe6",
+  BICYCLEYELLOW: "#ffe58f",
 };

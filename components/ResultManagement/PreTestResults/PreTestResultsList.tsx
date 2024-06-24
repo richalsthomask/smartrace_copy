@@ -40,6 +40,11 @@ import Popconfirm from "../../../components/CustomPopconfirm";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import PopConfirmModal from "../../PopConfirmModal";
 import { getLabSubstanceListByType } from "../../../store/slices/labResultSlice";
+import {
+  setFilteredEventListForRace,
+  setFilteredRaceListByEvent,
+  setFilteredRoundListByRace,
+} from "../../../store/slices/eventsSlice";
 
 function PreTestResultsList({
   currentPage,
@@ -65,7 +70,11 @@ function PreTestResultsList({
     useState(false);
   const [confirmPassAllModalVisible, setConfirmPassAllModalVisible] =
     useState(false);
+  const [fetchDataNow, setFetchDataNow] = useState(false);
 
+  const { eventListForRace, raceListByEvent, roundListByRace } = useSelector(
+    (state: any) => state.events
+  );
   const { preTestResults, preTestResultsStatus, TotalRecords, filters } =
     useSelector((state: any) => state.preTestResult);
   const { camelsList, participantsList } = useSelector(
@@ -73,6 +82,7 @@ function PreTestResultsList({
   );
 
   useEffect(() => {
+    setFetchDataNow(true);
     if (typeof window !== "undefined") {
       const pageGoToDetails = sessionStorage.getItem("page_go_to_details");
       console.log("page go to details", pageGoToDetails);
@@ -82,6 +92,15 @@ function PreTestResultsList({
           "participants_filtered_list"
         );
         const tempCamelList = sessionStorage.getItem("camels_filtered_list");
+        const tempEventListForRace = sessionStorage.getItem(
+          "events_list_for_race_filtered_list"
+        );
+        const tempRaceListByEvent = sessionStorage.getItem(
+          "race_list_by_event_filtered_list"
+        );
+        const tempRoundListByRace = sessionStorage.getItem(
+          "round_list_by_race_filtered_list"
+        );
         if (typeof tempParticipantList === "string") {
           const part = JSON.parse(tempParticipantList);
           dispatch(setFilteredParticipantsList(part));
@@ -90,18 +109,23 @@ function PreTestResultsList({
           const came = JSON.parse(tempCamelList);
           dispatch(setFilteredCamelsList(came));
         }
+        if (typeof tempEventListForRace === "string") {
+          const evt = JSON.parse(tempEventListForRace);
+          dispatch(setFilteredEventListForRace(evt));
+        }
+        if (typeof tempRaceListByEvent === "string") {
+          const race = JSON.parse(tempRaceListByEvent);
+          dispatch(setFilteredRaceListByEvent(race));
+        }
+        if (typeof tempRoundListByRace === "string") {
+          const evt = JSON.parse(tempRoundListByRace);
+          dispatch(setFilteredRoundListByRace(evt));
+        }
         if (typeof tempFilter === "string") {
           let fil = JSON.parse(tempFilter);
           dispatch(setFilters(fil));
         }
-        const payload = {
-          ...filters,
-          beginIndex: 0,
-          endIndex: 9,
-        };
-        if (!_.isEmpty(filters)) {
-          dispatch(getPreTestResultList(payload) as any);
-        }
+
         sessionStorage.removeItem("page_go_to_details");
       }
     }
@@ -109,6 +133,7 @@ function PreTestResultsList({
 
   useEffect(() => {
     if (!_.isEmpty(filters)) {
+      sessionStorage.setItem("pre_test_result_filter", JSON.stringify(filters));
       sessionStorage.setItem(
         "participants_filtered_list",
         JSON.stringify(participantsList)
@@ -117,9 +142,28 @@ function PreTestResultsList({
         "camels_filtered_list",
         JSON.stringify(camelsList)
       );
-      sessionStorage.setItem("pre_test_result_filter", JSON.stringify(filters));
+      sessionStorage.setItem(
+        "events_list_for_race_filtered_list",
+        JSON.stringify(eventListForRace)
+      );
+      sessionStorage.setItem(
+        "race_list_by_event_filtered_list",
+        JSON.stringify(raceListByEvent)
+      );
+      sessionStorage.setItem(
+        "round_list_by_race_filtered_list",
+        JSON.stringify(roundListByRace)
+      );
     }
-  }, [filters, preTestResults, participantsList, camelsList]);
+  }, [
+    filters,
+    participantsList,
+    camelsList,
+    eventListForRace,
+    raceListByEvent,
+    roundListByRace,
+    preTestResults,
+  ]);
 
   console.log("pre_test_result_filter", filters);
 
@@ -191,13 +235,14 @@ function PreTestResultsList({
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);
     setPageSize(pagination.pageSize);
+    setFetchDataNow(true);
   };
 
   useEffect(() => {
-    if (!_.isEmpty(filters)) {
+    if (fetchDataNow) {
       fetchData();
     }
-  }, [currentPage, pageSize]);
+  }, [currentPage, pageSize, fetchDataNow]);
 
   const fetchData = () => {
     // Calculate the beginIndex and endIndex based on the current page and pageSize
@@ -205,13 +250,15 @@ function PreTestResultsList({
     const endIndex = currentPage * pageSize - 1;
     // Make your API call here with the beginIndex and endIndex
     // Pass any additional parameters required by your API
-    dispatch(
-      getPreTestResultList({
-        beginIndex: beginIndex,
-        endIndex: endIndex,
-        ...filters,
-      }) as any
-    );
+    if (!_.isEmpty(filters)) {
+      dispatch(
+        getPreTestResultList({
+          beginIndex: beginIndex,
+          endIndex: endIndex,
+          ...filters,
+        }) as any
+      );
+    }
   };
 
   const handleBulkFine = async () => {
