@@ -2201,34 +2201,40 @@ export let proofingRequestColumns = (
     key: "Action",
     render: (text: any, record: any, index: any) => (
       <Space>
-        <Tooltip placement="top" title={t("common:table_tooltip_print")}>
-          <Buttons.Ghost onClick={() => {}}>
-            <Icons.CPU />
-          </Buttons.Ghost>
-        </Tooltip>
-        <Tooltip placement="top" title={t("common:table_tooltip_cancel")}>
-          <Popconfirm
-            placement="bottom"
-            title={t("common:popup_confirm_alert_text")}
-            description={t("common:proofing_request_cancel_confirm_text")}
-            onConfirm={() =>
-              handleProofingRequestCancel({
-                ProofType: record?.ProofType,
-                AppointmentDate: moment(record?.AppointmentDate).format(
-                  "YYYY-MM-DD"
-                ),
-                AppointmentTime: moment(
-                  moment().format("YYYY-MM-DD") + " " + record?.AppointmentTime
-                ).format("HH:mm"),
-                ParticipantId: record?.Participant?.Id,
-              })
-            }
-            okText={t("common:popup_confirm_ok_text")}
-            cancelText={t("common:popup_confirm_cancel_text")}
-            loading={false}>
-            <Icons.CloseCircle />
-          </Popconfirm>
-        </Tooltip>
+        {useCreateEditDeleteAccess(
+          _.trimStart("SupportServices/ProofingMaster", "/"),
+          "Edit"
+        ) ? (
+          <Tooltip placement="top" title={t("common:table_tooltip_print")}>
+            <Buttons.Ghost onClick={() => {}}>
+              <Icons.Print />
+            </Buttons.Ghost>
+          </Tooltip>
+        ) : null}
+        {useCreateEditDeleteAccess(
+          _.trimStart("SupportServices/ProofingMaster", "/"),
+          "Delete"
+        ) ? (
+          <Tooltip placement="top" title={t("common:table_tooltip_cancel")}>
+            <Buttons.Ghost
+              onClick={() =>
+                handleProofingRequestCancel({
+                  ProofType: record?.ProofType,
+                  AppointmentDate: moment(record?.AppointmentDate).format(
+                    "YYYY-MM-DD"
+                  ),
+                  AppointmentTime: moment(
+                    moment().format("YYYY-MM-DD") +
+                      " " +
+                      record?.AppointmentTime
+                  ).format("HH:mm"),
+                  ParticipantId: record?.Participant?.Id,
+                })
+              }>
+              <Icons.CloseCircle />
+            </Buttons.Ghost>
+          </Tooltip>
+        ) : null}
       </Space>
     ),
   },
@@ -2446,6 +2452,18 @@ export let transferRequestColumns = (
     key: "Action",
     render: (text: any, record: any, index: any) => (
       <Space>
+        <Tooltip placement="top" title={t("common:table_tooltip_explore")}>
+          <Icons.ImportDark />
+        </Tooltip>
+      </Space>
+    ),
+  },
+  {
+    title: "",
+    dataIndex: "Action",
+    key: "Action",
+    render: (text: any, record: any, index: any) => (
+      <Space>
         {record?.RequestStatus === 2 ? (
           <Tooltip placement="top" title={t("common:table_tooltip_verify")}>
             <Buttons.Ghost
@@ -2456,9 +2474,6 @@ export let transferRequestColumns = (
             </Buttons.Ghost>
           </Tooltip>
         ) : null}
-        <Tooltip placement="top" title={t("common:table_tooltip_explore")}>
-          <Icons.ImportDark />
-        </Tooltip>
       </Space>
     ),
   },
@@ -2511,7 +2526,12 @@ export let transferRequestAdditionalColumns = (t: any, locale: any) => [
   },
 ];
 
-export let renewalRequestColumns = (t: any, locale: any) => [
+export let renewalRequestColumns = (
+  t: any,
+  locale: any,
+  pathname: any,
+  handleVerify: any
+) => [
   {
     title: t("common:renewal_request_table_column_RenewalReference"),
     dataIndex: "RenewalReference",
@@ -2621,6 +2641,20 @@ export let renewalRequestColumns = (t: any, locale: any) => [
     render: (text: any, record: any, index: any) => (
       <TableBlackText noWrap={false}>{text || "-"}</TableBlackText>
     ),
+  },
+  {
+    title: "",
+    dataIndex: "action",
+    key: "Action",
+    render: (text: any, record: any, index: any) =>
+      useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Edit") &&
+      record?.RenewalStatus == 2 ? (
+        <Tooltip placement="top" title={t("common:table_tooltip_verify")}>
+          <Buttons.Ghost onClick={() => handleVerify(record?.RoundId)}>
+            <Icons.CircleTick />
+          </Buttons.Ghost>
+        </Tooltip>
+      ) : null,
   },
 ];
 

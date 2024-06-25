@@ -12,74 +12,25 @@ import { colors } from "../../../lib/constants";
 import Image from "next/image";
 
 function RegistrationSummary() {
-  const dispatch = useDispatch();
-
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [selectedRoundId, setSelectedRoundId] = useState(null);
   const [selectedEventId, setSelectedEventId] = useState(null);
   const [selectedRaceId, setSelectedRaceId] = useState(null);
-  const [messageCount, setMessageCount] = useState(0);
-  const [messageTemplate, setMessageTemplate] = useState<any>(null);
 
-  const { raceRegistrations, fetchingStatus, TotalRecords, filters } =
-    useSelector((state: any) => state.raceRegistrations);
-  const { localizedStringByCode, localizedStringByCodeStatus } = useSelector(
-    (state: any) => state.common
+  const { QualificationMessage, fetchingStatus } = useSelector(
+    (state: any) => state.raceRegistrations
   );
 
-  useEffect(() => {
-    if (
-      fetchingStatus === "succeeded" &&
-      raceRegistrations?.length > 0 &&
-      selectedRoundId
-    ) {
-      const TrophyQualificationRequired =
-        _.filter(
-          raceRegistrations,
-          (raceRegister) => raceRegister?.IsTrophyQualified
-        )?.length > 0;
-      if (TrophyQualificationRequired) {
-        if (
-          _.filter(
-            raceRegistrations,
-            (raceRegister) => !raceRegister?.IsTrophyQualified
-          )?.length > 0
-        ) {
-          const MessageCount =
-            raceRegistrations[0]?.Round?.TrophyQuaMessageCount;
-          if (MessageCount > 0) {
-            dispatch(
-              getLocalizedStringByCode({
-                resourceCode: "SMR_RCS_RGS_MSG_ALREADY_SEND",
-              }) as any
-            );
-            setMessageCount(MessageCount);
-          }
-        }
-      }
-    }
-  }, [fetchingStatus, raceRegistrations, selectedRoundId, ,]);
-
-  useEffect(() => {
-    if (localizedStringByCodeStatus === "succeeded" && localizedStringByCode) {
-      const messageTemplate = localizedStringByCode;
-      const message = messageTemplate.replace("#MessageCount#", messageCount);
-      console.log("message", message);
-      setMessageTemplate(message);
-    }
-  }, [localizedStringByCode, localizedStringByCodeStatus]);
-
-  console.log("localizedStringByCode", localizedStringByCode);
   return (
     <div>
       <div
         style={{
           marginBottom: "10px",
         }}>
-        {messageCount > 0 ? (
+        {QualificationMessage ? (
           <Fragment>
-            {localizedStringByCodeStatus === "loading" ? (
+            {fetchingStatus === "loading" ? (
               <div
                 style={{
                   width: "100%",
@@ -103,7 +54,7 @@ function RegistrationSummary() {
             ) : (
               <Alert
                 style={{ marginBottom: "20px" }}
-                message={messageTemplate}
+                message={QualificationMessage}
                 type="warning"
               />
             )}

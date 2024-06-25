@@ -25,6 +25,7 @@ import {
 import TransferVerifyFormModal from "./TransferVerifyFormModal";
 import TransferRequestConfigurationModal from "./TransferRequestConfigurationModal";
 import _ from "lodash";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
 
 function TransferRequestContent({
   currentPage,
@@ -56,8 +57,6 @@ function TransferRequestContent({
   const [columns, setColumns] = useState(
     transferRequestColumns(t, router?.locale, handleVerificationClick)
   );
-
-  const [countItems, setcountItems] = useState([]);
 
   const {
     fetchingStatus,
@@ -102,7 +101,7 @@ function TransferRequestContent({
   };
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
-    setCurrentPage(pagination);
+    setCurrentPage(pagination.current);
     setPageSize(pagination.pageSize);
   };
 
@@ -116,13 +115,18 @@ function TransferRequestContent({
 
   return (
     <Fragment>
-      <CountContent
-        items={transferRequestDashboardCounts}
-        selectedCountItem={selectedTransferName}
-        setSelectedCountItem={setSelectedTransferName}
-        countType="transfer"
-        loading={transferRequestDashboardCountsFetchingStatus === "loading"}
-      />
+      {useCreateEditDeleteAccess(
+        _.trimStart("SupportServices/TransferRequest", "/"),
+        "View"
+      ) ? (
+        <CountContent
+          items={transferRequestDashboardCounts}
+          selectedCountItem={selectedTransferName}
+          setSelectedCountItem={setSelectedTransferName}
+          countType="transfer"
+          loading={transferRequestDashboardCountsFetchingStatus === "loading"}
+        />
+      ) : null}
       <ExtraContentContainer>
         <ExtraContent
           columns={columns}
@@ -157,6 +161,8 @@ function TransferRequestContent({
           rowKey={(row: any) => row.Id + "-" + row.ProofingRefernce}
           dataSource={transferRequests}
           pagination={paginationConfig}
+          currentPage={currentPage}
+          onChange={handleTableChange}
         />
       )}
       <TransferVerifyFormModal

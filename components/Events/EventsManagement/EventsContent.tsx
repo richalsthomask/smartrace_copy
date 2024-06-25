@@ -123,7 +123,6 @@ function EventsContent({
     const endIndex = currentPage * pageSize - 1;
     // Make your API call here with the beginIndex and endIndex
     // Pass any additional parameters required by your API
-
     dispatch(
       getEventsList({
         beginIndex: beginIndex,

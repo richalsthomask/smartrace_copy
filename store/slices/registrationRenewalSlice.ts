@@ -1,6 +1,19 @@
 import axiosInstance from "../../apis";
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { createNotification } from "./toastNotificationSlice";
+import { logError } from "./errorLogSlice";
+
+let adminDetails: any;
+if (typeof window !== "undefined") {
+  try {
+    adminDetails = window.sessionStorage.getItem("smart_race_admin_details");
+    if (typeof adminDetails === "string") {
+      adminDetails = JSON.parse(adminDetails);
+    }
+  } catch (e) {
+    adminDetails = null;
+  }
+}
 
 // Define a type for the slice state
 export interface RegistrationRenewalState {
@@ -54,6 +67,39 @@ export const getRenewalDashBoard = createAsyncThunk(
   }
 );
 
+export const verifyResult = createAsyncThunk(
+  "registrationRenewal/verifyResult",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post("Services/verifyResult", data);
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
 const registrationRenewalSlice = createSlice({
   name: "registrationRenewal",
   initialState,
@@ -96,6 +142,21 @@ const registrationRenewalSlice = createSlice({
       )
       .addCase(getRenewalDashBoard.rejected, (state) => {
         state.registrationRenewalDashboardCountsFetchingStatus = "failed";
+      })
+      .addCase(verifyResult.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        verifyResult.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(verifyResult.rejected, (state, action: PayloadAction<any>) => {
+        state.error = action?.payload;
+        state.message = action?.payload?.Message;
       });
   },
 });

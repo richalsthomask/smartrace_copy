@@ -173,6 +173,13 @@
   "tarsis_schedule_placeholder_Amount": "ادخل المبلغ",
   "tarsis_schedule_label_AllowedAges": "السن المسموح",
   "tarsis_schedule_label_Locations": "اختر الموقع",
+  "tarsis_schedule_label_ADInvoiceNumber": "رقم الفاتورة",
+  "tarsis_schedule_placeholder_ADInvoiceNumber": "أدخل رقم الفاتورة",
+  "tarsis_schedule_label_ADCamelId": "معرف الجمل",
+  "tarsis_schedule_placeholder_ADCamelId": "أدخل معرف الجمل",
+  "race_qualified_message_label_message": "الرسالة",
+  "race_qualified_message_placeholder_message": "أدخل الرسالة",
+  "lab_test_update_label_ADContactNumber": "رقم الاتصال بأبوظبي",
 
   "__comment_service_proofing_configuration": "إعدادات التثبيت",
   "proofing_configuration_label_proofing_type": "نوع التثبيت",

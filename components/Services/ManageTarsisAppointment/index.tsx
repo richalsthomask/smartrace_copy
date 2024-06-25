@@ -172,6 +172,9 @@ function ManageTarsisAppointment({
     }
   }, [currentPage, pageSize]);
 
+  console.log("current page: ", currentPage);
+  console.log("current pageSize: ", pageSize);
+
   const fetchData = () => {
     // Calculate the beginIndex and endIndex based on the current page and pageSize
     const beginIndex = (currentPage - 1) * pageSize;
@@ -188,7 +191,8 @@ function ManageTarsisAppointment({
   };
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
-    setCurrentPage(pagination);
+    console.log("pagination: ", pagination);
+    setCurrentPage(pagination.current);
     setPageSize(pagination.pageSize);
   };
 
@@ -290,6 +294,8 @@ function ManageTarsisAppointment({
           pagination={paginationConfig}
           rowKey={(row: any) => row?.Id}
           dataSource={tarsisAppointments}
+          currentPage={currentPage}
+          onChange={handleTableChange}
         />
       )}
       <ManageScheduleModal />

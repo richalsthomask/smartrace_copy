@@ -32,6 +32,7 @@ export interface RaceRegistrationState {
   raceRegistrationFetchingStatus: string;
   TotalRecords: number;
   message: string | null;
+  QualificationMessage: string | null;
   filters: any;
   error: string | null;
 }
@@ -51,6 +52,7 @@ const initialState: RaceRegistrationState = {
   raceRegistrationFetchingStatus: "idle",
   TotalRecords: 1,
   message: null,
+  QualificationMessage: null,
   filters: {},
   error: null,
 };
@@ -552,6 +554,8 @@ const raceRegistrationSlice = createSlice({
             state.raceRegistrations =
               action?.payload?.data?.RaceRegistrations || [];
             state.TotalRecords = action?.payload?.data?.TotalRecord || 10;
+            state.QualificationMessage =
+              action?.payload?.data?.QualificationMessage;
             state.message = action.payload.message;
           }
         }

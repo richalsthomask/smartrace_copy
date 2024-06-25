@@ -26,7 +26,7 @@ function CountContent({
   const { locale } = useRouter();
 
   return loading ? (
-    <CountContentContainer noPadding={true}>
+    <CountContentContainer noPadding={false}>
       {_.times(4, (index) => (
         <BoxItem active={false}>
           <Image

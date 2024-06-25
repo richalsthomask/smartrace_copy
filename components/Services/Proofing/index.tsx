@@ -31,6 +31,8 @@ import { createNotification } from "../../../store/slices/toastNotificationSlice
 import ProofingCamelsModal from "./ProofingCamelsModal";
 import ProofingConfigurationModal from "./ProofingConfigurationModal";
 import _ from "lodash";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import PopConfirmModal from "../../PopConfirmModal";
 
 function ProofingContent({
   currentPage,
@@ -51,22 +53,41 @@ function ProofingContent({
   const { t } = useTranslation();
   const dispatch = useDispatch();
 
+  const [recordToDelete, setRecordToDelete] = useState<any>(null);
+  const [btnLoading, setBtnLoading] = useState(false);
+  const [
+    confirmProofingRequestCancelModalVisible,
+    setConfirmProofingRequestCancelModalVisible,
+  ] = useState(false);
+
   const handleCamelCountClick = (data: any) => {
     dispatch(formModalFourToggler(true));
     dispatch(getProofingCamels(data) as any);
   };
 
   const handleProofingRequestCancel = async (data: any) => {
-    const resultAction = await dispatch(cancelProofingRequest(data) as any);
+    setRecordToDelete(data);
+    setConfirmProofingRequestCancelModalVisible(true);
+  };
+
+  const handleConfirmProofingRequestCancel = async () => {
+    setBtnLoading(true);
+    const resultAction = await dispatch(
+      cancelProofingRequest(recordToDelete) as any
+    );
     if (cancelProofingRequest.fulfilled.match(resultAction)) {
       fetchData();
       dispatch(
         createNotification({
-          message: t("common:proofing_request_cancelled_success"),
+          message:
+            resultAction?.payload?.message ||
+            t("common:proofing_request_cancelled_success"),
           type: "success",
         })
       );
+      setConfirmProofingRequestCancelModalVisible(false);
     }
+    setBtnLoading(false);
   };
 
   const [columns, setColumns] = useState(
@@ -121,7 +142,7 @@ function ProofingContent({
   };
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
-    setCurrentPage(pagination);
+    setCurrentPage(pagination.current);
     setPageSize(pagination.pageSize);
   };
 
@@ -135,13 +156,18 @@ function ProofingContent({
 
   return (
     <Fragment>
-      <CountContent
-        items={proofingDashboardCounts}
-        selectedCountItem={selectedProofingName}
-        setSelectedCountItem={setSelectedProofingName}
-        countType="proofing"
-        loading={proofingDashboardCountFetching === "loading"}
-      />
+      {useCreateEditDeleteAccess(
+        _.trimStart("SupportServices/ProofingMaster", "/"),
+        "View"
+      ) ? (
+        <CountContent
+          items={proofingDashboardCounts}
+          selectedCountItem={selectedProofingName}
+          setSelectedCountItem={setSelectedProofingName}
+          countType="proofing"
+          loading={proofingDashboardCountFetching === "loading"}
+        />
+      ) : null}
       <ExtraContentContainer>
         <ExtraContent
           columns={columns}
@@ -153,17 +179,22 @@ function ProofingContent({
           )}
           additionalButtons={
             <Fragment>
-              <Buttons.Button
-                filled={false}
-                onClick={() => {
-                  dispatch(formModalFiveToggler(true));
-                  dispatch(getProofingType({}) as any);
-                  dispatch(
-                    getProofingConfigDetails({ proofingType: 1 }) as any
-                  );
-                }}>
-                {t("common:btn_text_configuration")}
-              </Buttons.Button>
+              {useCreateEditDeleteAccess(
+                _.trimStart("SupportServices/ProofingMaster", "/"),
+                "Edit"
+              ) ? (
+                <Buttons.Button
+                  filled={false}
+                  onClick={() => {
+                    dispatch(formModalFiveToggler(true));
+                    dispatch(getProofingType({}) as any);
+                    dispatch(
+                      getProofingConfigDetails({ proofingType: 1 }) as any
+                    );
+                  }}>
+                  {t("common:btn_text_configuration")}
+                </Buttons.Button>
+              ) : null}
             </Fragment>
           }
         />
@@ -179,10 +210,22 @@ function ProofingContent({
           rowKey={(row: any) => row.Id + "-" + row.ProofingRefernce}
           dataSource={proofinRequests}
           pagination={paginationConfig}
+          currentPage={currentPage}
+          onChange={handleTableChange}
         />
       )}
       <ProofingCamelsModal />
       <ProofingConfigurationModal />
+      <PopConfirmModal
+        open={confirmProofingRequestCancelModalVisible}
+        loading={false}
+        btnLoading={btnLoading}
+        setOpen={setConfirmProofingRequestCancelModalVisible}
+        onClick={() => {
+          handleConfirmProofingRequestCancel();
+        }}
+        message={t("common:proofing_request_cancel_confirm_text")}
+      />
     </Fragment>
   );
 }

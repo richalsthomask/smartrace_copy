@@ -49,9 +49,22 @@ function ServicesTabList() {
 
   const { tarsisDashboardCounts, tarsisDashboardCountsFetchingStatus } =
     useSelector((state: any) => state.tarsisAppointment);
+  const { proofingDashboardCountFetching, proofingDashboardCounts } =
+    useSelector((state: any) => state.proofinRequest);
+  const {
+    transferRequestDashboardCountsFetchingStatus,
+    transferRequestDashboardCounts,
+  } = useSelector((state: any) => state.transferRequest);
+  const {
+    registrationRenewalDashboardCounts,
+    registrationRenewalDashboardCountsFetchingStatus,
+  } = useSelector((state: any) => state.registrationRenewal);
 
   useEffect(() => {
     dispatch(getTarsisDashBoard({}) as any);
+    dispatch(getProofingDashBoard({}) as any);
+    dispatch(getTransferDashBoard({}) as any);
+    dispatch(getRenewalDashBoard({}) as any);
     setActiveTabKey(1);
   }, []);
 
@@ -66,7 +79,34 @@ function ServicesTabList() {
         setSelectedTarsisStatusName(selected?.statusId);
       }
     }
-  }, [tarsisDashboardCountsFetchingStatus, tarsisDashboardCounts]);
+    if (proofingDashboardCountFetching === "succeeded") {
+      if (proofingDashboardCounts?.length > 0) {
+        const selected = proofingDashboardCounts[0];
+        setSelectedProofingName(selected?.statusId);
+      }
+    }
+    if (transferRequestDashboardCountsFetchingStatus === "succeeded") {
+      if (transferRequestDashboardCounts?.length > 0) {
+        const selected = transferRequestDashboardCounts[0];
+        setSelectedTransferName(selected?.statusId);
+      }
+    }
+    if (registrationRenewalDashboardCountsFetchingStatus === "succeeded") {
+      if (registrationRenewalDashboardCounts?.length > 0) {
+        const selected = registrationRenewalDashboardCounts[0];
+        setSelectedRenewalName(selected?.statusId);
+      }
+    }
+  }, [
+    tarsisDashboardCountsFetchingStatus,
+    tarsisDashboardCounts,
+    proofingDashboardCountFetching,
+    proofingDashboardCounts,
+    transferRequestDashboardCountsFetchingStatus,
+    transferRequestDashboardCounts,
+    registrationRenewalDashboardCounts,
+    registrationRenewalDashboardCountsFetchingStatus,
+  ]);
 
   useEffect(() => {
     if (activeTabKey === 1) {
@@ -82,39 +122,46 @@ function ServicesTabList() {
       }
     } else if (activeTabKey === 2) {
       setCurrentPageForProofing(1);
-      setSelectedProofingName(1);
-      dispatch(
-        getProofingList({
-          beginIndex: 0,
-          endIndex: 9,
-          type: 1,
-        }) as any
-      );
-      dispatch(getProofingDashBoard({}) as any);
+      if (selectedProofingName) {
+        dispatch(
+          getProofingList({
+            beginIndex: 0,
+            endIndex: 9,
+            type: selectedProofingName,
+          }) as any
+        );
+      }
     } else if (activeTabKey === 3) {
       setCurrentPageForTransfer(1);
-      setSelectedTransferName(1);
-      dispatch(
-        getTransferRequestList({
-          beginIndex: 0,
-          endIndex: 9,
-          status: 1,
-        }) as any
-      );
-      dispatch(getTransferDashBoard({}) as any);
+      if (selectedTransferName) {
+        dispatch(
+          getTransferRequestList({
+            beginIndex: 0,
+            endIndex: 9,
+            status: selectedTransferName,
+          }) as any
+        );
+      }
     } else if (activeTabKey === 4) {
       setCurrentPageForRenewal(1);
-      setSelectedRenewalName(1);
-      dispatch(
-        getRegistrationRenewalList({
-          beginIndex: 0,
-          endIndex: 9,
-          status: 1,
-        }) as any
-      );
-      dispatch(getRenewalDashBoard({}) as any);
+      if (selectedRenewalName) {
+        dispatch(
+          getRegistrationRenewalList({
+            beginIndex: 0,
+            endIndex: 9,
+            status: selectedRenewalName,
+          }) as any
+        );
+      }
     }
-  }, [dispatch, activeTabKey, selectedTarsisStatusName]);
+  }, [
+    dispatch,
+    activeTabKey,
+    selectedTarsisStatusName,
+    selectedProofingName,
+    selectedTransferName,
+    selectedRenewalName,
+  ]);
 
   return (
     <Card

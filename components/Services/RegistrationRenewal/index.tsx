@@ -17,6 +17,8 @@ import { TableLoader } from "../../Loaders";
 import NotFound from "../../NotFound";
 import Table from "../../CustomTable";
 import _ from "lodash";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import PopConfirmModal from "../../PopConfirmModal";
 
 function RegistrationRenewalContent({
   currentPage,
@@ -37,8 +39,28 @@ function RegistrationRenewalContent({
   const { t } = useTranslation();
   const dispatch = useDispatch();
 
+  const [recordToDelete, setRecordToDelete] = useState<any>(null);
+  const [btnLoading, setBtnLoading] = useState(false);
+  const [
+    confirmProofingRequestCancelModalVisible,
+    setConfirmProofingRequestCancelModalVisible,
+  ] = useState(false);
+
+  const handleVerify = async (data: any) => {
+    setRecordToDelete(data);
+    setConfirmProofingRequestCancelModalVisible(true);
+  };
+
+  const handleConfirmVerify = async () => {
+    setBtnLoading(true);
+  };
   const [columns, setColumns] = useState(
-    renewalRequestColumns(t, router?.locale)
+    renewalRequestColumns(
+      t,
+      router?.locale,
+      "SupportServices/ManageRenewal",
+      handleVerify
+    )
   );
 
   const {
@@ -48,8 +70,6 @@ function RegistrationRenewalContent({
     registrationRenewalDashboardCounts,
     registrationRenewalDashboardCountsFetchingStatus,
   } = useSelector((state: any) => state.registrationRenewal);
-
-  const [countItems, setcountItems] = useState([]);
 
   const handleExportClick = () => {
     var date = moment(new Date()).format("DDMMYYYYHHmm");
@@ -91,7 +111,7 @@ function RegistrationRenewalContent({
   };
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
-    setCurrentPage(pagination);
+    setCurrentPage(pagination.current);
     setPageSize(pagination.pageSize);
   };
 
@@ -105,13 +125,20 @@ function RegistrationRenewalContent({
 
   return (
     <Fragment>
-      <CountContent
-        items={registrationRenewalDashboardCounts}
-        selectedCountItem={selectedRenewalName}
-        setSelectedCountItem={setSelectedRenewalName}
-        countType="renewal"
-        loading={registrationRenewalDashboardCountsFetchingStatus === "loading"}
-      />
+      {useCreateEditDeleteAccess(
+        _.trimStart("SupportServices/ManageRenewal", "/"),
+        "View"
+      ) ? (
+        <CountContent
+          items={registrationRenewalDashboardCounts}
+          selectedCountItem={selectedRenewalName}
+          setSelectedCountItem={setSelectedRenewalName}
+          countType="renewal"
+          loading={
+            registrationRenewalDashboardCountsFetchingStatus === "loading"
+          }
+        />
+      ) : null}
       <ExtraContentContainer>
         <ExtraContent
           columns={columns}
@@ -132,8 +159,20 @@ function RegistrationRenewalContent({
           rowKey={(row: any) => row.RenewalId + "-" + row.RenewalReference}
           dataSource={registrationRenewals}
           pagination={paginationConfig}
+          currentPage={currentPage}
+          onChange={handleTableChange}
         />
       )}
+      <PopConfirmModal
+        open={confirmProofingRequestCancelModalVisible}
+        loading={false}
+        btnLoading={btnLoading}
+        setOpen={setConfirmProofingRequestCancelModalVisible}
+        onClick={() => {
+          handleConfirmVerify();
+        }}
+        message={t("common:renewal_verify_confirm_text")}
+      />
     </Fragment>
   );
 }
