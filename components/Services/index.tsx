@@ -28,8 +28,8 @@ import {
 } from "../../store/slices/registrationRenewalSlice";
 
 function ServicesTabList() {
-  const { t } = useTranslation();
   const router = useRouter();
+  const { t } = useTranslation();
   const dispatch = useDispatch();
 
   const [currentPageForTarsis, setCurrentPageForTarsis] = useState(1);

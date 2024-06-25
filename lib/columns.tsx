@@ -8694,3 +8694,75 @@ export let tahjeenHoldResultResultAdditionalColumns = (t: any, locale: any) => [
     ),
   },
 ];
+export let tarsisParticipantTrainerListColumns = (
+  t: any,
+  locale: any,
+  pathname: string,
+  handleDelete: any
+) => [
+  {
+    title: t("common:manage_mobile_users_table_column_participant_number"),
+    dataIndex: "DisplayParticipantNumber",
+    key: "DisplayParticipantNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.Participant?.DisplayParticipantNumber || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:manage_mobile_users_table_column_participant_name"),
+    dataIndex: "ParticipantNameA",
+    key: "ParticipantNameA",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar"
+          ? record?.Participant?.ParticipantNameA ||
+            record?.Participant?.ParticipantNameE
+          : record?.Participant?.ParticipantNameE ||
+            record?.Participant?.ParticipantNameA}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training_camel_details_label_TrainerNumber"),
+    dataIndex: "DisplayParticipantNumber",
+    key: "DisplayParticipantNumber",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {record?.Trainer?.DisplayParticipantNumber || "-"}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: t("common:self_training_camel_details_label_TrainerName"),
+    dataIndex: "ParticipantNameA",
+    key: "ParticipantNameA",
+    render: (text: any, record: any, index: any) => (
+      <TableBlackText noWrap={false}>
+        {locale === "ar"
+          ? record?.Trainer?.ParticipantNameA ||
+            record?.Trainer?.ParticipantNameE
+          : record?.Trainer?.ParticipantNameE ||
+            record?.Trainer?.ParticipantNameA}
+      </TableBlackText>
+    ),
+  },
+  {
+    title: "",
+    dataIndex: "action",
+    key: "action",
+    align: "center",
+    render: (text: any, record: any, index: any) => (
+      <Space size={"middle"}>
+        {useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Delete") ? (
+          <Tooltip placement="top" title={t("common:table_tooltip_delete")}>
+            <Buttons.Ghost onClick={() => handleDelete(record)}>
+              <Icons.Trash />
+            </Buttons.Ghost>
+          </Tooltip>
+        ) : null}
+      </Space>
+    ),
+  },
+];

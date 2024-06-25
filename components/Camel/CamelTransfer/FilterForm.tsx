@@ -148,7 +148,6 @@ function FilterForm() {
         fromOwnerId: null,
         toOwnerId: null,
       }}
-      enableReinitialize
       onSubmit={(data) => {
         const payload = {
           transferType: data?.transferType || "",

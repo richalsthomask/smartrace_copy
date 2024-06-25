@@ -433,6 +433,66 @@ export const activateInactivateSchedule = createAsyncThunk(
   }
 );
 
+export const DeleteTraisisParticipantTrainer = createAsyncThunk(
+  "tarsisAppointment/DeleteTraisisParticipantTrainer",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Services/DeleteTraisisParticipantTrainer",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const CreateTraisisParticipantTrainer = createAsyncThunk(
+  "tarsisAppointment/CreateTraisisParticipantTrainer",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Services/CreateTraisisParticipantTrainer",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
 const tarsisAppointmentSlice = createSlice({
   name: "tarsisAppointment",
   initialState,
@@ -729,7 +789,54 @@ const tarsisAppointmentSlice = createSlice({
       )
       .addCase(getParticipantTrainerList.rejected, (state) => {
         state.tarsisParticipantTrainerListFetchingStatus = "failed";
-      });
+      })
+      .addCase(
+        DeleteTraisisParticipantTrainer.pending,
+        (state, action: PayloadAction<any>) => {
+          state.message = null;
+        }
+      )
+      .addCase(
+        DeleteTraisisParticipantTrainer.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            const Id = action?.meta?.arg?.Id;
+            _.remove(
+              state.tarsisParticipantTrainerList,
+              (participantTrainer) => participantTrainer.Id == Id
+            );
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        DeleteTraisisParticipantTrainer.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      )
+      .addCase(
+        CreateTraisisParticipantTrainer.pending,
+        (state, action: PayloadAction<any>) => {
+          state.message = null;
+        }
+      )
+      .addCase(
+        CreateTraisisParticipantTrainer.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        CreateTraisisParticipantTrainer.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      );
   },
 });
 
