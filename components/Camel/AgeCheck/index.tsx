@@ -99,11 +99,6 @@ function AgeCheckContent() {
     }
   }, []);
 
-  const status1And2Count = _.filter(
-    ageBreedCheckCamels,
-    (camel) => camel.Status === 1 || camel.Status === 2
-  ).length;
-
   useEffect(() => {
     if (!_.isEmpty(filters)) {
       sessionStorage.setItem("age_breed_check_filter", JSON.stringify(filters));
@@ -243,20 +238,7 @@ function AgeCheckContent() {
               t,
               router?.locale
             )}
-            additionalButtons={
-              useCreateEditDeleteAccess(
-                _.trimStart(router.pathname, "/"),
-                "Edit"
-              ) && status1And2Count > 0 ? (
-                <Buttons.Button
-                  onClick={() => {
-                    dispatch(formModalFourToggler(true));
-                    dispatch(generateAgeCheckMessage({}) as any);
-                  }}>
-                  {t("common:btn_text_send_pending_age_check_message")}
-                </Buttons.Button>
-              ) : null
-            }
+            additionalButtons={false}
           />
         }>
         {fetchingStatus === "loading" ? (

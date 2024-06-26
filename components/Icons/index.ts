@@ -65,6 +65,8 @@ import ADInvoiceIcon from "./ADInvoice";
 import ADChipIcon from "./ADChip";
 import PrintIcon from "./Print";
 import QualificationIcon from "./Qualification";
+import RejectIcon from "./Reject";
+import VerifyIcon from "./Verify";
 
 const Icons = {
   CPU: CPUIcon,
@@ -139,6 +141,8 @@ const Icons = {
   ADChip: ADChipIcon,
   Print: PrintIcon,
   Qualification: QualificationIcon,
+  Reject: RejectIcon,
+  Verify: VerifyIcon,
 };
 
 export default Icons;

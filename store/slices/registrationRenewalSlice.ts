@@ -67,11 +67,50 @@ export const getRenewalDashBoard = createAsyncThunk(
   }
 );
 
-export const verifyResult = createAsyncThunk(
-  "registrationRenewal/verifyResult",
+export const verifyRegistrationRenewalRequest = createAsyncThunk(
+  "registrationRenewal/verifyRegistrationRenewalRequest",
   async (data: any, { dispatch, rejectWithValue }) => {
     try {
-      const response = await axiosInstance.post("Services/verifyResult", data);
+      const response = await axiosInstance.post(
+        "Services/verifyRegistrationRenewalRequest",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      dispatch(
+        logError({
+          message: JSON.stringify(response),
+          userName: adminDetails?.UserName,
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
+export const rejectRegistrationRenewalRequest = createAsyncThunk(
+  "registrationRenewal/rejectRegistrationRenewalRequest",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Services/rejectRegistrationRenewalRequest",
+        data
+      );
       if (response?.data?.success) {
         return response?.data;
       }
@@ -143,21 +182,42 @@ const registrationRenewalSlice = createSlice({
       .addCase(getRenewalDashBoard.rejected, (state) => {
         state.registrationRenewalDashboardCountsFetchingStatus = "failed";
       })
-      .addCase(verifyResult.pending, (state) => {
+      .addCase(verifyRegistrationRenewalRequest.pending, (state) => {
         state.message = null;
       })
       .addCase(
-        verifyResult.fulfilled,
+        verifyRegistrationRenewalRequest.fulfilled,
         (state, action: PayloadAction<any, any, any>) => {
           if (action.payload) {
             state.message = action.payload.message;
           }
         }
       )
-      .addCase(verifyResult.rejected, (state, action: PayloadAction<any>) => {
-        state.error = action?.payload;
-        state.message = action?.payload?.Message;
-      });
+      .addCase(
+        verifyRegistrationRenewalRequest.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      )
+      .addCase(rejectRegistrationRenewalRequest.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        rejectRegistrationRenewalRequest.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        rejectRegistrationRenewalRequest.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      );
   },
 });
 

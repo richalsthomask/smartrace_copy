@@ -10,6 +10,8 @@ export interface TransferRequestState {
   transferRequestDashboardCountsFetchingStatus: string;
   transferDocumentList: any[];
   transferDocumentListStatus: string;
+  verifyRejectReasonList: any[];
+  verifyRejectReasonListFetchingStatus: string;
   transferConfig: any;
   transferConfigFetchingStatus: string;
   TotalRecords: number;
@@ -24,6 +26,8 @@ const initialState: TransferRequestState = {
   transferRequestDashboardCountsFetchingStatus: "idle",
   transferDocumentList: [],
   transferDocumentListStatus: "idle",
+  verifyRejectReasonList: [],
+  verifyRejectReasonListFetchingStatus: "idle",
   transferConfig: null,
   transferConfigFetchingStatus: "idle",
   TotalRecords: 1,
@@ -37,6 +41,23 @@ export const getTransferRequestList = createAsyncThunk(
     try {
       const response = await axiosInstance.get(
         "Services/getTransferRequestList",
+        {
+          params,
+        }
+      );
+      return response?.data;
+    } catch (error: any) {
+      throw error; // Rethrow the error to propagate it to the rejected case
+    }
+  }
+);
+
+export const getVerifyRejectReason = createAsyncThunk(
+  "transferRequest/getVerifyRejectReason",
+  async (params: any) => {
+    try {
+      const response = await axiosInstance.get(
+        "Services/getVerifyRejectReason",
         {
           params,
         }
@@ -159,6 +180,36 @@ export const updateTransferConfig = createAsyncThunk(
   }
 );
 
+export const publishRejectTransferRequest = createAsyncThunk(
+  "transferRequest/publishRejectTransferRequest",
+  async (data: any, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        "Services/publishRejectTransferRequest",
+        data
+      );
+      if (response?.data?.success) {
+        return response?.data;
+      }
+      dispatch(
+        createNotification({
+          message: response?.data?.message,
+          type: "error",
+        })
+      );
+      return rejectWithValue(response?.data);
+    } catch (error: any) {
+      dispatch(
+        createNotification({
+          message: error?.response?.data?.ExceptionMessage,
+          type: "error",
+        })
+      );
+      return rejectWithValue(error?.response?.data);
+    }
+  }
+);
+
 const transferRequestSlice = createSlice({
   name: "transferRequest",
   initialState,
@@ -182,6 +233,22 @@ const transferRequestSlice = createSlice({
       )
       .addCase(getTransferRequestList.rejected, (state) => {
         state.fetchingStatus = "failed";
+      })
+      .addCase(getVerifyRejectReason.pending, (state) => {
+        state.verifyRejectReasonListFetchingStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getVerifyRejectReason.fulfilled,
+        (state, action: PayloadAction<any>) => {
+          state.verifyRejectReasonListFetchingStatus = "succeeded";
+          if (action.payload) {
+            state.verifyRejectReasonList = action.payload.data || [];
+          }
+        }
+      )
+      .addCase(getVerifyRejectReason.rejected, (state) => {
+        state.verifyRejectReasonListFetchingStatus = "failed";
       })
       .addCase(getTransferDashBoard.pending, (state) => {
         state.transferRequestDashboardCountsFetchingStatus = "loading";
@@ -266,6 +333,24 @@ const transferRequestSlice = createSlice({
       )
       .addCase(
         updateTransferConfig.rejected,
+        (state, action: PayloadAction<any>) => {
+          state.error = action?.payload;
+          state.message = action?.payload?.Message;
+        }
+      )
+      .addCase(publishRejectTransferRequest.pending, (state) => {
+        state.message = null;
+      })
+      .addCase(
+        publishRejectTransferRequest.fulfilled,
+        (state, action: PayloadAction<any>) => {
+          if (action.payload) {
+            state.message = action.payload.message;
+          }
+        }
+      )
+      .addCase(
+        publishRejectTransferRequest.rejected,
         (state, action: PayloadAction<any>) => {
           state.error = action?.payload;
           state.message = action?.payload?.Message;

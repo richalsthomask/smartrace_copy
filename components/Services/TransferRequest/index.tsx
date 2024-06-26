@@ -16,16 +16,22 @@ import { TableLoader } from "../../Loaders";
 import NotFound from "../../NotFound";
 import Table from "../../../components/CustomTable";
 import { ITEMS_PER_PAGE } from "../../../lib/constants";
-import { getTransferRequestList } from "../../../store/slices/transferRequestSlice";
 import {
+  getTransferRequestList,
+  getVerifyRejectReason,
+} from "../../../store/slices/transferRequestSlice";
+import {
+  formModalElevenToggler,
   formModalSevenToggler,
   formModalSixToggler,
+  getLocalizedStringByCode,
   getTransferRequestType,
 } from "../../../store/slices/commonSlice";
 import TransferVerifyFormModal from "./TransferVerifyFormModal";
 import TransferRequestConfigurationModal from "./TransferRequestConfigurationModal";
 import _ from "lodash";
 import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import TransferRejectFormModal from "./TransferRejectFormModal";
 
 function TransferRequestContent({
   currentPage,
@@ -52,18 +58,40 @@ function TransferRequestContent({
   const handleVerificationClick = (id: any) => {
     dispatch(formModalSixToggler(true));
     setSelectedTransferRequestId(id);
+    dispatch(
+      getLocalizedStringByCode({
+        resourceCode: "SMR_RCS_TRF_CFM__TRANSFER_VERIFY",
+      }) as any
+    );
+  };
+
+  const handleRejectClick = async (id: any) => {
+    setSelectedTransferRequestId(id);
+    dispatch(formModalElevenToggler(true));
+    dispatch(getVerifyRejectReason({}) as any);
+    dispatch(
+      getLocalizedStringByCode({
+        resourceCode: "SMR_RCS_TRF_CFM__TRANSFER_PUBLISH_REJECT",
+      }) as any
+    );
   };
 
   const [columns, setColumns] = useState(
-    transferRequestColumns(t, router?.locale, handleVerificationClick)
+    transferRequestColumns(
+      t,
+      router?.locale,
+      "SupportServices/TransferRequest",
+      handleVerificationClick,
+      handleRejectClick
+    )
   );
 
   const {
     fetchingStatus,
     TotalRecords,
     transferRequests,
-    transferRequestDashboardCountsFetchingStatus,
     transferRequestDashboardCounts,
+    transferRequestDashboardCountsFetchingStatus,
   } = useSelector((state: any) => state.transferRequest);
 
   const handleExportClick = () => {
@@ -166,6 +194,9 @@ function TransferRequestContent({
         />
       )}
       <TransferVerifyFormModal
+        selectedTransferRequestId={selectedTransferRequestId}
+      />
+      <TransferRejectFormModal
         selectedTransferRequestId={selectedTransferRequestId}
       />
       <TransferRequestConfigurationModal />

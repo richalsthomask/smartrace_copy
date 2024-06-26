@@ -18,6 +18,7 @@ function ContentHeader({
   breadCrumbs: [];
   buttonSectionChildren: React.ReactNode;
 }) {
+  console.log("buttonSectionChildren", buttonSectionChildren);
   return (
     <ContentHeaderStyled>
       <TitleSection>

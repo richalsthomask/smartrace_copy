@@ -9,7 +9,10 @@ import {
 import { ITEMS_PER_PAGE } from "../../../lib/constants";
 import { exportTableToExcel } from "../../../lib/exportUtils";
 import moment from "moment";
-import { getRegistrationRenewalList } from "../../../store/slices/registrationRenewalSlice";
+import {
+  getRegistrationRenewalList,
+  verifyRegistrationRenewalRequest,
+} from "../../../store/slices/registrationRenewalSlice";
 import CountContent from "../CountContent";
 import { ExtraContentContainer } from "../style";
 import ExtraContent from "../../Camel/ExtraContent";
@@ -19,6 +22,9 @@ import Table from "../../CustomTable";
 import _ from "lodash";
 import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
 import PopConfirmModal from "../../PopConfirmModal";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
+import { formModalTenToggler } from "../../../store/slices/commonSlice";
+import RegistrationRenewalRejectFormModal from "./RegistrationRenewalRejectFormModal";
 
 function RegistrationRenewalContent({
   currentPage,
@@ -46,20 +52,41 @@ function RegistrationRenewalContent({
     setConfirmProofingRequestCancelModalVisible,
   ] = useState(false);
 
-  const handleVerify = async (data: any) => {
-    setRecordToDelete(data);
+  const handleVerify = async (RenewalId: any) => {
+    setRecordToDelete(RenewalId);
     setConfirmProofingRequestCancelModalVisible(true);
+  };
+
+  const handleReject = async (renewalRequest: any) => {
+    dispatch(formModalTenToggler(true));
+    setRecordToDelete(renewalRequest);
   };
 
   const handleConfirmVerify = async () => {
     setBtnLoading(true);
+    const resultAction = await dispatch(
+      verifyRegistrationRenewalRequest({ RenewalId: recordToDelete }) as any
+    );
+    if (verifyRegistrationRenewalRequest.fulfilled.match(resultAction)) {
+      dispatch(
+        createNotification({
+          message:
+            resultAction?.payload?.message ||
+            t("common:renewal_requests_verify_success"),
+          type: "success",
+        })
+      );
+      setConfirmProofingRequestCancelModalVisible(false);
+    }
+    setBtnLoading(false);
   };
   const [columns, setColumns] = useState(
     renewalRequestColumns(
       t,
       router?.locale,
       "SupportServices/ManageRenewal",
-      handleVerify
+      handleVerify,
+      handleReject
     )
   );
 
@@ -163,6 +190,7 @@ function RegistrationRenewalContent({
           onChange={handleTableChange}
         />
       )}
+      <RegistrationRenewalRejectFormModal recordToDelete={recordToDelete} />
       <PopConfirmModal
         open={confirmProofingRequestCancelModalVisible}
         loading={false}

@@ -61,10 +61,6 @@ function ServicesTabList() {
   } = useSelector((state: any) => state.registrationRenewal);
 
   useEffect(() => {
-    dispatch(getTarsisDashBoard({}) as any);
-    dispatch(getProofingDashBoard({}) as any);
-    dispatch(getTransferDashBoard({}) as any);
-    dispatch(getRenewalDashBoard({}) as any);
     setActiveTabKey(1);
   }, []);
 
@@ -163,6 +159,17 @@ function ServicesTabList() {
     selectedRenewalName,
   ]);
 
+  useEffect(() => {
+    if (activeTabKey === 1) {
+      dispatch(getTarsisDashBoard({}) as any);
+    } else if (activeTabKey === 2) {
+      dispatch(getProofingDashBoard({}) as any);
+    } else if (activeTabKey === 3) {
+      dispatch(getTransferDashBoard({}) as any);
+    } else if (activeTabKey === 4) {
+      dispatch(getRenewalDashBoard({}) as any);
+    }
+  }, [dispatch, activeTabKey]);
   return (
     <Card
       title={

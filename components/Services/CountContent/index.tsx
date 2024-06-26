@@ -45,39 +45,39 @@ function CountContent({
           active={selectedCountItem === item.statusId}
           onClick={() => {
             setSelectedCountItem(item.statusId);
-            if (countType === "tarsis") {
-              dispatch(
-                getTarsisList({
-                  beginIndex: 0,
-                  endIndex: 9,
-                  status: item.statusId,
-                }) as any
-              );
-            } else if (countType === "proofing") {
-              dispatch(
-                getProofingList({
-                  beginIndex: 0,
-                  endIndex: 9,
-                  type: item.statusId,
-                }) as any
-              );
-            } else if (countType === "transfer") {
-              dispatch(
-                getTransferRequestList({
-                  beginIndex: 0,
-                  endIndex: 9,
-                  status: item.statusId,
-                }) as any
-              );
-            } else if (countType === "renewal") {
-              dispatch(
-                getRegistrationRenewalList({
-                  beginIndex: 0,
-                  endIndex: 9,
-                  status: item.statusId,
-                }) as any
-              );
-            }
+            // if (countType === "tarsis") {
+            //   dispatch(
+            //     getTarsisList({
+            //       beginIndex: 0,
+            //       endIndex: 9,
+            //       status: item.statusId,
+            //     }) as any
+            //   );
+            // } else if (countType === "proofing") {
+            //   dispatch(
+            //     getProofingList({
+            //       beginIndex: 0,
+            //       endIndex: 9,
+            //       type: item.statusId,
+            //     }) as any
+            //   );
+            // } else if (countType === "transfer") {
+            //   dispatch(
+            //     getTransferRequestList({
+            //       beginIndex: 0,
+            //       endIndex: 9,
+            //       status: item.statusId,
+            //     }) as any
+            //   );
+            // } else if (countType === "renewal") {
+            //   dispatch(
+            //     getRegistrationRenewalList({
+            //       beginIndex: 0,
+            //       endIndex: 9,
+            //       status: item.statusId,
+            //     }) as any
+            //   );
+            // }
           }}>
           <Value>{item?.dataCount}</Value>
           <Label>

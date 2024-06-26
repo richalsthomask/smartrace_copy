@@ -30,6 +30,7 @@
   "table_tooltip_update_ad_invoice": "تحديث فاتورة أبوظبي",
   "table_tooltip_update_ad_chip": "تحديث شريحة أبوظبي",
   "table_tooltip_qualification": "التأهيل",
+  "table_tooltip_reject": "رفض",
   "price_text_with_value": "{{ price }} درهم",
   "button_text_customize_columns": "تخصيص الأعمدة",
   "button_text_download": "تنزيل",

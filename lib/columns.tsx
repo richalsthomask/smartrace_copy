@@ -2321,7 +2321,9 @@ export let proofingCamelsColumns = (t: any, locale: any) => [
 export let transferRequestColumns = (
   t: any,
   locale: any,
-  handleVerificationClick: any
+  pathname: any,
+  handleVerificationClick: any,
+  handleRejectClick: any
 ) => [
   {
     title: t("common:transfer_request_table_column_RequestReferenceNumber"),
@@ -2464,13 +2466,36 @@ export let transferRequestColumns = (
     key: "Action",
     render: (text: any, record: any, index: any) => (
       <Space>
-        {record?.RequestStatus === 2 ? (
+        {useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Edit") &&
+        (record?.RequestStatus === 1 || record?.RequestStatus === 2) ? (
+          <Tooltip placement="top" title={t("common:table_tooltip_reject")}>
+            <Buttons.Ghost
+              onClick={() => {
+                handleRejectClick(record?.Id);
+              }}>
+              <Icons.Reject />
+            </Buttons.Ghost>
+          </Tooltip>
+        ) : null}
+        {useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Edit") &&
+        record?.RequestStatus === 2 ? (
           <Tooltip placement="top" title={t("common:table_tooltip_verify")}>
             <Buttons.Ghost
               onClick={() => {
-                handleVerificationClick(record?.id);
+                handleVerificationClick(record?.Id);
               }}>
-              <Icons.CircleTick />
+              <Icons.Verify />
+            </Buttons.Ghost>
+          </Tooltip>
+        ) : null}
+        {useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Edit") &&
+        record?.RequestStatus === 6 ? (
+          <Tooltip placement="top" title={t("common:table_tooltip_reject")}>
+            <Buttons.Ghost
+              onClick={() => {
+                handleRejectClick(record?.Id);
+              }}>
+              <Icons.Reject />
             </Buttons.Ghost>
           </Tooltip>
         ) : null}
@@ -2530,7 +2555,8 @@ export let renewalRequestColumns = (
   t: any,
   locale: any,
   pathname: any,
-  handleVerify: any
+  handleVerify: any,
+  handleReject: any
 ) => [
   {
     title: t("common:renewal_request_table_column_RenewalReference"),
@@ -2646,15 +2672,26 @@ export let renewalRequestColumns = (
     title: "",
     dataIndex: "action",
     key: "Action",
-    render: (text: any, record: any, index: any) =>
-      useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Edit") &&
-      record?.RenewalStatus == 2 ? (
-        <Tooltip placement="top" title={t("common:table_tooltip_verify")}>
-          <Buttons.Ghost onClick={() => handleVerify(record?.RoundId)}>
-            <Icons.CircleTick />
-          </Buttons.Ghost>
-        </Tooltip>
-      ) : null,
+    render: (text: any, record: any, index: any) => (
+      <Space>
+        {useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Edit") &&
+        record?.RenewalStatus == 2 ? (
+          <Tooltip placement="top" title={t("common:table_tooltip_verify")}>
+            <Buttons.Ghost onClick={() => handleVerify(record?.RenewalId)}>
+              <Icons.CircleTick />
+            </Buttons.Ghost>
+          </Tooltip>
+        ) : null}
+        {useCreateEditDeleteAccess(_.trimStart(pathname, "/"), "Edit") &&
+        record?.RenewalStatus == 2 ? (
+          <Tooltip placement="top" title={t("common:table_tooltip_reject")}>
+            <Buttons.Ghost onClick={() => handleReject(record)}>
+              <Icons.Reject />
+            </Buttons.Ghost>
+          </Tooltip>
+        ) : null}
+      </Space>
+    ),
   },
 ];
 
