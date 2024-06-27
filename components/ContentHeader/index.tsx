@@ -13,7 +13,7 @@ function ContentHeader({
   buttonSectionChildren,
 }: {
   title: string;
-  subTitle: boolean | string;
+  subTitle: any;
   breadCrumb: boolean;
   breadCrumbs: any;
   buttonSectionChildren: React.ReactNode;
