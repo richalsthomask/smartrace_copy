@@ -57,13 +57,7 @@ function TransferVerifyForm({
       setErrors(resultAction?.payload);
     }
   };
-  console.log(
-    "dsfguisdsdg",
-    _.find(
-      transferRequests,
-      (transferReq) => transferReq?.Id == selectedTransferRequestId
-    )
-  );
+
   return (
     <Formik
       initialValues={{

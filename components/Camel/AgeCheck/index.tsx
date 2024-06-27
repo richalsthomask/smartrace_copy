@@ -13,6 +13,7 @@ import {
   generateAgeCheckMessage,
   getAgeBreedCheckCamels,
   getAgeBreedCheckDashBoard,
+  resetAgeBreedCheckDetails,
   setFilters,
 } from "../../../store/slices/ageBreedCheckSlice";
 import SelectParticipantAndCamel from "../SelectParticipantAndCamel";
@@ -25,6 +26,7 @@ import CardTitle from "../../CustomCard/CardTitle";
 import {
   documentUploadFormToggler,
   documentViewerToggler,
+  formModalFiveToggler,
   formModalFourToggler,
   formModalThreeToggler,
   formModalToggler,
@@ -43,6 +45,8 @@ import AgeCheckFormModal from "./AgeCheckFormModal";
 import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
 import AgeBreedCheckDashboardCountContent from "../AgeBreedCheckDashboardCountContent";
 import SendPendingAgeCheckMessageFormModal from "./SendPendingAgeCheckMessageFormModal";
+import { Space } from "antd";
+import ContentHeader from "../../ContentHeader";
 
 function AgeCheckContent() {
   const router = useRouter();
@@ -54,6 +58,8 @@ function AgeCheckContent() {
   const [fetchDataNow, setFetchDataNow] = useState(false);
   const [selectedAgeBreedCheckId, setSelectedAgeBreedCheckId] =
     useState<any>(null);
+  const [showMessageSendingButton, setShowMessageSendingButton] =
+    useState(false);
 
   const { camelsList, participantsList } = useSelector(
     (state: any) => state.common
@@ -67,7 +73,6 @@ function AgeCheckContent() {
     dispatch(getAgeBreedCheckDashBoard({ checkType: 1 }) as any);
     if (typeof window !== "undefined") {
       const pageGoToDetails = sessionStorage.getItem("page_go_to_details");
-      console.log("page go to details", pageGoToDetails);
       if (pageGoToDetails === "true") {
         const tempFilter = sessionStorage.getItem("age_breed_check_filter");
         const tempParticipantList = sessionStorage.getItem(
@@ -98,6 +103,20 @@ function AgeCheckContent() {
       }
     }
   }, []);
+
+  useEffect(() => {
+    if (fetchingStatus === "succeeded" && ageBreedCheckCamels.length > 0) {
+      const status1And2Count = _.filter(
+        ageBreedCheckCamels,
+        (camel) => camel.Status === 1 || camel.Status === 2
+      ).length;
+      if (status1And2Count > 0) {
+        setShowMessageSendingButton(true);
+      } else {
+        setShowMessageSendingButton(false);
+      }
+    }
+  }, [fetchingStatus, ageBreedCheckCamels]);
 
   useEffect(() => {
     if (!_.isEmpty(filters)) {
@@ -220,6 +239,47 @@ function AgeCheckContent() {
 
   return (
     <Fragment>
+      <ContentHeader
+        title={t("common:camel_management_content_header_title")}
+        subTitle={false}
+        breadCrumb
+        breadCrumbs={[
+          {
+            title: t("common:bread_crumb_title_camel_management"),
+          },
+          {
+            title: t("common:bread_crumb_title_age_check"),
+          },
+        ]}
+        buttonSectionChildren={
+          <Space>
+            {useCreateEditDeleteAccess(
+              _.trimStart(router.pathname, "/"),
+              "Edit"
+            ) && showMessageSendingButton ? (
+              <Buttons.Button
+                onClick={() => {
+                  dispatch(formModalFourToggler(true));
+                  dispatch(generateAgeCheckMessage({}) as any);
+                }}>
+                {t("common:btn_text_send_pending_age_check_message")}
+              </Buttons.Button>
+            ) : null}
+            {useCreateEditDeleteAccess(
+              _.trimStart(router.pathname, "/"),
+              "Create"
+            ) ? (
+              <Buttons.Add
+                onClick={() => {
+                  dispatch(formModalFiveToggler(true));
+                  dispatch(resetAgeBreedCheckDetails());
+                }}>
+                {t("common:btn_text_new_age_check")}
+              </Buttons.Add>
+            ) : null}
+          </Space>
+        }
+      />
       <AgeBreedCheckDashboardCountContent />
       <SelectParticipantAndCamel type="ageCkeck" />
       <Card

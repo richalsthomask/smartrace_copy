@@ -28,35 +28,6 @@ function BreedCheck() {
 
   return (
     <MainLayout>
-      <ContentHeader
-        title={t("common:camel_management_content_header_title")}
-        breadCrumb
-        breadCrumbs={[
-          {
-            title: t("common:bread_crumb_title_camel_management"),
-          },
-          {
-            title: t("common:bread_crumb_title_breed_check"),
-          },
-        ]}
-        buttonSectionChildren={
-          useCreateEditDeleteAccess(
-            _.trimStart(router.pathname, "/"),
-            "Create"
-          ) ? (
-            <Buttons.Add
-              onClick={() => {
-                dispatch(resetAgeBreedCheckDetails());
-                dispatch(formModalFiveToggler(true));
-                // router.push({
-                //   pathname: "/Camel/BreedCheck/NewBreedCheck",
-                // });
-              }}>
-              {t("common:btn_text_new_breed_check")}
-            </Buttons.Add>
-          ) : null
-        }
-      />
       <BreedCheckContent />
     </MainLayout>
   );

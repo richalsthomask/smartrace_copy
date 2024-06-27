@@ -66,7 +66,7 @@ function UrineTestResultUpdateForm({
       setErrors(resultAction?.payload);
     }
   };
-  console.log("selectedPreTestResult", selectedPreTestResult);
+
   return (
     <Formik
       initialValues={{

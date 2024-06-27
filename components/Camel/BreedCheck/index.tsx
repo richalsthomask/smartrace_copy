@@ -21,6 +21,7 @@ import CancelBreedCheckFormModal from "./CancelBreedCheckFormModal";
 import {
   documentUploadFormToggler,
   documentViewerToggler,
+  formModalFiveToggler,
   formModalFourToggler,
   formModalThreeToggler,
   formModalToggler,
@@ -32,6 +33,7 @@ import {
   generateBreedCheckMessage,
   getAgeBreedCheckCamels,
   getAgeBreedCheckDashBoard,
+  resetAgeBreedCheckDetails,
   setFilters,
 } from "../../../store/slices/ageBreedCheckSlice";
 import _ from "lodash";
@@ -43,6 +45,8 @@ import DocumentViewer from "../../DocumentViewer";
 import BreedCheckFormModal from "./BreedCheckFormModal";
 import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
 import AgeBreedCheckDashboardCountContent from "../AgeBreedCheckDashboardCountContent";
+import ContentHeader from "../../ContentHeader";
+import { Space } from "antd";
 
 function BreedCheck() {
   const router = useRouter();
@@ -224,6 +228,50 @@ function BreedCheck() {
 
   return (
     <Fragment>
+      <ContentHeader
+        subTitle={false}
+        title={t("common:camel_management_content_header_title")}
+        breadCrumb
+        breadCrumbs={[
+          {
+            title: t("common:bread_crumb_title_camel_management"),
+          },
+          {
+            title: t("common:bread_crumb_title_breed_check"),
+          },
+        ]}
+        buttonSectionChildren={
+          <Space>
+            {useCreateEditDeleteAccess(
+              _.trimStart(router.pathname, "/"),
+              "Edit"
+            ) && status1And2Count > 0 ? (
+              <Buttons.Button
+                onClick={() => {
+                  dispatch(formModalFourToggler(true));
+                  dispatch(generateBreedCheckMessage({}) as any);
+                }}>
+                {t("common:btn_text_send_pending_breed_check_message")}
+              </Buttons.Button>
+            ) : null}
+            {useCreateEditDeleteAccess(
+              _.trimStart(router.pathname, "/"),
+              "Create"
+            ) ? (
+              <Buttons.Add
+                onClick={() => {
+                  dispatch(resetAgeBreedCheckDetails());
+                  dispatch(formModalFiveToggler(true));
+                  // router.push({
+                  //   pathname: "/Camel/BreedCheck/NewBreedCheck",
+                  // });
+                }}>
+                {t("common:btn_text_new_breed_check")}
+              </Buttons.Add>
+            ) : null}
+          </Space>
+        }
+      />
       <AgeBreedCheckDashboardCountContent />
       <SelectParticipantAndCamel type="breedCkeck" />
       <Card
@@ -242,20 +290,7 @@ function BreedCheck() {
               t,
               router?.locale
             )}
-            additionalButtons={
-              useCreateEditDeleteAccess(
-                _.trimStart(router.pathname, "/"),
-                "Edit"
-              ) && status1And2Count > 0 ? (
-                <Buttons.Button
-                  onClick={() => {
-                    dispatch(formModalFourToggler(true));
-                    dispatch(generateBreedCheckMessage({}) as any);
-                  }}>
-                  {t("common:btn_text_send_pending_breed_check_message")}
-                </Buttons.Button>
-              ) : null
-            }
+            additionalButtons={false}
           />
         }>
         {fetchingStatus === "loading" ? (

@@ -85,7 +85,6 @@ function PreTestResultsList({
     setFetchDataNow(true);
     if (typeof window !== "undefined") {
       const pageGoToDetails = sessionStorage.getItem("page_go_to_details");
-      console.log("page go to details", pageGoToDetails);
       if (pageGoToDetails === "true") {
         const tempFilter = sessionStorage.getItem("pre_test_result_filter");
         const tempParticipantList = sessionStorage.getItem(
@@ -164,8 +163,6 @@ function PreTestResultsList({
     roundListByRace,
     preTestResults,
   ]);
-
-  console.log("pre_test_result_filter", filters);
 
   const handleTestNoClick = (PreTestResultId: any) => {
     sessionStorage.setItem("page_go_to_details", "true");

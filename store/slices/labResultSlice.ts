@@ -231,7 +231,6 @@ const labResultSlice = createSlice({
   initialState,
   reducers: {
     setFilters: (state, action) => {
-      console.log("action", action);
       state.filters = action?.payload;
     },
     resetLabResults: (state) => {

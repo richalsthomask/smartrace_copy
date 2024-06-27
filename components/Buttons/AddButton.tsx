@@ -3,7 +3,14 @@ import Icons from "../Icons";
 import { Button } from "antd";
 import { colors } from "../../lib/constants";
 
-function AddButton({ children, ...props }: { children: React.ReactNode }) {
+function AddButton({
+  children,
+  onClick,
+  ...props
+}: {
+  children: React.ReactNode;
+  onClick: any;
+}) {
   return (
     <Button
       {...props}
@@ -21,8 +28,7 @@ function AddButton({ children, ...props }: { children: React.ReactNode }) {
         background: colors.NOTYOCHEESE,
         border: "none",
         boxShadow: "none",
-      }}
-    >
+      }}>
       {children}
     </Button>
   );

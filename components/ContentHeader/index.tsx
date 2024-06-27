@@ -13,12 +13,11 @@ function ContentHeader({
   buttonSectionChildren,
 }: {
   title: string;
-  subTitle: string;
+  subTitle: boolean | string;
   breadCrumb: boolean;
-  breadCrumbs: [];
+  breadCrumbs: any;
   buttonSectionChildren: React.ReactNode;
 }) {
-  console.log("buttonSectionChildren", buttonSectionChildren);
   return (
     <ContentHeaderStyled>
       <TitleSection>

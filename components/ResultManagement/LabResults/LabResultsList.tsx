@@ -75,15 +75,11 @@ function LabResultsList({
     (state: any) => state.common
   );
 
-  console.log("filters", filters);
-
   useEffect(() => {
     setFetchDataNow(true);
     if (typeof window !== "undefined") {
       const pageGoToDetails = sessionStorage.getItem("page_go_to_details");
-      console.log("page go to details", pageGoToDetails);
       if (pageGoToDetails === "true") {
-        console.log("11");
         const tempFilter = sessionStorage.getItem("lab_result_filter");
         const tempParticipantList = sessionStorage.getItem(
           "participants_filtered_list"
