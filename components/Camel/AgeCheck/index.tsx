@@ -271,6 +271,7 @@ function AgeCheckContent() {
             ) ? (
               <Buttons.Add
                 onClick={() => {
+                  console.log("fsdfsdf");
                   dispatch(formModalFiveToggler(true));
                   dispatch(resetAgeBreedCheckDetails());
                 }}>

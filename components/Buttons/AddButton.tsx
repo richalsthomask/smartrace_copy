@@ -15,6 +15,7 @@ function AddButton({
     <Button
       {...props}
       icon={<Icons.AddCircle />}
+      onClick={onClick}
       style={{
         width: "auto",
         height: "44px",
