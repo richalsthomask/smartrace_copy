@@ -23,7 +23,7 @@ function BloodTestResultUpdateFormModal({
         dispatch(formModalToggler(false));
       }}
       width={600}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <BloodTestResultUpdateForm selectedLabResult={selectedLabResult} />

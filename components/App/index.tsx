@@ -33,7 +33,10 @@ function App({ component }: { component: React.ReactNode }) {
       <ConfigProvider
         locale={router.locale === "en" ? en_US : ar_EG}
         direction={router.locale === "en" ? "ltr" : "rtl"}>
-        <ToastContainer />
+        <ToastContainer style={{
+            backgroundColor: "#00FF00 !important",
+            color: "white !important",
+            fontWeight: "bold"}} />
         <SessionTimeout timeoutInMinutes={15} redirectPath="/login">
           <Head>
             <title>{title + " | Dubai Camel Racing Club"}</title>

@@ -29,7 +29,7 @@ function SwapRegistrationFormModal({
         dispatch(resetRegistrationByNeckNumber());
       }}
       width={600}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <SwapRegistrationForm

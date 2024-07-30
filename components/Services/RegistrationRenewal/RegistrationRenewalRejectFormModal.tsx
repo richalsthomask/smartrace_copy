@@ -22,7 +22,7 @@ function RegistrationRenewalRejectFormModal({
         dispatch(formModalTenToggler(false));
       }}
       width={900}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}>
       <RegistrationRenewalRejectForm recordToDelete={recordToDelete} />
     </Modal>

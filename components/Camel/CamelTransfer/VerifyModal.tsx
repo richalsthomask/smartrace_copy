@@ -58,7 +58,7 @@ function VerifyModal({
         dispatch(formModalToggler(false));
       }}
       width={600}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <p>{t("common:camel_transfer_verify_confirm_text")}</p>

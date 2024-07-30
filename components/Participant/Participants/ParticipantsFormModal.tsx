@@ -34,7 +34,7 @@ function ParticipantsFormModal() {
         dispatch(resetParticipant());
       }}
       width={800}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <ParticipantForm />

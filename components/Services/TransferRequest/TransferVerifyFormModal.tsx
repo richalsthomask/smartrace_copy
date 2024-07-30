@@ -23,7 +23,7 @@ function TransferVerifyFormModal({
         dispatch(formModalSixToggler(false));
       }}
       width={600}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <TransferVerifyForm

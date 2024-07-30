@@ -57,6 +57,7 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
     ageCheckDecisionTypeStatus,
     decisionModes,
   } = useSelector((state: any) => state.common);
+
   const { camel, camelFetchingStatus } = useSelector(
     (state: any) => state.camel
   );
@@ -138,7 +139,7 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
     }, 500), // .5 second debounce
     []
   );
-
+// console.log("camel", camel)
   const saveData = async (
     data: any,
     setErrors: (arg0: any) => void,
@@ -184,7 +185,8 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
           dispatch(getDecisionMode({}) as any);
           dispatch(getRaceTrackList({}) as any);
           dispatch(getAgeCheckDecisionType({}) as any);
-        }}>
+        }}
+      >
         {({ submitForm, resetForm, setFieldValue, values }) => (
           <Form layout="vertical" autoComplete="off">
             <Row gutter={[16, 8]}>
@@ -203,7 +205,9 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                   onSearchClick={handleCamelSearchClick}
                   loading={camelListStatus === "loading"}
                   label={t("form:age_check_and_camel_label_camel")}
-                  placeholder={t("form:age_check_and_camel_placeholder_camel")}>
+                  placeholder={t("form:age_check_and_camel_placeholder_camel")}
+                  type="number"
+                >
                   {camelsList?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`camel-list-item-${
@@ -213,7 +217,8 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                         "-" +
                         index
                       }`}
-                      value={item?.CamelId}>
+                      value={item?.CamelId}
+                    >
                       {item?.MicrochipNumber + " - " + item?.CamelName}
                     </SelectOption.Option>
                   ))}
@@ -232,14 +237,15 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
           initialValues={{
             Type: 1,
             CamelId: camel?.Id,
-            ContactNo: camel?.ParticipantContact,
+            ContactNo: camel?.AgeBreedCheckContact,
+            IdCardNo: camel?.AgeBreedCheckIdCardNumber,
             RequestComment: "",
             TrackId: null,
-            AgeBreeCheckDecisionMode: 1,
             IsAppointmentRequired: "False",
             HoldResult: "False",
             IsBlocked: "False",
             VerifierComments: "",
+            AgeBreeCheckDecisionMode: null,
             InitialDecisionAgeCheck: null,
             FinalDecisionAgeCheck: null,
           }}
@@ -249,7 +255,8 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
               ...data,
             };
             saveData(payload, setErrors, resetForm, setSubmitting);
-          }}>
+          }}
+        >
           {({
             submitForm,
             resetForm,
@@ -276,13 +283,15 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                     optionFilterProp="children"
                     loading={raceTrackListStatus === "loading"}
                     label={t("form:age_check_label_TrackId")}
-                    placeholder={t("form:age_check_placeholder_TrackId")}>
+                    placeholder={t("form:age_check_placeholder_TrackId")}
+                  >
                     {raceTrackList?.map((item: any, index: any) => (
                       <SelectOption.Option
                         key={`race-track-list-item-${
                           item?.id + "-" + item?.name + index
                         }`}
-                        value={item?.id}>
+                        value={item?.id}
+                      >
                         {item?.name}
                       </SelectOption.Option>
                     ))}
@@ -320,6 +329,18 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                 </Col>
                 <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                   <ReadOnlyTextField
+                    label={t("common:age_check_details_owner_contact_number")}
+                    value={camel?.ParticipantContact || "-"}
+                  />
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                  <ReadOnlyTextField
+                    label={t("common:age_check_details_owner_id_number")}
+                    value={camel?.ParticipantIdNumber || "-"}
+                  />
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                  <ReadOnlyTextField
                     label={t("common:breed_check_details_trainer_number")}
                     value={camel?.DisplayTrainerNumber || "-"}
                   />
@@ -334,6 +355,18 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                     }
                   />
                 </Col>
+                <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                  <ReadOnlyTextField
+                    label={t("common:age_check_details_trainer_contact_number")}
+                    value={camel?.TrainerContact || "-"}
+                  />
+                </Col>
+                <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                  <ReadOnlyTextField
+                    label={t("common:age_check_details_trainer_id_number")}
+                    value={camel?.TrainerIdNumber || "-"}
+                  />
+                </Col>
                 <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
                   <FormField
                     component={Inputs.Input}
@@ -343,12 +376,13 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                     children={undefined}
                     submitButton={undefined}
                     maxLength="18"
+                    type="number"
                   />
                 </Col>
                 <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                   <ReadOnlyTextField
                     label={t("common:breed_check_details_ParticipantIdNumber")}
-                    value={camel?.ParticipantIdNumber || "-"}
+                    value={camel?.AgeBreedCheckIdCardNumber || "-"}
                   />
                 </Col>
                 <Col xs={24} sm={24} md={24} lg={24} xl={12} xxl={12}>
@@ -380,13 +414,21 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                     // allowClear
                     loading={ageCheckDecisionTypeStatus === "loading"}
                     label={t("form:age_check_label_DecisionType")}
-                    placeholder={t("form:age_check_placeholder_DecisionType")}>
+                    placeholder={t("form:age_check_placeholder_DecisionType")}
+                  >
+                    <SelectOption.Option
+                        key={`age-check-decision-mode-type-list-item-0-d-select}`}
+                        value=""
+                      >
+                        {t("form:age_check_placeholder_DecisionType_select")}
+                    </SelectOption.Option>
                     {decisionModes?.map((item: any, index: any) => (
                       <SelectOption.Option
                         key={`age-check-decision-mode-type-list-item-${
                           item?.id + "-" + item?.name + index
                         }`}
-                        value={item?.id}>
+                        value={item?.id}
+                      >
                         {item?.name}
                       </SelectOption.Option>
                     ))}
@@ -403,15 +445,15 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                       optionFilterProp="children"
                       loading={ageCheckDecisionTypeStatus === "loading"}
                       label={t("form:age_check_label_DecisionType")}
-                      placeholder={t(
-                        "form:age_check_placeholder_DecisionType"
-                      )}>
+                      placeholder={t("form:age_check_placeholder_DecisionType")}
+                    >
                       {ageCheckDecisionTypes?.map((item: any, index: any) => (
                         <SelectOption.Option
                           key={`age-check-decision-type-list-item-${
                             item?.id + "-" + item?.name + index
                           }`}
-                          value={item?.id}>
+                          value={item?.id}
+                        >
                           {item?.name}
                         </SelectOption.Option>
                       ))}
@@ -428,15 +470,15 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                       optionFilterProp="children"
                       loading={ageCheckDecisionTypeStatus === "loading"}
                       label={t("form:age_check_label_DecisionType")}
-                      placeholder={t(
-                        "form:age_check_placeholder_DecisionType"
-                      )}>
+                      placeholder={t("form:age_check_placeholder_DecisionType")}
+                    >
                       {ageCheckDecisionTypes?.map((item: any, index: any) => (
                         <SelectOption.Option
                           key={`age-check-decision-type-list-item-${
                             item?.id + "-" + item?.name + index
                           }`}
-                          value={item?.id}>
+                          value={item?.id}
+                        >
                           {item?.name}
                         </SelectOption.Option>
                       ))}
@@ -453,7 +495,8 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                         } else {
                           setFieldValue("IsAppointmentRequired", "False");
                         }
-                      }}>
+                      }}
+                    >
                       {t("form:age_check_label_AppointmentRequired")}
                     </Checkbox>
                   </StyledCheckbox>
@@ -468,7 +511,8 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                         } else {
                           setFieldValue("IsBlocked", "False");
                         }
-                      }}>
+                      }}
+                    >
                       {t("form:age_check_label_IsBlocked")}
                     </Checkbox>
                   </StyledCheckbox>
@@ -483,7 +527,8 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                         } else {
                           setFieldValue("HoldResult", "False");
                         }
-                      }}>
+                      }}
+                    >
                       {t("form:age_check_label_HoldResult")}
                     </Checkbox>
                   </StyledCheckbox>
@@ -508,7 +553,8 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                       onClick={() => {
                         dispatch(formModalFiveToggler(false));
                         dispatch(resetCamel());
-                      }}>
+                      }}
+                    >
                       {t("common:button_text_cancel")}
                     </Buttons.Button>
                     <Buttons.Button onClick={submitForm} loading={isSubmitting}>

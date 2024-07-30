@@ -28,7 +28,7 @@ function AddEventFormModal({ setCurrentPage }: { setCurrentPage: any }) {
         dispatch(formModalToggler(false));
       }}
       width={750}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <AddEventForm setCurrentPage={setCurrentPage} />

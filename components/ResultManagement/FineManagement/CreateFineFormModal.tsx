@@ -18,7 +18,7 @@ function CreateFineFormModal() {
         dispatch(formModalToggler(false));
       }}
       width={900}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <CreateFineForm />

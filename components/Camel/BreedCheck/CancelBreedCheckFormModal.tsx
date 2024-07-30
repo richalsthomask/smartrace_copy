@@ -28,7 +28,7 @@ function CancelBreedCheckFormModal({
         dispatch(formModalToggler(false));
       }}
       width={900}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <CancelBreedCheckForm selectedAgeBreedCheckId={selectedAgeBreedCheckId} />

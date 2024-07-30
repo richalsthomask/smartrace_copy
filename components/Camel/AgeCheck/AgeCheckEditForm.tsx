@@ -43,9 +43,17 @@ function AgeCheckEditForm() {
     ageBreedCheckStatusList,
     ageBreedCheckStatusListStatus,
   } = useSelector((state: any) => state.common);
-  const { ageBreedCheckDetails, ageBreedCheckDetailsFetchingStatus } =
-    useSelector((state: any) => state.ageBreedCheck);
-
+  const {
+    ageBreedCheckDetails,
+    ageBreedCheckDetailsFetchingStatus,
+    ageBreedCheckClosed,
+  } = useSelector((state: any) => state.ageBreedCheck);
+  // console.log("ageBreedCheckDetails", ageBreedCheckDetails, ageBreedCheckDetails?.FinalDecisionAgeCheck, !_.isNull(ageBreedCheckDetails?.FinalDecisionAgeCheck) , ageBreedCheckDetails?.FinalDecisionAgeCheck !== 0)
+  const ageBreedCheckAppointmentEnabled = useSelector(
+    (state: any) => state.ageBreedCheckAppointmentEnabled
+  );
+  // const ageBreedCheckClosed = useSelector((state: ageBreedCheckClosed);
+  // console.log("ageBreedCheckClosed", ageBreedCheckClosed)
   const ageCheckSchema = Yup.object().shape({
     TrackId: Yup.string().required(() =>
       t("validation:age_check_TrackId_required")
@@ -88,7 +96,8 @@ function AgeCheckEditForm() {
             fontSize: "26px",
             fontWeight: 400,
             margin: 0,
-          }}>
+          }}
+        >
           {t("common:age_check_details_title", {
             applicationNo: ageBreedCheckDetails?.ApplicationNo,
           })}
@@ -124,7 +133,8 @@ function AgeCheckEditForm() {
           };
           delete payload?.InitialDecisionAgeCheck;
           updateData(payload, setErrors, resetForm, setSubmitting);
-        }}>
+        }}
+      >
         {({
           submitForm,
           resetForm,
@@ -189,6 +199,18 @@ function AgeCheckEditForm() {
               </Col>
               <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                 <ReadOnlyTextField
+                  label={t("common:age_check_details_owner_contact_number")}
+                  value={ageBreedCheckDetails?.ParticipantContactNo || "-"}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:age_check_details_owner_id_number")}
+                  value={ageBreedCheckDetails?.ParticipantIdCardNo || "-"}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
                   label={t("common:age_check_details_trainer_number")}
                   value={ageBreedCheckDetails?.DisplayTrainerNumber || "-"}
                 />
@@ -205,19 +227,32 @@ function AgeCheckEditForm() {
               </Col>
               <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                 <ReadOnlyTextField
-                  label={t("common:age_check_details_label_ContactNo")}
-                  value={ageBreedCheckDetails?.ParticipantContactNo || "-"}
+                  label={t("common:age_check_details_trainer_contact_number")}
+                  value={ageBreedCheckDetails?.TrainerContactNo || "-"}
                 />
               </Col>
               <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                 <ReadOnlyTextField
-                  label={t("common:age_check_details_label_IdCardNo")}
-                  value={ageBreedCheckDetails?.ParticipantIdCardNo || "-"}
+                  label={t("common:age_check_details_trainer_id_number")}
+                  value={ageBreedCheckDetails?.TrainerIdCardNo || "-"}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:age_check_details_contact_number")}
+                  value={ageBreedCheckDetails?.ContactNo || "-"}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:age_check_details_id_number")}
+                  value={ageBreedCheckDetails?.IdCardNo || "-"}
                 />
               </Col>
               <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                 <StyledCheckbox>
                   <Checkbox
+                    disabled={ageBreedCheckClosed}
                     checked={values?.IsBlocked === "True"}
                     onChange={(e) => {
                       if (e.target.checked) {
@@ -225,13 +260,15 @@ function AgeCheckEditForm() {
                       } else {
                         setFieldValue("IsBlocked", "False");
                       }
-                    }}>
+                    }}
+                  >
                     {t("form:age_check_label_IsBlocked")}
                   </Checkbox>
                 </StyledCheckbox>
               </Col>
               <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                 <FormField
+                  disabled={ageBreedCheckClosed}
                   showSearch
                   name="TrackId"
                   validateStatus={false}
@@ -241,13 +278,15 @@ function AgeCheckEditForm() {
                   allowClear
                   loading={raceTrackListStatus === "loading"}
                   label={t("form:age_check_label_TrackId")}
-                  placeholder={t("form:age_check_placeholder_TrackId")}>
+                  placeholder={t("form:age_check_placeholder_TrackId")}
+                >
                   {raceTrackList?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`race-track-list-item-${
                         item?.id + "-" + item?.name + index
                       }`}
-                      value={item?.id}>
+                      value={item?.id}
+                    >
                       {item?.name}
                     </SelectOption.Option>
                   ))}
@@ -256,6 +295,7 @@ function AgeCheckEditForm() {
               <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                 <StyledCheckbox>
                   <Checkbox
+                    disabled={ageBreedCheckClosed}
                     checked={values?.HoldResult === "True"}
                     onChange={(e) => {
                       if (e.target.checked) {
@@ -263,10 +303,17 @@ function AgeCheckEditForm() {
                       } else {
                         setFieldValue("HoldResult", "False");
                       }
-                    }}>
+                    }}
+                  >
                     {t("form:age_check_label_HoldResult")}
                   </Checkbox>
                 </StyledCheckbox>
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
+                <ReadOnlyTextField
+                  label={t("common:age_check_details_appointment_required")}
+                  value={ageBreedCheckDetails?.IsAppointmentRequiredString}
+                />
               </Col>
             </Row>
             <Space />
@@ -291,6 +338,7 @@ function AgeCheckEditForm() {
               </Col>
               <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                 <FormField
+                  disabled
                   showSearch
                   name="InitialDecisionAgeCheck"
                   validateStatus={false}
@@ -298,18 +346,19 @@ function AgeCheckEditForm() {
                   component={Inputs.Select}
                   optionFilterProp="children"
                   allowClear
-                  disabled
                   loading={ageCheckDecisionTypeStatus === "loading"}
                   label={t("form:age_check_label_InitialDecisionAgeCheck")}
                   placeholder={t(
                     "form:age_check_placeholder_InitialDecisionAgeCheck"
-                  )}>
+                  )}
+                >
                   {ageCheckDecisionTypes?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`age-check-decision-type-list-item-${
                         item?.id + "-" + item?.name + index
                       }`}
-                      value={item?.id}>
+                      value={item?.id}
+                    >
                       {item?.name}
                     </SelectOption.Option>
                   ))}
@@ -350,19 +399,18 @@ function AgeCheckEditForm() {
                   allowClear
                   loading={ageCheckDecisionTypeStatus === "loading"}
                   label={t("form:age_check_label_FinalDecisionAgeCheck")}
-                  disabled={
-                    !_.isNull(ageBreedCheckDetails?.FinalDecisionAgeCheck) &&
-                    ageBreedCheckDetails?.FinalDecisionAgeCheck !== 0
-                  }
+                  disabled={ageBreedCheckClosed}
                   placeholder={t(
                     "form:age_check_placeholder_FinalDecisionAgeCheck"
-                  )}>
+                  )}
+                >
                   {ageCheckDecisionTypes?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`age-check-decision-type-list-item-${
                         item?.id + "-" + item?.name + index
                       }`}
-                      value={item?.id}>
+                      value={item?.id}
+                    >
                       {item?.name}
                     </SelectOption.Option>
                   ))}
@@ -370,6 +418,7 @@ function AgeCheckEditForm() {
               </Col>
               <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                 <FormField
+                  disabled={ageBreedCheckClosed}
                   component={Inputs.TextArea}
                   name="VerifierComments"
                   label={t("form:age_check_label_VerifierComments")}
@@ -391,15 +440,18 @@ function AgeCheckEditForm() {
                   label={t("form:age_check_label_Status")}
                   placeholder={t("form:age_check_placeholder_Status")}
                   disabled={
-                    ageBreedCheckDetails?.Status != 1 &&
-                    ageBreedCheckDetails?.Status != 2
-                  }>
+                    ageBreedCheckClosed
+                    // ageBreedCheckDetails?.Status == 3 ||
+                    // ageBreedCheckDetails?.Status == 4
+                  }
+                >
                   {ageBreedCheckStatusList?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`age-breed-check-status-list-item-${
                         item?.id + "-" + item?.name + index
                       }`}
-                      value={item?.id}>
+                      value={item?.id}
+                    >
                       {item?.name}
                     </SelectOption.Option>
                   ))}
@@ -416,14 +468,17 @@ function AgeCheckEditForm() {
                       filled={false}
                       onClick={() => {
                         back();
-                      }}>
+                      }}
+                    >
                       {t("common:button_text_cancel")}
                     </Buttons.Button>
                     {ageBreedCheckDetails?.Status == 3 ||
                     ageBreedCheckDetails?.Status == 4 ? null : (
                       <Buttons.Button
                         onClick={submitForm}
-                        loading={isSubmitting}>
+                        loading={isSubmitting}
+                        disabled={ageBreedCheckClosed}
+                      >
                         {t("common:button_text_save")}
                       </Buttons.Button>
                     )}

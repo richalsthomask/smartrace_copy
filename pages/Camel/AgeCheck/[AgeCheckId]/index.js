@@ -37,6 +37,8 @@ function EditAgeCheck() {
     ageBreedCheckDetails,
     ageBreedCheckDetailsFetchingStatus,
     ageBreedCheckInProgressResults,
+    ageBreedCheckAppointmentEnabled
+
   } = useSelector((state) => state.ageBreedCheck);
 
   useEffect(() => {
@@ -120,7 +122,7 @@ function EditAgeCheck() {
           <AgeCheckInProgressResults />
         </Fragment>
       )}
-      {ageBreedCheckDetails?.IsAppointmentRequired && (
+      {ageBreedCheckAppointmentEnabled && (
         <Fragment>
           <Divider />
           <AgeCheckAppointments />

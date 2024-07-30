@@ -19,7 +19,7 @@ function TransferRequestConfigurationModal() {
         dispatch(formModalSevenToggler(false));
       }}
       width={600}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <TransferRequestConfigurationForm />

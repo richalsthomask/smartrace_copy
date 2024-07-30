@@ -28,7 +28,7 @@ function TrophyQualificationFormModal() {
         dispatch(resetCamel());
       }}
       width={800}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <TrophyQualificationForm />

@@ -19,7 +19,7 @@ function QualifiedageFormModal({ selectedRoundId }: { selectedRoundId: any }) {
         dispatch(formModalTwoToggler(false));
       }}
       width={650}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}>
       <QualifiedMessageForm selectedRoundId={selectedRoundId} />
     </Modal>

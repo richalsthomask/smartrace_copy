@@ -19,7 +19,7 @@ function FineAppointmentFormModal() {
         dispatch(formModalToggler(false));
       }}
       width={550}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <FineAppointmentForm />

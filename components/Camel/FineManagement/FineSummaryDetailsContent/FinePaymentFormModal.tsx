@@ -19,7 +19,7 @@ function FinePaymentFormModal() {
         dispatch(formModalTwoToggler(false));
       }}
       width={550}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <FinePaymentForm />

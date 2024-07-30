@@ -36,7 +36,7 @@ function BannedCamelEditFormModal() {
         dispatch(resetCamel());
       }}
       width={800}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <BannedCamelEditForm />

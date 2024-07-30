@@ -19,7 +19,7 @@ function SendPendingBreedCheckMessageFormModal() {
         dispatch(formModalFourToggler(false));
       }}
       width={600}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <SendPendingBreedCheckMessageForm />

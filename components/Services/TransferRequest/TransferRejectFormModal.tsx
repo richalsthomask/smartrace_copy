@@ -27,7 +27,7 @@ function TransferRejectFormModal({
         dispatch(formModalElevenToggler(false));
       }}
       width={600}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}>
       <TransferRejectForm
         selectedTransferRequestId={selectedTransferRequestId}

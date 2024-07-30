@@ -111,6 +111,7 @@ function AgeCheckAppointmentForm() {
                 )}
                 children={undefined}
                 submitButton={undefined}
+                maxLength="100"
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
@@ -139,6 +140,8 @@ function AgeCheckAppointmentForm() {
                 )}
                 children={undefined}
                 submitButton={undefined}
+                maxLength="10"
+                number={true}
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>

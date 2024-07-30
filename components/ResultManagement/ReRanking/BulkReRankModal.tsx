@@ -72,7 +72,7 @@ function BulkReRankModal() {
         dispatch(formModalTwoToggler(false));
       }}
       width={550}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}>
       <Row gutter={[16, 8]}>
         <Col span={24}>

@@ -19,7 +19,7 @@ function ADInvoiceUpdateFormModal({ cameldetailsId }: { cameldetailsId: any }) {
         dispatch(formModalEightToggler(false));
       }}
       width={600}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}>
       <ADInvoiceUpdateForm cameldetailsId={cameldetailsId} />
     </Modal>

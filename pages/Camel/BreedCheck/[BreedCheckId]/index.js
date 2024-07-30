@@ -37,6 +37,7 @@ function EditBreedCheck() {
     ageBreedCheckDetails,
     ageBreedCheckDetailsFetchingStatus,
     ageBreedCheckInProgressResults,
+    ageBreedCheckAppointmentEnabled
   } = useSelector((state) => state.ageBreedCheck);
 
   useEffect(() => {
@@ -86,7 +87,7 @@ function EditBreedCheck() {
   }
 
   return (
-    <MainLayout>
+    <>
       <ContentHeader
         title={t("common:camel_management_content_header_title")}
         breadCrumb
@@ -120,13 +121,13 @@ function EditBreedCheck() {
           <BreedCheckInProgressResults />
         </Fragment>
       )}
-      {ageBreedCheckDetails?.IsAppointmentRequired && (
+      {ageBreedCheckAppointmentEnabled && (
         <Fragment>
           <Divider />
           <BreedCheckAppointments />
         </Fragment>
       )}
-    </MainLayout>
+    </>
   );
 }
 

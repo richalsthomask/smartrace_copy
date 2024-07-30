@@ -100,7 +100,7 @@ function SearchCamelForm() {
     RegistrationDate: Yup.string().required(() =>
       t("validation:search_camel_RegistrationDate_required")
     ),
-    MicrochipNumber: Yup.number()
+    MicrochipNumber: Yup.string()
       .typeError(() => t("validation:search_camel_MicrochipNumber_type"))
       .nullable(),
     // ParticipantId: Yup.string().required(() =>
@@ -404,6 +404,7 @@ function SearchCamelForm() {
                     // validateStatus={false}
                     submitButton={undefined}
                     maxLength="20"
+                    number={true}
                   />
                 </Col>
                 <Col

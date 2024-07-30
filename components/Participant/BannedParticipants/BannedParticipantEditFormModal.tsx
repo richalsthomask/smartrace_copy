@@ -18,7 +18,7 @@ function BannedParticipantEditFormModal() {
         dispatch(formModalTwoToggler(false));
       }}
       width={800}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}>
       <BannedParticipantEditForm />
     </Modal>

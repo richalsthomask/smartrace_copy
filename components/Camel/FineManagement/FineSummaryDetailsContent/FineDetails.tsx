@@ -542,7 +542,7 @@ function FineDetails() {
           setHoldResultCheckedModalVisible(false);
         }}
         width={600}
-        destroyOnClose
+        destroyOnClose={true}
         maskClosable={false}>
         {localizedStringByCodeStatus === "loading" ? (
           <Skeleton paragraph active />

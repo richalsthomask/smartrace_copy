@@ -17,29 +17,29 @@ function MyApp({ Component, pageProps }) {
     reducer: rootReducer,
   });
 
-  const [loading, setLoading] = useState(true);
+  // const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const handleRouteChangeStart = () => {
-      setLoading(true);
-    };
+  // useEffect(() => {
+  //   const handleRouteChangeStart = () => {
+  //     setLoading(true);
+  //   };
 
-    const handleRouteChangeComplete = () => {
-      setLoading(false);
-    };
+  //   const handleRouteChangeComplete = () => {
+  //     setLoading(false);
+  //   };
 
-    handleRouteChangeComplete();
+  //   handleRouteChangeComplete();
 
-    router.events.on("routeChangeStart", handleRouteChangeStart);
-    router.events.on("routeChangeComplete", handleRouteChangeComplete);
-    router.events.on("routeChangeError", handleRouteChangeComplete);
+  //   router.events.on("routeChangeStart", handleRouteChangeStart);
+  //   router.events.on("routeChangeComplete", handleRouteChangeComplete);
+  //   router.events.on("routeChangeError", handleRouteChangeComplete);
 
-    return () => {
-      router.events.off("routeChangeStart", handleRouteChangeStart);
-      router.events.off("routeChangeComplete", handleRouteChangeComplete);
-      router.events.off("routeChangeError", handleRouteChangeComplete);
-    };
-  }, [router]);
+  //   return () => {
+  //     router.events.off("routeChangeStart", handleRouteChangeStart);
+  //     router.events.off("routeChangeComplete", handleRouteChangeComplete);
+  //     router.events.off("routeChangeError", handleRouteChangeComplete);
+  //   };
+  // }, [router]);
 
   return (
     <App
@@ -47,7 +47,7 @@ function MyApp({ Component, pageProps }) {
         <RouteGuard>
           <Provider store={store}>
             <ErrorBoundary>
-              {loading ? <PageLoader /> : <Component {...pageProps} />}
+               <Component {...pageProps} />
             </ErrorBoundary>
           </Provider>
         </RouteGuard>

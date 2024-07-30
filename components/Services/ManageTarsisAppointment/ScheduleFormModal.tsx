@@ -36,7 +36,7 @@ function ScheduleFormModal({
         dispatch(resetTarsisSchedule());
       }}
       width={500}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <ScheduleForm selectedTarsisStatusName={selectedTarsisStatusName} />

@@ -18,7 +18,7 @@ function ProofingCamelsModal() {
         dispatch(formModalFourToggler(false));
       }}
       width={900}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <ProofingCamelsList />

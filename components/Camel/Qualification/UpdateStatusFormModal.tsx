@@ -22,7 +22,7 @@ function UpdateStatusFormModal({
         dispatch(formModalTwoToggler(false));
       }}
       width={800}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <UpdateStatusForm selectedRowKeys={selectedRowKeys} />

@@ -24,7 +24,7 @@ function DisqualifiedageFormModal({
         dispatch(formModalThreeToggler(false));
       }}
       width={650}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}>
       <DisqualifiedMessageForm selectedRoundId={selectedRoundId} />
     </Modal>

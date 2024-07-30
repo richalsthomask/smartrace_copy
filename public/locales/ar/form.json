@@ -76,11 +76,7 @@
   "search_camel_label_TrainerBanned": "حظر المضمر",
 
   "__comment_self_training": "الإنتاج",
-  "self_training_label_ApplicantName": "",
-  "self_training_placeholder_ApplicantName": "",
-  "self_training_label_ApplicantContact": "",
-  "self_training_placeholder_ApplicantContact": "",
-
+  
   "__comment_qualification": "التاأهيل",
   "qualification_label_EventId": "الفعالية",
   "qualification_placeholder_EventId": "الختر الفعالية",
@@ -487,4 +483,6 @@
   "__comment_tahjeen_hold_result": "Tahjeen holder result",
   "tahjeen_hold_result_cancel_label_Comment": "التعليقات",
   "tahjeen_hold_result_cancel_placeholder_Comment": "أدخل التعليقات"
+
+
 }

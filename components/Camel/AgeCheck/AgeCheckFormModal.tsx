@@ -20,7 +20,7 @@ function AgeCheckFormModal({ setCurrentPage }: { setCurrentPage: any }) {
         dispatch(resetCamel());
       }}
       width={950}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <AgeCheckForm setCurrentPage={setCurrentPage} />
