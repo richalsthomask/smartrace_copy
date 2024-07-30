@@ -25,7 +25,7 @@ function SearchCamelFormModal() {
         dispatch(resetCamel());
       }}
       width={800}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <SearchCamelForm />

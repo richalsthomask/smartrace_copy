@@ -27,7 +27,7 @@ function QuickRegistrationFormModal({
         dispatch(resetParticipantSearchList({}));
       }}
       width={650}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}>
       <QuickRegistrationForm selectedRoundId={selectedRoundId} />
     </Modal>

@@ -44,7 +44,7 @@ function AddRaceFormModal({
         dispatch(formModalTwoToggler(false));
       }}
       width={850}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <AddRaceForm

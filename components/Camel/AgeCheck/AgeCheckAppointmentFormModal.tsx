@@ -23,7 +23,7 @@ function AgeCheckAppointmentFormModal() {
         dispatch(formModalToggler(false));
       }}
       width={600}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <AgeCheckAppointmentForm />

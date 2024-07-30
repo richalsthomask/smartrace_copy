@@ -34,6 +34,8 @@ export interface AgeBreedCheckCamelState {
   TotalRecords: number;
   filters: any;
   error: string | null;
+  ageBreedCheckClosed: any;
+  ageBreedCheckAppointmentEnabled: string;
 }
 
 const initialState: AgeBreedCheckCamelState = {
@@ -55,6 +57,8 @@ const initialState: AgeBreedCheckCamelState = {
   message: null,
   filters: {},
   error: null,
+  ageBreedCheckClosed: "",
+  ageBreedCheckAppointmentEnabled: "",
 };
 
 export const getAgeBreedCheckCamels = createAsyncThunk(
@@ -551,6 +555,12 @@ const ageBreedCheckSlice = createSlice({
             state.ageBreedCheckInProgressResults =
               action.payload.data.InProgressResult || [];
             state.message = action.payload.message;
+            state.ageBreedCheckClosed =
+              action.payload.data.
+              AgeBreedCheckClosed
+               || null;
+            state.ageBreedCheckAppointmentEnabled =
+              action.payload.data.AppointmentEnabled || null;
           }
         }
       )

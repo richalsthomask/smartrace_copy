@@ -19,7 +19,7 @@ function AddVideoFormModal() {
         dispatch(formModalToggler(false));
       }}
       width={700}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <AddVideoForm />

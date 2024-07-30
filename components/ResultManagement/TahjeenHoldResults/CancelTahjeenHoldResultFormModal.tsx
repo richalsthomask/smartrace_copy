@@ -24,7 +24,7 @@ function CancelTahjeenHoldResultFormModal({
         dispatch(formModalToggler(false));
       }}
       width={900}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}>
       <CancelTahjeenHoldResultForm
         cancelTahjeenHoldResult={cancelTahjeenHoldResult}

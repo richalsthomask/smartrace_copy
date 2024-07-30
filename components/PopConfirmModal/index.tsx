@@ -30,7 +30,7 @@ function PopConfirmModal({
         setOpen(false);
       }}
       width={600}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}>
       {loading ? (
         <Skeleton paragraph active />

@@ -40,7 +40,7 @@ function AddRoundFormModal({
         dispatch(formModalThreeToggler(false));
       }}
       width={850}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <AddRoundForm

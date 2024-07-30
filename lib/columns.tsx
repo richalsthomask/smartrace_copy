@@ -478,7 +478,7 @@ export let selfTrainingCamelsColumns = (
     dataIndex: "DisplayParticipantNumber",
     key: "DisplayParticipantNumber",
     render: (text: any, record: any, index: any) => (
-      <TableYellowText>{text}</TableYellowText>
+      <TableBlackText noWrap={false}>{text}</TableBlackText>
     ),
   },
   {

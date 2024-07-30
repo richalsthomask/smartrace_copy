@@ -5,6 +5,7 @@ import React, { useEffect, useState } from "react";
 import CustomPopNotification from "../CustomPopupNotification";
 import useLoggedInUserDetails from "../../hooks/useLoggedInUserDetails";
 import { useRouter } from "next/router";
+import ContentHeader from "../ContentHeader";
 
 function MainLayout({ children }: { children: React.ReactNode }) {
   const { menuLayout } = useLoggedInUserDetails();
@@ -13,7 +14,7 @@ function MainLayout({ children }: { children: React.ReactNode }) {
   const [renderMenuLayout, setRenderMenuLayout] = useState(<div></div>);
 
   useEffect(() => {
-    setRenderMenuLayout(
+        setRenderMenuLayout(
       menuLayout === "side_menu" ? (
         <SideMenuLayout children={children} />
       ) : (
@@ -37,7 +38,8 @@ function MainLayout({ children }: { children: React.ReactNode }) {
   return (
     <Layout style={{ minHeight: "100vh" }}>
       <CustomPopNotification />
-      {renderMenuLayout}
+      <TopMenuLayout children={children} />
+      {/* {renderMenuLayout} */}
     </Layout>
   );
 }

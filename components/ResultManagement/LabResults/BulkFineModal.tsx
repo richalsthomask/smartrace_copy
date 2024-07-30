@@ -75,7 +75,7 @@ function BulkFineModal() {
         dispatch(formModalThreeToggler(false));
       }}
       width={550}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <Row gutter={[16, 8]}>

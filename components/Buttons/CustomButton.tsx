@@ -30,7 +30,7 @@ function CustomButton({
         justifyContent: "center",
         fontSize: "14px",
         fontWeight: 500,
-        background: colors.NOTYOCHEESE,
+        background: props.disabled ? colors.MERCURY: colors.NOTYOCHEESE,
         border: "none",
         boxShadow: "none",
       }}

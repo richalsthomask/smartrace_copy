@@ -11,6 +11,7 @@ function FormField({
   submitButton,
   leftAlign = false,
   validateStatus = true,
+  number = false,
   ...props
 }) {
   const formik = useFormikContext();
@@ -29,13 +30,22 @@ function FormField({
   const { name, value } = field;
   const { touched, error } = meta;
 
-  const onInputChange = (value) => {
+  const onInputChange = (value, number = false) => {
+    console.log("numb", number)
     if (value === null) {
       formik.setFieldValue(name, "");
     } else if (value?.target) {
-      formik.setFieldValue(name, value?.target?.value);
+      if (number) {
+        formik.setFieldValue(name, value?.target?.value.replace(/[^0-9]/g, ''));
+      } else {
+        formik.setFieldValue(name, value?.target?.value);
+      }
     } else {
-      formik.setFieldValue(name, value);
+      if (number) {
+        formik.setFieldValue(name, value?.replace(/[^0-9]/g, ''));
+      } else {
+        formik.setFieldValue(name, value);
+      }
       if (validationTimer) {
         setValidationTimer(clearTimeout(validationTimer));
       }
@@ -71,7 +81,7 @@ function FormField({
           {
             ...field,
             ...props,
-            onChange: onInputChange,
+            onChange: (e) => onInputChange(e, number),
             onBlur,
           },
           children

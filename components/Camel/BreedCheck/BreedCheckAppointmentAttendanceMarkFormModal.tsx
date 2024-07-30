@@ -24,7 +24,7 @@ function BreedCheckAppointmentAttendanceMarkFormModal({
         dispatch(formModalTwoToggler(false));
       }}
       width={600}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <BreedCheckAppointmentAttendanceMarkForm

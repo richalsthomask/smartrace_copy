@@ -28,7 +28,7 @@ function RoundTemplateAddFormModal() {
         dispatch(formModalToggler(false));
       }}
       width={650}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <RoundTemplateAddForm />

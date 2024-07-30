@@ -76,10 +76,7 @@
   "search_camel_label_TrainerBanned": "Trainer Banned",
 
   "__comment_self_training": "Self Training",
-  "self_training_label_ApplicantName": "Applicant Name",
-  "self_training_placeholder_ApplicantName": "Enter Applicant Name",
-  "self_training_label_ApplicantContact": "Applicant Contact",
-  "self_training_placeholder_ApplicantContact": "Enter Applicant Number",
+  
 
   "__comment_qualification": "Qualification",
   "qualification_label_EventId": "Event",
@@ -489,4 +486,6 @@
   "__comment_tahjeen_hold_result": "Tahjeen holder result",
   "tahjeen_hold_result_cancel_label_Comment": "Comments",
   "tahjeen_hold_result_cancel_placeholder_Comment": "Enter comments"
+
+
 }

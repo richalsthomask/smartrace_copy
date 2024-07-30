@@ -24,7 +24,7 @@ function UpdateLocationFormModal() {
         dispatch(formModalThreeToggler(false));
       }}
       width={900}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <UpdateLocationForm />

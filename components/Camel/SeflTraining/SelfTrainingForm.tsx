@@ -38,11 +38,11 @@ function SelfTrainingForm() {
     (state: any) => state.camel
   );
 
-  // const selfTrainingSchema = Yup.object().shape({
-  //   ApplicantContact: Yup.number()
-  //     .typeError(() => t("validation:age_check_ApplicantContact_type"))
-  //     .nullable(),
-  // });
+  const selfTrainingSchema = Yup.object().shape({
+    ApplicantContact: Yup.string().required(() =>
+      t("common:self_training_ApplicantContact_type")
+    ),
+  });
 
   const handleCamelPopupScroll = async (e: React.UIEvent<HTMLDivElement>) => {
     const target = e.target as HTMLDivElement;
@@ -128,7 +128,8 @@ function SelfTrainingForm() {
               camelId: data?.camelId,
             }) as any
           );
-        }}>
+        }}
+      >
         {({ submitForm, resetForm, setFieldValue, values }) => (
           <Form layout="vertical" autoComplete="off">
             <Row gutter={[16, 8]}>
@@ -147,7 +148,8 @@ function SelfTrainingForm() {
                   onSearchClick={handleCamelSearchClick}
                   loading={camelListStatus === "loading"}
                   label={t("form:age_check_and_camel_label_camel")}
-                  placeholder={t("form:age_check_and_camel_placeholder_camel")}>
+                  placeholder={t("form:age_check_and_camel_placeholder_camel")}
+                >
                   {camelsList?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`camel-list-item-${
@@ -157,7 +159,8 @@ function SelfTrainingForm() {
                         "-" +
                         index
                       }`}
-                      value={item?.CamelId}>
+                      value={item?.CamelId}
+                    >
                       {item?.MicrochipNumber + " - " + item?.CamelName}
                     </SelectOption.Option>
                   ))}
@@ -178,14 +181,15 @@ function SelfTrainingForm() {
             ApplicantName: "",
             CamelId: camel?.Id,
           }}
-          // validationSchema={selfTrainingSchema}
+          validationSchema={selfTrainingSchema}
           onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
             const payload = {
               ...data,
               CamelId: camel?.Id,
             };
             saveData(payload, setErrors, resetForm, setSubmitting);
-          }}>
+          }}
+        >
           {({ submitForm, resetForm, setFieldValue, values, isSubmitting }) => (
             <Form layout="vertical" autoComplete="off">
               <Row gutter={[16, 8]}>
@@ -249,9 +253,9 @@ function SelfTrainingForm() {
                   <FormField
                     component={Inputs.Input}
                     name="ApplicantName"
-                    label={t("form:self_training_label_ApplicantName")}
+                    label={t("common:self_training_label_ApplicantName")}
                     placeholder={t(
-                      "form:self_training_placeholder_ApplicantName"
+                      "common:self_training_placeholder_ApplicantName"
                     )}
                     children={undefined}
                     submitButton={undefined}
@@ -262,13 +266,14 @@ function SelfTrainingForm() {
                   <FormField
                     component={Inputs.Input}
                     name="ApplicantContact"
-                    label={t("form:self_training_label_ApplicantContact")}
+                    label={t("common:self_training_label_ApplicantContact")}
                     placeholder={t(
-                      "form:self_training_placeholder_ApplicantContact"
+                      "common:self_training_placeholder_ApplicantContact"
                     )}
                     children={undefined}
                     submitButton={undefined}
                     maxLength="20"
+                    number={true}
                   />
                 </Col>
               </Row>
@@ -280,7 +285,8 @@ function SelfTrainingForm() {
                       onClick={() => {
                         dispatch(formModalToggler(false));
                         dispatch(resetCamel());
-                      }}>
+                      }}
+                    >
                       {t("common:button_text_cancel")}
                     </Buttons.Button>
                     <Buttons.Button onClick={submitForm} loading={isSubmitting}>

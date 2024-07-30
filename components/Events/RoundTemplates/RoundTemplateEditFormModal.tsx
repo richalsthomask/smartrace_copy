@@ -32,7 +32,7 @@ function RoundTemplateEditFormModal({
         dispatch(formModalTwoToggler(false));
       }}
       width={650}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <RoundTemplateEditForm selectedTemplateId={selectedTemplateId} />

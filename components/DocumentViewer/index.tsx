@@ -25,7 +25,7 @@ function DocumentViewer({
         dispatch(documentViewerToggler(false));
       }}
       width={1000}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <DocumentList keyValue={keyValue} docSource={docSource} />

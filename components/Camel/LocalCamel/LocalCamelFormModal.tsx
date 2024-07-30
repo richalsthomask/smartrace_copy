@@ -20,7 +20,7 @@ function LocalCamelFormModal() {
         dispatch(resetCamel());
       }}
       width={800}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <LocalCamelForm />

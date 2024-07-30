@@ -18,7 +18,7 @@ function ManageScheduleModal() {
         dispatch(formModalToggler(false));
       }}
       width={1000}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <ManageSchedule />

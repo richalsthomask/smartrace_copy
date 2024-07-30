@@ -32,7 +32,7 @@
   "table_tooltip_qualification": "Qualification",
   "table_tooltip_reject": "Reject",
   "price_text_with_value": "AED {{price}}",
-  "button_text_customize_columns": "Costumize Columns",
+  "button_text_customize_columns": "Customize Columns",
   "button_text_download": "Download",
   "button_text_cancel": "Cancel",
   "button_text_next": "Next",
@@ -275,8 +275,16 @@
   "age_check_details_new_category": "New Category",
   "age_check_details_label_Status": "Status",
   "age_check_details_owner_number": "Owner #",
+  "age_check_details_owner_contact_number": "Owner Contact Number",
+  "age_check_details_owner_id_number": "Owner ID Card No",
   "age_check_details_trainer_number": "Trainer #",
   "age_check_details_trainer": "Trainer",
+  "age_check_details_trainer_contact_number": "Trainer Contact Number",
+  "age_check_details_trainer_id_number": "Trainer ID Card No",
+  "age_check_details_contact_number": "Contact Number",
+  "age_check_details_id_number": "ID Card No",
+  "age_check_details_appointment_required": "Appointment Required",
+
   "breed_check_details_title": "BREED CHECK DETAILS - {{applicationNo}}",
   "breed_check_details_owner_number": "Owner Number",
   "breed_check_details_trainer_number": "Trainer Number",
@@ -1090,5 +1098,11 @@
   "tahjeen_hold_result_validate_success": "Prize validation process initiated successfully",
   "tahjeen_hold_result_table_column_AccountCode": "AccountCode",
   "tahjeen_hold_result_table_column_AgeCheckContact": "AgeCheck Contact",
-  "tahjeen_hold_result_table_column_BreedCheckContact": "BreedCheck Contact"
+  "tahjeen_hold_result_table_column_BreedCheckContact": "BreedCheck Contact",
+
+  "self_training_ApplicantContact_type" : "Enter Applicant Contact",
+  "self_training_label_ApplicantName": "Applicant Name",
+  "self_training_placeholder_ApplicantName": "Enter Applicant Name",
+  "self_training_label_ApplicantContact": "Applicant Contact",
+  "self_training_placeholder_ApplicantContact": "Enter Applicant Number"
 }

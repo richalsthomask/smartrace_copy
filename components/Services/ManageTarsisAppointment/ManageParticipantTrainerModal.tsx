@@ -18,7 +18,7 @@ function ManageParticipantTrainerModal() {
         dispatch(formModalNineToggler(false));
       }}
       width={1000}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}>
       <ManageParticipantTrainer />
     </Modal>

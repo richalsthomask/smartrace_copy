@@ -38,7 +38,7 @@ function BlockUnblockAgeCheckFormModal({
         dispatch(formModalTwoToggler(false));
       }}
       width={900}
-      destroyOnClose
+      destroyOnClose={true}
       maskClosable={false}
     >
       <BlockUnblockAgeCheckForm

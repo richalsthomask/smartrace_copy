@@ -1084,5 +1084,13 @@
   "tahjeen_hold_result_validate_success": "تم بدء عملية التحقق من الجائزة بنجاح",
   "tahjeen_hold_result_table_column_AccountCode": "رمز الحساب",
   "tahjeen_hold_result_table_column_AgeCheckContact": "جهة اتصال التحقق من العمر",
-  "tahjeen_hold_result_table_column_BreedCheckContact": "جهة اتصال التحقق من الفصيلة"
+  "tahjeen_hold_result_table_column_BreedCheckContact": "جهة اتصال التحقق من الفصيلة",
+
+  "self_training_ApplicantContact_type" : "Enter Applicant Contact",
+  "self_training_label_ApplicantName": "Applicant Name",
+  "self_training_placeholder_ApplicantName": "Enter Applicant Name",
+  "self_training_label_ApplicantContact": "Applicant Contact",
+  "self_training_placeholder_ApplicantContact": "Enter Applicant Number"
+
+
 }
