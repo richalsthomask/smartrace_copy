@@ -14,7 +14,6 @@ function AddButton({
   return (
     <Button
       {...props}
-      onClick={onClick}
       icon={<Icons.AddCircle />}
       onClick={onClick}
       style={{
