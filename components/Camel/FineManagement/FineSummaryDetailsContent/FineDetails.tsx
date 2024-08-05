@@ -328,8 +328,8 @@ function FineDetails() {
                       <DetailItem>
                         <DetailLabel>
                           {t("form:lab_test_update_label_HoldResult")}
-                        </DetailLabel>
-                        <DetailValue>
+                        {/* </DetailLabel>
+                        <DetailValue> */}
                           <StyledCheckbox
                             style={{
                               margin: 0,
@@ -344,7 +344,7 @@ function FineDetails() {
                                 }
                               }}></Checkbox>
                           </StyledCheckbox>
-                        </DetailValue>
+                        </DetailLabel>
                       </DetailItem>
                     </Col>
                   </Row>
@@ -353,8 +353,8 @@ function FineDetails() {
                       <DetailItem>
                         <DetailLabel>
                           {t("form:lab_test_update_label_IscamelBanned")}
-                        </DetailLabel>
-                        <DetailValue>
+                        {/* </DetailLabel>
+                        <DetailValue> */}
                           <StyledCheckbox
                             style={{
                               margin: 0,
@@ -369,15 +369,15 @@ function FineDetails() {
                                 }
                               }}></Checkbox>
                           </StyledCheckbox>
-                        </DetailValue>
+                        </DetailLabel>
                       </DetailItem>
                     </Col>
                     <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
                       <DetailItem>
                         <DetailLabel>
                           {t("form:lab_test_update_label_IsOwnerBanned")}
-                        </DetailLabel>
-                        <DetailValue>
+                        {/* </DetailLabel>
+                        <DetailValue> */}
                           <StyledCheckbox
                             style={{
                               margin: 0,
@@ -392,7 +392,7 @@ function FineDetails() {
                                 }
                               }}></Checkbox>
                           </StyledCheckbox>
-                        </DetailValue>
+                        </DetailLabel>
                       </DetailItem>
                     </Col>
                   </Row>
@@ -432,6 +432,7 @@ function FineDetails() {
                         placeholder={t("form:races_placeholder_FineAmount")}
                         children={undefined}
                         submitButton={undefined}
+                        number={true}
                       />
                     </Col>
                     <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>

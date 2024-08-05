@@ -185,6 +185,7 @@ function FinePaymentForm() {
                 children={undefined}
                 submitButton={undefined}
                 maxLength="6"
+                number={true}
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
@@ -217,6 +218,7 @@ function FinePaymentForm() {
                 children={undefined}
                 submitButton={undefined}
                 maxLength="15"
+                number={true}
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>

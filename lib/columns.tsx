@@ -655,7 +655,7 @@ export let qualificationCamelsColumns = (
     dataIndex: "DisplayParticipantNumber",
     key: "DisplayParticipantNumber",
     render: (text: any, record: any, index: any) => (
-      <TableYellowText>{text}</TableYellowText>
+      <TableBlackText>{text}</TableBlackText>
     ),
   },
   {
@@ -1027,7 +1027,7 @@ export let localCamelsColumns = (
     dataIndex: "ParticipantNumber",
     key: "ParticipantNumber",
     render: (text: any, record: any, index: any) => (
-      <TableYellowText>{text}</TableYellowText>
+      <TableGreyText>{text}</TableGreyText>
     ),
   },
   {
@@ -1125,7 +1125,7 @@ export let trophyQualificationColumns = (
     key: "Id",
     align: "center",
     render: (text: any, record: any, index: any) => (
-      <TableYellowText>{record?.Camel?.Id}</TableYellowText>
+      <TableGreyText>{record?.Camel?.Id}</TableGreyText>
     ),
   },
   {

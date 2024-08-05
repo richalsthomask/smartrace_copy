@@ -383,6 +383,8 @@ function CreateFineForm() {
                 placeholder={t("form:races_placeholder_FineAmount")}
                 children={undefined}
                 submitButton={undefined}
+                number={true}
+                maxLength="6"
               />
             </Col>
             <Col xs={24} sm={24} md={24} lg={12} xl={12} xxl={12}>
