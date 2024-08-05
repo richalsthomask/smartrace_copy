@@ -655,7 +655,7 @@ export let qualificationCamelsColumns = (
     dataIndex: "DisplayParticipantNumber",
     key: "DisplayParticipantNumber",
     render: (text: any, record: any, index: any) => (
-      <TableBlackText>{text}</TableBlackText>
+      <TableBlackText noWrap={false}>{text}</TableBlackText>
     ),
   },
   {
