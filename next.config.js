@@ -15,6 +15,10 @@ const nextConfig = {
     disableStaticImages: false,
     domains: ["www.dubaicrc.ae", "localhost"],
   },
+  i18n: {
+    locales: ["en", "ar"],
+    defaultLocale: "en",
+  },
 };
 
 module.exports = nextConfig;

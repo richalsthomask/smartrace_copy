@@ -19,7 +19,7 @@ if (typeof window !== "undefined") {
 
 const axiosInstance = axios.create({
   baseURL:
-    `${process.env.NEXT_PUBLIC_API_URL}` ||
+  process.env.NEXT_PUBLIC_API_URL?  `${process.env.NEXT_PUBLIC_API_URL}` :
     "http://apptestdcrc.ae/uat.webapi/api/",
   headers: {
     "Content-Type": "application/json",

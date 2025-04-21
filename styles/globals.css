@@ -1,3 +1,5 @@
+@import "devextreme/dist/css/dx.material.blue.light.css";
+
 @font-face {
   font-family: "Inter";
   src: url("/assets/fonts/Inter-Thin.woff2") format("woff2"),
@@ -154,4 +156,27 @@ a {
   background: #dff8d3;
   color: #40871d;
   border: 1px solid #a7d590;
+}
+
+#nprogress .bar,
+.dx-selection,
+.dx-checkbox-checked .dx-checkbox-icon,
+.dx-checkbox-indeterminate .dx-checkbox-icon {
+  background: #fac02c !important; /* Your custom color */
+}
+
+.loading-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.6);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
 }

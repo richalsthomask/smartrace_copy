@@ -21,6 +21,7 @@ import {
 import { useDispatch } from "react-redux";
 import { formModalToggler } from "../../store/slices/commonSlice";
 import ForgotPasswordModal from "./ForgotPasswordModal";
+import Table from "../devExpressTable/Table";
 
 function LoginSection() {
   const router = useRouter();
@@ -118,7 +119,8 @@ function LoginSection() {
                 validationSchema={loginSchema}
                 onSubmit={(data, { setErrors, setSubmitting }) => {
                   submitLogin(data, { setErrors, setSubmitting });
-                }}>
+                }}
+              >
                 {({ isSubmitting, errors, submitForm }) => (
                   <Form layout="vertical" autoComplete="off">
                     <Row gutter={24}>
@@ -151,7 +153,8 @@ function LoginSection() {
                           fullWidth
                           htmlType="submit"
                           onClick={submitForm}
-                          loading={isSubmitting}>
+                          loading={isSubmitting}
+                        >
                           {t("form:login_btn_submit")}
                         </Buttons.Button>
                       </Col>
@@ -163,7 +166,8 @@ function LoginSection() {
                 <Buttons.Ghost
                   onClick={() => {
                     dispatch(formModalToggler(true));
-                  }}>
+                  }}
+                >
                   <a>{t("form:login_btn_forgot_password")}</a>
                 </Buttons.Ghost>
               </ForgotPasswordContainer>
@@ -171,6 +175,7 @@ function LoginSection() {
           </RightBlock>
         </LoginSectionStyled>
       ) : null}
+
       <ForgotPasswordModal />
     </Fragment>
   );

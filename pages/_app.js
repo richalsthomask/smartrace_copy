@@ -7,15 +7,42 @@ import { configureStore } from "@reduxjs/toolkit";
 import { Provider } from "react-redux";
 import RouteGuard from "../components/RouteGuard";
 import ErrorBoundary from "../components/ErrorBoundary";
-import { useRouter } from "next/router";
+import Router, { useRouter } from "next/router";
 import PageLoader from "../components/PageLoader";
+import "devextreme/dist/css/dx.light.css";
+import { setupDevExtreme } from "../lib/devextreme-config";
+import Table from "../components/devExpressTable/Table";
+import NProgress from "nprogress";
+import "nprogress/nprogress.css";
+
+NProgress.configure({ showSpinner: false });
+
+Router.events.on("routeChangeStart", () => {
+  NProgress.start();
+});
+
+Router.events.on("routeChangeComplete", () => {
+  NProgress.done();
+});
+
+Router.events.on("routeChangeError", () => {
+  NProgress.done();
+});
 
 function MyApp({ Component, pageProps }) {
   const router = useRouter();
+  const [initialized, setInitialized] = useState(false);
 
   const store = configureStore({
     reducer: rootReducer,
   });
+
+  useEffect(() => {
+    // setupDevExtreme(router.locale);
+    const userLocale = "ar"; // or from router/browser
+    setupDevExtreme(userLocale);
+    setInitialized(true); // Wait until DevExtreme is configured
+  }, []);
 
   // const [loading, setLoading] = useState(true);
 
@@ -41,13 +68,18 @@ function MyApp({ Component, pageProps }) {
   //   };
   // }, [router]);
 
+  if (!initialized) return null; // or a loader
+
   return (
     <App
       component={
         <RouteGuard>
           <Provider store={store}>
             <ErrorBoundary>
-               <Component {...pageProps} />
+              <Component {...pageProps} />
+              <div style={{ color: "black" }}>
+                <Table />
+              </div>
             </ErrorBoundary>
           </Provider>
         </RouteGuard>

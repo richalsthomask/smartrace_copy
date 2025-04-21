@@ -27,7 +27,7 @@ export function useAxios() {
     // Read token for anywhere, in this case directly from sessionStorage
     accessToken = window.sessionStorage.getItem("11d_access_token");
   }
-
+  
   const axiosInstance = Axios.create({
     baseURL: `${process.env.NEXT_PUBLIC_API_URL}`,
     headers: {
