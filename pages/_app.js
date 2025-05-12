@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "../styles/globals.css";
+import "../styles/dx.fluent.custom-scheme.css";
 import App from "../components/App";
 import rootReducer from "../store/slices";
 import { appWithTranslation } from "next-i18next";
@@ -9,9 +10,8 @@ import RouteGuard from "../components/RouteGuard";
 import ErrorBoundary from "../components/ErrorBoundary";
 import Router, { useRouter } from "next/router";
 import PageLoader from "../components/PageLoader";
-import "devextreme/dist/css/dx.light.css";
+// import "devextreme/dist/css/dx.light.css";
 import { setupDevExtreme } from "../lib/devextreme-config";
-import Table from "../components/devExpressTable/Table";
 import NProgress from "nprogress";
 import "nprogress/nprogress.css";
 
@@ -77,9 +77,6 @@ function MyApp({ Component, pageProps }) {
           <Provider store={store}>
             <ErrorBoundary>
               <Component {...pageProps} />
-              <div style={{ color: "black" }}>
-                <Table />
-              </div>
             </ErrorBoundary>
           </Provider>
         </RouteGuard>

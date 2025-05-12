@@ -1,4 +1,4 @@
-@import "devextreme/dist/css/dx.material.blue.light.css";
+/* @import "devextreme/dist/css/dx.material.blue.light.css"; */
 
 @font-face {
   font-family: "Inter";
@@ -152,17 +152,11 @@ a {
   -webkit-text-fill-color: #000 !important; /* Replace #000 with your desired text color */
   caret-color: #000 !important; /* Optional: Modify the caret color */
 }
+
 .Toastify__toast-theme--light.Toastify__toast--success {
   background: #dff8d3;
   color: #40871d;
   border: 1px solid #a7d590;
-}
-
-#nprogress .bar,
-.dx-selection,
-.dx-checkbox-checked .dx-checkbox-icon,
-.dx-checkbox-indeterminate .dx-checkbox-icon {
-  background: #fac02c !important; /* Your custom color */
 }
 
 .loading-screen {
@@ -179,4 +173,7 @@ a {
   font-size: 20px;
   font-weight: bold;
   color: #333;
+}
+.centered-column .dx-data-cell {
+  text-align: center;
 }

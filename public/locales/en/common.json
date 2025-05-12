@@ -234,7 +234,7 @@
   "select_participant_and_camel_placeholder_camel": "Select a camel",
   "search_camels_table_column_id": "ID",
   "search_camels_table_column_camel_name": "Camel Name",
-  "search_camels_table_column_microchip_number": "MICROCHIP #",
+  "search_camels_table_column_microchip_number": "Microchip #",
   "search_camels_table_column_gender": "Gender",
   "search_camels_table_column_category": "Category",
   "search_camels_table_column_age": "Age",

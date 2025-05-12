@@ -29,17 +29,23 @@ function App({ component }: { component: React.ReactNode }) {
 
   return (
     <ThemeProvider
-      theme={{ colors: colors, dir: router.locale === "ar" ? "rtl" : "ltr" }}>
+      theme={{ colors: colors, dir: router.locale === "ar" ? "rtl" : "ltr" }}
+    >
       <ConfigProvider
         locale={router.locale === "en" ? en_US : ar_EG}
-        direction={router.locale === "en" ? "ltr" : "rtl"}>
-        <ToastContainer style={{
+        direction={router.locale === "en" ? "ltr" : "rtl"}
+      >
+        <ToastContainer
+          style={{
             backgroundColor: "#00FF00 !important",
             color: "white !important",
-            fontWeight: "bold"}} />
+            fontWeight: "bold",
+          }}
+        />
         <SessionTimeout timeoutInMinutes={15} redirectPath="/login">
           <Head>
             <title>{title + " | Dubai Camel Racing Club"}</title>
+            <link rel="icon" href="/logos_apache-camel.png" />
           </Head>
           {/* <NextNProgress color="#FAC02C" /> */}
           {component}

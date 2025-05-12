@@ -6,7 +6,7 @@ import { TableLoader } from "../../Loaders";
 import { useTranslation } from "react-i18next";
 import Card from "../../../components/CustomCard";
 import CardTitle from "../../CustomCard/CardTitle";
-import Table from "../../../components/CustomTable";
+import CustomTable from "../../../components/CustomTable";
 import { useDispatch, useSelector } from "react-redux";
 import { ITEMS_PER_PAGE } from "../../../lib/constants";
 import SearchCamelFormModal from "./SearchCamelFormModal";
@@ -29,6 +29,10 @@ import {
   getCamelStatus,
 } from "../../../store/slices/commonSlice";
 import _ from "lodash";
+import Table from "../../devExpressTable/Table";
+import Buttons from "../../Buttons";
+import { TableBlackText, TableGreyText, TableYellowText } from "../../Titles";
+import { Active, Inactive } from "../../Statuses";
 
 function SearchCamel() {
   const router = useRouter();
@@ -120,7 +124,241 @@ function SearchCamel() {
   return (
     <Fragment>
       <SelectParticipantAndCamel type="camels" />
-      <Card
+      <Table
+        data={camels}
+        columns={[
+          {
+            label: t("common:search_camels_table_column_id"),
+            value: "Id",
+            cellRender: (cellData: any) => (
+              <Buttons.Ghost
+                onClick={() => handleCamelIdClick(cellData.text)}
+                style={{ padding: 0 }}
+              >
+                <TableYellowText>{cellData.text}</TableYellowText>
+              </Buttons.Ghost>
+            ),
+          },
+
+          {
+            label: t("common:search_camels_table_column_camel_name"),
+            value: router?.locale === "ar" ? "CamelNameA" : "CamelNameE",
+          },
+          {
+            label: t("common:search_camels_table_column_microchip_number"),
+            value: "MicrochipNumber",
+            cellRender: (cellData: any) => {
+              const linkedMicrochipNumbers = _.split(
+                cellData?.data?.LinkedMicroChipNumbers,
+                ","
+              );
+              return (
+                <div>
+                  <TableGreyText>{cellData.text}</TableGreyText>
+                  <div>
+                    {_.map(linkedMicrochipNumbers, (microChipNumber, index) => (
+                      <TableGreyText
+                        key={`camel-list-microchipnumber-linked-microchipnumber-item-${index}`}
+                      >
+                        {microChipNumber}
+                      </TableGreyText>
+                    ))}
+                  </div>
+                </div>
+              );
+            },
+          },
+          {
+            label: t("common:search_camels_table_column_gender"),
+            value: "GenderName",
+          },
+          {
+            label: t("common:search_camels_table_column_category"),
+            value: "CamelCategoryName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_age"),
+            value: "AgeName",
+            cellRender: (cellData: any) => (
+              <TableGreyText>{cellData.text}</TableGreyText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_participant_number"),
+            value: "DisplayParticipantNumber",
+            cellRender: (cellData: any) => (
+              <Buttons.Ghost
+                onClick={() =>
+                  handleParticipantIdClick(cellData?.data?.ParticipantId)
+                }
+                style={{ padding: 0 }}
+              >
+                <TableYellowText>{cellData.text || "-"}</TableYellowText>
+              </Buttons.Ghost>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_participant"),
+            value: router?.locale === "ar" ? "ParticipantA" : "ParticipantE",
+          },
+          {
+            label: t("common:search_camels_table_column_trainer_number"),
+            value: "DisplayTrainerNumber",
+            cellRender: (cellData: any) => (
+              <Buttons.Ghost
+                onClick={() =>
+                  handleParticipantIdClick(cellData?.data?.ParticipantId)
+                }
+                style={{ padding: 0 }}
+              >
+                <TableYellowText>{cellData?.text || "-"}</TableYellowText>
+              </Buttons.Ghost>
+            ),
+            alignment: "center",
+          },
+          {
+            label: t("common:search_camels_table_column_trainer"),
+            value: router?.locale === "ar" ? "TrainerNameA" : "TrainerNameE",
+            cellRender: (cellData: any) => (
+              <TableGreyText>
+                {cellData?.text ||
+                  cellData?.data?.TrainerNameE ||
+                  cellData?.data?.TrainerNameA ||
+                  "-"}
+              </TableGreyText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_type"),
+            value: "CamelStatusName",
+          },
+          {
+            label: t("common:search_camels_table_column_is_active"),
+            value: "IsActive",
+            cellRender: (cellData: any) =>
+              cellData?.data?.IsActive ? <Active /> : <Inactive />,
+            alignment: "center",
+            dataType: "boolean",
+          },
+          {
+            label: t("common:search_camels_table_column_camel_banned"),
+            value: "IsCamelBanned",
+            cellRender: (cellData: any) =>
+              cellData?.data?.IsCamelBanned ? <Active /> : <Inactive />,
+            alignment: "center",
+            dataType: "boolean",
+          },
+          {
+            label: t("common:search_camels_table_column_owner_banned"),
+            value: "IsOwnerBanned",
+            cellRender: (cellData: any) =>
+              cellData?.data?.IsOwnerBanned ? <Active /> : <Inactive />,
+            alignment: "center",
+
+            dataType: "boolean",
+          },
+          {
+            label: t("common:search_camels_table_column_trainer_banned"),
+            value: "IsTrainerBanned",
+            cellRender: (cellData: any) =>
+              cellData?.data?.IsTrainerBanned ? <Active /> : <Inactive />,
+            alignment: "center",
+
+            dataType: "boolean",
+          },
+          {
+            label: t("common:search_camels_table_column_source"),
+            value: "Source",
+          },
+          {
+            label: t("common:search_camels_table_column_breeder"),
+            value: "Breeder",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.text || " - "}
+              </TableBlackText>
+            ),
+            visible: false,
+          },
+          {
+            label: t("common:search_camels_table_column_breeder_mobile_no"),
+            value: "BreederMobileNo",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.text || " - "}
+              </TableBlackText>
+            ),
+            visible: false,
+          },
+          {
+            label: t("common:search_camels_table_column_checking_date"),
+            value: "CheckingDate",
+
+            dataType: "date",
+            visible: false,
+          },
+          {
+            label: t("common:search_camels_table_column_created_by"),
+            value: "CreatedBy",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.text || " - "}
+              </TableBlackText>
+            ),
+            visible: false,
+          },
+          {
+            label: t("common:search_camels_table_column_created_date"),
+            value: "CreatedDate",
+            visible: false,
+            dataType: "date",
+          },
+          {
+            label: t("common:search_camels_table_column_modified_by"),
+            value: "ModifiedBy",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.text || " - "}
+              </TableBlackText>
+            ),
+            visible: false,
+          },
+          {
+            label: t("common:search_camels_table_column_modified_date"),
+            value: "ModifiedDate",
+            dataType: "date",
+
+            visible: false,
+          },
+          {
+            label: t("common:search_camels_table_column_reg_status"),
+            value: "RegistartionStatusName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.text || " - "}
+              </TableBlackText>
+            ),
+            visible: false,
+          },
+          {
+            label: t("common:search_camels_table_column_registration_date"),
+            value: "RegistrationDate",
+            dataType: "date",
+
+            visible: false,
+          },
+        ]}
+        loading={fetchingStatus === "loading"}
+        emptyTableMessage={t("common:no_camels_found")}
+        tableTitle={t("common:search_camels_card_title")}
+        tableSubTitle={t("common:search_camels_card_sub_title")}
+      />
+      {/* <Card
         title={
           <CardTitle
             title={t("common:search_camels_card_title")}
@@ -142,7 +380,7 @@ function SearchCamel() {
         ) : camels?.length < 1 ? (
           <NotFound description={t("common:no_camels_found")} />
         ) : (
-          <Table
+          <CustomTable
             columns={columns}
             dataSource={camels}
             scroll={{ x: 1000 }}
@@ -152,7 +390,7 @@ function SearchCamel() {
             pagination={paginationConfig}
           />
         )}
-      </Card>
+      </Card> */}
       <SearchCamelFormModal />
     </Fragment>
   );
