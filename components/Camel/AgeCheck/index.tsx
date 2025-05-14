@@ -47,6 +47,12 @@ import AgeBreedCheckDashboardCountContent from "../AgeBreedCheckDashboardCountCo
 import SendPendingAgeCheckMessageFormModal from "./SendPendingAgeCheckMessageFormModal";
 import { Space } from "antd";
 import ContentHeader from "../../ContentHeader";
+import { TableBlackText, TableYellowText } from "../../Titles";
+import DevExpressTable from "../../devExpressTable/Table";
+import { No, Yes } from "../../Statuses";
+import Tooltip from "../../CustomTooltip";
+import Icons from "../../Icons";
+import Popconfirm from "../../CustomPopconfirm";
 
 function AgeCheckContent() {
   const router = useRouter();
@@ -203,8 +209,8 @@ function AgeCheckContent() {
       dispatch(
         getAgeBreedCheckCamels({
           ...filters,
-          beginIndex: beginIndex,
-          endIndex: endIndex,
+          beginIndex: "",
+          endIndex: "",
         }) as any
       );
     }
@@ -261,7 +267,8 @@ function AgeCheckContent() {
                 onClick={() => {
                   dispatch(formModalFourToggler(true));
                   dispatch(generateAgeCheckMessage({}) as any);
-                }}>
+                }}
+              >
                 {t("common:btn_text_send_pending_age_check_message")}
               </Buttons.Button>
             ) : null}
@@ -271,10 +278,10 @@ function AgeCheckContent() {
             ) ? (
               <Buttons.Add
                 onClick={() => {
-                  console.log("fsdfsdf");
                   dispatch(formModalFiveToggler(true));
                   dispatch(resetAgeBreedCheckDetails());
-                }}>
+                }}
+              >
                 {t("common:btn_text_new_age_check")}
               </Buttons.Add>
             ) : null}
@@ -283,7 +290,438 @@ function AgeCheckContent() {
       />
       <AgeBreedCheckDashboardCountContent />
       <SelectParticipantAndCamel type="ageCkeck" />
-      <Card
+      <DevExpressTable
+        data={ageBreedCheckCamels?.map(
+          (val: { [x: string]: any; IsActive: boolean }) => ({
+            ...val,
+            IsAppointmentRequiredLabel: val.IsAppointmentRequired
+              ? t("statuses_text_yes")
+              : t("statuses_text_no"),
+            HoldResultLabel: val.HoldResult
+              ? t("statuses_text_yes")
+              : t("statuses_text_no"),
+          })
+        )}
+        loading={fetchingStatus === "loading"}
+        emptyTableMessage={t("common:no_age_check_camels")}
+        tableTitle={t("common:age_check_card_title")}
+        tableSubTitle={t("common:age_check_card_sub_title") ?? ""}
+        columns={[
+          {
+            label: t("common:age_breed_check_table_column_ApplicationNo"),
+            value: "ApplicationNo",
+            cellRender: (cellData: any) => (
+              <Buttons.Ghost
+                onClick={() =>
+                  useCreateEditDeleteAccess(
+                    _.trimStart(router?.pathname, "/"),
+                    "Edit"
+                  )
+                    ? handleApplicationNoClick(cellData?.data?.Id)
+                    : null
+                }
+                style={{ padding: 0 }}
+              >
+                <TableYellowText>{cellData.text}</TableYellowText>
+              </Buttons.Ghost>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_camel_name"),
+            value: router?.locale === "ar" ? "CamelNameA" : "CamelNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.CamelNameE ||
+                  cellData?.data?.CamelNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:age_breed_check_table_column_MicroChipNo"),
+            value: "MicroChipNo",
+          },
+          {
+            label: t("common:age_breed_check_table_column_CamelAgeName"),
+            value: "CamelAgeName",
+          },
+          {
+            label: t(
+              "common:age_breed_check_table_column_DisplayParticipantNumber"
+            ),
+            value: "DisplayParticipantNumber",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:age_breed_check_table_column_Owner"),
+            value: router?.locale === "ar" ? "ParticipantA" : "ParticipantE",
+          },
+          {
+            label: t("common:search_camels_table_column_trainer_number"),
+            value: "DisplayTrainerNumber",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_trainer"),
+            value: router?.locale === "ar" ? "TrainerNameA" : "TrainerNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.TrainerNameE ||
+                  cellData?.data?.TrainerNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:age_breed_check_table_column_InitialDecisionName"),
+            value: "InitialDecisionName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:age_breed_check_table_column_FinalDecisionName"),
+            value: "FinalDecisionName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t(
+              "common:age_breed_check_table_column_IsAppointmentRequired"
+            ),
+            value: "IsAppointmentRequiredLabel",
+            cellRender: (cellData: any) =>
+              cellData?.data?.IsAppointmentRequired ? <Yes /> : <No />,
+          },
+          {
+            label: t("common:age_breed_check_table_column_CamelStatusName"),
+            value: "CamelStatusName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:age_breed_check_table_column_HoldResult"),
+            value: "HoldResultLabel",
+            cellRender: (cellData: any) =>
+              cellData?.data?.HoldResult ? <Yes /> : <No />,
+          },
+          {
+            label: t(
+              "common:age_breed_check_table_column_InProgressResultsCount"
+            ),
+            value: "InProgressResultsCount",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || 0}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:age_breed_check_table_column_StatusName"),
+            value: "StatusName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:trophy_qualification_table_column_Docs"),
+            value: "Documents",
+            allowFiltering: false,
+            cellRender: (cellData: any) => (
+              <Space>
+                <Tooltip
+                  placement="top"
+                  title={t("common:table_tooltip_add_new")}
+                >
+                  <Buttons.Ghost
+                    onClick={() => handleDocumentAddClick(cellData?.data?.Id)}
+                  >
+                    <Icons.AddGrid />
+                  </Buttons.Ghost>
+                </Tooltip>
+                <Tooltip
+                  placement="top"
+                  title={t("common:table_tooltip_explore")}
+                >
+                  <Buttons.Ghost
+                    onClick={() =>
+                      handleDocumentViewerClick(cellData?.data?.Id)
+                    }
+                  >
+                    <Icons.ImportDark />
+                  </Buttons.Ghost>
+                </Tooltip>
+              </Space>
+            ),
+          },
+          {
+            label: "",
+            value: "action",
+            allowFiltering: false,
+            cellRender: (cellData: any) => (
+              <Space size={"middle"}>
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router?.pathname, "/"),
+                  "Edit"
+                ) && cellData?.data?.Status !== 3 ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_cancel")}
+                  >
+                    <Popconfirm
+                      placement="bottom"
+                      title={t("common:popup_confirm_alert_text")}
+                      description={t(
+                        "common:age_breed_check_cancel_confirm_text",
+                        {
+                          type: "age",
+                        }
+                      )}
+                      onConfirm={() =>
+                        cancelAgeBreedCheckRequest(cellData?.data?.Id)
+                      }
+                      okText={t("common:popup_confirm_ok_text")}
+                      cancelText={t("common:popup_confirm_cancel_text")}
+                      loading={false}
+                    >
+                      <Icons.Cancel />
+                    </Popconfirm>
+                  </Tooltip>
+                ) : null}
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router?.pathname, "/"),
+                  "Edit"
+                ) && cellData?.data?.Status !== 3 ? (
+                  <Fragment>
+                    {cellData?.data?.IsBlocked ? (
+                      <Tooltip
+                        placement="top"
+                        title={t("common:table_tooltip_unblock")}
+                      >
+                        <Popconfirm
+                          placement="bottom"
+                          title={t("common:popup_confirm_alert_text")}
+                          description={t(
+                            "common:age_breed_check_unblock_confirm_text",
+                            {
+                              type: "age",
+                            }
+                          )}
+                          onConfirm={() =>
+                            blockUnblockAgeBreedCheckRequest(
+                              cellData?.data?.Id,
+                              "False"
+                            )
+                          }
+                          okText={t("common:popup_confirm_ok_text")}
+                          cancelText={t("common:popup_confirm_cancel_text")}
+                          loading={false}
+                        >
+                          <Icons.UnBlock />
+                        </Popconfirm>
+                      </Tooltip>
+                    ) : (
+                      <Tooltip
+                        placement="top"
+                        title={t("common:table_tooltip_block")}
+                      >
+                        <Popconfirm
+                          placement="bottom"
+                          title={t("common:popup_confirm_alert_text")}
+                          description={t(
+                            "common:age_breed_check_block_confirm_text",
+                            {
+                              type: "age",
+                            }
+                          )}
+                          onConfirm={() =>
+                            blockUnblockAgeBreedCheckRequest(
+                              cellData?.data?.Id,
+                              "True"
+                            )
+                          }
+                          okText={t("common:popup_confirm_ok_text")}
+                          cancelText={t("common:popup_confirm_cancel_text")}
+                          loading={false}
+                        >
+                          <Icons.Block />
+                        </Popconfirm>
+                      </Tooltip>
+                    )}
+                  </Fragment>
+                ) : null}
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router?.pathname, "/"),
+                  "Edit"
+                ) && cellData?.data?.Status !== 3 ? (
+                  <Fragment>
+                    {cellData?.data?.HoldResult ? (
+                      <Tooltip
+                        placement="top"
+                        title={t("common:table_tooltip_unhold")}
+                      >
+                        <Popconfirm
+                          placement="bottom"
+                          title={t("common:popup_confirm_alert_text")}
+                          description={t(
+                            "common:age_breed_check_unhold_confirm_text",
+                            {
+                              type: "age",
+                            }
+                          )}
+                          onConfirm={() =>
+                            holdUnHoldAgeBreedCheckRequest(
+                              cellData?.data?.Id,
+                              "False"
+                            )
+                          }
+                          okText={t("common:popup_confirm_ok_text")}
+                          cancelText={t("common:popup_confirm_cancel_text")}
+                          loading={false}
+                        >
+                          <Icons.UnHold />
+                        </Popconfirm>
+                      </Tooltip>
+                    ) : (
+                      <Tooltip
+                        placement="top"
+                        title={t("common:table_tooltip_hold")}
+                      >
+                        <Popconfirm
+                          placement="bottom"
+                          title={t("common:popup_confirm_alert_text")}
+                          description={t(
+                            "common:age_breed_check_hold_confirm_text",
+                            {
+                              type: "age",
+                            }
+                          )}
+                          onConfirm={() =>
+                            holdUnHoldAgeBreedCheckRequest(
+                              cellData?.data?.Id,
+                              "True"
+                            )
+                          }
+                          okText={t("common:popup_confirm_ok_text")}
+                          cancelText={t("common:popup_confirm_cancel_text")}
+                          loading={false}
+                        >
+                          <Icons.Hold />
+                        </Popconfirm>
+                      </Tooltip>
+                    )}
+                  </Fragment>
+                ) : null}
+              </Space>
+            ),
+          },
+          {
+            label: t("common:age_breed_check_table_column_ContactNo"),
+            value: "ContactNo",
+            visible: false,
+          },
+          {
+            label: t(
+              "common:age_breed_check_table_column_CountryOfregistrationName"
+            ),
+            value: "CountryOfregistrationName",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:age_breed_check_table_column_NationalityName"),
+            value: "NationalityName",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:age_breed_check_table_column_ParticipantTypeName"),
+            value: "ParticipantTypeName",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:age_breed_check_table_column_RequestedBy"),
+            value: "RequestedBy",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:age_breed_check_table_column_RequestedDate"),
+            value: "RequestedDate",
+            visible: false,
+            dataType: "date",
+            cellRender: (cellData: any) =>
+              cellData?.text ? (
+                <TableBlackText noWrap={false}>
+                  {moment(cellData?.data?.RequestedDate).format("DD/MM/YYYY") ||
+                    " - "}
+                </TableBlackText>
+              ) : (
+                "-"
+              ),
+          },
+          {
+            label: t("common:age_breed_check_table_column_RequestComment"),
+            value: "RequestComment",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:age_breed_check_table_column_track"),
+            value: router?.locale === "ar" ? "TrackNameA" : "TrackNameE",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {router?.locale === "ar"
+                  ? cellData?.data?.TrackNameA
+                  : cellData?.data?.TrackNameE}
+              </TableBlackText>
+            ),
+          },
+        ]}
+      />
+      {/* <Card
         title={
           <CardTitle
             title={t("common:age_check_card_title")}
@@ -301,7 +739,8 @@ function AgeCheckContent() {
             )}
             additionalButtons={false}
           />
-        }>
+        }
+      >
         {fetchingStatus === "loading" ? (
           <TableLoader />
         ) : ageBreedCheckCamels?.length < 1 ? (
@@ -317,7 +756,7 @@ function AgeCheckContent() {
             pagination={paginationConfig}
           />
         )}
-      </Card>
+      </Card> */}
       <CancelAgeCheckFormModal
         selectedAgeBreedCheckId={selectedAgeBreedCheckId}
       />

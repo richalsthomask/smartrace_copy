@@ -8,7 +8,7 @@ import React, { Fragment, useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ENDINDEX } from "../../lib/constants";
 import { useDispatch, useSelector } from "react-redux";
-import { Col, Form, Row, Select as SelectOption, Table } from "antd";
+import { Col, Form, Row, Select as SelectOption, Table, message } from "antd";
 import { getCamels, setFilters } from "../../store/slices/camelSlice";
 import {
   getCamelSearchList,
@@ -40,6 +40,7 @@ import {
 } from "../../store/slices/ageBreedCheckSlice";
 import dayjs from "dayjs";
 import Image from "next/image";
+import { toast } from "react-toastify";
 
 function SelectParticipantAndCamel({ type }: { type: string }) {
   const dispatch = useDispatch();
@@ -239,12 +240,32 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
         }}
         enableReinitialize
         onSubmit={(data) => {
+          if (
+            !data.participantId &&
+            !data.microchipNumber &&
+            !data.applicationNumber &&
+            !data.trainerId &&
+            !data.status &&
+            !data.createdDateFrom &&
+            !data.createdDateTo
+          ) {
+            toast.error(t("common:validation_at_least_one_input_required"), {
+              position: "top-right",
+              autoClose: 3000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+            });
+            return;
+          }
           const payload = {
             participantId: data?.participantId || "",
             microchipNumber: data?.microchipNumber || "",
             trainerId: data?.trainerId || "",
-            beginIndex: 0,
-            endIndex: 9,
+            beginIndex: "",
+            endIndex: "",
           };
           if (type === "camels") {
             dispatch(getCamels(payload) as any);
@@ -259,8 +280,8 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
             const payload = {
               participantId: data?.participantId || "",
               microchipNumber: data?.microchipNumber || "",
-              beginIndex: 0,
-              endIndex: 9,
+              beginIndex: "",
+              endIndex: "",
             };
             dispatch(getSelfTrainList(payload) as any);
             dispatch(
@@ -293,8 +314,8 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
               createdDateTo: data?.createdDateTo
                 ? dayjs(data?.createdDateTo).format("YYYY-MM-DD")
                 : "",
-              beginIndex: 0,
-              endIndex: 9,
+              beginIndex: "",
+              endIndex: "",
             };
             dispatch(getBannedCamels(payload) as any);
             dispatch(
@@ -329,8 +350,8 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
               microchipNumber: data?.microchipNumber || "",
               applicationNumber: data?.applicationNumber || "",
               status: data?.status || "",
-              beginIndex: 0,
-              endIndex: 9,
+              beginIndex: "",
+              endIndex: "",
               checkType: 1,
             };
             dispatch(
@@ -349,8 +370,8 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
               microchipNumber: data?.microchipNumber || "",
               applicationNumber: data?.applicationNumber || "",
               status: data?.status || "",
-              beginIndex: 0,
-              endIndex: 9,
+              beginIndex: "",
+              endIndex: "",
               checkType: 2,
             };
             dispatch(
@@ -364,7 +385,8 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
             );
             dispatch(getAgeBreedCheckCamels(payload) as any);
           }
-        }}>
+        }}
+      >
         {({ submitForm, resetForm, setFieldValue, values }) => (
           <Form layout="vertical">
             <Row gutter={[16, 8]}>
@@ -389,13 +411,15 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                   )}
                   placeholder={t(
                     "common:select_participant_and_camel_placeholder_participant"
-                  )}>
+                  )}
+                >
                   {participantsList?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`participant-list-item-${
                         item?.ParticipantId + "-" + index
                       }`}
-                      value={item?.ParticipantId}>
+                      value={item?.ParticipantId}
+                    >
                       {item?.CountryOfRegistrationCode +
                         " - " +
                         item?.ParticipantNumber +
@@ -424,7 +448,8 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                   label={t("common:select_participant_and_camel_label_camel")}
                   placeholder={t(
                     "common:select_participant_and_camel_placeholder_camel"
-                  )}>
+                  )}
+                >
                   {camelsList?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`camel-list-item-${
@@ -434,7 +459,8 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                         "-" +
                         index
                       }`}
-                      value={item?.MicrochipNumber}>
+                      value={item?.MicrochipNumber}
+                    >
                       {item?.MicrochipNumber + " - " + item?.CamelName}
                     </SelectOption.Option>
                   ))}
@@ -462,13 +488,15 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                     )}
                     placeholder={t(
                       "common:select_participant_and_camel_placeholder_trainer"
-                    )}>
+                    )}
+                  >
                     {trainersList?.map((item: any, index: any) => (
                       <SelectOption.Option
                         key={`participant-list-item-${
                           item?.ParticipantId + "-" + index
                         }`}
-                        value={item?.ParticipantId}>
+                        value={item?.ParticipantId}
+                      >
                         {item?.CountryOfRegistrationCode +
                           " - " +
                           item?.ParticipantNumber +
@@ -508,13 +536,15 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                       onSelect={submitForm}
                       loading={ageBreedCheckStatusListStatus === "loading"}
                       label={t("form:age_check_label_Status")}
-                      placeholder={t("form:age_check_placeholder_Status")}>
+                      placeholder={t("form:age_check_placeholder_Status")}
+                    >
                       {ageBreedCheckStatusList?.map((item: any, index: any) => (
                         <SelectOption.Option
                           key={`age-breed-check-status-list-item-${
                             item?.id + "-" + item?.name + index
                           }`}
-                          value={item?.id}>
+                          value={item?.id}
+                        >
                           {item?.name}
                         </SelectOption.Option>
                       ))}
@@ -570,7 +600,8 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                   alignItems: "center",
                   justifyContent: "flex-start",
                   marginTop: "5px",
-                }}>
+                }}
+              >
                 <Buttons.Button onClick={submitForm}>
                   {t("common:button_text_search")}
                 </Buttons.Button>

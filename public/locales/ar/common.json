@@ -1085,6 +1085,8 @@
   "tahjeen_hold_result_table_column_AccountCode": "رمز الحساب",
   "tahjeen_hold_result_table_column_AgeCheckContact": "جهة اتصال التحقق من العمر",
   "tahjeen_hold_result_table_column_BreedCheckContact": "جهة اتصال التحقق من الفصيلة",
+  "All":"الجميع",
+  "validation_at_least_one_input_required":"يجب ملء حقل واحد على الأقل",
 
   "self_training_ApplicantContact_type" : "Enter Applicant Contact",
   "self_training_label_ApplicantName": "Applicant Name",

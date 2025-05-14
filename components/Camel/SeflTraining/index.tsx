@@ -23,6 +23,13 @@ import {
 } from "../../../lib/columns";
 import _ from "lodash";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
+import DevExpressTable from "../../devExpressTable/Table";
+import { TableBlackText, TableGreyText } from "../../Titles";
+import { Active, Inactive, No, Yes } from "../../Statuses";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import Tooltip from "../../CustomTooltip";
+import Popconfirm from "../../CustomPopconfirm";
+import Icons from "../../Icons";
 
 function SelfTraining() {
   const router = useRouter();
@@ -84,8 +91,8 @@ function SelfTraining() {
     dispatch(
       getSelfTrainList({
         ...selfTrainFilters,
-        beginIndex: beginIndex,
-        endIndex: endIndex,
+        beginIndex: "",
+        endIndex: "",
       }) as any
     );
   };
@@ -119,7 +126,204 @@ function SelfTraining() {
   return (
     <Fragment>
       <SelectParticipantAndCamel type="selfTrains" />
-      <Card
+      <DevExpressTable
+        data={selfTrainCamels?.map(
+          (val: { [x: string]: any; IsActive: boolean }) => ({
+            ...val,
+            StatusLabel:
+              val.Status === 1
+                ? t("statuses_text_active")
+                : t("statuses_text_inactive"),
+            LockLabel: val.Lock
+              ? t("statuses_text_yes")
+              : t("statuses_text_no"),
+          })
+        )}
+        loading={fetchingStatus === "loading"}
+        tableTitle={t("common:self_training_card_title")}
+        tableSubTitle={t("common:self_training_card_sub_title") ?? ""}
+        emptyTableMessage={t("common:no_camels_found")}
+        columns={[
+          {
+            label: t("common:self_training__table_column_camel_name"),
+            value: router?.locale === "ar" ? "CamelNameA" : "CamelNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.CamelNameE ||
+                  cellData?.data?.CamelNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:self_training__table_column_microchip_number"),
+            value: "MicroChipNo",
+            cellRender: (cellData: any) => (
+              <TableGreyText>{cellData.text}</TableGreyText>
+            ),
+          },
+          {
+            label: t("common:self_training__table_column_ParticipantNumber"),
+            value: "DisplayParticipantNumber",
+          },
+          {
+            label: t("common:self_training__table_column_ParticipantName"),
+            value:
+              router?.locale === "ar" ? "ParticipantNameA" : "ParticipantNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.ParticipantNameE ||
+                  cellData?.data?.ParticipantNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:self_training__table_column_ApplicantName"),
+            value: "ApplicantName",
+          },
+          {
+            label: t("common:sself_training__table_table_column_age"),
+            value: "CamelAge",
+            cellRender: (cellData: any) => (
+              <TableGreyText>{cellData.text || "_"}</TableGreyText>
+            ),
+          },
+          {
+            label: t("common:self_training__table_table_Season"),
+            value: "Season",
+          },
+          {
+            label: t("common:self_training__table_table_StatusName"),
+            value: "StatusLabel",
+            alignment: "center",
+            filterOperations: ["startswith"],
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.Status === 1 ? <Active /> : <Inactive />}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:self_training__table_column_Lock"),
+            value: "LockLabel",
+            alignment: "center",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.Lock ? <Yes /> : <No />}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:self_training__table_column_source"),
+            value: "Source",
+          },
+          {
+            label: t("common:self_training__table_column_created_date"),
+            value: "CreatedDate",
+            dataType: "date",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.CreatedDate
+                  ? moment(cellData?.data?.CreatedDate).format("DD/MM/YYYY")
+                  : "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:self_training__table_column_created_by"),
+            value: "CreatedBy",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: "",
+            value: "DeleteQualification",
+            allowFiltering: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router?.pathname, "/"),
+                  "Delete"
+                ) &&
+                cellData?.data?.Status == 1 &&
+                cellData?.data?.Source === "DXB" ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_delete")}
+                  >
+                    <Popconfirm
+                      placement="bottom"
+                      title={t("common:popup_confirm_alert_text")}
+                      description={t(
+                        "common:self_train_single_delete_confirm_text"
+                      )}
+                      onConfirm={() => deleteSelfTrainById(cellData?.data?.Id)}
+                      okText={t("common:popup_confirm_ok_text")}
+                      cancelText={t("common:popup_confirm_cancel_text")}
+                      loading={false}
+                    >
+                      <Icons.Trash />
+                    </Popconfirm>
+                  </Tooltip>
+                ) : null}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:self_training__table_column_ContactNumber"),
+            value: "ApplicantContact",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:self_training__table_column_LockDate"),
+            value: "LockDate",
+            dataType: "date",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.LockDate
+                  ? moment(cellData?.data?.LockDate).format("DD/MM/YYYY")
+                  : "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:self_training__table_column_modified_by"),
+            value: "ModifiedBy",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:self_training__table_column_modified_date"),
+            value: "ModifiedDate",
+            dataType: "date",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.ModifiedDate
+                  ? moment(cellData?.data?.ModifiedDate).format("DD/MM/YYYY")
+                  : "-"}
+              </TableBlackText>
+            ),
+          },
+        ]}
+      />
+      {/* <Card
         title={
           <CardTitle
             title={t("common:self_training_card_title")}
@@ -137,7 +341,8 @@ function SelfTraining() {
             )}
             additionalButtons={false}
           />
-        }>
+        }
+      >
         {fetchingStatus === "loading" ? (
           <TableLoader />
         ) : selfTrainCamels?.length < 1 ? (
@@ -154,7 +359,7 @@ function SelfTraining() {
           />
         )}
         <SelfTrainingFormModal />
-      </Card>
+      </Card> */}
     </Fragment>
   );
 }

@@ -30,6 +30,10 @@ import {
 import moment from "moment";
 import { exportTableToExcel } from "../../../lib/exportUtils";
 import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import DevExpressTable from "../../devExpressTable/Table";
+import { TableBlackText } from "../../Titles";
+import Tooltip from "../../CustomTooltip";
+import Icons from "../../Icons";
 
 function Qualification() {
   const router = useRouter();
@@ -164,7 +168,217 @@ function Qualification() {
   return (
     <Fragment>
       <SelectParticipantAndCamel type="qualification" />
-      <Card
+      <DevExpressTable
+        data={qualificationCamels?.map(
+          (val: { [x: string]: any; IsActive: boolean }) => ({
+            ...val,
+            StatusLabel: val.Status === 1 ? true : false,
+          })
+        )}
+        loading={fetchingStatus === "loading"}
+        tableTitle={t("common:qualification_card_title")}
+        tableSubTitle={t("common:qualification_card_sub_title") ?? ""}
+        emptyTableMessage={t("common:no_camels_found")}
+        selectedRows={selectedRowKeys}
+        setSelectedRows={onSelectChange}
+        additionalButtons={
+          <Fragment>
+            {useCreateEditDeleteAccess(
+              _.trimStart(router.pathname, "/"),
+              "Delete"
+            ) && selectedRowKeys.length > 0 ? (
+              <Popconfirm
+                placement="bottom"
+                description={t(
+                  "common:qualification_bulk_deleted_confirm_text"
+                )}
+                onConfirm={bulkDelete}
+                okText={t("common:popup_confirm_ok_text")}
+                cancelText={t("common:popup_confirm_cancel_text")}
+                loading={false}
+              >
+                <Buttons.Button filled={false}>
+                  {t("common:btn_text_bulk_delete")}
+                </Buttons.Button>
+              </Popconfirm>
+            ) : null}
+            {useCreateEditDeleteAccess(
+              _.trimStart(router.pathname, "/"),
+              "Edit"
+            ) && selectedRowKeys.length > 0 ? (
+              <Buttons.Button filled={false} onClick={updateStatusClick}>
+                {t("common:btn_text_update_status")}
+              </Buttons.Button>
+            ) : null}
+          </Fragment>
+        }
+        columns={[
+          {
+            label: t("common:self_training__table_column_camel_name"),
+            value: router?.locale === "ar" ? "CamelNameA" : "CamelNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.CamelNameE ||
+                  cellData?.data?.CamelNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:self_training__table_column_microchip_number"),
+            value: "MicroChipNo",
+          },
+          {
+            label: t("common:self_training__table_column_ParticipantNumber"),
+            value: "DisplayParticipantNumber",
+          },
+          {
+            label: t("common:self_training__table_column_Owner"),
+            value:
+              router?.locale === "ar" ? "ParticipantNameA" : "ParticipantNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.ParticipantNameE ||
+                  cellData?.data?.ParticipantNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:self_training__table_table_Season"),
+            value: "Season",
+          },
+          {
+            label: t("common:self_training__table_table_StatusName"),
+            value: "StatusLabel",
+            dataType: "boolean",
+            cellRender: (cellData: any) =>
+              cellData?.data?.Status === 1 ? (
+                <Tooltip placement="top" title={cellData?.data?.StatusName}>
+                  <Popconfirm
+                    placement="bottom"
+                    title={t("common:popup_confirm_alert_text")}
+                    description={t(
+                      "common:qualified_camel_deactivate_confirm_text"
+                    )}
+                    onConfirm={() => handleQualifiedCamelStatus(cellData?.data)}
+                    okText={t("common:popup_confirm_ok_text")}
+                    cancelText={t("common:popup_confirm_cancel_text")}
+                    loading={false}
+                  >
+                    <Icons.SuccessFilled />
+                  </Popconfirm>
+                </Tooltip>
+              ) : (
+                <Tooltip placement="top" title={cellData?.data?.StatusName}>
+                  <Popconfirm
+                    placement="bottom"
+                    title={t("common:popup_confirm_alert_text")}
+                    description={t(
+                      "common:qualified_camel_activate_confirm_text"
+                    )}
+                    onConfirm={() => handleQualifiedCamelStatus(cellData?.data)}
+                    okText={t("common:popup_confirm_ok_text")}
+                    cancelText={t("common:popup_confirm_cancel_text")}
+                    loading={false}
+                  >
+                    <Icons.CloseFilled />
+                  </Popconfirm>
+                </Tooltip>
+              ),
+          },
+          {
+            label: t("common:self_training__table_column_source"),
+            value: "Source",
+          },
+          {
+            label: t("common:self_training__table_column_created_date"),
+            value: "CreatedDate",
+            dataType: "date",
+            cellRender: (cellData: any) =>
+              cellData?.text ? (
+                <TableBlackText noWrap={false}>
+                  {moment(cellData?.data?.CreatedDate).format("DD/MM/YYYY") ||
+                    " - "}
+                </TableBlackText>
+              ) : (
+                "-"
+              ),
+          },
+          {
+            label: "",
+            value: "DeleteQualification",
+            allowFiltering: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router?.pathname, "/"),
+                  "Delete"
+                ) && cellData?.data?.Source === "DXB" ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_delete")}
+                  >
+                    <Popconfirm
+                      placement="bottom"
+                      title={t("common:popup_confirm_alert_text")}
+                      description={t(
+                        "common:qualification_single_delete_confirm_text"
+                      )}
+                      onConfirm={() =>
+                        deleteQualificationById(cellData?.data?.Id)
+                      }
+                      okText={t("common:popup_confirm_ok_text")}
+                      cancelText={t("common:popup_confirm_cancel_text")}
+                      loading={false}
+                    >
+                      <Icons.Trash />
+                    </Popconfirm>
+                  </Tooltip>
+                ) : null}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:self_training__table_column_created_by"),
+            value: "CreatedBy",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:self_training__table_column_modified_by"),
+            value: "ModifiedBy",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:self_training__table_column_modified_date"),
+            value: "ModifiedDate",
+            dataType: "date",
+            visible: false,
+            cellRender: (cellData: any) =>
+              cellData?.text ? (
+                <TableBlackText noWrap={false}>
+                  {moment(cellData?.data?.ModifiedDate).format("DD/MM/YYYY") ||
+                    " - "}
+                </TableBlackText>
+              ) : (
+                "-"
+              ),
+          },
+        ]}
+      />
+      {/* <Card
         title={
           <CardTitle
             title={t("common:qualification_card_title")}
@@ -194,7 +408,8 @@ function Qualification() {
                     onConfirm={bulkDelete}
                     okText={t("common:popup_confirm_ok_text")}
                     cancelText={t("common:popup_confirm_cancel_text")}
-                    loading={false}>
+                    loading={false}
+                  >
                     <Buttons.Button filled={false}>
                       {t("common:btn_text_bulk_delete")}
                     </Buttons.Button>
@@ -211,7 +426,8 @@ function Qualification() {
               </Fragment>
             }
           />
-        }>
+        }
+      >
         {fetchingStatus === "loading" ? (
           <TableLoader />
         ) : qualificationCamels?.length < 1 ? (
@@ -228,7 +444,7 @@ function Qualification() {
             pagination={paginationConfig}
           />
         )}
-      </Card>
+      </Card> */}
       <QualificationFormModal />
       <UpdateStatusFormModal selectedRowKeys={selectedRowKeys} />
     </Fragment>

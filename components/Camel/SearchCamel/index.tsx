@@ -29,10 +29,10 @@ import {
   getCamelStatus,
 } from "../../../store/slices/commonSlice";
 import _ from "lodash";
-import Table from "../../devExpressTable/Table";
 import Buttons from "../../Buttons";
 import { TableBlackText, TableGreyText, TableYellowText } from "../../Titles";
 import { Active, Inactive } from "../../Statuses";
+import DevExpressTable from "../../devExpressTable/Table";
 
 function SearchCamel() {
   const router = useRouter();
@@ -124,8 +124,26 @@ function SearchCamel() {
   return (
     <Fragment>
       <SelectParticipantAndCamel type="camels" />
-      <Table
-        data={camels}
+      <DevExpressTable
+        data={camels?.map((val: { [x: string]: any; IsActive: boolean }) => ({
+          ...val,
+          IsActiveLabel: val.IsActive
+            ? t("statuses_text_active")
+            : t("statuses_text_inactive"),
+          IsCamelBannedLabel: val.IsCamelBanned
+            ? t("statuses_text_active")
+            : t("statuses_text_inactive"),
+          IsOwnerBannedLabel: val.IsOwnerBanned
+            ? t("statuses_text_active")
+            : t("statuses_text_inactive"),
+          IsTrainerBannedLabel: val.IsTrainerBanned
+            ? t("statuses_text_active")
+            : t("statuses_text_inactive"),
+        }))}
+        loading={fetchingStatus === "loading"}
+        emptyTableMessage={t("common:no_camels_found")}
+        tableTitle={t("common:search_camels_card_title")}
+        tableSubTitle={t("common:search_camels_card_sub_title") ?? ""}
         columns={[
           {
             label: t("common:search_camels_table_column_id"),
@@ -239,37 +257,35 @@ function SearchCamel() {
           },
           {
             label: t("common:search_camels_table_column_is_active"),
-            value: "IsActive",
+            value: "IsActiveLabel",
+            alignment: "center",
+            filterOperations: ["startswith"],
             cellRender: (cellData: any) =>
               cellData?.data?.IsActive ? <Active /> : <Inactive />,
-            alignment: "center",
-            dataType: "boolean",
           },
           {
             label: t("common:search_camels_table_column_camel_banned"),
-            value: "IsCamelBanned",
+            value: "IsCamelBannedLabel",
+            alignment: "center",
+            filterOperations: ["startswith"],
             cellRender: (cellData: any) =>
               cellData?.data?.IsCamelBanned ? <Active /> : <Inactive />,
-            alignment: "center",
-            dataType: "boolean",
           },
           {
             label: t("common:search_camels_table_column_owner_banned"),
-            value: "IsOwnerBanned",
+            value: "IsOwnerBannedLabel",
+            alignment: "center",
+            filterOperations: ["startswith"],
             cellRender: (cellData: any) =>
               cellData?.data?.IsOwnerBanned ? <Active /> : <Inactive />,
-            alignment: "center",
-
-            dataType: "boolean",
           },
           {
             label: t("common:search_camels_table_column_trainer_banned"),
-            value: "IsTrainerBanned",
+            value: "IsTrainerBannedLabel",
+            alignment: "center",
+            filterOperations: ["startswith"],
             cellRender: (cellData: any) =>
               cellData?.data?.IsTrainerBanned ? <Active /> : <Inactive />,
-            alignment: "center",
-
-            dataType: "boolean",
           },
           {
             label: t("common:search_camels_table_column_source"),
@@ -353,10 +369,6 @@ function SearchCamel() {
             visible: false,
           },
         ]}
-        loading={fetchingStatus === "loading"}
-        emptyTableMessage={t("common:no_camels_found")}
-        tableTitle={t("common:search_camels_card_title")}
-        tableSubTitle={t("common:search_camels_card_sub_title")}
       />
       {/* <Card
         title={

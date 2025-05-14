@@ -39,7 +39,8 @@ function ProfileSection() {
           }}
           style={{
             fontFamily: "Inter",
-          }}>
+          }}
+        >
           <Space>
             {menuLayout === "side_menu" ? (
               <Icons.TopMenu />
@@ -64,12 +65,14 @@ function ProfileSection() {
               locale={locale}
               prefetch={false}
               hrefLang={locale}
-              href={{ pathname, query: { ...query, langSwitch: "YES" } }}>
+              href={{ pathname, query: { ...query, langSwitch: "YES" } }}
+            >
               <a>
                 <Menu.Item
                   style={{
                     fontFamily: "Inter",
-                  }}>
+                  }}
+                >
                   {locale === "en" ? (
                     <Space>
                       <Icons.English />
@@ -100,7 +103,8 @@ function ProfileSection() {
           }}
           style={{
             fontFamily: "Inter",
-          }}>
+          }}
+        >
           <Space>
             <Icons.Logout />
             {t("common:profile_dropdown_menu_label_logout")}

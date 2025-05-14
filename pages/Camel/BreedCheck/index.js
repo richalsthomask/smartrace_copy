@@ -27,9 +27,9 @@ function BreedCheck() {
   }, [dispatch, router]);
 
   return (
-<MainLayout>
+    <MainLayout>
       <BreedCheckContent />
-</MainLayout>
+    </MainLayout>
   );
 }
 

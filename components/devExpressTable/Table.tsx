@@ -21,16 +21,25 @@ import CardTitle from "../CustomCard/CardTitle";
 import TableButtons from "./TableButtons";
 import Head from "next/head";
 import { Header } from "antd/es/layout/layout";
+import { useTranslation } from "react-i18next";
+import { useRouter } from "next/router";
+import { exportDataGrid } from "devextreme/excel_exporter";
+import moment from "moment";
 
-export default function Table({
+export default function DevExpressTable({
   data,
   loading,
   selectedRows,
   setSelectedRows,
   emptyTableMessage = "No data available",
   tableTitle = "",
-  tableSubTitle = "",
+  tableSubTitle = false,
   columns,
+  keyExpr = "Id",
+  enableButtons = true,
+  defaultPageSize = 10,
+  smallLoading = false,
+  additionalButtons,
 }: {
   data: any[];
   loading?: boolean;
@@ -38,7 +47,7 @@ export default function Table({
   setSelectedRows?: any;
   emptyTableMessage: string;
   tableTitle: string;
-  tableSubTitle: string;
+  tableSubTitle?: string | boolean;
   columns?: {
     label: string;
     value: string;
@@ -52,9 +61,18 @@ export default function Table({
       allowSearch?: boolean;
       searchTimeout?: number;
     };
+    allowFiltering?: boolean;
+    filterOperations?: string[];
   }[];
+  keyExpr?: string;
+  enableButtons?: boolean;
+  defaultPageSize?: number;
+  smallLoading?: boolean;
+  additionalButtons?: React.ReactNode;
 }) {
   const dataGridRef = useRef(null);
+  const { t } = useTranslation("common");
+  const router = useRouter();
 
   const openColumnChooser = () => {
     if (dataGridRef.current) {
@@ -74,16 +92,19 @@ export default function Table({
         const workbook = new Workbook();
         const worksheet = workbook.addWorksheet("Main sheet");
 
-        exportDataGridToExcel({
+        exportDataGrid({
           component: instance,
           worksheet,
           autoFilterEnabled: true,
         }).then(() => {
-          workbook.xlsx.writeBuffer().then((buffer) => {
-            saveAs(
-              new Blob([buffer], { type: "application/octet-stream" }),
-              "DataGrid.xlsx"
-            );
+          workbook.xlsx.writeBuffer().then((buffer: ArrayBuffer) => {
+            const fileName = `${tableTitle} ${moment().format(
+              "DD-MM-YYYY"
+            )} ${moment().format("HH-mm")}.xlsx`; // Combine tableTitle and timestamp
+            const blob = new Blob([buffer], {
+              type: "application/octet-stream",
+            });
+            saveAs(blob, fileName); // Use the generated file name
           });
         });
       } else {
@@ -92,34 +113,13 @@ export default function Table({
     }
   };
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      document
-        .querySelectorAll(".dx-item-content.dx-list-item-content")
-        .forEach((el) => {
-          if (el.textContent?.trim() === "true") {
-            el.textContent = "Active";
-          } else if (el.textContent?.trim() === "false") {
-            el.textContent = "Inactive";
-          }
-        });
-      document
-        .querySelectorAll("input.dx-texteditor-input")
-        .forEach((input) => {
-          const value = (input as HTMLInputElement).value.trim();
-          if (value === "true") (input as HTMLInputElement).value = "Active";
-          else if (value === "false")
-            (input as HTMLInputElement).value = "Inactive";
-        });
-    }, 10);
-
-    return () => clearInterval(interval);
-  }, []);
-
   const generatePageSizes = () => {
+    const pagesizes = [5, 10, 20, 50, 100, 200];
     const total = data.length;
-    const sizes = [5, 10, 20, 50, 100, 200].filter((size) => size < total);
-    sizes.push(total); // Add the total length as the last option
+    const sizes = pagesizes.filter((size) => size < total);
+    const nextBiggestValue = pagesizes[sizes.length];
+    if (nextBiggestValue && sizes[sizes.length + 1] !== nextBiggestValue)
+      sizes.push(nextBiggestValue);
     return sizes;
   };
 
@@ -127,21 +127,25 @@ export default function Table({
     <CustomCard
       title={<CardTitle title={tableTitle} subTitle={tableSubTitle} />}
       extra={
-        <TableButtons
-          handleExportClick={exportToExcel}
-          handleCustomizeColumns={openColumnChooser}
-        />
+        enableButtons ? (
+          <TableButtons
+            handleExportClick={exportToExcel}
+            handleCustomizeColumns={openColumnChooser}
+            additionalButtons={additionalButtons}
+          />
+        ) : null
       }
     >
       {loading ? (
-        <TableLoader />
+        <TableLoader smallLoading={smallLoading} />
       ) : data?.length < 1 ? (
         <NotFound description={emptyTableMessage} />
       ) : (
         <DataGrid
+          rtlEnabled={router?.locale === "ar"}
           ref={dataGridRef}
           dataSource={data}
-          keyExpr="Id"
+          keyExpr={keyExpr}
           allowColumnReordering={true}
           showBorders={true}
           columnAutoWidth={true}
@@ -160,7 +164,7 @@ export default function Table({
           {selectedRows && (
             <Selection mode="multiple" showCheckBoxesMode="always" />
           )}
-          <Paging defaultPageSize={10} />
+          <Paging defaultPageSize={data?.length <= 5 ? 5 : defaultPageSize} />
           <Pager
             visible={true}
             showPageSizeSelector={true}
