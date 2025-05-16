@@ -334,8 +334,8 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
             const payload = {
               participantId: data?.participantId || "",
               microchipNumber: data?.microchipNumber || "",
-              beginIndex: 0,
-              endIndex: 9,
+              beginIndex: "",
+              endIndex: "",
             };
             dispatch(getLocalCamels(payload) as any);
             dispatch(

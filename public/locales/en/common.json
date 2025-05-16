@@ -405,15 +405,15 @@
   "bread_crumb_title_search_participants_add": "Create Participant",
   "participant_card_title": "Search Participants",
   "participant_card_sub_title": "Easily to search the participants",
-  "participant_table_column_ParticipantNumber": "PARTICIPANT #",
+  "participant_table_column_ParticipantNumber": "Participant #",
   "participant_table_column_ParticipantTypeName": "Participant Type",
   "participant_table_column_ParticipantName": "Participant Name",
   "participant_table_column_RegistrationDate": "Registration Date",
   "participant_table_column_CountryOfregistrationName": "Country Of Registration",
   "participant_table_column_ExpiryDate": "Expiry Date",
   "participant_table_column_DOB": "DOB",
-  "participant_table_column_NationalityName": "NATIONALITY",
-  "participant_table_column_IdNumber": "ID #",
+  "participant_table_column_NationalityName": "Nationality",
+  "participant_table_column_IdNumber": "Id #",
   "participant_table_column_IdIssuedCountryName": "Id issued from",
   "participant_table_column_Source": "source",
   "participant_table_column_Email": "Email",
@@ -1106,5 +1106,6 @@
   "self_training_label_ApplicantContact": "Applicant Contact",
   "self_training_placeholder_ApplicantContact": "Enter Applicant Number",
   "All":"All",
-  "validation_at_least_one_input_required":"At least one field must be filled"
+  "validation_at_least_one_input_required":"At least one field must be filled",
+  "participant_required":"Participant is required"
 }

@@ -23,6 +23,9 @@ import ParticipantsFormModal from "./ParticipantsFormModal";
 import { formModalToggler } from "../../../store/slices/commonSlice";
 import _ from "lodash";
 import FilterForm from "./FilterForm";
+import DevExpressTable from "../../devExpressTable/Table";
+import Buttons from "../../Buttons";
+import { TableBlackText, TableYellowText } from "../../Titles";
 
 function SerchParticipants() {
   const router = useRouter();
@@ -73,13 +76,14 @@ function SerchParticipants() {
     const endIndex = currentPage * pageSize - 1;
     // Make your API call here with the beginIndex and endIndex
     // Pass any additional parameters required by your API
-    dispatch(
-      getParticipantList({
-        ...participantFilters,
-        beginIndex: beginIndex,
-        endIndex: endIndex,
-      }) as any
-    );
+    participantFilters?.participantId &&
+      dispatch(
+        getParticipantList({
+          ...participantFilters,
+          beginIndex: "",
+          endIndex: "",
+        }) as any
+      );
   };
 
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
@@ -98,7 +102,210 @@ function SerchParticipants() {
   return (
     <Fragment>
       <FilterForm />
-      <Card
+      <DevExpressTable
+        data={participants?.map(
+          (val: { [x: string]: any; IsActive: boolean }) => ({
+            ...val,
+            StatusLabel:
+              val.Status === 1
+                ? t("common:statuses_text_active")
+                : t("common:statuses_text_inactive"),
+          })
+        )}
+        loading={fetchingStatus === "loading"}
+        emptyTableMessage={t("common:no_participants_found")}
+        tableTitle={t("common:participant_card_title")}
+        tableSubTitle={t("common:participant_card_sub_title") ?? ""}
+        columns={[
+          {
+            label: t("common:participant_table_column_ParticipantNumber"),
+            value: "DisplayParticipantNumber",
+            cellRender: (cellData: any) => (
+              <Buttons.Ghost
+                onClick={() => handleParticipantIdClick(cellData?.data?.Id)}
+                style={{ padding: 0 }}
+              >
+                <TableYellowText>{cellData?.text}</TableYellowText>
+              </Buttons.Ghost>
+            ),
+          },
+          {
+            label: t("common:participant_table_column_ParticipantTypeName"),
+            value: "ParticipantTypeName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>{cellData.text}</TableBlackText>
+            ),
+          },
+          {
+            label: t("common:participant_table_column_ParticipantName"),
+            value:
+              router?.locale === "ar" ? "ParticipantNameA" : "ParticipantNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.ParticipantNameE ||
+                  cellData?.data?.ParticipantNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:participant_table_column_RegistrationDate"),
+            value: "RegistrationDate",
+            dataType: "date",
+
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.RegistrationDate
+                  ? moment(cellData?.data?.RegistrationDate).format(
+                      "DD/MM/YYYY"
+                    )
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t(
+              "common:participant_table_column_CountryOfregistrationName"
+            ),
+            value: "CountryOfregistrationName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>{cellData.text}</TableBlackText>
+            ),
+          },
+          {
+            label: t("common:participant_table_column_ExpiryDate"),
+            value: "ExpiryDate",
+            dataType: "date",
+
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.ExpiryDate
+                  ? moment(cellData?.data?.ExpiryDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:participant_table_column_DOB"),
+            value: "DOB",
+            dataType: "date",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.DOB
+                  ? moment(cellData?.data?.DOB).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:participant_table_column_NationalityName"),
+            value: "NationalityName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>{cellData.text}</TableBlackText>
+            ),
+          },
+          {
+            label: t("common:participant_table_column_IdNumber"),
+            value: "IdNumber",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>{cellData.text}</TableBlackText>
+            ),
+          },
+          {
+            label: t("common:participant_table_column_IdIssuedCountryName"),
+            value: "IdIssuedCountryName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:participant_table_column_Source"),
+            value: "Source",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_created_by"),
+            value: "CreatedBy",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_created_date"),
+            value: "CreatedDate",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.CreatedDate
+                  ? moment(cellData?.data?.CreatedDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:participant_table_column_Email"),
+            value: "Email",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:participant_table_column_MobileNumber"),
+            value: "MobileNumber",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_modified_by"),
+            value: "ModifiedBy",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_modified_date"),
+            value: "ModifiedDate",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.ModifiedDate
+                  ? moment(cellData?.data?.ModifiedDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:participant_table_column_Id"),
+            value: "Id",
+            visible: false,
+            alignment: "center",
+            cellRender: (cellData: any) => (
+              <TableYellowText>{cellData.text || "-"}</TableYellowText>
+            ),
+          },
+        ]}
+      />
+      {/* <Card
         title={
           <CardTitle
             title={t("common:participant_card_title")}
@@ -130,8 +337,8 @@ function SerchParticipants() {
             pagination={paginationConfig}
           />
         )}
-        <ParticipantsFormModal />
-      </Card>
+      </Card> */}
+      <ParticipantsFormModal />
     </Fragment>
   );
 }

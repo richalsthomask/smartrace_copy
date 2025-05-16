@@ -247,6 +247,7 @@ function BannedCamel() {
             label: t("common:banned_camels_table_column_camel_deleted"),
             value: "IsDeletedLabel",
             alignment: "center",
+            filterOperations: ["startswith"],
             cellRender: (cellData: any) => (
               <TableBlackText noWrap={false}>
                 {cellData?.data?.IsDeleted ? <Deleted /> : <Available />}
@@ -273,6 +274,7 @@ function BannedCamel() {
             label: t("common:banned_camels_table_column_camel_active"),
             value: "IsActiveLabel",
             alignment: "center",
+            filterOperations: ["startswith"],
             cellRender: (cellData: any) => (
               <TableBlackText noWrap={false}>
                 {cellData?.data?.IsActive ? <Active /> : <Inactive />}

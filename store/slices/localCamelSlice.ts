@@ -114,9 +114,10 @@ const localCamelSlice = createSlice({
         getLocalCamels.fulfilled,
         (state, action: PayloadAction<any>) => {
           state.fetchingStatus = "succeeded";
+          console.log(action.payload)
           if (action.payload) {
-            state.localCamels = action.payload.data.LocalCamels || [];
-            state.TotalRecords = action.payload.data.TotalRecord || 10;
+            state.localCamels = action.payload.data?.LocalCamels || [];
+            state.TotalRecords = action.payload.data?.TotalRecord || 10;
             state.message = action.payload.message;
           }
         }

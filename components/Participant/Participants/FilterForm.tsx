@@ -1,6 +1,6 @@
 import { Col, Form, Row, Select as SelectOption } from "antd";
 import { Formik } from "formik";
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import FormField from "../../FormField";
 import Inputs from "../../Inputs";
 import { useDispatch, useSelector } from "react-redux";
@@ -16,6 +16,8 @@ import {
   setFilters,
 } from "../../../store/slices/participantSlice";
 import { debounce } from "lodash";
+import { toast } from "react-toastify";
+import * as Yup from "yup";
 
 function FilterForm() {
   const dispatch = useDispatch();
@@ -45,11 +47,15 @@ function FilterForm() {
     }
   };
 
-  const handleParticipantSearch = async (value: string) => {
+  const handleParticipantSearch = async (value: string = "") => {
     debouncedParticipantSearch(value);
     setSearchText(value);
     // Call your API with the search text
   };
+
+  useEffect(() => {
+    debouncedParticipantSearch("");
+  }, []);
 
   const debouncedParticipantSearch = useCallback(
     debounce((value) => {
@@ -75,12 +81,17 @@ function FilterForm() {
       }) as any // Add type assertion if needed
     );
   };
+
   return (
     <Formik
       initialValues={{
         participantId: null,
       }}
       onSubmit={(data) => {
+        if (!data?.participantId) {
+          toast.error(t("participant_required"));
+          return;
+        }
         const payload = {
           participantId: data?.participantId || "",
         };
@@ -88,11 +99,12 @@ function FilterForm() {
         dispatch(
           getParticipantList({
             ...payload,
-            beginIndex: 0,
-            endIndex: 9,
+            beginIndex: "",
+            endIndex: "",
           }) as any
         );
-      }}>
+      }}
+    >
       {({ submitForm, resetForm, setFieldValue, values }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -110,20 +122,25 @@ function FilterForm() {
                 onSearch={handleParticipantSearch}
                 onPopupScroll={handleParticipantPopupScroll}
                 onSearchClick={handleParticipantSearchClick}
-                onClear={() => dispatch(resetParticipantSearchList({}))}
+                onClear={() => {
+                  dispatch(resetParticipantSearchList({}));
+                  debouncedParticipantSearch("");
+                }}
                 loading={participantListStatus === "loading"}
                 label={t(
                   "common:select_participant_and_camel_label_participant"
                 )}
                 placeholder={t(
                   "common:select_participant_and_camel_placeholder_participant"
-                )}>
+                )}
+              >
                 {participantsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-list-item-${
                       item?.ParticipantId + "-" + index
                     }`}
-                    value={item?.ParticipantId}>
+                    value={item?.ParticipantId}
+                  >
                     {item?.CountryOfRegistrationCode +
                       " - " +
                       item?.ParticipantNumber +
@@ -145,7 +162,8 @@ function FilterForm() {
                 alignItems: "center",
                 justifyContent: "flex-start",
                 marginTop: "5px",
-              }}>
+              }}
+            >
               <Buttons.Button onClick={submitForm}>
                 {t("common:button_text_search")}
               </Buttons.Button>

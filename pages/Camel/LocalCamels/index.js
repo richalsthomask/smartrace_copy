@@ -39,7 +39,8 @@ function LocalCamels() {
               onClick={() => {
                 dispatch(formModalToggler(true));
                 dispatch(resetCamel());
-              }}>
+              }}
+            >
               {t("common:btn_text_new_local_camel")}
             </Buttons.Add>
           ) : null

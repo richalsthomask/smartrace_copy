@@ -1087,6 +1087,7 @@
   "tahjeen_hold_result_table_column_BreedCheckContact": "جهة اتصال التحقق من الفصيلة",
   "All":"الجميع",
   "validation_at_least_one_input_required":"يجب ملء حقل واحد على الأقل",
+  "participant_required": "يجب أن يكون المشارك",
 
   "self_training_ApplicantContact_type" : "Enter Applicant Contact",
   "self_training_label_ApplicantName": "Applicant Name",

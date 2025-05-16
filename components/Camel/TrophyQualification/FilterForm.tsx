@@ -7,7 +7,7 @@ import Buttons from "../../Buttons";
 import FormField from "../../FormField";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
-import { Col, Form, Row, Select as SelectOption } from "antd";
+import { Col, Form, Row, Select as SelectOption, message } from "antd";
 import {
   getTrophyQualifiedCamelList,
   setFilters,
@@ -16,6 +16,7 @@ import dayjs from "dayjs";
 import { getCamelSearchList } from "../../../store/slices/commonSlice";
 import { ENDINDEX } from "../../../lib/constants";
 import { debounce } from "lodash";
+import { toast } from "react-toastify";
 
 function FilterForm() {
   const dispatch = useDispatch();
@@ -103,6 +104,16 @@ function FilterForm() {
       }}
       validationSchema={trophyQualificationFilterSchema}
       onSubmit={(data, { setErrors, setSubmitting, resetForm }) => {
+        // Check if all fields are empty
+        if (
+          !data.raceDateFrom &&
+          !data.raceDateTo &&
+          !data.ageId &&
+          !data.microchipNumber
+        ) {
+          toast.error(t("common:validation_at_least_one_input_required"));
+          return;
+        }
         const payload = {
           raceDateFrom: data?.raceDateFrom
             ? dayjs(data?.raceDateFrom).format("YYYY-MM-DD")
@@ -112,8 +123,8 @@ function FilterForm() {
             : "",
           microchipNumber: data?.microchipNumber || "",
           ageId: data?.ageId ? data?.ageId : "",
-          beginIndex: 0,
-          endIndex: 9,
+          beginIndex: "",
+          endIndex: "",
         };
         dispatch(
           setFilters({
@@ -128,7 +139,8 @@ function FilterForm() {
           })
         );
         dispatch(getTrophyQualifiedCamelList(payload) as any);
-      }}>
+      }}
+    >
       {({ isSubmitting, errors, submitForm, values, setFieldValue }) => (
         <Form autoComplete="off" layout="vertical">
           <Row gutter={[16, 8]}>
@@ -170,13 +182,15 @@ function FilterForm() {
                 optionFilterProp="children"
                 loading={camelAgeListStatus === "loading"}
                 label={t("form:trophy_qualification_label_ageId")}
-                placeholder={t("form:trophy_qualification_placeholder_ageId")}>
+                placeholder={t("form:trophy_qualification_placeholder_ageId")}
+              >
                 {camelAgeList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-age-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}>
+                    value={item?.id}
+                  >
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -200,13 +214,15 @@ function FilterForm() {
                 label={t("common:select_participant_and_camel_label_camel")}
                 placeholder={t(
                   "common:select_participant_and_camel_placeholder_camel"
-                )}>
+                )}
+              >
                 {camelsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-list-item-${
                       item?.CamelId + "-" + item?.MicrochipNumber + "-" + index
                     }`}
-                    value={item?.MicrochipNumber}>
+                    value={item?.MicrochipNumber}
+                  >
                     {item?.MicrochipNumber + " - " + item?.CamelName}
                   </SelectOption.Option>
                 ))}
@@ -224,7 +240,8 @@ function FilterForm() {
                 alignItems: "center",
                 justifyContent: "flex-start",
                 marginTop: "5px",
-              }}>
+              }}
+            >
               <Buttons.Button onClick={submitForm}>
                 {t("common:button_text_search")}
               </Buttons.Button>

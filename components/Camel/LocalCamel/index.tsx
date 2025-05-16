@@ -23,6 +23,13 @@ import {
 import moment from "moment";
 import { exportTableToExcel } from "../../../lib/exportUtils";
 import _ from "lodash";
+import DevExpressTable from "../../devExpressTable/Table";
+import { TableBlackText, TableGreyText } from "../../Titles";
+import { Active, Inactive } from "../../Statuses";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import Icons from "../../Icons";
+import Tooltip from "../../CustomTooltip";
+import Popconfirm from "../../CustomPopconfirm";
 
 function LocalCamel() {
   const router = useRouter();
@@ -75,8 +82,8 @@ function LocalCamel() {
     dispatch(
       getLocalCamels({
         ...localCamelFilters,
-        beginIndex: beginIndex,
-        endIndex: endIndex,
+        beginIndex: "",
+        endIndex: "",
       }) as any
     );
   };
@@ -110,7 +117,146 @@ function LocalCamel() {
   return (
     <Fragment>
       <SelectParticipantAndCamel type="localcamel" />
-      <Card
+      <DevExpressTable
+        data={localCamels?.map(
+          (val: { [x: string]: any; IsActive: boolean }) => ({
+            ...val,
+            StatusLabel:
+              val.Status === 1
+                ? t("common:statuses_text_active")
+                : t("common:statuses_text_inactive"),
+          })
+        )}
+        loading={fetchingStatus === "loading"}
+        emptyTableMessage={t("common:no_camels_found")}
+        tableTitle={t("common:local_camel_card_title")}
+        tableSubTitle={t("common:local_camel_card_sub_title") ?? ""}
+        columns={[
+          {
+            label: t("common:self_training__table_column_camel_name"),
+            value: router?.locale === "ar" ? "CamelNameA" : "CamelNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.CamelNameE ||
+                  cellData?.data?.CamelNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:self_training__table_column_microchip_number"),
+            value: "MicroChipNo",
+            cellRender: (cellData: any) => (
+              <TableGreyText>{cellData.text}</TableGreyText>
+            ),
+          },
+          {
+            label: t("common:self_training__table_column_ParticipantNumber"),
+            value: "ParticipantNumber",
+            cellRender: (cellData: any) => (
+              <TableGreyText>{cellData.text}</TableGreyText>
+            ),
+          },
+          {
+            label: t("common:self_training__table_column_ParticipantName"),
+            value:
+              router?.locale === "ar" ? "ParticipantNameA" : "ParticipantNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.ParticipantNameE ||
+                  cellData?.data?.ParticipantNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:self_training__table_table_StatusName"),
+            value: "StatusLabel",
+            alignment: "center",
+            filterOperations: ["startswith"],
+            cellRender: (cellData: any) =>
+              cellData?.data?.Status == 1 ? <Active /> : <Inactive />,
+          },
+          {
+            label: t("common:search_camels_table_column_created_date"),
+            value: "CreatedDate",
+            dataType: "date",
+
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.CreatedDate
+                  ? moment(cellData?.data?.CreatedDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: "",
+            value: "DeleteQualification",
+            allowFiltering: false,
+            cellRender: (cellData: any) =>
+              useCreateEditDeleteAccess(
+                _.trimStart(router?.pathname, "/"),
+                "Delete"
+              ) && cellData?.data?.Source === "DXB" ? (
+                <Tooltip
+                  placement="top"
+                  title={t("common:table_tooltip_delete")}
+                >
+                  <Popconfirm
+                    placement="bottom"
+                    title={t("common:popup_confirm_alert_text")}
+                    description={t(
+                      "common:local_camel_single_delete_confirm_text"
+                    )}
+                    onConfirm={() => deleteLocalCamelsById(cellData?.data?.Id)}
+                    okText={t("common:popup_confirm_ok_text")}
+                    cancelText={t("common:popup_confirm_cancel_text")}
+                    loading={false}
+                  >
+                    <Icons.Trash />
+                  </Popconfirm>
+                </Tooltip>
+              ) : null,
+          },
+          {
+            label: t("common:search_camels_table_column_created_by"),
+            value: "CreatedBy",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_modified_by"),
+            value: "ModifiedBy",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_modified_date"),
+            value: "ModifiedDate",
+            dataType: "date",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.ModifiedDate
+                  ? moment(cellData?.data?.ModifiedDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+        ]}
+      />
+      {/* <Card
         title={
           <CardTitle
             title={t("common:local_camel_card_title")}
@@ -125,7 +271,8 @@ function LocalCamel() {
             additionalColumns={localCamelsAdditionalColumns(t, router?.locale)}
             additionalButtons={false}
           />
-        }>
+        }
+      >
         {fetchingStatus === "loading" ? (
           <TableLoader />
         ) : localCamels?.length < 1 ? (
@@ -141,7 +288,7 @@ function LocalCamel() {
             pagination={paginationConfig}
           />
         )}
-      </Card>
+      </Card> */}
       <LocalCamelFormModal />
     </Fragment>
   );

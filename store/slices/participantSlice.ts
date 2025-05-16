@@ -23,7 +23,7 @@ const initialState: ParticipantState = {
   participant: null,
   message: null,
   filters: {
-    participantId: "",
+    participantId: null,
   },
   error: null,
 };

@@ -41,7 +41,8 @@ function Participants() {
                 router.push({
                   pathname: "/Participant/Participants/NewParticipant",
                 });
-              }}>
+              }}
+            >
               {t("common:btn_text_new_participant")}
             </Buttons.Add>
           ) : null

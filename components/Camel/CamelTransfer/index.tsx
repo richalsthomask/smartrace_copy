@@ -18,9 +18,16 @@ import Card from "../../../components/CustomCard";
 import Table from "../../../components/CustomTable";
 import CardTitle from "../../CustomCard/CardTitle";
 import FilterForm from "./FilterForm";
-import { Col, Row } from "antd";
+import { Col, Row, Space } from "antd";
 import { formModalToggler } from "../../../store/slices/commonSlice";
 import VerifyModal from "./VerifyModal";
+import DevExpressTable from "../../devExpressTable/Table";
+import { TableBlackText } from "../../Titles";
+import { No, Yes } from "../../Statuses";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import Icons from "../../Icons";
+import Buttons from "../../Buttons";
+import Tooltip from "../../CustomTooltip";
 
 function CamelTransfer() {
   const router = useRouter();
@@ -68,8 +75,8 @@ function CamelTransfer() {
     dispatch(
       getCamelTransferHistory({
         ...camelTransferFilters,
-        beginIndex: beginIndex,
-        endIndex: endIndex,
+        beginIndex: "",
+        endIndex: "",
       }) as any
     );
   };
@@ -108,7 +115,191 @@ function CamelTransfer() {
           <FilterForm />
         </Col>
         <Col span={24}>
-          <Card
+          <DevExpressTable
+            data={camelTransferHistoryList?.map(
+              (val: { [x: string]: any; IsActive: boolean }) => ({
+                ...val,
+                IsBannedLabel: val.Camel?.IsBanned
+                  ? t("statuses_text_yes")
+                  : t("statuses_text_no"),
+              })
+            )}
+            keyExpr="TransferId"
+            loading={fetchingStatus === "loading"}
+            emptyTableMessage={t("common:no_camels_transfer_history_found")}
+            tableTitle={t("common:camel_transfer_card_title")}
+            tableSubTitle={t("common:camel_transfer_card_sub_title") ?? ""}
+            columns={[
+              {
+                label: t(
+                  "common:camels_transfer_table_column_TransferTypeString"
+                ),
+                value: "TransferTypeString",
+                cellRender: (cellData: any) => (
+                  <TableBlackText noWrap={false}>
+                    {cellData.text || "-"}
+                  </TableBlackText>
+                ),
+              },
+              {
+                label: t("common:search_camels_table_column_microchip_number"),
+                value: "Camel.MicrochipNumber",
+              },
+              {
+                label: t("common:search_camels_table_column_camel_name"),
+                value:
+                  router?.locale === "ar"
+                    ? "Camel.CamelNameA"
+                    : "Camel.CamelNameE",
+                cellRender: (cellData: any) => (
+                  <TableBlackText noWrap={false}>
+                    {cellData.text ||
+                      cellData?.data?.Camel?.CamelNameE ||
+                      cellData?.data?.Camel?.CamelNameA ||
+                      "-"}
+                  </TableBlackText>
+                ),
+              },
+              {
+                label: t("common:camels_transfer_table_column_FromOwner"),
+                value:
+                  router?.locale === "ar"
+                    ? "FromOwner.ParticipantNameA"
+                    : "FromOwner.ParticipantNameE",
+                cellRender: (cellData: any) => (
+                  <TableBlackText noWrap={false}>
+                    {cellData.text ||
+                      cellData?.FromOwner?.ParticipantNameE ||
+                      cellData?.FromOwner?.ParticipantNameA ||
+                      "-"}
+                  </TableBlackText>
+                ),
+              },
+              {
+                label: t("common:camels_transfer_table_column_FromOwnerNo"),
+                value: "FromOwner.DisplayParticipantNumber",
+                cellRender: (cellData: any) => (
+                  <TableBlackText noWrap={false}>
+                    {cellData.text || "-"}
+                  </TableBlackText>
+                ),
+              },
+              {
+                label: t("common:camels_transfer_table_column_ToOwner"),
+                value:
+                  router?.locale === "ar"
+                    ? "ToOwner.ParticipantNameA"
+                    : "ToOwner.ParticipantNameE",
+                cellRender: (cellData: any) => (
+                  <TableBlackText noWrap={false}>
+                    {cellData.text ||
+                      cellData?.ToOwner?.ParticipantNameE ||
+                      cellData?.ToOwner?.ParticipantNameA ||
+                      "-"}
+                  </TableBlackText>
+                ),
+              },
+              {
+                label: t("common:camels_transfer_table_column_ToOwnerNo"),
+                value: "ToOwner.DisplayParticipantNumber",
+                cellRender: (cellData: any) => (
+                  <TableBlackText noWrap={false}>
+                    {cellData.text || "-"}
+                  </TableBlackText>
+                ),
+              },
+              {
+                label: t("common:camels_transfer_table_column_TransferDate"),
+                value: "TransferDate",
+                dataType: "date",
+
+                cellRender: (cellData: any) => (
+                  <TableBlackText noWrap={false}>
+                    {cellData?.data?.TransferDate
+                      ? moment(cellData?.data?.TransferDate).format(
+                          "DD/MM/YYYY"
+                        )
+                      : " - "}
+                  </TableBlackText>
+                ),
+              },
+              {
+                label: t("common:camels_transfer_table_column_CamelBlocked"),
+                value: "IsBannedLabel",
+                alignment: "center",
+                cellRender: (cellData: any) =>
+                  cellData?.data?.Camel?.IsBanned ? <Yes /> : <No />,
+              },
+              {
+                label: "",
+                value: "Action",
+                allowFiltering: false,
+                cellRender: (cellData: any) => (
+                  <Space>
+                    {(useCreateEditDeleteAccess(
+                      _.trimStart(router?.pathname, "/"),
+                      "Create"
+                    ) ||
+                      useCreateEditDeleteAccess(
+                        _.trimStart(router?.pathname, "/"),
+                        "Edit"
+                      )) &&
+                    cellData?.data?.TransferType === 2 &&
+                    cellData?.data?.Camel?.IsTransferVerificationPending ? (
+                      <Tooltip
+                        placement="top"
+                        title={t("common:table_tooltip_verify")}
+                      >
+                        <Buttons.Ghost
+                          onClick={() => {
+                            handleVerificationClick(cellData?.data?.TransferId);
+                          }}
+                        >
+                          <Icons.CircleTick />
+                        </Buttons.Ghost>
+                      </Tooltip>
+                    ) : null}
+                  </Space>
+                ),
+              },
+              {
+                label: t("common:renewal_request_table_column_Comments"),
+                value: "Comments",
+                visible: false,
+                cellRender: (cellData: any) => (
+                  <TableBlackText noWrap={false}>
+                    {cellData.text || "-"}
+                  </TableBlackText>
+                ),
+              },
+              {
+                label: t("common:renewal_request_table_column_VerifiedBy"),
+                value: "VerifiedBy",
+                visible: false,
+                cellRender: (cellData: any) => (
+                  <TableBlackText noWrap={false}>
+                    {cellData.text || "-"}
+                  </TableBlackText>
+                ),
+              },
+              {
+                label: t("common:transfer_request_table_column_VerifiedDate"),
+                value: "VerifiedDate",
+                dataType: "date",
+                visible: false,
+                cellRender: (cellData: any) => (
+                  <TableBlackText noWrap={false}>
+                    {cellData?.data?.VerifiedDate
+                      ? moment(cellData?.data?.VerifiedDate).format(
+                          "DD/MM/YYYY"
+                        )
+                      : " - "}
+                  </TableBlackText>
+                ),
+              },
+            ]}
+          />
+          {/* <Card
             title={
               <CardTitle
                 title={t("common:camel_transfer_card_title")}
@@ -126,7 +317,8 @@ function CamelTransfer() {
                 )}
                 additionalButtons={false}
               />
-            }>
+            }
+          >
             {fetchingStatus === "loading" ? (
               <TableLoader />
             ) : camelTransferHistoryList?.length < 1 ? (
@@ -144,7 +336,7 @@ function CamelTransfer() {
                 pagination={paginationConfig}
               />
             )}
-          </Card>
+          </Card> */}
         </Col>
       </Row>
       <VerifyModal selectedCamelTransferId={selectedCamelTransferId} />

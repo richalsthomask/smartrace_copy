@@ -165,11 +165,12 @@ function FilterForm() {
         dispatch(
           getCamelTransferHistory({
             ...payload,
-            beginIndex: 0,
-            endIndex: 9,
+            beginIndex: "",
+            endIndex: "",
           }) as any
         );
-      }}>
+      }}
+    >
       {({ submitForm, resetForm, setFieldValue, values }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -207,13 +208,15 @@ function FilterForm() {
                 optionFilterProp="children"
                 loading={camelTransferTypeListStatus === "loading"}
                 label={t("form:camel_transfer_label_transferType")}
-                placeholder={t("form:camel_transfer_placeholder_transferType")}>
+                placeholder={t("form:camel_transfer_placeholder_transferType")}
+              >
                 {camelTransferTypeList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-transfer-type-list-item-${
                       item?.id + "-" + index
                     }`}
-                    value={item?.id}>
+                    value={item?.id}
+                  >
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -236,15 +239,15 @@ function FilterForm() {
                 onClear={() => dispatch(resetParticipantSearchList({}))}
                 loading={participantListStatus === "loading"}
                 label={t("common:camel_transfer_label_participant")}
-                placeholder={t(
-                  "common:camel_transfer_placeholder_participant"
-                )}>
+                placeholder={t("common:camel_transfer_placeholder_participant")}
+              >
                 {participantsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-list-item-${
                       item?.ParticipantId + "-" + index
                     }`}
-                    value={item?.ParticipantId}>
+                    value={item?.ParticipantId}
+                  >
                     {item?.CountryOfRegistrationCode +
                       " - " +
                       item?.ParticipantNumber +
@@ -271,13 +274,15 @@ function FilterForm() {
                 onClear={() => dispatch(resetTrainerSearchList({}))}
                 loading={trainerListStatus === "loading"}
                 label={t("common:camel_transfer_label_trainer")}
-                placeholder={t("common:camel_transfer_placeholder_trainer")}>
+                placeholder={t("common:camel_transfer_placeholder_trainer")}
+              >
                 {trainersList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-list-item-${
                       item?.ParticipantId + "-" + index
                     }`}
-                    value={item?.ParticipantId}>
+                    value={item?.ParticipantId}
+                  >
                     {item?.CountryOfRegistrationCode +
                       " - " +
                       item?.ParticipantNumber +
@@ -299,7 +304,8 @@ function FilterForm() {
                 alignItems: "center",
                 justifyContent: "flex-start",
                 marginTop: "5px",
-              }}>
+              }}
+            >
               <Buttons.Button onClick={submitForm}>
                 {t("common:button_text_search")}
               </Buttons.Button>
