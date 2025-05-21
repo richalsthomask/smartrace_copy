@@ -184,12 +184,13 @@ function FilterForm({
         dispatch(
           getRaceRegistrationList({
             ...payload,
-            beginIndex: 0,
-            endIndex: 9,
+            beginIndex: "",
+            endIndex: "",
           }) as any
         );
         dispatch(setFilters(payload));
-      }}>
+      }}
+    >
       {({ submitForm, resetForm, setFieldValue, values }) => (
         <Form autoComplete="off" layout="vertical">
           <Row gutter={[16, 8]}>
@@ -211,7 +212,8 @@ function FilterForm({
                 label={t("form:registration_summary_filter_label_participant")}
                 placeholder={t(
                   "form:registration_summary_filter_placeholder_participant"
-                )}>
+                )}
+              >
                 {participantsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-list-item-${
@@ -221,7 +223,8 @@ function FilterForm({
                       item?.CountryOfRegistrationCode +
                       "-" +
                       item?.ParticipantNumber
-                    }>
+                    }
+                  >
                     {item?.CountryOfRegistrationCode +
                       " - " +
                       item?.ParticipantNumber +
@@ -249,13 +252,15 @@ function FilterForm({
                 label={t("form:registration_summary_filter_label_microchip")}
                 placeholder={t(
                   "form:registration_summary_filter_placeholder_microchip"
-                )}>
+                )}
+              >
                 {camelsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-list-item-${
                       item?.CamelId + "-" + item?.MicrochipNumber + "-" + index
                     }`}
-                    value={item?.MicrochipNumber}>
+                    value={item?.MicrochipNumber}
+                  >
                     {item?.MicrochipNumber + " - " + item?.CamelName}
                   </SelectOption.Option>
                 ))}
@@ -310,13 +315,15 @@ function FilterForm({
                   setSelectedEventId(value);
                   dispatch(getRaceListByEvent({ eventId: value }) as any);
                   setFieldValue("raceId", null);
-                }}>
+                }}
+              >
                 {eventListForRace?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`events-for-race-list-item-${
                       item?.Id + "-" + item?.EventsNameA + index
                     }`}
-                    value={item?.Id}>
+                    value={item?.Id}
+                  >
                     {locale === "ar" ? item?.EventsNameA : item?.EventsNameE}
                   </SelectOption.Option>
                 ))}
@@ -339,13 +346,15 @@ function FilterForm({
                   setSelectedRaceId(value);
                   dispatch(getRoundListByRace({ raceId: value }) as any);
                   setFieldValue("roundId", null);
-                }}>
+                }}
+              >
                 {raceListByEvent?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`races-for-race-list-item-${
                       item?.Id + "-" + item?.RaceNameA + index
                     }`}
-                    value={item?.Id}>
+                    value={item?.Id}
+                  >
                     {item?.RaceDisplayName || locale === "ar"
                       ? item?.RaceDisplayName
                       : item?.RaceNameE}
@@ -369,13 +378,15 @@ function FilterForm({
                 onSelect={(value: any) => {
                   setSelectedRoundId(value);
                 }}
-                onClear={() => setSelectedRoundId(null)}>
+                onClear={() => setSelectedRoundId(null)}
+              >
                 {roundListByRace?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`rounds-for-race-list-item-${
                       item?.Id + "-" + item?.RoundNameA + index
                     }`}
-                    value={item?.IdLong}>
+                    value={item?.IdLong}
+                  >
                     {locale === "ar" ? item?.RoundNameA : item?.RoundNameE}
                   </SelectOption.Option>
                 ))}
@@ -393,7 +404,8 @@ function FilterForm({
                 alignItems: "center",
                 justifyContent: "flex-start",
                 marginTop: "5px",
-              }}>
+              }}
+            >
               <Space>
                 <Buttons.Button
                   onClick={() => {
@@ -404,7 +416,8 @@ function FilterForm({
                     setSelectedRaceId(null);
                     setSelectedRoundId(null);
                   }}
-                  filled={false}>
+                  filled={false}
+                >
                   {t("common:button_text_clear")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm}>

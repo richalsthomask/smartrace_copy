@@ -33,7 +33,8 @@ function EventsManagement() {
           onClick={() => {
             setIsRaceTabActive(false);
             setIsRoundTabActive(false);
-          }}>
+          }}
+        >
           {isRaceTabActive
             ? locale === "ar"
               ? selectedEvent?.EventsNameA
@@ -45,7 +46,8 @@ function EventsManagement() {
             <div
               style={{
                 padding: "0px 10px 0px 10px",
-              }}>
+              }}
+            >
               <Icons.FaCaretRight />
             </div>
             <StepButton
@@ -53,7 +55,8 @@ function EventsManagement() {
               filled={!isRoundTabActive}
               onClick={() => {
                 setIsRoundTabActive(false);
-              }}>
+              }}
+            >
               {isRoundTabActive
                 ? locale === "ar"
                   ? selectedRace?.RaceNameA

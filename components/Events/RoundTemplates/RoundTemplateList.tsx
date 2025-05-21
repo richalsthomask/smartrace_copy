@@ -18,6 +18,15 @@ import _ from "lodash";
 import { formModalTwoToggler } from "../../../store/slices/commonSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import PopConfirmModal from "../../PopConfirmModal";
+import DevExpressTable from "../../devExpressTable/Table";
+import { TableBlackText, TableGreyText } from "../../Titles";
+import { No, Yes } from "../../Statuses";
+import { Space } from "antd";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import Icons from "../../Icons";
+import Tooltip from "../../CustomTooltip";
+import Popconfirm from "../../CustomPopconfirm";
+import Buttons from "../../Buttons";
 
 function RoundTemplateList({
   selectedTemplateId,
@@ -95,8 +104,8 @@ function RoundTemplateList({
     const firstRound: any = _.head(templateDetailList);
     dispatch(
       getTemplateDetailsByTemplateId({
-        beginIndex: beginIndex,
-        endIndex: endIndex,
+        beginIndex: "",
+        endIndex: "",
         templateId: firstRound?.TemplateId,
       }) as any
     );
@@ -112,7 +121,125 @@ function RoundTemplateList({
 
   return (
     <Fragment>
-      <Card title={<CardTitle title="" subTitle={false} />}>
+      <DevExpressTable
+        data={templateDetailList?.map(
+          (val: { [x: string]: any; IsActive: boolean }) => ({
+            ...val,
+            IsSelfTrainedLabel: val.IsSelfTrained
+              ? t("statuses_text_yes")
+              : t("statuses_text_no"),
+            IsLocalCamelLabel: val.IsLocalCamel
+              ? t("statuses_text_yes")
+              : t("statuses_text_no"),
+            IsPublicOnlyLabel: val.IsPublicOnly
+              ? t("statuses_text_yes")
+              : t("statuses_text_no"),
+          })
+        )}
+        loading={templateDetailListStatus === "loading"}
+        emptyTableMessage={t("common:no_templates")}
+        tableTitle={t("common:bread_crumb_title_round_templates")}
+        tableSubTitle={false}
+        enableButtons={false}
+        columns={[
+          {
+            label: t("common:rounds_table_column_RoundEN"),
+            value: "RoundNameE",
+          },
+          {
+            label: t("common:rounds_table_column_RoundAR"),
+            value: "RoundNameA",
+          },
+          {
+            label: t("common:rounds_table_column_SerailNumber"),
+            value: "SerailNumber",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:rounds_table_column_CategoryName"),
+            value: "CategoryName",
+            cellRender: (cellData: any) => (
+              <TableGreyText>{cellData.text || "-"}</TableGreyText>
+            ),
+          },
+          {
+            label: t("common:rounds_table_column_GenderName"),
+            value: "GenderName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:rounds_table_column_IsSelfTrained"),
+            value: "IsSelfTrainedLabel",
+            alignment: "center",
+            cellRender: (cellData: any) =>
+              cellData?.data?.IsSelfTrained ? <Yes /> : <No />,
+          },
+          {
+            label: t("common:rounds_table_column_IsLocalCamel"),
+            value: "IsLocalCamelLabel",
+            alignment: "center",
+            cellRender: (cellData: any) =>
+              cellData?.data?.IsLocalCamel ? <Yes /> : <No />,
+          },
+          {
+            label: t("common:rounds_table_column_IsPublicOnly"),
+            value: "IsPublicOnlyLabel",
+            alignment: "center",
+            cellRender: (cellData: any) =>
+              cellData?.data?.IsPublicOnly ? <Yes /> : <No />,
+          },
+          {
+            label: "",
+            value: "action",
+            allowFiltering: false,
+            cellRender: (cellData: any) => (
+              <Space size={"middle"}>
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router?.pathname, "/"),
+                  "Edit"
+                ) ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_edit")}
+                  >
+                    <Buttons.Ghost
+                      onClick={() => {
+                        handleEditRound(cellData?.data);
+                      }}
+                    >
+                      <Icons.EditTwo />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router?.pathname, "/"),
+                  "Delete"
+                ) ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_delete")}
+                  >
+                    <Buttons.Ghost
+                      onClick={() => handleDeleteRound(cellData?.data)}
+                    >
+                      <Icons.Trash />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+              </Space>
+            ),
+          },
+        ]}
+      />
+      {/* <Card title={<CardTitle title="" subTitle={false} />}>
         {templateDetailListStatus === "loading" ? (
           <TableLoader />
         ) : templateDetailList?.length < 1 ? (
@@ -134,7 +261,7 @@ function RoundTemplateList({
             pagination={paginationConfig}
           />
         )}
-      </Card>
+      </Card> */}
       <PopConfirmModal
         open={confirmDeleteModalVisible}
         loading={false}

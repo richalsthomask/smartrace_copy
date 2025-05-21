@@ -29,6 +29,16 @@ import {
   getBanTransactionReason,
 } from "../../../store/slices/commonSlice";
 import BannedParticipantEditFormModal from "./BannedParticipantEditFormModal";
+import DevExpressTable from "../../devExpressTable/Table";
+import { TableBlackText, TableYellowText } from "../../Titles";
+import { Active, Available, Deleted, Inactive } from "../../Statuses";
+import { Space } from "antd";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import Tooltip from "../../CustomTooltip";
+import Buttons from "../../Buttons";
+import Icons from "../../Icons";
+import Popconfirm from "../../CustomPopconfirm";
+import { object } from "yup";
 
 function BannedParticipants() {
   const router = useRouter();
@@ -95,7 +105,9 @@ function BannedParticipants() {
   };
 
   useEffect(() => {
-    fetchData();
+    if (Object.values(bannedParticipantFilters).find((x) => x !== "")) {
+      fetchData();
+    }
   }, [currentPage, pageSize]);
 
   const fetchData = () => {
@@ -107,8 +119,8 @@ function BannedParticipants() {
     dispatch(
       getBannedParticipants({
         ...bannedParticipantFilters,
-        beginIndex: beginIndex,
-        endIndex: endIndex,
+        beginIndex: "",
+        endIndex: "",
       }) as any
     );
   };
@@ -129,7 +141,215 @@ function BannedParticipants() {
   return (
     <Fragment>
       <FilterForm />
-      <Card
+      <DevExpressTable
+        data={bannedParticipants?.map(
+          (val: { [x: string]: any; IsActive: boolean }) => ({
+            ...val,
+            IsDeletedLabel: val.IsDeleted
+              ? t("common:statuses_text_deleted")
+              : t("common:statuses_text_available"),
+            IsActiveLabel: val.IsActive
+              ? t("common:statuses_text_active")
+              : t("common:statuses_text_inactive"),
+          })
+        )}
+        keyExpr="ParticipantId"
+        loading={fetchingStatus === "loading"}
+        emptyTableMessage={t("common:no_participants_found")}
+        tableTitle={t("common:banned_participant_card_title")}
+        tableSubTitle={t("common:banned_participant_card_sub_title") ?? ""}
+        columns={[
+          {
+            label: t("common:participant_table_column_ParticipantNumber"),
+            value: "DisplayParticipantNumber",
+            cellRender: (cellData: any) => (
+              <TableYellowText>{cellData.text}</TableYellowText>
+            ),
+          },
+          {
+            label: t("common:participant_table_column_ParticipantName"),
+            value:
+              router?.locale === "ar" ? "ParticipantNameA" : "ParticipantNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.ParticipantNameE ||
+                  cellData?.data?.ParticipantNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:banned_camels_table_column_PeriodFrom"),
+            value: "PeriodFrom",
+            dataType: "date",
+
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.PeriodFrom
+                  ? moment(cellData?.data?.PeriodFrom).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:banned_camels_table_column_PeriodTo"),
+            value: "PeriodTo",
+            dataType: "date",
+
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.PeriodTo
+                  ? moment(cellData?.data?.PeriodTo).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:banned_camels_table_column_BanReasonName"),
+            value: "BanReasonName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:banned_camels_table_column_BanReasonDescription"),
+            value: "BanReasonDescription",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:banned_camels_table_column_camel_deleted"),
+            value: "IsDeletedLabel",
+            alignment: "center",
+            cellRender: (cellData: any) =>
+              cellData?.data?.IsDeleted ? <Deleted /> : <Available />,
+          },
+          {
+            label: t("common:search_camels_table_column_created_date"),
+            value: "CreatedDate",
+            dataType: "date",
+
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.CreatedDate
+                  ? moment(cellData?.data?.CreatedDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_source"),
+            value: "Source",
+          },
+          {
+            label: t("common:banned_camels_table_column_camel_active"),
+            value: "IsActiveLabel",
+            alignment: "center",
+            cellRender: (cellData: any) =>
+              cellData?.data?.IsActive ? <Active /> : <Inactive />,
+          },
+          {
+            label: "",
+            value: "DeleteQualification",
+            allowFiltering: false,
+            cellRender: (cellData: any) => (
+              <Space>
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router?.pathname, "/"),
+                  "Edit"
+                ) && cellData?.data?.Source === "DXB" ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_edit")}
+                  >
+                    <Buttons.Ghost
+                      onClick={() => {
+                        handleEditBannedParticipant(cellData?.data);
+                      }}
+                    >
+                      <Icons.EditTwo />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router?.pathname, "/"),
+                  "Delete"
+                ) && cellData?.data?.Source === "DXB" ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_delete")}
+                  >
+                    <Popconfirm
+                      placement="bottom"
+                      title={t("common:popup_confirm_alert_text")}
+                      description={t(
+                        "common:banned_participant_delete_confirm_text"
+                      )}
+                      onConfirm={() =>
+                        handleDeleteBannedParticipant(cellData?.data)
+                      }
+                      okText={t("common:popup_confirm_ok_text")}
+                      cancelText={t("common:popup_confirm_cancel_text")}
+                      loading={false}
+                    >
+                      <Icons.Trash />
+                    </Popconfirm>
+                  </Tooltip>
+                ) : null}
+              </Space>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_created_by"),
+            value: "CreatedBy",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_modified_by"),
+            value: "ModifiedBy",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_modified_date"),
+            value: "ModifiedDate",
+            dataType: "date",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.ModifiedDate
+                  ? moment(cellData?.data?.ModifiedDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:participant_table_column_Id"),
+            value: "ParticipantNumber",
+            alignment: "center",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableYellowText>{cellData.text || "-"}</TableYellowText>
+            ),
+          },
+        ]}
+      />
+      {/* <Card
         title={
           <CardTitle
             title={t("common:banned_participant_card_title")}
@@ -147,7 +367,8 @@ function BannedParticipants() {
             )}
             additionalButtons={false}
           />
-        }>
+        }
+      >
         {fetchingStatus === "loading" ? (
           <TableLoader />
         ) : bannedParticipants?.length < 1 ? (
@@ -163,9 +384,9 @@ function BannedParticipants() {
             pagination={paginationConfig}
           />
         )}
-        <BannedParticipantFormModal />
-        <BannedParticipantEditFormModal />
-      </Card>
+      </Card> */}
+      <BannedParticipantFormModal />
+      <BannedParticipantEditFormModal />
     </Fragment>
   );
 }

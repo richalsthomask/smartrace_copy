@@ -40,11 +40,13 @@ function RoundTemplateSelecter({
       style={{
         display: "flex",
         alignItems: "center",
-      }}>
+      }}
+    >
       <div
         style={{
           width: "100%",
-        }}>
+        }}
+      >
         <Formik
           initialValues={{
             templateId: null,
@@ -59,11 +61,12 @@ function RoundTemplateSelecter({
                 templateId: data?.templateId,
               }) as any
             );
-          }}>
+          }}
+        >
           {({ submitForm }) => (
             <Form layout="vertical">
               <Row gutter={[16, 8]}>
-                <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
+                <Col xs={24} sm={18} md={16} lg={12} xl={8} xxl={6}>
                   <FormField
                     showSearch
                     allowClear
@@ -83,11 +86,13 @@ function RoundTemplateSelecter({
                     )}
                     placeholder={t(
                       "common:race_management_round_template_template_selecter_placeholder_template"
-                    )}>
+                    )}
+                  >
                     {templateList?.map((item: any, index: any) => (
                       <SelectOption.Option
                         key={`race-management-round-templates-template-list-item-${item?.Id}-${index}`}
-                        value={item?.Id}>
+                        value={item?.Id}
+                      >
                         {item?.TemplateName}
                       </SelectOption.Option>
                     ))}
@@ -104,7 +109,8 @@ function RoundTemplateSelecter({
           alignItems: "center",
           justifyContent: "space-between",
           marginLeft: "auto",
-        }}>
+        }}
+      >
         <Space>
           {useCreateEditDeleteAccess(
             _.trimStart(router.pathname, "/"),
@@ -114,7 +120,8 @@ function RoundTemplateSelecter({
               filled={false}
               onClick={() => {
                 if (selectedTemplateId) handleTemplateDelete();
-              }}>
+              }}
+            >
               {t("common:btn_text_delete_template")}
             </Buttons.Button>
           ) : null}
@@ -125,7 +132,8 @@ function RoundTemplateSelecter({
             <Buttons.Button
               onClick={() => {
                 dispatch(formModalToggler(true));
-              }}>
+              }}
+            >
               {t("common:btn_text_new_template")}
             </Buttons.Button>
           ) : null}

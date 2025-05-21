@@ -17,6 +17,9 @@ import { TableLoader } from "../../Loaders";
 import NotFound from "../../NotFound";
 import { getCancelledRaceRegistrations } from "../../../store/slices/raceRegistrationSlice";
 import _ from "lodash";
+import DevExpressTable from "../../devExpressTable/Table";
+import { TableBlackText, TableGreyText } from "../../Titles";
+import { No, Yes } from "../../Statuses";
 
 function CancelledRaceRegistrationList({
   currentPage,
@@ -91,49 +94,307 @@ function CancelledRaceRegistrationList({
     dispatch(
       getCancelledRaceRegistrations({
         ...filters,
-        beginIndex: beginIndex,
-        endIndex: endIndex,
+        beginIndex: "",
+        endIndex: "",
       }) as any
     );
   };
 
   return (
-    <Card
-      title={
-        <CardTitle
-          title={t("common:cancelled_race_registrations_card_title")}
-          subTitle={false}
-        />
-      }
-      extra={
-        <ExtraContent
-          columns={columns}
-          setColumns={setColumns}
-          handleExportClick={handleExportClick}
-          additionalColumns={cancelledRaceRegistrationAdditionalColumns(
-            t,
-            router?.locale
-          )}
-          additionalButtons={false}
-        />
-      }
-    >
-      {cancelledRaceRegistrationsStatus === "loading" ? (
-        <TableLoader />
-      ) : cancelledRaceRegistrations?.length < 1 ? (
-        <NotFound description={t("common:no_cancelled_race_registrations")} />
-      ) : (
-        <Table
-          columns={columns}
-          dataSource={cancelledRaceRegistrations}
-          scroll={{ x: 1000 }}
-          currentPage={currentPage}
-          onChange={handleTableChange}
-          rowKey={(row: { Id: any }) => row.Id}
-          pagination={paginationConfig}
-        />
+    // <>  <Card
+    //     title={
+    //       <CardTitle
+    //         title={t("common:cancelled_race_registrations_card_title")}
+    //         subTitle={false}
+    //       />
+    //     }
+    //     extra={
+    //       <ExtraContent
+    //         columns={columns}
+    //         setColumns={setColumns}
+    //         handleExportClick={handleExportClick}
+    //         additionalColumns={cancelledRaceRegistrationAdditionalColumns(
+    //           t,
+    //           router?.locale
+    //         )}
+    //         additionalButtons={false}
+    //       />
+    //     }
+    //   >
+    //     {cancelledRaceRegistrationsStatus === "loading" ? (
+    //       <TableLoader />
+    //     ) : cancelledRaceRegistrations?.length < 1 ? (
+    //       <NotFound description={t("common:no_cancelled_race_registrations")} />
+    //     ) : (
+    //       <Table
+    //         columns={columns}
+    //         dataSource={cancelledRaceRegistrations}
+    //         scroll={{ x: 1000 }}
+    //         currentPage={currentPage}
+    //         onChange={handleTableChange}
+    //         rowKey={(row: { Id: any }) => row.Id}
+    //         pagination={paginationConfig}
+    //       />
+    //     )}
+    //   </Card>
+    // </>
+    <DevExpressTable
+      data={cancelledRaceRegistrations?.map(
+        (val: { [x: string]: any; IsActive: boolean }) => ({
+          ...val,
+          IsPublishedLabel: val.IsPublished
+            ? t("statuses_text_yes")
+            : t("statuses_text_no"),
+        })
       )}
-    </Card>
+      loading={cancelledRaceRegistrationsStatus === "loading"}
+      emptyTableMessage={t("common:no_cancelled_race_registrations")}
+      tableTitle={t("common:cancelled_race_registrations_card_title")}
+      tableSubTitle={false}
+      columns={[
+        {
+          label: t("common:age_breed_check_table_column_Event"),
+          value:
+            router?.locale === "ar" ? "Event.EventsNameA" : "Event.EventsNameE",
+          cellRender: (cellData: any) => (
+            <TableBlackText noWrap={false}>
+              {cellData.text ||
+                cellData?.data?.Event?.EventsNameE ||
+                cellData?.data?.Event?.EventsNameA ||
+                "-"}
+            </TableBlackText>
+          ),
+        },
+        {
+          label: t("common:age_breed_check_table_column_Races"),
+          value:
+            router?.locale === "ar" ? "Races.RaceNameA" : "Races.RaceNameE",
+          cellRender: (cellData: any) => (
+            <TableBlackText noWrap={false}>
+              {cellData.text ||
+                cellData?.data?.Races?.RaceNameE ||
+                cellData?.data?.Races?.RaceNameA ||
+                "-"}
+            </TableBlackText>
+          ),
+        },
+        {
+          label: t("common:age_breed_check_table_column_Round"),
+          value:
+            router?.locale === "ar" ? "Round.RoundNameA" : "Round.RoundNameE",
+          cellRender: (cellData: any) => (
+            <TableBlackText noWrap={false}>
+              {cellData.text ||
+                cellData?.data?.Round?.RoundNameE ||
+                cellData?.data?.Round?.RoundNameA ||
+                "-"}
+            </TableBlackText>
+          ),
+        },
+        {
+          label: t("common:search_camels_table_column_participant_number"),
+          value: "Participants.DisplayParticipantNumber",
+          alignment: "center",
+          cellRender: (cellData: any) => (
+            <TableBlackText noWrap={false}>
+              {cellData.text || " - "}
+            </TableBlackText>
+          ),
+        },
+        {
+          label: t("common:search_camels_table_column_participant"),
+          value:
+            router?.locale === "ar"
+              ? "Participants.ParticipantNameA"
+              : "Participants.ParticipantNameE",
+          cellRender: (cellData: any) => (
+            <TableBlackText noWrap={false}>
+              {cellData.text ||
+                cellData?.data?.Participants?.ParticipantNameE ||
+                cellData?.data?.Participants?.ParticipantNameA ||
+                "-"}
+            </TableBlackText>
+          ),
+        },
+        {
+          label: t("common:search_camels_table_column_camel_name"),
+          value:
+            router?.locale === "ar" ? "Camel.CamelNameA" : "Camel.CamelNameE",
+          cellRender: (cellData: any) => (
+            <TableBlackText noWrap={false}>
+              {cellData.text ||
+                cellData?.data?.Camel?.CamelNameE ||
+                cellData?.data?.Camel?.CamelNameA ||
+                "-"}
+            </TableBlackText>
+          ),
+        },
+        {
+          label: t("common:search_camels_table_column_microchip_number"),
+          value: "Camel.MicrochipNumber",
+          cellRender: (cellData: any) => (
+            <TableGreyText>{cellData.text}</TableGreyText>
+          ),
+        },
+        {
+          label: t("common:search_camels_table_column_gender"),
+          value: "Camel.GenderName",
+          cellRender: (cellData: any) => (
+            <TableBlackText noWrap={false}>
+              {cellData.text || ""}
+            </TableBlackText>
+          ),
+        },
+        {
+          label: t("common:search_camels_table_column_category"),
+          value: "Camel.CamelCategoryName",
+          cellRender: (cellData: any) => (
+            <TableBlackText noWrap={false}>
+              {cellData.text || " - "}
+            </TableBlackText>
+          ),
+        },
+        {
+          label: t("common:search_camels_table_column_age"),
+          value: "Camel.AgeName",
+          cellRender: (cellData: any) => (
+            <TableGreyText>{cellData.text || ""}</TableGreyText>
+          ),
+        },
+        {
+          label: t("common:trophy_qualification_table_column_RaceDate"),
+          value: "Races.RaceExecutiondate",
+          dataType: "date",
+          cellRender: (cellData: any) => (
+            <TableBlackText noWrap={false}>
+              {cellData?.data?.Races?.RaceExecutiondate
+                ? moment(cellData?.data?.Races?.RaceExecutiondate).format(
+                    "DD/MM/YYYY"
+                  )
+                : " - "}
+            </TableBlackText>
+          ),
+        },
+        {
+          label: t("common:races_table_column_TimingName"),
+          value: "Races.TimingName",
+          cellRender: (cellData: any) => (
+            <TableBlackText noWrap={false}>
+              {cellData.text || " _ "}
+            </TableBlackText>
+          ),
+        },
+        {
+          label: t("common:age_breed_check_table_column_NeckNumber"),
+          value: "NeckNumber",
+          cellRender: (cellData: any) => (
+            <TableBlackText noWrap={false}>
+              {cellData.text || " _ "}
+            </TableBlackText>
+          ),
+        },
+        {
+          label: t("common:cancelled_race_registration_table_column_Published"),
+          value: "IsPublishedLabel",
+          alignment: "center",
+          cellRender: (cellData: any) =>
+            cellData?.data?.IsPublished ? <Yes /> : <No />,
+        },
+        {
+          label: t("common:cancelled_race_registration_table_column_deletedBy"),
+          value: "DeletedBy",
+          cellRender: (cellData: any) => (
+            <TableBlackText noWrap={false}>
+              {cellData.text || " _ "}
+            </TableBlackText>
+          ),
+        },
+        {
+          label: t(
+            "common:cancelled_race_registration_table_column_deletedDate"
+          ),
+          value: "DeletedDate",
+          dataType: "date",
+          cellRender: (cellData: any) => (
+            <TableBlackText noWrap={false}>
+              {cellData?.data?.DeletedDate
+                ? moment(cellData?.data?.DeletedDate).format("DD/MM/YYYY HH:mm")
+                : " - "}
+            </TableBlackText>
+          ),
+        },
+        {
+          label: t(
+            "common:age_breed_check_table_column_CountryOfregistrationName"
+          ),
+          value: "Participants.CountryOfregistrationName",
+          visible: false,
+          cellRender: (cellData: any) => (
+            <TableBlackText noWrap={false}>
+              {cellData.text || " _ "}
+            </TableBlackText>
+          ),
+        },
+        {
+          label: t("common:age_breed_check_table_column_NationalityName"),
+          value: "Participants.NationalityName",
+          visible: false,
+          cellRender: (cellData: any) => (
+            <TableBlackText noWrap={false}>
+              {cellData.text || " _ "}
+            </TableBlackText>
+          ),
+        },
+        {
+          label: t("common:age_breed_check_table_column_raceCategory"),
+          value: "Races.CategoryName",
+          visible: false,
+          cellRender: (cellData: any) => (
+            <TableBlackText noWrap={false}>
+              {cellData.text || " _ "}
+            </TableBlackText>
+          ),
+        },
+        {
+          label: t("common:age_breed_check_table_column_track"),
+          value:
+            router?.locale === "ar" ? "Races.TrackNameA" : "Races.TrackNameE",
+          visible: false,
+          cellRender: (cellData: any) => (
+            <TableBlackText noWrap={false}>
+              {cellData.text ||
+                cellData?.data?.Races?.TrackNameE ||
+                cellData?.data?.Races?.TrackNameA ||
+                "-"}
+            </TableBlackText>
+          ),
+        },
+        {
+          label: t("common:search_camels_table_column_trainer_number"),
+          value: "Trainer.ParticipantNumber",
+          alignment: "center",
+          visible: false,
+          cellRender: (cellData: any) => (
+            <TableBlackText noWrap={false}>
+              {cellData.text || " _ "}
+            </TableBlackText>
+          ),
+        },
+        {
+          label: t("common:search_camels_table_column_trainer"),
+          value: router?.locale === "ar" ? "TrainerNameA" : "TrainerNameE",
+          visible: false,
+          cellRender: (cellData: any) => (
+            <TableBlackText noWrap={false}>
+              {cellData.text ||
+                cellData?.data?.TrainerNameE ||
+                cellData?.data?.TrainerNameA ||
+                "-"}
+            </TableBlackText>
+          ),
+        },
+      ]}
+    />
   );
 }
 

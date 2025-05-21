@@ -1093,7 +1093,11 @@
   "self_training_label_ApplicantName": "Applicant Name",
   "self_training_placeholder_ApplicantName": "Enter Applicant Name",
   "self_training_label_ApplicantContact": "Applicant Contact",
-  "self_training_placeholder_ApplicantContact": "Enter Applicant Number"
+  "self_training_placeholder_ApplicantContact": "Enter Applicant Number",
+  "banned_date_from":"تاريخ المنع من",
+  "banned_date_to":"تاريخ محظور ل",
+  "select_banned_date_from":"اختر تاريخ الحظر من",
+  "select_banned_date_to":"حدد التاريخ المحظور ل"
 
 
 }

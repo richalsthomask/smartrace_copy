@@ -314,22 +314,15 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
               createdDateTo: data?.createdDateTo
                 ? dayjs(data?.createdDateTo).format("YYYY-MM-DD")
                 : "",
-              beginIndex: "",
-              endIndex: "",
             };
-            dispatch(getBannedCamels(payload) as any);
             dispatch(
-              setBannedCamelFilters({
-                participantId: data?.participantId || "",
-                microchipNumber: data?.microchipNumber || "",
-                createdDateFrom: data?.createdDateFrom
-                  ? dayjs(data?.createdDateFrom).format("YYYY-MM-DD")
-                  : "",
-                createdDateTo: data?.createdDateTo
-                  ? dayjs(data?.createdDateTo).format("YYYY-MM-DD")
-                  : "",
-              })
+              getBannedCamels({
+                ...payload,
+                beginIndex: "",
+                endIndex: "",
+              }) as any
             );
+            dispatch(setBannedCamelFilters(payload));
           } else if (type === "localcamel") {
             const payload = {
               participantId: data?.participantId || "",
@@ -560,12 +553,8 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                       name="createdDateFrom"
                       component={Inputs.Datepicker}
                       validateStatus={false}
-                      label={t(
-                        "form:trophy_qualification__label_createdDateFrom"
-                      )}
-                      placeholder={t(
-                        "form:trophy_qualification__placeholder_createdDateFrom"
-                      )}
+                      label={t("common:banned_date_from")}
+                      placeholder={t("common:select_banned_date_from")}
                       children={undefined}
                       submitButton={undefined}
                     />
@@ -576,12 +565,8 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                       name="createdDateTo"
                       component={Inputs.Datepicker}
                       validateStatus={false}
-                      label={t(
-                        "form:trophy_qualification__label_createdDateTo"
-                      )}
-                      placeholder={t(
-                        "form:trophy_qualification__placeholder_createdDateTo"
-                      )}
+                      label={t("common:banned_date_to")}
+                      placeholder={t("common:select_banned_date_to")}
                       children={undefined}
                       submitButton={undefined}
                     />

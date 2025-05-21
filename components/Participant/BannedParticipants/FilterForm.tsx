@@ -17,6 +17,7 @@ import {
 } from "../../../store/slices/bannedParticipantSlice";
 import dayjs from "dayjs";
 import { debounce } from "lodash";
+import { toast } from "react-toastify";
 
 function FilterForm() {
   const dispatch = useDispatch();
@@ -84,6 +85,14 @@ function FilterForm() {
         createdDateTo: null,
       }}
       onSubmit={(data) => {
+        if (
+          !data?.participantId &&
+          !data?.createdDateFrom &&
+          !data?.createdDateTo
+        ) {
+          toast.error(t("validation_at_least_one_input_required"));
+          return;
+        }
         const payload = {
           participantId: data?.participantId || "",
           createdDateFrom: data?.createdDateFrom
@@ -97,11 +106,12 @@ function FilterForm() {
         dispatch(
           getBannedParticipants({
             ...payload,
-            beginIndex: 0,
-            endIndex: 9,
+            beginIndex: "",
+            endIndex: "",
           }) as any
         );
-      }}>
+      }}
+    >
       {({ submitForm, resetForm, setFieldValue, values }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -126,13 +136,15 @@ function FilterForm() {
                 )}
                 placeholder={t(
                   "common:select_participant_and_camel_placeholder_participant"
-                )}>
+                )}
+              >
                 {participantsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-list-item-${
                       item?.ParticipantId + "-" + index
                     }`}
-                    value={item?.ParticipantId}>
+                    value={item?.ParticipantId}
+                  >
                     {item?.CountryOfRegistrationCode +
                       " - " +
                       item?.ParticipantNumber +
@@ -147,10 +159,8 @@ function FilterForm() {
                 format="DD/MM/YYYY"
                 name="createdDateFrom"
                 component={Inputs.Datepicker}
-                label={t("form:trophy_qualification__label_createdDateFrom")}
-                placeholder={t(
-                  "form:trophy_qualification__placeholder_createdDateFrom"
-                )}
+                label={t("common:banned_date_from")}
+                placeholder={t("common:select_banned_date_from")}
                 children={undefined}
                 submitButton={undefined}
                 validateStatus={false}
@@ -161,10 +171,8 @@ function FilterForm() {
                 format="DD/MM/YYYY"
                 name="createdDateTo"
                 component={Inputs.Datepicker}
-                label={t("form:trophy_qualification__label_createdDateTo")}
-                placeholder={t(
-                  "form:trophy_qualification__placeholder_createdDateTo"
-                )}
+                label={t("common:banned_date_to")}
+                placeholder={t("common:select_banned_date_to")}
                 children={undefined}
                 submitButton={undefined}
                 validateStatus={false}
@@ -182,7 +190,8 @@ function FilterForm() {
                 alignItems: "center",
                 justifyContent: "flex-start",
                 marginTop: "5px",
-              }}>
+              }}
+            >
               <Buttons.Button onClick={submitForm}>
                 {t("common:button_text_search")}
               </Buttons.Button>

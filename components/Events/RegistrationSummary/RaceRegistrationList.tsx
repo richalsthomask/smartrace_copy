@@ -32,6 +32,12 @@ import _ from "lodash";
 import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import PopConfirmModal from "../../PopConfirmModal";
+import DevExpressTable from "../../devExpressTable/Table";
+import { TableBlackText, TableGreyText } from "../../Titles";
+import { Available, Deleted } from "../../Statuses";
+import Icons from "../../Icons";
+import Tooltip from "../../CustomTooltip";
+import { Space } from "antd";
 
 function RaceRegistrationList({
   currentPage,
@@ -270,8 +276,8 @@ function RaceRegistrationList({
     dispatch(
       getRaceRegistrationList({
         ...filters,
-        beginIndex: beginIndex,
-        endIndex: endIndex,
+        beginIndex: "",
+        endIndex: "",
       }) as any
     );
   };
@@ -287,7 +293,387 @@ function RaceRegistrationList({
 
   return (
     <Fragment>
-      <Card
+      <DevExpressTable
+        data={raceRegistrations?.map(
+          (val: { [x: string]: any; IsActive: boolean }) => ({
+            ...val,
+            IsDeletedLabel: val.IsDeleted
+              ? t("common:statuses_text_deleted")
+              : t("common:statuses_text_available"),
+          })
+        )}
+        loading={fetchingStatus === "loading"}
+        emptyTableMessage={t("common:no_race_registrations")}
+        tableTitle={t("common:race_registrations_card_title")}
+        tableSubTitle={false}
+        additionalButtons={
+          <Fragment>
+            {useCreateEditDeleteAccess(
+              _.trimStart(router.pathname, "/"),
+              "Create"
+            ) &&
+            selectedRoundId &&
+            selectedEventId &&
+            selectedRaceId &&
+            _.filter(
+              raceRegistrations,
+              (raceRegister) => !raceRegister?.IsTrophyQualified
+            )?.length > 0 ? (
+              <Buttons.Button
+                onClick={() => {
+                  dispatch(formModalTwoToggler(true));
+                  dispatch(
+                    getLocalizedStringByCode({
+                      resourceCode: "SMR_RCS_RGS_SMS_QUALIFICATION",
+                    }) as any
+                  );
+                }}
+              >
+                {t("common:btn_text_send_qualified_message")}
+              </Buttons.Button>
+            ) : null}
+            {useCreateEditDeleteAccess(
+              _.trimStart(router.pathname, "/"),
+              "Create"
+            ) &&
+            selectedRoundId &&
+            selectedEventId &&
+            selectedRaceId &&
+            _.filter(
+              raceRegistrations,
+              (raceRegister) => raceRegister?.IsTrophyQualified
+            )?.length > 0 ? (
+              <Buttons.Button
+                onClick={() => {
+                  dispatch(formModalThreeToggler(true));
+                  dispatch(
+                    getLocalizedStringByCode({
+                      resourceCode: "SMR_RCS_RGS_SMS_DISQUALIFICATION",
+                    }) as any
+                  );
+                }}
+              >
+                {t("common:btn_text_send_dis_qualified_message")}
+              </Buttons.Button>
+            ) : null}
+            {useCreateEditDeleteAccess(
+              _.trimStart(router.pathname, "/"),
+              "Create"
+            ) &&
+            selectedRoundId &&
+            selectedEventId &&
+            selectedRaceId ? (
+              <Buttons.Button
+                onClick={() => {
+                  dispatch(formModalToggler(true));
+                }}
+              >
+                {t("common:btn_text_quick_registration")}
+              </Buttons.Button>
+            ) : null}
+          </Fragment>
+        }
+        columns={[
+          {
+            label: t("common:age_breed_check_table_column_Event"),
+            value:
+              router?.locale === "ar"
+                ? "Event.EventsNameA"
+                : "Event.EventsNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.Event?.EventsNameE ||
+                  cellData?.data?.Event?.EventsNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:age_breed_check_table_column_Races"),
+            value:
+              router?.locale === "ar" ? "Races.RaceNameA" : "Races.RaceNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.Races?.RaceNameE ||
+                  cellData?.data?.Races?.RaceNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:age_breed_check_table_column_Round"),
+            value:
+              router?.locale === "ar" ? "Round.RoundNameA" : "Round.RoundNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.Round?.RoundNameE ||
+                  cellData?.data?.Round?.RoundNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_participant_number"),
+            value: "Participants.DisplayParticipantNumber",
+            alignment: "center",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_participant"),
+            value:
+              router?.locale === "ar"
+                ? "Participants.ParticipantNameA"
+                : "Participants.ParticipantNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.Participants?.ParticipantNameE ||
+                  cellData?.data?.Participants?.ParticipantNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_camel_name"),
+            value:
+              router?.locale === "ar" ? "Camel.CamelNameA" : "Camel.CamelNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.Camel?.CamelNameE ||
+                  cellData?.data?.Camel?.CamelNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_microchip_number"),
+            value: "Camel.MicrochipNumber",
+            cellRender: (cellData: any) => (
+              <TableGreyText>{cellData.text}</TableGreyText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_gender"),
+            value: "Camel.GenderName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || ""}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_category"),
+            value: "Camel.CamelCategoryName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_age"),
+            value: "Camel.AgeName",
+            cellRender: (cellData: any) => (
+              <TableGreyText>{cellData.text || ""}</TableGreyText>
+            ),
+          },
+          {
+            label: t("common:trophy_qualification_table_column_RaceDate"),
+            value: "Races.RaceExecutiondate",
+            dataType: "date",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.Races?.RaceExecutiondate
+                  ? moment(cellData?.data?.Races?.RaceExecutiondate).format(
+                      "DD/MM/YYYY"
+                    )
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:races_table_column_TimingName"),
+            value: "Races.TimingName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || " _ "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:age_breed_check_table_column_NeckNumber"),
+            value: "NeckNumber",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || " _ "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_IsDeleted"),
+            value: "IsDeletedLabel",
+            alignment: "center",
+            cellRender: (cellData: any) =>
+              cellData?.data?.IsDeleted ? <Deleted /> : <Available />,
+          },
+          {
+            label: "",
+            value: "action",
+            allowFiltering: false,
+            cellRender: (cellData: any) => (
+              <Space size={"middle"}>
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router?.pathname, "/"),
+                  "Delete"
+                ) &&
+                !cellData?.data?.IsPublished &&
+                !cellData?.data?.IsDeleted ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_un_register")}
+                  >
+                    <Buttons.Ghost
+                      onClick={() => {
+                        handleUnRegistration(cellData?.data);
+                      }}
+                    >
+                      <Icons.CloseFilled />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router?.pathname, "/"),
+                  "Delete"
+                ) &&
+                !cellData?.data?.IsPublished &&
+                cellData?.data?.IsDeleted ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_revert")}
+                  >
+                    <Buttons.Ghost
+                      onClick={() => {
+                        handleRevertRegistrationCancellation(cellData?.data);
+                      }}
+                    >
+                      <Icons.Revert />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router?.pathname, "/"),
+                  "Create"
+                ) && !cellData?.data?.IsTrophyQualified ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_qualification")}
+                  >
+                    <Buttons.Ghost
+                      onClick={() => {
+                        handleCreateNewTrophyQualification(cellData?.data);
+                      }}
+                    >
+                      <Icons.Qualification />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router?.pathname, "/"),
+                  "Create"
+                ) ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_print")}
+                  >
+                    <Buttons.Ghost onClick={() => {}}>
+                      <Icons.Print />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+              </Space>
+            ),
+          },
+          {
+            label: t(
+              "common:age_breed_check_table_column_CountryOfregistrationName"
+            ),
+            value: "Participants.CountryOfregistrationName",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || " _ "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:age_breed_check_table_column_NationalityName"),
+            value: "Participants.NationalityName",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || " _ "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:age_breed_check_table_column_raceCategory"),
+            value: "Races.CategoryName",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || " _ "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:age_breed_check_table_column_track"),
+            value:
+              router?.locale === "ar" ? "Races.TrackNameA" : "Races.TrackNameE",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.Races?.TrackNameE ||
+                  cellData?.data?.Races?.TrackNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_trainer_number"),
+            value: "Trainer.ParticipantNumber",
+            alignment: "center",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || " _ "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_trainer"),
+            value: router?.locale === "ar" ? "TrainerNameA" : "TrainerNameE",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.TrainerNameE ||
+                  cellData?.data?.TrainerNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+        ]}
+      />
+      {/* <Card
         title={
           <CardTitle
             title={t("common:race_registrations_card_title")}
@@ -324,7 +710,8 @@ function RaceRegistrationList({
                           resourceCode: "SMR_RCS_RGS_SMS_QUALIFICATION",
                         }) as any
                       );
-                    }}>
+                    }}
+                  >
                     {t("common:btn_text_send_qualified_message")}
                   </Buttons.Button>
                 ) : null}
@@ -347,7 +734,8 @@ function RaceRegistrationList({
                           resourceCode: "SMR_RCS_RGS_SMS_DISQUALIFICATION",
                         }) as any
                       );
-                    }}>
+                    }}
+                  >
                     {t("common:btn_text_send_dis_qualified_message")}
                   </Buttons.Button>
                 ) : null}
@@ -361,14 +749,16 @@ function RaceRegistrationList({
                   <Buttons.Button
                     onClick={() => {
                       dispatch(formModalToggler(true));
-                    }}>
+                    }}
+                  >
                     {t("common:btn_text_quick_registration")}
                   </Buttons.Button>
                 ) : null}
               </Fragment>
             }
           />
-        }>
+        }
+      >
         {fetchingStatus === "loading" ? (
           <TableLoader />
         ) : raceRegistrations?.length < 1 ? (
@@ -385,7 +775,7 @@ function RaceRegistrationList({
             rowClassName={rowClassName}
           />
         )}
-      </Card>
+      </Card> */}
       <PopConfirmModal
         open={confirmRaceUnRegistrationModalVisible}
         loading={localizedStringByCodeStatus === "loading"}

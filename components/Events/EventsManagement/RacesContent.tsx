@@ -28,6 +28,12 @@ import { createNotification } from "../../../store/slices/toastNotificationSlice
 import _ from "lodash";
 import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
 import PopConfirmModal from "../../PopConfirmModal";
+import Icons from "../../Icons";
+import Tooltip from "../../CustomTooltip";
+import Popconfirm from "../../CustomPopconfirm";
+import DevExpressTable from "../../devExpressTable/Table";
+import { TableBlackText, TableGreyText, TableYellowText } from "../../Titles";
+import { Space } from "antd";
 
 function RacesContent({
   currentPage,
@@ -226,8 +232,8 @@ function RacesContent({
     // Pass any additional parameters required by your API
     dispatch(
       getRaceByEvent({
-        beginIndex: beginIndex,
-        endIndex: endIndex,
+        beginIndex: "",
+        endIndex: "",
         eventId: selectedEvent?.Id,
       }) as any
     );
@@ -243,7 +249,409 @@ function RacesContent({
 
   return (
     <Fragment>
-      <Card
+      <DevExpressTable
+        data={races}
+        additionalButtons={
+          useCreateEditDeleteAccess(
+            _.trimStart(router.pathname, "/"),
+            "Create"
+          ) ? (
+            <Buttons.Button
+              onClick={() => {
+                setRaceViewMode(false);
+                dispatch(formModalTwoToggler(true));
+                dispatch(resetRaceDetail());
+              }}
+            >
+              {t("common:btn_text_new_race")}
+            </Buttons.Button>
+          ) : null
+        }
+        keyExpr="Id"
+        loading={racesStatus === "loading"}
+        emptyTableMessage={t("common:no_races")}
+        tableTitle={t("common:races_card_title")}
+        tableSubTitle={false}
+        columns={[
+          {
+            label: t("common:races_table_column_Race"),
+            value: router?.locale === "ar" ? "RaceNameA" : "RaceNameE",
+            cellRender: (cellData: any) => (
+              <Buttons.Ghost
+                onClick={() => handleRaceNameClick(cellData?.data)}
+              >
+                <TableYellowText>
+                  {cellData.text ||
+                    cellData?.data?.RaceNameE ||
+                    cellData?.data?.RaceNameA ||
+                    "-"}
+                </TableYellowText>
+              </Buttons.Ghost>
+            ),
+          },
+          {
+            label: t("common:races_table_column_RaceExecutiondate"),
+            value: "RaceExecutiondate",
+            dataType: "date",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.RaceExecutiondate
+                  ? moment(cellData?.data?.RaceExecutiondate).format(
+                      "DD/MM/YYYY"
+                    )
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:races_table_column_age"),
+            value: "AgeName",
+            cellRender: (cellData: any) => (
+              <TableGreyText>{cellData.text}</TableGreyText>
+            ),
+          },
+          {
+            label: t("common:races_table_column_Track"),
+            value: router?.locale === "ar" ? "TrackNameA" : "TrackNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.TrackNameE ||
+                  cellData?.data?.TrackNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:races_table_column_category"),
+            value: "CategoryName",
+            cellRender: (cellData: any) => (
+              <TableGreyText>{cellData.text}</TableGreyText>
+            ),
+          },
+          {
+            label: t("common:races_table_column_TimingName"),
+            value: "TimingName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:races_table_column_Distance"),
+            value: "Distance",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:races_table_column_Status"),
+            value: "StatusName",
+            alignment: "center",
+            cellRender: (cellData: any) =>
+              useCreateEditDeleteAccess(
+                _.trimStart(router?.pathname, "/"),
+                "Edit"
+              ) ? (
+                <Fragment>
+                  {cellData?.data?.Status === 1 ? (
+                    <Tooltip placement="top" title={cellData?.data?.StatusName}>
+                      <Buttons.Ghost
+                        onClick={() => handleOpenRace(cellData?.data)}
+                      >
+                        <Icons.StatusPaused />
+                      </Buttons.Ghost>
+                    </Tooltip>
+                  ) : cellData?.data?.Status === 2 ? (
+                    <Tooltip placement="top" title={cellData?.data?.StatusName}>
+                      <Buttons.Ghost
+                        onClick={() => handleCloseRace(cellData?.data)}
+                      >
+                        <Icons.SuccessFilled />
+                      </Buttons.Ghost>
+                    </Tooltip>
+                  ) : cellData?.data?.Status === 3 ? (
+                    <Tooltip placement="top" title={cellData?.data?.StatusName}>
+                      <Buttons.Ghost
+                        onClick={() => handleOpenRace(cellData?.data)}
+                      >
+                        <Icons.CloseFilled />
+                      </Buttons.Ghost>
+                    </Tooltip>
+                  ) : cellData?.data?.Status === 4 ? (
+                    <Tooltip placement="top" title={cellData?.data?.StatusName}>
+                      <Buttons.Ghost
+                        onClick={() => handleOpenRace(cellData?.data)}
+                      >
+                        <Icons.ExclamationSolid />
+                      </Buttons.Ghost>
+                    </Tooltip>
+                  ) : (
+                    <TableGreyText>
+                      {cellData?.data?.StatusName || "-"}
+                    </TableGreyText>
+                  )}
+                </Fragment>
+              ) : null,
+          },
+          {
+            label: t("common:races_table_column_RegStartDate"),
+            value: "RegStartDate",
+            dataType: "date",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.RegStartDate
+                  ? moment(cellData?.data?.RegStartDate).format(
+                      "DD/MM/YYYY hh:mm A"
+                    )
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:races_table_column_RegEndDate"),
+            value: "RegEndDate",
+            dataType: "date",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.RegEndDate
+                  ? moment(cellData?.data?.RegEndDate).format(
+                      "DD/MM/YYYY hh:mm A"
+                    )
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:races_table_column_MobRegStatus"),
+            value: "MobileRegistrationStatusName",
+            alignment: "center",
+            cellRender: (cellData: any) =>
+              cellData?.data?.MobileRegistrationStatus === 1 ? (
+                <Tooltip
+                  placement="top"
+                  title={cellData?.data?.MobileRegistrationStatusName}
+                >
+                  <Icons.StatusPaused />
+                </Tooltip>
+              ) : cellData?.data?.MobileRegistrationStatus === 2 ? (
+                <Tooltip
+                  placement="top"
+                  title={cellData?.data?.MobileRegistrationStatusName}
+                >
+                  <Icons.SuccessFilled />
+                </Tooltip>
+              ) : (
+                <Tooltip
+                  placement="top"
+                  title={cellData?.data?.MobileRegistrationStatusName}
+                >
+                  <Icons.CloseFilled />
+                </Tooltip>
+              ),
+          },
+
+          {
+            label: t("common:races_table_column_IsHidden"),
+            value: "IsHidden",
+            dataType: "boolean",
+            alignment: "center",
+            cellRender: (cellData: any) =>
+              useCreateEditDeleteAccess(
+                _.trimStart(router?.pathname, "/"),
+                "Edit"
+              ) ? (
+                <Buttons.Ghost
+                  onClick={() => handleShowHideRace(cellData?.data)}
+                >
+                  {cellData?.data?.IsHidden ? (
+                    <Icons.SuccessFilled />
+                  ) : (
+                    <Icons.CloseFilled />
+                  )}
+                </Buttons.Ghost>
+              ) : null,
+          },
+          {
+            label: t("common:races_table_column_NumberOfWinners"),
+            value: "NumberOfWinners",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:races_table_column_NumberOfRounds"),
+            value: "NumberOfRounds",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:races_table_column_FineAmount"),
+            value: "FineAmount",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: "",
+            value: "action",
+            allowFiltering: false,
+            cellRender: (cellData: any) => (
+              <Space>
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router?.pathname, "/"),
+                  "View"
+                ) &&
+                (cellData?.data?.Status === 3 ||
+                  cellData?.data?.Status === 4) ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_view")}
+                  >
+                    <Buttons.Ghost
+                      onClick={() => {
+                        handleViewRace(cellData?.data);
+                      }}
+                    >
+                      <Icons.Eye />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router?.pathname, "/"),
+                  "Edit"
+                ) &&
+                cellData?.data?.Status !== 3 &&
+                cellData?.data?.Status !== 4 ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_edit")}
+                  >
+                    <Buttons.Ghost
+                      onClick={() => {
+                        handleEditRace(cellData?.data);
+                      }}
+                    >
+                      <Icons.EditTwo />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router?.pathname, "/"),
+                  "Edit"
+                ) &&
+                (cellData?.data?.Status === 1 ||
+                  cellData?.data?.Status === 2) ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_cancel")}
+                  >
+                    <Popconfirm
+                      placement="bottom"
+                      title={t("common:popup_confirm_alert_text")}
+                      description={t("common:races_cancel_confirm_text")}
+                      onConfirm={() => handleCancelRace(cellData?.data)}
+                      okText={t("common:popup_confirm_ok_text")}
+                      cancelText={t("common:popup_confirm_cancel_text")}
+                      loading={false}
+                    >
+                      <Icons.CloseCircle />
+                    </Popconfirm>
+                  </Tooltip>
+                ) : null}
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router?.pathname, "/"),
+                  "Delete"
+                ) && cellData?.data?.NumberOfRounds <= 0 ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_delete")}
+                  >
+                    <Popconfirm
+                      placement="bottom"
+                      title={t("common:popup_confirm_alert_text")}
+                      description={t("common:races_delete_confirm_text")}
+                      onConfirm={() => handleDeleteRace(cellData?.data)}
+                      okText={t("common:popup_confirm_ok_text")}
+                      cancelText={t("common:popup_confirm_cancel_text")}
+                      loading={false}
+                    >
+                      <Icons.Trash />
+                    </Popconfirm>
+                  </Tooltip>
+                ) : null}
+              </Space>
+            ),
+          },
+          {
+            label: t("common:events_table_column_created_by"),
+            value: "CreatedBy",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:events_table_column_created_date"),
+            value: "CreatedDate",
+            dataType: "date",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.CreatedDate
+                  ? moment(cellData?.data?.CreatedDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:events_table_column_MinimumRequiredRegistartion"),
+            value: "MinimumRequiredRegistartion",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:events_table_column_modified_by"),
+            value: "ModifiedBy",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:events_table_column_modified_date"),
+            value: "ModifiedDate",
+            dataType: "date",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.ModifiedDate
+                  ? moment(cellData?.data?.ModifiedDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+        ]}
+      />
+      {/* <Card
         title={
           <CardTitle title={t("common:races_card_title")} subTitle={false} />
         }
@@ -263,13 +671,15 @@ function RacesContent({
                     setRaceViewMode(false);
                     dispatch(formModalTwoToggler(true));
                     dispatch(resetRaceDetail());
-                  }}>
+                  }}
+                >
                   {t("common:btn_text_new_race")}
                 </Buttons.Button>
               ) : null
             }
           />
-        }>
+        }
+      >
         {racesStatus === "loading" ? (
           <TableLoader />
         ) : races?.length < 1 ? (
@@ -285,7 +695,7 @@ function RacesContent({
             pagination={paginationConfig}
           />
         )}
-      </Card>
+      </Card> */}
       <PopConfirmModal
         open={confirmOpenRaceModalVisible}
         loading={false}

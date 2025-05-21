@@ -27,7 +27,8 @@ function RegistrationSummary() {
       <div
         style={{
           marginBottom: "10px",
-        }}>
+        }}
+      >
         {QualificationMessage ? (
           <Fragment>
             {fetchingStatus === "loading" ? (
@@ -43,7 +44,8 @@ function RegistrationSummary() {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                }}>
+                }}
+              >
                 <Image
                   src={require("../../../assets/images/count_loader.gif")}
                   alt="loader"

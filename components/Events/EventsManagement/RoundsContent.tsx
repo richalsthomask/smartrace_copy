@@ -1,6 +1,6 @@
 import moment from "moment";
 import { useRouter } from "next/router";
-import React, { useEffect, useState } from "react";
+import React, { Fragment, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { exportTableToExcel } from "../../../lib/exportUtils";
@@ -32,10 +32,15 @@ import {
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import _ from "lodash";
 import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
-import { Button } from "antd";
+import { Button, Space } from "antd";
 import Popconfirm from "../../CustomPopconfirm";
 import Modal from "../../CustomModal";
 import PopConfirmModal from "../../PopConfirmModal";
+import DevExpressTable from "../../devExpressTable/Table";
+import { TableBlackText, TableGreyText } from "../../Titles";
+import { No, Yes } from "../../Statuses";
+import Icons from "../../Icons";
+import Tooltip from "../../CustomTooltip";
 
 function RoundsContent({
   currentPage,
@@ -281,8 +286,8 @@ function RoundsContent({
 
     dispatch(
       getRoundByRace({
-        beginIndex: beginIndex,
-        endIndex: endIndex,
+        beginIndex: "",
+        endIndex: "",
         raceId: selectedRace?.Id,
       }) as any
     );
@@ -297,48 +302,405 @@ function RoundsContent({
   };
 
   return (
-    <Card
-      title={
-        <CardTitle title={t("common:rounds_card_title")} subTitle={false} />
-      }
-      extra={
-        <ExtraContent
-          columns={columns}
-          setColumns={setColumns}
-          handleExportClick={handleExportClick}
-          additionalColumns={roundsAdditionalColumns(t, router?.locale)}
-          additionalButtons={
-            useCreateEditDeleteAccess(
-              _.trimStart(router.pathname, "/"),
-              "Create"
-            ) ? (
-              <Buttons.Button
-                onClick={() => {
-                  dispatch(resetRoundDetail());
-                  setRoundViewMode(false);
-                  dispatch(formModalThreeToggler(true));
-                }}>
-                {t("common:btn_text_new_round")}
-              </Buttons.Button>
-            ) : null
-          }
-        />
-      }>
-      {roundsStatus === "loading" ? (
-        <TableLoader />
-      ) : rounds?.length < 1 ? (
-        <NotFound description={t("common:no_rounds")} />
-      ) : (
-        <Table
-          columns={columns}
-          dataSource={rounds}
-          scroll={{ x: 1000 }}
-          currentPage={currentPage}
-          onChange={handleTableChange}
-          rowKey={(row: { IdLong: any }) => row.IdLong}
-          pagination={paginationConfig}
-        />
-      )}
+    <>
+      <DevExpressTable
+        data={rounds?.map((val: { [x: string]: any; IsActive: boolean }) => ({
+          ...val,
+          IsSelfTrainedLabel: val.IsSelfTrained
+            ? t("statuses_text_yes")
+            : t("statuses_text_no"),
+          IsLocalCamelLabel: val.IsLocalCamel
+            ? t("statuses_text_yes")
+            : t("statuses_text_no"),
+          TrophyQualificationRequiredLabel: val.TrophyQualificationRequired
+            ? t("statuses_text_yes")
+            : t("statuses_text_no"),
+          PublicOnlyLabel: val.PublicOnly
+            ? t("statuses_text_yes")
+            : t("statuses_text_no"),
+        }))}
+        additionalButtons={
+          useCreateEditDeleteAccess(
+            _.trimStart(router.pathname, "/"),
+            "Create"
+          ) ? (
+            <Buttons.Button
+              onClick={() => {
+                dispatch(resetRoundDetail());
+                setRoundViewMode(false);
+                dispatch(formModalThreeToggler(true));
+              }}
+            >
+              {t("common:btn_text_new_round")}
+            </Buttons.Button>
+          ) : null
+        }
+        keyExpr="Id"
+        loading={roundsStatus === "loading"}
+        emptyTableMessage={t("common:no_races")}
+        tableTitle={t("common:rounds_card_title")}
+        tableSubTitle={false}
+        columns={[
+          {
+            label: t("common:rounds_table_column_Round"),
+            value: router?.locale === "ar" ? "RoundNameA" : "RoundNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.RoundNameE ||
+                  cellData?.data?.RoundNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:rounds_table_column_SerailNumber"),
+            value: "SerailNumber",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:rounds_table_column_CategoryName"),
+            value: "CategoryName",
+            cellRender: (cellData: any) => (
+              <TableGreyText>{cellData.text || "-"}</TableGreyText>
+            ),
+          },
+          {
+            label: t("common:rounds_table_column_GenderName"),
+            value: "GenderName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:rounds_table_column_IsSelfTrained"),
+            value: "IsSelfTrainedLabel",
+            alignment: "center",
+            cellRender: (cellData: any) =>
+              cellData?.data?.IsSelfTrained ? <Yes /> : <No />,
+          },
+          {
+            label: t("common:rounds_table_column_IsLocalCamel"),
+            value: "IsLocalCamelLabel",
+            alignment: "center",
+            cellRender: (cellData: any) =>
+              cellData?.data?.IsLocalCamel ? <Yes /> : <No />,
+          },
+          {
+            label: t("common:races_table_column_Status"),
+            value: "StatusName",
+            alignment: "center",
+            cellRender: (cellData: any) =>
+              useCreateEditDeleteAccess(
+                _.trimStart(router?.pathname, "/"),
+                "Edit"
+              ) ? (
+                <Fragment>
+                  {cellData?.data?.Status === 1 ? (
+                    <Tooltip placement="top" title={cellData?.data?.StatusName}>
+                      <Buttons.Ghost
+                        onClick={() => handleOpenRound(cellData?.data)}
+                      >
+                        <Icons.StatusPaused />
+                      </Buttons.Ghost>
+                    </Tooltip>
+                  ) : cellData?.data?.Status === 2 ? (
+                    <Tooltip placement="top" title={cellData?.data?.StatusName}>
+                      <Buttons.Ghost
+                        onClick={() => handleCloseRound(cellData?.data)}
+                      >
+                        <Icons.SuccessFilled />
+                      </Buttons.Ghost>
+                    </Tooltip>
+                  ) : cellData?.data?.Status === 3 ? (
+                    <Tooltip placement="top" title={cellData?.data?.StatusName}>
+                      <Buttons.Ghost
+                        onClick={() => handleOpenRound(cellData?.data)}
+                      >
+                        <Icons.CloseFilled />
+                      </Buttons.Ghost>
+                    </Tooltip>
+                  ) : cellData?.data?.Status === 4 ? (
+                    <Tooltip placement="top" title={cellData?.data?.StatusName}>
+                      <Buttons.Ghost
+                        onClick={() => handleOpenRound(cellData?.data)}
+                      >
+                        <Icons.ExclamationSolid />
+                      </Buttons.Ghost>
+                    </Tooltip>
+                  ) : (
+                    <TableGreyText>
+                      {cellData?.data?.StatusName || "-"}
+                    </TableGreyText>
+                  )}
+                </Fragment>
+              ) : null,
+          },
+          {
+            label: t("common:races_table_column_MobRegStatus"),
+            value: "MobileRegistrationStatusName",
+            alignment: "center",
+            cellRender: (cellData: any) =>
+              cellData?.data?.MobileRegistrationStatus === 1 ? (
+                <Tooltip
+                  placement="top"
+                  title={cellData?.data?.MobileRegistrationStatusName}
+                >
+                  <Icons.StatusPaused />
+                </Tooltip>
+              ) : cellData?.data?.MobileRegistrationStatus === 2 ? (
+                <Tooltip
+                  placement="top"
+                  title={cellData?.data?.MobileRegistrationStatusName}
+                >
+                  <Icons.SuccessFilled />
+                </Tooltip>
+              ) : (
+                <Tooltip
+                  placement="top"
+                  title={cellData?.data?.MobileRegistrationStatusName}
+                >
+                  <Icons.CloseFilled />
+                </Tooltip>
+              ),
+          },
+          {
+            label: t("common:races_table_column_IsHidden"),
+            value: "IsHidden",
+            dataType: "boolean",
+            alignment: "center",
+            cellRender: (cellData: any) =>
+              useCreateEditDeleteAccess(
+                _.trimStart(router?.pathname, "/"),
+                "Edit"
+              ) ? (
+                <Buttons.Ghost
+                  onClick={() => handleShowHideRound(cellData?.data)}
+                >
+                  {cellData?.data?.IsHidden ? (
+                    <Icons.SuccessFilled />
+                  ) : (
+                    <Icons.CloseFilled />
+                  )}
+                </Buttons.Ghost>
+              ) : null,
+          },
+          {
+            label: t("common:rounds_table_column_IsVoteAllowed"),
+            value: "IsVoteAllowed",
+            dataType: "boolean",
+            alignment: "center",
+            cellRender: (cellData: any) =>
+              useCreateEditDeleteAccess(
+                _.trimStart(router?.pathname, "/"),
+                "Edit"
+              ) ? (
+                <Buttons.Ghost
+                  onClick={() =>
+                    handleEnableDisableVoteForRound(cellData?.data)
+                  }
+                >
+                  {cellData?.data?.IsVoteAllowed ? (
+                    <Icons.SuccessFilled />
+                  ) : (
+                    <Icons.CloseFilled />
+                  )}
+                </Buttons.Ghost>
+              ) : null,
+          },
+          {
+            label: t("common:rounds_table_column_TrophyQualificationRequired"),
+            value: "TrophyQualificationRequiredLabel",
+            alignment: "center",
+            cellRender: (cellData: any) =>
+              cellData?.data?.TrophyQualificationRequired ? <Yes /> : <No />,
+          },
+          {
+            label: "",
+            value: "action",
+            allowFiltering: false,
+            cellRender: (cellData: any) => (
+              <Space>
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router?.pathname, "/"),
+                  "View"
+                ) &&
+                (cellData?.data.Status === 3 || cellData?.data.Status === 4) ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_view")}
+                  >
+                    <Buttons.Ghost
+                      onClick={() => {
+                        handleViewRound(cellData?.data);
+                      }}
+                    >
+                      <Icons.Eye />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router?.pathname, "/"),
+                  "Edit"
+                ) &&
+                cellData?.data.Status !== 3 &&
+                cellData?.data.Status !== 4 ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_edit")}
+                  >
+                    <Buttons.Ghost
+                      onClick={() => {
+                        handleEditRound(cellData?.data);
+                      }}
+                    >
+                      <Icons.EditTwo />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router?.pathname, "/"),
+                  "Edit"
+                ) &&
+                (cellData?.data.Status === 1 || cellData?.data.Status === 2) ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_cancel")}
+                  >
+                    <Buttons.Ghost
+                      onClick={() => handleCancelRound(cellData?.data)}
+                    >
+                      <Icons.CloseCircle />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router?.pathname, "/"),
+                  "Delete"
+                ) && cellData?.data?.TotalNumberOfRegistration <= 0 ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_delete")}
+                  >
+                    <Buttons.Ghost
+                      onClick={() => {
+                        handleDeleteRound(cellData?.data);
+                      }}
+                    >
+                      <Icons.Trash />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+              </Space>
+            ),
+          },
+          {
+            label: t("common:events_table_column_created_by"),
+            value: "CreatedBy",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:events_table_column_created_date"),
+            value: "CreatedDate",
+            dataType: "date",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.CreatedDate
+                  ? moment(cellData?.data?.CreatedDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:rounds_table_column_PublicOnly"),
+            value: "PublicOnlyLabel",
+            alignment: "center",
+            visible: false,
+            cellRender: (cellData: any) =>
+              cellData?.data?.PublicOnly ? <Yes /> : <No />,
+          },
+          {
+            label: t("common:events_table_column_modified_by"),
+            value: "ModifiedBy",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:events_table_column_modified_date"),
+            value: "ModifiedDate",
+            dataType: "date",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.ModifiedDate
+                  ? moment(cellData?.data?.ModifiedDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+        ]}
+      />
+      {/* <Card
+        title={
+          <CardTitle title={t("common:rounds_card_title")} subTitle={false} />
+        }
+        extra={
+          <ExtraContent
+            columns={columns}
+            setColumns={setColumns}
+            handleExportClick={handleExportClick}
+            additionalColumns={roundsAdditionalColumns(t, router?.locale)}
+            additionalButtons={
+              useCreateEditDeleteAccess(
+                _.trimStart(router.pathname, "/"),
+                "Create"
+              ) ? (
+                <Buttons.Button
+                  onClick={() => {
+                    dispatch(resetRoundDetail());
+                    setRoundViewMode(false);
+                    dispatch(formModalThreeToggler(true));
+                  }}
+                >
+                  {t("common:btn_text_new_round")}
+                </Buttons.Button>
+              ) : null
+            }
+          />
+        }
+      >
+        {roundsStatus === "loading" ? (
+          <TableLoader />
+        ) : rounds?.length < 1 ? (
+          <NotFound description={t("common:no_rounds")} />
+        ) : (
+          <Table
+            columns={columns}
+            dataSource={rounds}
+            scroll={{ x: 1000 }}
+            currentPage={currentPage}
+            onChange={handleTableChange}
+            rowKey={(row: { IdLong: any }) => row.IdLong}
+            pagination={paginationConfig}
+          />
+        )}
+      </Card> */}
       <PopConfirmModal
         open={popconfirmVisible}
         loading={localizedStringByCodeStatus === "loading"}
@@ -381,7 +743,7 @@ function RoundsContent({
         }}
         message={t("common:rounds_cancel_confirm_text")}
       />
-    </Card>
+    </>
   );
 }
 
