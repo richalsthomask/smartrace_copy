@@ -12,6 +12,9 @@ import { getCamelListForRegistration } from "../../../store/slices/raceRegistrat
 import _ from "lodash";
 import { ButtonContainer } from "../../Services/style";
 import Buttons from "../../Buttons";
+import DevExpressTable from "../../devExpressTable/Table";
+import { TableBlackText } from "../../Titles";
+import { No, Yes } from "../../Statuses";
 
 function RoundsList({
   setSelectedRoundId,
@@ -59,13 +62,103 @@ function RoundsList({
           />
         </ButtonContainer>
       ) : null}
-      <Card
+      <DevExpressTable
+        data={roundListForRegistration?.map(
+          (val: { [x: string]: any; IsActive: boolean }) => ({
+            ...val,
+            IsSelfTrainedLabel: val.IsSelfTrained
+              ? t("statuses_text_yes")
+              : t("statuses_text_no"),
+            IsLocalCamelLabel: val.IsLocalCamel
+              ? t("statuses_text_yes")
+              : t("statuses_text_no"),
+          })
+        )}
+        loading={roundListForRegistrationStatus === "loading"}
+        emptyTableMessage={t("common:no_rounds_for_registration")}
+        tableTitle={t("common:new_registration_rounds_card_title")}
+        tableSubTitle={false}
+        enableButtons={false}
+        defaultPageSize={5}
+        onRowClick={(record: any, rowIndex: number) => {
+          setSelectedRoundId(record?.IdLong);
+          if (
+            selectedParticipantId !== "" &&
+            !_.isNull(selectedParticipantId)
+          ) {
+            dispatch(
+              getCamelListForRegistration({
+                participantId: selectedParticipantId || "",
+                roundId: record?.IdLong,
+                asTrainer: isTrainer ? "True" : "False",
+              }) as any
+            );
+          }
+        }}
+        columns={[
+          {
+            label: t("common:trophy_qualification_table_column_Round"),
+            value: router?.locale === "ar" ? "RoundNameA" : "RoundNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.RoundNameE ||
+                  cellData?.data?.RoundNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_category"),
+            value: "CategoryName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_gender"),
+            value: "GenderName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:rounds_table_column_IsSelfTrained"),
+            value: "IsSelfTrainedLabel",
+            alignment: "center",
+            cellRender: (cellData: any) =>
+              cellData?.data?.IsSelfTrained ? <Yes /> : <No />,
+          },
+          {
+            label: t("common:rounds_table_column_IsLocalCamel"),
+            value: "IsLocalCamelLabel",
+            alignment: "center",
+            cellRender: (cellData: any) =>
+              cellData?.data?.IsLocalCamel ? <Yes /> : <No />,
+          },
+          {
+            label: t("common:events_table_column_TotalNumberOfRegistration"),
+            value: "TotalNumberOfRegistration",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "0"}
+              </TableBlackText>
+            ),
+          },
+        ]}
+      />
+      {/* <Card
         title={
           <CardTitle
             title={t("common:new_registration_rounds_card_title")}
             subTitle={false}
           />
-        }>
+        }
+      >
         {roundListForRegistrationStatus === "loading" ? (
           <TableLoader />
         ) : roundListForRegistration?.length < 1 ? (
@@ -99,7 +192,7 @@ function RoundsList({
             }}
           />
         )}
-      </Card>
+      </Card> */}
     </Fragment>
   );
 }

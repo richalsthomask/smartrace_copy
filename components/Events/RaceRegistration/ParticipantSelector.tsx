@@ -103,11 +103,12 @@ function ParticipantSelector({
             }) as any
           );
         }
-      }}>
+      }}
+    >
       {({ submitForm, resetForm, setFieldValue, values }) => (
         <Form layout="vertical">
           <Row gutter={[16, 8]}>
-            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
+            <Col xs={24} sm={24} md={12} lg={12} xl={8} xxl={6}>
               <FormField
                 showSearch
                 isSearchable
@@ -132,13 +133,15 @@ function ParticipantSelector({
                 )}
                 placeholder={t(
                   "common:select_participant_and_camel_placeholder_participant"
-                )}>
+                )}
+              >
                 {participantsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-list-item-${
                       item?.ParticipantId + "-" + index
                     }`}
-                    value={item?.ParticipantId}>
+                    value={item?.ParticipantId}
+                  >
                     {item?.CountryOfRegistrationCode +
                       " - " +
                       item?.ParticipantNumber +
@@ -151,8 +154,8 @@ function ParticipantSelector({
             <Col
               xs={24}
               sm={24}
-              md={24}
-              lg={24}
+              md={6}
+              lg={6}
               xl={4}
               xxl={4}
               style={{
@@ -160,11 +163,13 @@ function ParticipantSelector({
                 alignItems: "center",
                 justifyContent: "flex-start",
                 marginTop: "10px",
-              }}>
+              }}
+            >
               <StyledCheckbox
                 style={{
                   marginTop: "10px",
-                }}>
+                }}
+              >
                 <Checkbox
                   checked={values?.IsTrainer}
                   onChange={(e) => {
@@ -175,7 +180,8 @@ function ParticipantSelector({
                       setFieldValue("IsTrainer", false);
                       setIsTrainer(false);
                     }
-                  }}>
+                  }}
+                >
                   {t("common:new_race_registration_is_trainer_label_IsTrainer")}
                 </Checkbox>
               </StyledCheckbox>
@@ -183,8 +189,8 @@ function ParticipantSelector({
             <Col
               xs={24}
               sm={24}
-              md={24}
-              lg={24}
+              md={6}
+              lg={6}
               xl={4}
               xxl={4}
               style={{
@@ -192,12 +198,14 @@ function ParticipantSelector({
                 alignItems: "center",
                 justifyContent: "flex-start",
                 marginTop: "10px",
-              }}>
+              }}
+            >
               <div
                 style={{
                   display: "flex",
                   alignItems: "center",
-                }}>
+                }}
+              >
                 <p>{t("common:new_race_registration_label_reg_country")}</p>
                 <p>
                   {

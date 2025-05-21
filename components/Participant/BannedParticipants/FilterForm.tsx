@@ -95,10 +95,10 @@ function FilterForm() {
         }
         const payload = {
           participantId: data?.participantId || "",
-          createdDateFrom: data?.createdDateFrom
+          periodFrom: data?.createdDateFrom
             ? dayjs(data?.createdDateFrom).format("YYYY-MM-DD")
             : "",
-          createdDateTo: data?.createdDateTo
+          periodTo: data?.createdDateTo
             ? dayjs(data?.createdDateTo).format("YYYY-MM-DD")
             : "",
         };

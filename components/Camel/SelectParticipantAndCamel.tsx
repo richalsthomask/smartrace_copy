@@ -237,6 +237,8 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
             : null,
           createdDateFrom: null,
           createdDateTo: null,
+          periodFrom: null,
+          periodTo: null,
         }}
         enableReinitialize
         onSubmit={(data) => {
@@ -247,7 +249,9 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
             !data.trainerId &&
             !data.status &&
             !data.createdDateFrom &&
-            !data.createdDateTo
+            !data.createdDateTo &&
+            !data.periodFrom &&
+            !data.periodTo
           ) {
             toast.error(t("common:validation_at_least_one_input_required"), {
               position: "top-right",
@@ -308,11 +312,11 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
             const payload = {
               participantId: data?.participantId || "",
               microchipNumber: data?.microchipNumber || "",
-              createdDateFrom: data?.createdDateFrom
-                ? dayjs(data?.createdDateFrom).format("YYYY-MM-DD")
+              periodFrom: data?.periodFrom
+                ? dayjs(data?.periodFrom).format("YYYY-MM-DD")
                 : "",
-              createdDateTo: data?.createdDateTo
-                ? dayjs(data?.createdDateTo).format("YYYY-MM-DD")
+              periodTo: data?.periodTo
+                ? dayjs(data?.periodTo).format("YYYY-MM-DD")
                 : "",
             };
             dispatch(
@@ -550,7 +554,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                   <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
                     <FormField
                       format="DD/MM/YYYY"
-                      name="createdDateFrom"
+                      name="periodFrom"
                       component={Inputs.Datepicker}
                       validateStatus={false}
                       label={t("common:banned_date_from")}
@@ -562,7 +566,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                   <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
                     <FormField
                       format="DD/MM/YYYY"
-                      name="createdDateTo"
+                      name="periodTo"
                       component={Inputs.Datepicker}
                       validateStatus={false}
                       label={t("common:banned_date_to")}

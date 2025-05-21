@@ -40,6 +40,7 @@ export default function DevExpressTable({
   defaultPageSize = 10,
   smallLoading = false,
   additionalButtons,
+  onRowClick, // <-- add this prop
 }: {
   data: any[];
   loading?: boolean;
@@ -69,6 +70,7 @@ export default function DevExpressTable({
   defaultPageSize?: number;
   smallLoading?: boolean;
   additionalButtons?: React.ReactNode;
+  onRowClick?: (record: any, rowIndex: number) => any; // <-- add this type
 }) {
   const dataGridRef = useRef(null);
   const { t } = useTranslation("common");
@@ -136,6 +138,14 @@ export default function DevExpressTable({
         ) : null
       }
     >
+      <style>{`
+           .clickable-row tr{
+              cursor: pointer;
+              }
+           .clickable-row tr:hover{
+             opacity: 0.7;
+              }
+        `}</style>
       {loading ? (
         <TableLoader smallLoading={smallLoading} />
       ) : data?.length < 1 ? (
@@ -158,6 +168,12 @@ export default function DevExpressTable({
           onSelectionChanged={(e) => {
             setSelectedRows(e.selectedRowKeys);
           }}
+          onRowClick={
+            onRowClick
+              ? (e) => onRowClick(e.data, e.rowIndex)?.onClick?.(e)
+              : undefined
+          }
+          className={onRowClick ? "clickable-row" : ""}
         >
           <HeaderFilter visible={false} />
           <FilterRow visible={true} />

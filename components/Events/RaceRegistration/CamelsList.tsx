@@ -21,6 +21,11 @@ import _ from "lodash";
 import Buttons from "../../Buttons";
 import { ButtonContainer } from "../../Services/style";
 import PopConfirmModal from "../../PopConfirmModal";
+import DevExpressTable from "../../devExpressTable/Table";
+import { TableBlackText, TableGreyText } from "../../Titles";
+import { Space } from "antd";
+import Tooltip from "../../CustomTooltip";
+import Icons from "../../Icons";
 
 function CamelsList({
   selectedRoundId,
@@ -154,13 +159,143 @@ function CamelsList({
           </Buttons.Button>
         </ButtonContainer>
       ) : null}
-      <Card
+      <DevExpressTable
+        data={camelListForRegistration}
+        loading={camelListForRegistrationStatus === "loading"}
+        emptyTableMessage={t("common:no_camels_for_registration")}
+        tableTitle={t("common:new_registration_camels_card_title")}
+        tableSubTitle={false}
+        enableButtons={false}
+        keyExpr="Camel.MicrochipNumber"
+        defaultPageSize={5}
+        columns={[
+          {
+            label: t("common:self_training__table_column_camel_name"),
+            value:
+              router?.locale === "ar" ? "Camel.CamelNameA" : "Camel.CamelNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.Camel?.CamelNameE ||
+                  cellData?.data?.Camel?.CamelNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_trainer"),
+            value:
+              router?.locale === "ar"
+                ? "Camel.TrainerNameA"
+                : "Camel.TrainerNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.Camel?.TrainerNameE ||
+                  cellData?.data?.Camel?.TrainerNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_microchip_number"),
+            value: "Camel.MicrochipNumber",
+            cellRender: (cellData: any) => (
+              <TableGreyText>{cellData.text || "-"}</TableGreyText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_gender"),
+            value: "Camel.GenderName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:races_table_column_age"),
+            value: "Camel.AgeName",
+            cellRender: (cellData: any) => (
+              <TableGreyText>{cellData.text || "-"}</TableGreyText>
+            ),
+          },
+          {
+            label: t("common:age_breed_check_table_column_CamelCategoryName"),
+            value: "Camel.CamelCategoryName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: "",
+            value: "action",
+            alignment: "center",
+            allowFiltering: false,
+            cellRender: (cellData: any) => (
+              <Space size="small" style={{ height: "25.5px" }}>
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router?.pathname, "/"),
+                  "Create"
+                ) && cellData?.data?.HasRegistrationAllowed ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_register")}
+                  >
+                    <Buttons.Ghost
+                      onClick={() => {
+                        handleRaceRegistration(cellData?.data?.Camel);
+                      }}
+                    >
+                      <Icons.SuccessFilled />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+                {cellData?.data?.IsForbidden ? (
+                  <Tooltip
+                    placement="top"
+                    title={cellData?.data?.ForbiddenMessage}
+                  >
+                    <Icons.ForbiddenCircle />
+                  </Tooltip>
+                ) : null}
+                {cellData?.data?.IsLocked ? (
+                  <Tooltip placement="top" title={cellData?.data?.LockMessage}>
+                    <Icons.LockLinear />
+                  </Tooltip>
+                ) : null}
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router?.pathname, "/"),
+                  "Create"
+                ) && cellData?.data?.HasUnRegistrationAllowed ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_un_register")}
+                  >
+                    <Buttons.Ghost
+                      onClick={() => {
+                        handleRaceUnRegistration(cellData?.data?.Camel);
+                      }}
+                    >
+                      <Icons.CloseFilled />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+              </Space>
+            ),
+          },
+        ]}
+      />
+      {/* <Card
         title={
           <CardTitle
             title={t("common:new_registration_camels_card_title")}
             subTitle={false}
           />
-        }>
+        }
+      >
         {camelListForRegistrationStatus === "loading" ? (
           <TableLoader />
         ) : camelListForRegistration?.length < 1 ? (
@@ -180,7 +315,7 @@ function CamelsList({
             pagination={false}
           />
         )}
-      </Card>
+      </Card> */}
       <PopConfirmModal
         open={confirmRaceRegistrationModalVisible}
         loading={false}
