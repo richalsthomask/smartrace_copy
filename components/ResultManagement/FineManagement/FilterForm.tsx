@@ -176,10 +176,11 @@ function FilterForm() {
         };
         dispatch(setFilters(payload));
         dispatch(
-          getFineList({ ...payload, beginIndex: 0, endIndex: 9 }) as any
+          getFineList({ ...payload, beginIndex: "", endIndex: "" }) as any
         );
         sessionStorage.setItem("lab_fine_filter", JSON.stringify(payload));
-      }}>
+      }}
+    >
       {({ submitForm, resetForm, setFieldValue, values }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -217,11 +218,13 @@ function FilterForm() {
                 optionFilterProp="children"
                 loading={fineTeamsListStatus === "loading"}
                 label={t("form:fine_filter_label_teamId")}
-                placeholder={t("form:fine_filter_placeholder_teamId")}>
+                placeholder={t("form:fine_filter_placeholder_teamId")}
+              >
                 {fineTeamsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`fine-teams-list-item-${item?.id + "-" + index}`}
-                    value={item?.id}>
+                    value={item?.id}
+                  >
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -245,13 +248,15 @@ function FilterForm() {
                 label={t("form:registration_summary_filter_label_participant")}
                 placeholder={t(
                   "form:registration_summary_filter_placeholder_participant"
-                )}>
+                )}
+              >
                 {participantsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-list-item-${
                       item?.ParticipantId + "-" + index
                     }`}
-                    value={item?.ParticipantId}>
+                    value={item?.ParticipantId}
+                  >
                     {item?.CountryOfRegistrationCode +
                       " - " +
                       item?.ParticipantNumber +
@@ -280,13 +285,15 @@ function FilterForm() {
                 label={t("common:select_participant_and_camel_label_camel")}
                 placeholder={t(
                   "common:select_participant_and_camel_placeholder_camel"
-                )}>
+                )}
+              >
                 {camelsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-list-item-${
                       item?.CamelId + "-" + item?.MicrochipNumber + "-" + index
                     }`}
-                    value={item?.MicrochipNumber}>
+                    value={item?.MicrochipNumber}
+                  >
                     {item?.MicrochipNumber + " - " + item?.CamelName}
                   </SelectOption.Option>
                 ))}
@@ -318,7 +325,8 @@ function FilterForm() {
                 alignItems: "center",
                 justifyContent: "flex-start",
                 marginTop: "5px",
-              }}>
+              }}
+            >
               {" "}
               <Space>
                 <Buttons.Button
@@ -326,7 +334,8 @@ function FilterForm() {
                     resetForm();
                     dispatch(setFilters({}));
                   }}
-                  filled={false}>
+                  filled={false}
+                >
                   {t("common:button_text_clear")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm}>

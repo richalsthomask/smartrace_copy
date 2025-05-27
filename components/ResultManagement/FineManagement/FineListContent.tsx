@@ -23,6 +23,15 @@ import {
   setFilteredCamelsList,
   setFilteredParticipantsList,
 } from "../../../store/slices/commonSlice";
+import DevExpressTable from "../../devExpressTable/Table";
+import Buttons from "../../Buttons";
+import { TableBlackText, TableGreyText, TableYellowText } from "../../Titles";
+import { Space } from "antd";
+import Icons from "../../Icons";
+import Tooltip from "../../CustomTooltip";
+import Popconfirm from "../../CustomPopconfirm";
+import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
+import { No, Yes } from "../../Statuses";
 
 function FineListContent({
   currentPage,
@@ -146,8 +155,8 @@ function FineListContent({
     // Pass any additional parameters required by your API
     dispatch(
       getFineList({
-        beginIndex: beginIndex,
-        endIndex: endIndex,
+        beginIndex: "",
+        endIndex: "",
         ...filters,
       }) as any
     );
@@ -163,7 +172,249 @@ function FineListContent({
 
   return (
     <Fragment>
-      <Card
+      <DevExpressTable
+        data={fineList?.map((val: { [x: string]: any; IsActive: boolean }) => ({
+          ...val,
+
+          IscamelBannedLabel: val.IscamelBanned
+            ? t("common:statuses_text_yes")
+            : t("common:statuses_text_no"),
+          IsOwnerBannedLabel: val.IsOwnerBanned
+            ? t("common:statuses_text_yes")
+            : t("common:statuses_text_no"),
+          HoldResultLabel: val.HoldResult
+            ? t("common:statuses_text_yes")
+            : t("common:statuses_text_no"),
+        }))}
+        loading={fineListStatus === "loading"}
+        emptyTableMessage={t("common:no_fine_list")}
+        tableTitle={t("common:fine_detail_payment_details_card_title")}
+        tableSubTitle={false}
+        columns={[
+          {
+            label: t("common:fine_list_table_column_FineReferenceNumber"),
+            value: "FineReferenceNumber",
+            cellRender: (cellData: any) => (
+              <Buttons.Ghost
+                onClick={() => {
+                  handleRefNoClick(cellData?.data?.Id);
+                }}
+                style={{ padding: 0 }}
+              >
+                <TableYellowText>{cellData?.text}</TableYellowText>
+              </Buttons.Ghost>
+            ),
+          },
+          {
+            label: t("common:fine_list_table_column_FineTypeName"),
+            value: "FineTypeName",
+          },
+          {
+            label: t("common:fine_list_table_column_TeamName"),
+            value: "TeamName",
+          },
+          {
+            label: t("common:fine_list_table_column_CategoryName"),
+            value: "CategoryName",
+          },
+          {
+            label: t("common:fine_list_table_column_ReasonName"),
+            value: "ReasonName",
+          },
+          {
+            label: t("common:trophy_qualification_table_column_Docs"),
+            value: "Documents",
+            allowFiltering: false,
+            cellRender: (cellData: any) => (
+              <Space>
+                <Tooltip
+                  placement="top"
+                  title={t("common:table_tooltip_explore")}
+                >
+                  <Buttons.Ghost
+                    onClick={() =>
+                      handleDocumentViewerClick(cellData?.data?.Id)
+                    }
+                  >
+                    <Icons.ImportDark />
+                  </Buttons.Ghost>
+                </Tooltip>
+              </Space>
+            ),
+          },
+          {
+            label: t("common:age_breed_check_table_column_Event"),
+            value: router?.locale === "ar" ? "EventNameA" : "EventNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.EventNameE ||
+                  cellData?.data?.EventNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:age_breed_check_table_column_Races"),
+            value: router?.locale === "ar" ? "RaceNameA" : "RaceNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.RaceNameE ||
+                  cellData?.data?.RaceNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t(
+              "common:age_breed_check_table_column_DisplayRaceExecutionDate"
+            ),
+            value: "DisplayRaceExecutionDate",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:age_breed_check_table_column_Round"),
+            value: "RoundSerialNumber",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:participant_table_column_ParticipantNumber"),
+            value: "ParticipantDetails.DisplayParticipantNumber",
+          },
+          {
+            label: t(
+              "common:participant_table_column_CountryOfregistrationName"
+            ),
+            value: "ParticipantDetails.CountryOfregistrationName",
+          },
+          {
+            label: t("common:participant_table_column_ParticipantName"),
+            value:
+              router?.locale === "ar"
+                ? "ParticipantDetails.ParticipantNameA"
+                : "ParticipantDetails.ParticipantNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.ParticipantDetails?.ParticipantNameE ||
+                  cellData?.data?.ParticipantDetails?.ParticipantNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:self_training__table_column_camel_name"),
+            value:
+              router?.locale === "ar"
+                ? "CamelDetails.CamelNameA"
+                : "CamelDetails.CamelNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.CamelDetails?.CamelNameE ||
+                  cellData?.data?.CamelDetails?.CamelNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_microchip_number"),
+            value: "CamelDetails.MicroChipNo",
+            cellRender: (cellData: any) => (
+              <TableGreyText>{cellData.text || "-"}</TableGreyText>
+            ),
+          },
+          {
+            label: t("common:fine_list_table_column_CommentToolTip"),
+            value: "CommentToolTip",
+          },
+          {
+            label: t("common:fine_list_table_column_FineAmount"),
+            value: "FineAmount",
+          },
+          {
+            label: t("common:fine_list_table_column_PaidAmount"),
+            value: "PaidAmount",
+          },
+          {
+            label: t("common:search_camels_table_column_camel_banned"),
+            value: "IscamelBannedLabel",
+            alignment: "center",
+            cellRender: (cellData: any) =>
+              cellData?.data?.IscamelBanned ? <Yes /> : <No />,
+          },
+          {
+            label: t("common:search_camels_table_column_owner_banned"),
+            value: "IsOwnerBannedLabel",
+            alignment: "center",
+            cellRender: (cellData: any) =>
+              cellData?.data?.IsOwnerBanned ? <Yes /> : <No />,
+          },
+          {
+            label: t("common:age_breed_check_table_column_HoldResult"),
+            value: "HoldResultLabel",
+            alignment: "center",
+            cellRender: (cellData: any) =>
+              cellData?.data?.HoldResult ? <Yes /> : <No />,
+          },
+          {
+            label: t("common:search_camels_table_column_created_by"),
+            value: "CreatedBy",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_created_date"),
+            value: "CreatedDate",
+            dataType: "date",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.CreatedDate
+                  ? moment(cellData?.data?.CreatedDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_modified_by"),
+            value: "ModifiedBy",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_modified_date"),
+            value: "ModifiedDate",
+            dataType: "date",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.ModifiedDate
+                  ? moment(cellData?.data?.ModifiedDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+        ]}
+      />
+      {/* <Card
         title={
           <CardTitle
             title={t("common:fine_detail_payment_details_card_title")}
@@ -178,7 +429,8 @@ function FineListContent({
             additionalColumns={fineListAdditionalColumns(t, router?.locale)}
             additionalButtons={false}
           />
-        }>
+        }
+      >
         {fineListStatus === "loading" ? (
           <TableLoader />
         ) : fineList?.length < 1 ? (
@@ -194,7 +446,7 @@ function FineListContent({
             pagination={paginationConfig}
           />
         )}
-      </Card>
+      </Card> */}
       <DocumentViewer keyValue={selectedFineId} docSource="FNM" />
     </Fragment>
   );

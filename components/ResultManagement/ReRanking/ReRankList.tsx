@@ -26,6 +26,12 @@ import Buttons from "../../Buttons";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
 import PopConfirmModal from "../../PopConfirmModal";
+import DevExpressTable from "../../devExpressTable/Table";
+import { TableBlackText, TableGreyText } from "../../Titles";
+import { No, Yes } from "../../Statuses";
+import Icons from "../../Icons";
+import { Space } from "antd";
+import Tooltip from "../../CustomTooltip";
 
 function ReRankList({
   currentPage,
@@ -149,8 +155,8 @@ function ReRankList({
     // Pass any additional parameters required by your API
     dispatch(
       getResultListForRerank({
-        beginIndex: beginIndex,
-        endIndex: endIndex,
+        beginIndex: "",
+        endIndex: "",
         ...filters,
       }) as any
     );
@@ -172,7 +178,324 @@ function ReRankList({
 
   return (
     <Fragment>
-      <Card
+      <DevExpressTable
+        data={resultListForReRank?.map(
+          (val: { [x: string]: any; IsActive: boolean }) => ({
+            ...val,
+
+            AgeCheckPendingLabel: val.RegistartionDetails?.Camel
+              ?.AgeCheckPending
+              ? t("common:statuses_text_yes")
+              : t("common:statuses_text_no"),
+            BreedCheckPendingLabel: val.RegistartionDetails?.Camel
+              ?.BreedCheckPending
+              ? t("common:statuses_text_yes")
+              : t("common:statuses_text_no"),
+            TestResultLabel:
+              val.TestResult == 1
+                ? t("common:table_tooltip_pending")
+                : val.TestResult == 2
+                ? t("common:table_tooltip_passed")
+                : val.TestResult == 3
+                ? t("common:table_tooltip_failed")
+                : "",
+          })
+        )}
+        loading={resultListForReRankStatus === "loading"}
+        emptyTableMessage={t("common:no_re_rank")}
+        tableTitle={t("common:re_ranking_card_title")}
+        tableSubTitle={false}
+        additionalButtons={
+          useCreateEditDeleteAccess(
+            _.trimStart(router.pathname, "/"),
+            "Edit"
+          ) &&
+          resultListForReRank?.length > 0 &&
+          !reRankProcessStatus?.IsRunning ? (
+            <Buttons.Button
+              onClick={() => {
+                handleBulkReRank();
+              }}
+            >
+              {t("common:button_text_bulk_re_rank")}
+            </Buttons.Button>
+          ) : null
+        }
+        columns={[
+          {
+            label: t("common:age_breed_check_table_column_Races"),
+            value:
+              router?.locale === "ar"
+                ? "RegistartionDetails.Races.RaceNameA"
+                : "RegistartionDetails.Races.RaceNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.RegistartionDetails?.Races?.RaceNameE ||
+                  cellData?.data?.RegistartionDetails?.Races?.RaceNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:prize_search_table_column_SerailNumber"),
+            value: "RegistartionDetails.Round.SerailNumber",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:self_training__table_column_camel_name"),
+            value:
+              router?.locale === "ar"
+                ? "RegistartionDetails.Camel.CamelNameA"
+                : "RegistartionDetails.Camel.CamelNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.RegistartionDetails?.Camel?.CamelNameE ||
+                  cellData?.data?.RegistartionDetails?.Camel?.CamelNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_microchip_number"),
+            value: "RegistartionDetails.Camel.MicrochipNumber",
+            cellRender: (cellData: any) => (
+              <TableGreyText>{cellData.text}</TableGreyText>
+            ),
+          },
+          {
+            label: t("common:age_breed_check_table_column_CamelCategoryName"),
+            value: "RegistartionDetails.Camel.CamelCategoryName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_gender"),
+            value: "RegistartionDetails.Camel.GenderName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:self_training__table_column_ParticipantName"),
+            value:
+              router?.locale === "ar"
+                ? "RegistartionDetails.Participants.ParticipantNameA"
+                : "RegistartionDetails.Participants.ParticipantNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.RegistartionDetails?.Participants
+                    ?.ParticipantNameE ||
+                  cellData?.data?.RegistartionDetails?.Participants
+                    ?.ParticipantNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:renewal_request_table_column_ParticipantNumber"),
+            value: "RegistartionDetails.Participants.ParticipantNumber",
+          },
+          {
+            label: t(
+              "common:age_breed_check_table_column_CountryOfregistrationName"
+            ),
+            value: "RegistartionDetails.Participants.CountryOfregistrationName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:age_breed_check_table_column_NeckNumber"),
+            value: "RegistartionDetails.NeckNumber",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:re_rank_table_column_AgeCheckPending"),
+            value: "AgeCheckPendingLabel",
+            alignment: "center",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.RegistartionDetails?.Camel?.AgeCheckPending ? (
+                  <Yes />
+                ) : (
+                  <No />
+                )}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:re_rank_table_column_BreedCheckPending"),
+            value: "BreedCheckPendingLabel",
+            alignment: "center",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.RegistartionDetails?.Camel
+                  ?.BreedCheckPending ? (
+                  <Yes />
+                ) : (
+                  <No />
+                )}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:re_rank_table_column_InitialRank"),
+            value: "InitialRank",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:re_rank_table_column_NewRank"),
+            value: "NewRank",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:re_rank_table_column_FinalRank"),
+            value: "FinalRank",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:race_results_table_column_LabTest"),
+            value: "TestResultLabel",
+            alignment: "center",
+            cellRender: (cellData: any) => (
+              <Tooltip placement="top" title={cellData?.data?.TestResultLabel}>
+                {cellData?.data?.TestResult == 1 ? (
+                  <Icons.StatusPaused />
+                ) : cellData?.data?.TestResult == 2 ? (
+                  <Icons.SuccessFilled />
+                ) : cellData?.data?.TestResult == 3 ? (
+                  <Icons.CloseFilled />
+                ) : null}
+              </Tooltip>
+            ),
+          },
+          {
+            label: "",
+            value: "Action",
+            alignment: "center",
+            allowFiltering: false,
+            cellRender: (cellData: any) => (
+              <Space>
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router?.pathname, "/"),
+                  "Edit"
+                ) &&
+                cellData?.data?.RegistartionDetails?.Round?.RaceResultStatus ===
+                  1 &&
+                cellData?.data?.FinalRank ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_re_rank")}
+                  >
+                    <Buttons.Ghost
+                      onClick={() => {
+                        handelReRank(cellData?.data);
+                      }}
+                    >
+                      <Icons.ReRank />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+                {useCreateEditDeleteAccess(
+                  _.trimStart(router?.pathname, "/"),
+                  "Edit"
+                ) &&
+                cellData?.data?.RegistartionDetails?.Round?.RaceResultStatus ===
+                  1 &&
+                _.isNull(cellData?.data?.FinalRank) ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_revert")}
+                  >
+                    <Buttons.Ghost
+                      onClick={() => handelReRankRevert(cellData?.data)}
+                    >
+                      <Icons.Revert />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+              </Space>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_created_by"),
+            value: "CreatedBy",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_created_date"),
+            value: "CreatedDate",
+            dataType: "date",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.CreatedDate
+                  ? moment(cellData?.data?.CreatedDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_modified_by"),
+            value: "ModifiedBy",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_modified_date"),
+            value: "ModifiedDate",
+            dataType: "date",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.ModifiedDate
+                  ? moment(cellData?.data?.ModifiedDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+        ]}
+      />
+      {/* <Card
         title={
           <CardTitle
             title={t("common:re_ranking_card_title")}
@@ -195,13 +518,15 @@ function ReRankList({
                 <Buttons.Button
                   onClick={() => {
                     handleBulkReRank();
-                  }}>
+                  }}
+                >
                   {t("common:button_text_bulk_re_rank")}
                 </Buttons.Button>
               ) : null
             }
           />
-        }>
+        }
+      >
         {resultListForReRankStatus === "loading" ? (
           <TableLoader />
         ) : resultListForReRank?.length < 1 ? (
@@ -222,7 +547,7 @@ function ReRankList({
             rowClassName={rowClassName}
           />
         )}
-      </Card>
+      </Card> */}
       <PopConfirmModal
         open={confirmReRankRevertModalVisible}
         loading={localizedStringByCodeStatus === "loading"}

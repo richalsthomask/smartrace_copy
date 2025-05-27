@@ -9,6 +9,8 @@ import DataGrid, {
   FilterRow,
   HeaderFilter,
   ColumnHeaderFilter,
+  Summary,
+  TotalItem,
 } from "devextreme-react/data-grid";
 import { exportDataGrid as exportDataGridToExcel } from "devextreme/excel_exporter";
 import { Workbook } from "exceljs";
@@ -40,6 +42,7 @@ export default function DevExpressTable({
   defaultPageSize = 10,
   smallLoading = false,
   additionalButtons,
+  summary,
   onRowClick, // <-- add this prop
 }: {
   data: any[];
@@ -70,6 +73,7 @@ export default function DevExpressTable({
   defaultPageSize?: number;
   smallLoading?: boolean;
   additionalButtons?: React.ReactNode;
+  summary?: string[];
   onRowClick?: (record: any, rowIndex: number) => any; // <-- add this type
 }) {
   const dataGridRef = useRef(null);
@@ -197,6 +201,18 @@ export default function DevExpressTable({
               {...column}
             />
           ))}
+          {summary && (
+            <Summary
+              recalculateWhileEditing={true}
+              totalItems={summary?.map((val) => {
+                return {
+                  column: val,
+                  summaryType: "sum",
+                  displayFormat: "{0}",
+                };
+              })}
+            />
+          )}
         </DataGrid>
       )}
     </CustomCard>

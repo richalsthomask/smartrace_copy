@@ -198,11 +198,12 @@ function FilterForm({ pageSize }: { pageSize: any }) {
         dispatch(
           getLabResultList({
             ...payload,
-            beginIndex: 0,
-            endIndex: pageSize - 1,
+            beginIndex: "",
+            endIndex: "",
           }) as any
         );
-      }}>
+      }}
+    >
       {({ submitForm, resetForm, setFieldValue, values }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -235,13 +236,15 @@ function FilterForm({ pageSize }: { pageSize: any }) {
                 label={t("form:registration_summary_filter_label_participant")}
                 placeholder={t(
                   "form:registration_summary_filter_placeholder_participant"
-                )}>
+                )}
+              >
                 {participantsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-list-item-${
                       item?.ParticipantId + "-" + index
                     }`}
-                    value={item?.ParticipantId}>
+                    value={item?.ParticipantId}
+                  >
                     {item?.CountryOfRegistrationCode +
                       " - " +
                       item?.ParticipantNumber +
@@ -268,13 +271,15 @@ function FilterForm({ pageSize }: { pageSize: any }) {
                 label={t("form:registration_summary_filter_label_microchip")}
                 placeholder={t(
                   "form:registration_summary_filter_placeholder_microchip"
-                )}>
+                )}
+              >
                 {camelsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-list-item-${
                       item?.CamelId + "-" + item?.MicrochipNumber + "-" + index
                     }`}
-                    value={item?.MicrochipNumber}>
+                    value={item?.MicrochipNumber}
+                  >
                     {item?.MicrochipNumber + " - " + item?.CamelName}
                   </SelectOption.Option>
                 ))}
@@ -326,13 +331,15 @@ function FilterForm({ pageSize }: { pageSize: any }) {
                 onSelect={(value: any) => {
                   dispatch(getRaceListByEvent({ eventId: value }) as any);
                   setFieldValue("raceId", null);
-                }}>
+                }}
+              >
                 {eventListForRace?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`events-for-race-list-item-${
                       item?.Id + "-" + item?.EventsNameA + index
                     }`}
-                    value={item?.Id}>
+                    value={item?.Id}
+                  >
                     {locale === "ar" ? item?.EventsNameA : item?.EventsNameE}
                   </SelectOption.Option>
                 ))}
@@ -354,13 +361,15 @@ function FilterForm({ pageSize }: { pageSize: any }) {
                 onSelect={(value: any) => {
                   dispatch(getRoundListByRace({ raceId: value }) as any);
                   setFieldValue("roundId", null);
-                }}>
+                }}
+              >
                 {raceListByEvent?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`races-for-race-result-list-item-${
                       item?.Id + "-" + item?.RaceNameA + index
                     }`}
-                    value={item?.Id}>
+                    value={item?.Id}
+                  >
                     {item?.RaceDisplayName}
                   </SelectOption.Option>
                 ))}
@@ -378,13 +387,15 @@ function FilterForm({ pageSize }: { pageSize: any }) {
                 label={t("form:registration_summary_filter_label_Round")}
                 placeholder={t(
                   "form:registration_summary_filter_placeholder_Round"
-                )}>
+                )}
+              >
                 {roundListByRace?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`rounds-for-race-list-item-${
                       item?.Id + "-" + item?.RoundNameA + index
                     }`}
-                    value={item?.IdLong}>
+                    value={item?.IdLong}
+                  >
                     {locale === "ar" ? item?.RoundNameA : item?.RoundNameE}
                   </SelectOption.Option>
                 ))}
@@ -402,7 +413,8 @@ function FilterForm({ pageSize }: { pageSize: any }) {
                 alignItems: "center",
                 justifyContent: "flex-start",
                 marginTop: "5px",
-              }}>
+              }}
+            >
               <Space>
                 <Buttons.Button
                   onClick={() => {
@@ -410,7 +422,8 @@ function FilterForm({ pageSize }: { pageSize: any }) {
                     dispatch(setFilters({}));
                     dispatch(resetLabResults());
                   }}
-                  filled={false}>
+                  filled={false}
+                >
                   {t("common:button_text_clear")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm}>

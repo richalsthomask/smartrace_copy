@@ -21,8 +21,8 @@ function TahjeenHoldResults() {
     // Pass any additional parameters required by your API
     dispatch(
       getTahjeenHoldPrizeForValidation({
-        beginIndex: beginIndex,
-        endIndex: endIndex,
+        beginIndex: "",
+        endIndex: "",
       }) as any
     );
   };

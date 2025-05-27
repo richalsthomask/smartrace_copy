@@ -61,11 +61,12 @@ function EventRaceSelection() {
         dispatch(
           getResultSummaryList({
             ...payload,
-            beginIndex: 0,
-            endIndex: 9,
+            beginIndex: "",
+            endIndex: "",
           }) as any
         );
-      }}>
+      }}
+    >
       {({ submitForm, resetForm, setFieldValue, values }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -85,13 +86,15 @@ function EventRaceSelection() {
                 onSelect={(value: any) => {
                   dispatch(getRaceListByEvent({ eventId: value }) as any);
                   setFieldValue("raceId", null);
-                }}>
+                }}
+              >
                 {eventListForRace?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`events-for-race-list-item-${
                       item?.Id + "-" + item?.EventsNameA + index
                     }`}
-                    value={item?.Id}>
+                    value={item?.Id}
+                  >
                     {locale === "ar" ? item?.EventsNameA : item?.EventsNameE}
                   </SelectOption.Option>
                 ))}
@@ -110,13 +113,15 @@ function EventRaceSelection() {
                 placeholder={t(
                   "form:registration_summary_filter_placeholder_Race"
                 )}
-                onSelect={submitForm}>
+                onSelect={submitForm}
+              >
                 {raceListByEvent?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`races-for-race-result-list-item-${
                       item?.Id + "-" + item?.RaceNameA + index
                     }`}
-                    value={item?.Id}>
+                    value={item?.Id}
+                  >
                     {item?.RaceDisplayName}
                   </SelectOption.Option>
                 ))}
@@ -134,7 +139,8 @@ function EventRaceSelection() {
                 alignItems: "center",
                 justifyContent: "flex-start",
                 marginTop: "5px",
-              }}>
+              }}
+            >
               <Buttons.Button onClick={submitForm} style={{}}>
                 {t("common:button_text_refresh")}
               </Buttons.Button>

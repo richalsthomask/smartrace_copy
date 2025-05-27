@@ -567,7 +567,7 @@
   "renewal_request_table_column_RenewalReference": "Renewal Reference #",
   "renewal_request_table_column_RequestedDate": "Requested Date",
   "renewal_request_table_column_Participant": "Participant",
-  "renewal_request_table_column_ParticipantNumber": "PARTICIPANT #",
+  "renewal_request_table_column_ParticipantNumber": "Participant #",
   "renewal_request_table_column_Fees": "Fees",
   "renewal_request_table_column_PaymentStatusString": "Payment Status",
   "renewal_request_table_column_RenewalStatusString": "Renewal Status",

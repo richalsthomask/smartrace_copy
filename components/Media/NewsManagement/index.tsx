@@ -21,6 +21,12 @@ import {
   setSelectedNews,
 } from "../../../store/slices/newsSlice";
 import _ from "lodash";
+import DevExpressTable from "../../devExpressTable/Table";
+import { TableBlackText } from "../../Titles";
+import Tooltip from "../../CustomTooltip";
+import Popconfirm from "../../CustomPopconfirm";
+import Icons from "../../Icons";
+import Buttons from "../../Buttons";
 
 function NewsManagement() {
   const router = useRouter();
@@ -105,15 +111,194 @@ function NewsManagement() {
 
     dispatch(
       getNewsList({
-        beginIndex: beginIndex,
-        endIndex: endIndex,
+        beginIndex: "",
+        endIndex: "",
       }) as any
     );
   };
 
   return (
     <Fragment>
-      <Card
+      <DevExpressTable
+        data={newsList?.map((val: { [x: string]: any; IsActive: boolean }) => ({
+          ...val,
+          HasDuplicateLabel: val.HasDuplicate
+            ? t("common:statuses_text_yes")
+            : t("common:statuses_text_no"),
+        }))}
+        // keyExpr="EventId"
+
+        loading={newsListStatus === "loading"}
+        emptyTableMessage={t("common:no_news")}
+        tableTitle={t("common:news_card_title")}
+        tableSubTitle={false}
+        columns={[
+          {
+            label: t("common:news_table_column_NewsTitle"),
+            value: "NewsTitle",
+            cellRender: (cellData: any) => (
+              <TableBlackText
+                noWrap={false}
+                style={{
+                  maxWidth: "500px",
+                  wordBreak: "break-word",
+                  whiteSpace: "normal",
+                }}
+              >
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:news_table_column_NewsDescription"),
+            value: "NewsDescription",
+            cellRender: (cellData: any) => (
+              <TableBlackText
+                noWrap={false}
+                style={{
+                  maxWidth: "500px",
+                  wordBreak: "break-word",
+                  whiteSpace: "normal",
+                }}
+              >
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:news_table_column_ImagePath"),
+            value: "ImagePath",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:news_table_column_Race"),
+            value: router?.locale === "ar" ? "RaceNameA" : "RaceNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.RaceNameE ||
+                  cellData?.data?.RaceNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:news_table_column_IsActive"),
+            value: "IsActive",
+            dataType: "boolean",
+            cellRender: (cellData: any) =>
+              cellData?.data?.IsActive ? (
+                <Tooltip
+                  placement="top"
+                  title={t("common:table_tooltip_active")}
+                >
+                  <Popconfirm
+                    placement="bottom"
+                    title={t("common:popup_confirm_alert_text")}
+                    description={t(
+                      "common:news_management_inactive_confirm_text"
+                    )}
+                    onConfirm={() => {
+                      handleActiveInactiveNews(cellData?.data);
+                    }}
+                    okText={t("common:popup_confirm_ok_text")}
+                    cancelText={t("common:popup_confirm_cancel_text")}
+                    loading={false}
+                  >
+                    <Icons.SuccessFilled />
+                  </Popconfirm>
+                </Tooltip>
+              ) : (
+                <Tooltip
+                  placement="top"
+                  title={t("common:table_tooltip_inactive")}
+                >
+                  <Popconfirm
+                    placement="bottom"
+                    title={t("common:popup_confirm_alert_text")}
+                    description={t(
+                      "common:news_management_active_confirm_text"
+                    )}
+                    onConfirm={() => {
+                      handleActiveInactiveNews(cellData?.data);
+                    }}
+                    okText={t("common:popup_confirm_ok_text")}
+                    cancelText={t("common:popup_confirm_cancel_text")}
+                    loading={false}
+                  >
+                    <Icons.CloseFilled />
+                  </Popconfirm>
+                </Tooltip>
+              ),
+          },
+          {
+            label: "",
+            value: "DeleteQualification",
+            cellRender: (cellData: any) => (
+              <Tooltip placement="top" title={t("common:table_tooltip_edit")}>
+                <Buttons.Ghost
+                  onClick={() => {
+                    handleEditNews(cellData?.data);
+                  }}
+                >
+                  <Icons.EditTwo />
+                </Buttons.Ghost>
+              </Tooltip>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_created_by"),
+            value: "CreatedBy",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_created_date"),
+            value: "CreatedDate",
+            dataType: "date",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.CreatedDate
+                  ? moment(cellData?.data?.CreatedDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_modified_by"),
+            value: "ModifiedBy",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_modified_date"),
+            value: "ModifiedDate",
+            dataType: "date",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.ModifiedDate
+                  ? moment(cellData?.data?.ModifiedDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+        ]}
+      />
+      {/* <Card
         title={
           <CardTitle title={t("common:news_card_title")} subTitle={false} />
         }
@@ -142,7 +327,7 @@ function NewsManagement() {
             pagination={paginationConfig}
           />
         )}
-      </Card>
+      </Card> */}
       <AddNewsFormModal />
     </Fragment>
   );
