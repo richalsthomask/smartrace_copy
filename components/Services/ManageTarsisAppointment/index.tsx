@@ -38,6 +38,12 @@ import PopConfirmModal from "../../PopConfirmModal";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import ADInvoiceUpdateFormModal from "./ADInvoiceUpdateFormModal";
 import ManageParticipantTrainerModal from "./ManageParticipantTrainerModal";
+import DevExpressTable from "../../devExpressTable/Table";
+import { TableBlackText, TableYellowText } from "../../Titles";
+import Tooltip from "../../CustomTooltip";
+import Popconfirm from "../../CustomPopconfirm";
+import Icons from "../../Icons";
+import dayjs from "dayjs";
 
 function ManageTarsisAppointment({
   currentPage,
@@ -180,8 +186,8 @@ function ManageTarsisAppointment({
     // Pass any additional parameters required by your API
     dispatch(
       getTarsisList({
-        beginIndex: beginIndex,
-        endIndex: endIndex,
+        beginIndex: "",
+        endIndex: "",
         status: selectedTarsisStatusName,
       }) as any
     );
@@ -214,7 +220,355 @@ function ManageTarsisAppointment({
           loading={tarsisDashboardCountsFetchingStatus === "loading"}
         />
       ) : null}
-      <ExtraContentContainer>
+      <DevExpressTable
+        data={tarsisAppointments}
+        loading={fetchingStatus === "loading"}
+        emptyTableMessage={t("common:no_tarsis_appointments")}
+        tableTitle={""}
+        tableSubTitle={false}
+        additionalButtons={
+          <Fragment>
+            {useCreateEditDeleteAccess(
+              _.trimStart("SupportServices/ManageTarsisAppointment", "/"),
+              "Create"
+            ) ||
+            useCreateEditDeleteAccess(
+              _.trimStart("SupportServices/ManageTarsisAppointment", "/"),
+              "Edit"
+            ) ? (
+              <Buttons.Button
+                filled={false}
+                onClick={() => dispatch(formModalToggler(true))}
+              >
+                {t("common:btn_text_manage_schedule")}
+              </Buttons.Button>
+            ) : null}
+            {useCreateEditDeleteAccess(
+              _.trimStart("SupportServices/ManageTarsisAppointment", "/"),
+              "Create"
+            ) ||
+            useCreateEditDeleteAccess(
+              _.trimStart("SupportServices/ManageTarsisAppointment", "/"),
+              "Edit"
+            ) ? (
+              <Buttons.Button
+                filled={false}
+                onClick={() => dispatch(formModalThreeToggler(true))}
+              >
+                {t("common:btn_text_update_location")}
+              </Buttons.Button>
+            ) : null}
+            {useCreateEditDeleteAccess(
+              _.trimStart("SupportServices/ManageTarsisAppointment", "/"),
+              "Create"
+            ) ||
+            useCreateEditDeleteAccess(
+              _.trimStart("SupportServices/ManageTarsisAppointment", "/"),
+              "Edit"
+            ) ? (
+              <Buttons.Button
+                filled={false}
+                onClick={() => {
+                  dispatch(formModalNineToggler(true));
+                  dispatch(
+                    getParticipantTrainerList({
+                      beginIndex: 0,
+                      endIndex: 9,
+                    }) as any
+                  );
+                }}
+              >
+                {t("common:btn_text_manage_participant_trainer")}
+              </Buttons.Button>
+            ) : null}
+          </Fragment>
+        }
+        columns={[
+          {
+            label: t(
+              "common:tarsis_appointment_table_column_AppointmentReference"
+            ),
+            value: "AppointmentReference",
+            cellRender: (cellData: any) => (
+              <TableYellowText>{cellData.text}</TableYellowText>
+            ),
+          },
+          {
+            label: t("common:tarsis_appointment_table_column_AppointmentDate"),
+            value: "AppointmentDate",
+            dataType: "date",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.AppointmentDate
+                  ? moment(cellData?.data?.AppointmentDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:participant_table_column_ParticipantName"),
+            value:
+              router?.locale === "ar"
+                ? "Participant.ParticipantNameA"
+                : "Participant.ParticipantNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.Participant?.ParticipantNameE ||
+                  cellData?.data?.Participant?.ParticipantNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:participant_table_column_ParticipantNumber"),
+            value: "Participant.DisplayParticipantNumber",
+            cellRender: (cellData: any) => (
+              <TableYellowText>{cellData.text}</TableYellowText>
+            ),
+          },
+          {
+            label: t("common:tarsis_appointment_table_column_CamelName"),
+            value: "CamelName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || 0}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:tarsis_appointment_table_column_AgeName"),
+            value: "AgeName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || 0}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:tarsis_appointment_table_column_GenderName"),
+            value: "GenderName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || 0}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:tarsis_appointment_table_column_Location"),
+            value:
+              router?.locale === "ar"
+                ? "Location.CamelTrackNameA"
+                : "Location.CamelTrackNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.Location?.CamelTrackNameE ||
+                  cellData?.data?.Location?.CamelTrackNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:tarsis_appointment_table_column_Amount"),
+            value: "Amount",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "0.00"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:tarsis_appointment_table_column_AdjustedAmount"),
+            value: "AdjustedAmount",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "0.00"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t(
+              "common:tarsis_appointment_table_column_SourceApplicationString"
+            ),
+            value: "SourceApplicationString",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t(
+              "common:tarsis_appointment_table_column_PaymentTypeString"
+            ),
+            value: "PaymentTypeString",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t(
+              "common:tarsis_appointment_table_column_TarseesStatusName"
+            ),
+            value: "TarseesStatusName",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t(
+              "common:tarsis_appointment_table_column_PaymentStatusString"
+            ),
+            value: "PaymentStatusString",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:tarsis_appointment_table_column_PaidDate"),
+            value: "PaidDate",
+            dataType: "date",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.PaidDate
+                  ? moment(cellData?.data?.PaidDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:tarsis_appointment_table_column_ADCamelId"),
+            value: "ADCamelId",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:tarsis_appointment_table_column_MicrochipNumber"),
+            value: "MicrochipNumber",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:tarsis_appointment_table_column_ChipInsertedDate"),
+            value: "ChipInsertedDate",
+            dataType: "date",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.ChipInsertedDate
+                  ? moment(cellData?.data?.ChipInsertedDate).format(
+                      "DD/MM/YYYY"
+                    )
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: "",
+            value: "Action",
+            allowFiltering: false,
+            cellRender: (cellData: any) => (
+              <Fragment>
+                {useCreateEditDeleteAccess(
+                  _.trimStart("SupportServices/ManageTarsisAppointment", "/"),
+                  "Edit"
+                ) &&
+                cellData?.data?.TarseesStatus === 2 &&
+                dayjs().isAfter(dayjs(cellData?.data?.AppointmentDate)) ? (
+                  <Tooltip
+                    placement="top"
+                    title={t(
+                      "common:table_tooltip_update_skipped_appointments"
+                    )}
+                  >
+                    <Buttons.Ghost
+                      onClick={() => {
+                        handleSkippedTarsisAppointment(cellData?.data);
+                      }}
+                    >
+                      <Icons.SkippedAppointment />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+                {useCreateEditDeleteAccess(
+                  _.trimStart("SupportServices/ManageTarsisAppointment", "/"),
+                  "Edit"
+                ) &&
+                ((cellData?.data?.TarseesStatus === 2 &&
+                  dayjs().isBefore(dayjs(cellData?.data?.AppointmentDate))) ||
+                  (cellData?.data?.TarseesStatus === 4 &&
+                    _.isNull(cellData?.data?.ADCamelId))) ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_update_ad_invoice")}
+                  >
+                    <Buttons.Ghost
+                      onClick={() => {
+                        handleADInvoiceUpdate(cellData?.data);
+                      }}
+                    >
+                      <Icons.ADInvoice />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+                {useCreateEditDeleteAccess(
+                  _.trimStart("SupportServices/ManageTarsisAppointment", "/"),
+                  "Edit"
+                ) &&
+                cellData?.data?.TarseesStatus === 5 &&
+                !_.isNull(cellData?.data?.ADCamelId) ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_update_ad_chip")}
+                  >
+                    <Buttons.Ghost
+                      onClick={() => {
+                        handleADChipUpdate(cellData?.data);
+                      }}
+                    >
+                      <Icons.ADChip />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+              </Fragment>
+            ),
+          },
+          {
+            label: t("common:tarsis_appointment_table_column_ChipInsertedBy"),
+            value: "ChipInsertedBy",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableYellowText>{cellData.text || "-"}</TableYellowText>
+            ),
+          },
+          {
+            label: t("common:tarsis_appointment_table_column_CreatedDate"),
+            value: "CreatedDate",
+            dataType: "date",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.CreatedDate
+                  ? moment(cellData?.data?.CreatedDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+        ]}
+      />
+      {/* <ExtraContentContainer>
         <ExtraContent
           columns={columns}
           setColumns={setColumns}
@@ -235,7 +589,8 @@ function ManageTarsisAppointment({
               ) ? (
                 <Buttons.Button
                   filled={false}
-                  onClick={() => dispatch(formModalToggler(true))}>
+                  onClick={() => dispatch(formModalToggler(true))}
+                >
                   {t("common:btn_text_manage_schedule")}
                 </Buttons.Button>
               ) : null}
@@ -249,7 +604,8 @@ function ManageTarsisAppointment({
               ) ? (
                 <Buttons.Button
                   filled={false}
-                  onClick={() => dispatch(formModalThreeToggler(true))}>
+                  onClick={() => dispatch(formModalThreeToggler(true))}
+                >
                   {t("common:btn_text_update_location")}
                 </Buttons.Button>
               ) : null}
@@ -271,7 +627,8 @@ function ManageTarsisAppointment({
                         endIndex: 9,
                       }) as any
                     );
-                  }}>
+                  }}
+                >
                   {t("common:btn_text_manage_participant_trainer")}
                 </Buttons.Button>
               ) : null}
@@ -293,7 +650,7 @@ function ManageTarsisAppointment({
           currentPage={currentPage}
           onChange={handleTableChange}
         />
-      )}
+      )} */}
       <ManageScheduleModal />
       <ADInvoiceUpdateFormModal cameldetailsId={recordToDelete} />
       <ScheduleFormModal selectedTarsisStatusName={selectedTarsisStatusName} />

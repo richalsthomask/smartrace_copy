@@ -33,6 +33,13 @@ import ProofingConfigurationModal from "./ProofingConfigurationModal";
 import _ from "lodash";
 import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
 import PopConfirmModal from "../../PopConfirmModal";
+import DevExpressTable from "../../devExpressTable/Table";
+import { TableBlackText, TableYellowText } from "../../Titles";
+import { proofingType } from "../../../lib/utils";
+import Tooltip from "../../CustomTooltip";
+import Popconfirm from "../../CustomPopconfirm";
+import { Space } from "antd";
+import Icons from "../../Icons";
 
 function ProofingContent({
   currentPage,
@@ -134,8 +141,8 @@ function ProofingContent({
     // Pass any additional parameters required by your API
     dispatch(
       getProofingList({
-        beginIndex: beginIndex,
-        endIndex: endIndex,
+        beginIndex: "",
+        endIndex: "",
         type: selectedProofingName,
       }) as any
     );
@@ -168,7 +175,242 @@ function ProofingContent({
           loading={proofingDashboardCountFetching === "loading"}
         />
       ) : null}
-      <ExtraContentContainer>
+      <DevExpressTable
+        data={proofinRequests}
+        loading={fetchingStatus === "loading"}
+        emptyTableMessage={t("common:no_proofing_requests")}
+        tableTitle={""}
+        tableSubTitle={false}
+        additionalButtons={
+          <Fragment>
+            {useCreateEditDeleteAccess(
+              _.trimStart("SupportServices/ProofingMaster", "/"),
+              "Edit"
+            ) ? (
+              <Buttons.Button
+                filled={false}
+                onClick={() => {
+                  dispatch(formModalFiveToggler(true));
+                  dispatch(getProofingType({}) as any);
+                  dispatch(
+                    getProofingConfigDetails({ proofingType: 1 }) as any
+                  );
+                }}
+              >
+                {t("common:btn_text_configuration")}
+              </Buttons.Button>
+            ) : null}
+          </Fragment>
+        }
+        columns={[
+          {
+            label: t("common:proofing_request_table_column_ProofingRefernce"),
+            value: "ProofingRefernce",
+            cellRender: (cellData: any) => (
+              <TableYellowText>{cellData.text}</TableYellowText>
+            ),
+          },
+          {
+            label: t("common:proofing_request_table_column_ProofTypeString"),
+            value: "ProofType",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {proofingType(cellData.text, t)}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:participant_table_column_ParticipantNumber"),
+            value: "Participant.ParticipantNumber",
+            cellRender: (cellData: any) => (
+              <TableYellowText>
+                {cellData?.data?.Participant?.ParticipantNumber}
+              </TableYellowText>
+            ),
+          },
+          {
+            label: t("common:participant_table_column_ParticipantName"),
+            value:
+              router?.locale === "ar"
+                ? "Participant.ParticipantNameA"
+                : "Participant.ParticipantNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.Participant?.ParticipantNameE ||
+                  cellData?.data?.Participant?.ParticipantNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:proofing_request_table_column_CamelCount"),
+            value: "CamelCount",
+            alignment: "center",
+            cellRender: (cellData: any) => (
+              <Buttons.Ghost
+                onClick={() =>
+                  handleCamelCountClick({
+                    proofingType: cellData?.data?.ProofType,
+                    appointmentDate: moment(
+                      cellData?.data?.AppointmentDate
+                    ).format("YYYY-MM-DD"),
+                    appointmentTime: moment(
+                      moment().format("YYYY-MM-DD") +
+                        " " +
+                        cellData?.data?.AppointmentTime
+                    ).format("HH:mm"),
+                    participantId: cellData?.data?.Participant?.Id,
+                  })
+                }
+                style={{ padding: 0 }}
+              >
+                <TableYellowText>{cellData.text}</TableYellowText>
+              </Buttons.Ghost>
+            ),
+          },
+          {
+            label: t("common:tarsis_appointment_table_column_AppointmentDate"),
+            value: "AppointmentDate",
+            dataType: "date",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.AppointmentDate
+                  ? moment(cellData?.data?.AppointmentDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:proofing_request_table_column_AppointmentTime"),
+            value: "AppointmentTime",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "_"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_created_date"),
+            value: "CreatedDate",
+            dataType: "date",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.CreatedDate
+                  ? moment(cellData?.data?.CreatedDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: "",
+            value: "DeleteQualification",
+            allowFiltering: false,
+            cellRender: (cellData: any) => (
+              <Space>
+                {useCreateEditDeleteAccess(
+                  _.trimStart("SupportServices/ProofingMaster", "/"),
+                  "Edit"
+                ) ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_print")}
+                  >
+                    <Buttons.Ghost onClick={() => {}}>
+                      <Icons.Print />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+                {useCreateEditDeleteAccess(
+                  _.trimStart("SupportServices/ProofingMaster", "/"),
+                  "Delete"
+                ) ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_cancel")}
+                  >
+                    <Buttons.Ghost
+                      onClick={() =>
+                        handleProofingRequestCancel({
+                          ProofType: cellData?.data?.ProofType,
+                          AppointmentDate: moment(
+                            cellData?.data?.AppointmentDate
+                          ).format("YYYY-MM-DD"),
+                          AppointmentTime: moment(
+                            moment().format("YYYY-MM-DD") +
+                              " " +
+                              cellData?.data?.AppointmentTime
+                          ).format("HH:mm"),
+                          ParticipantId: cellData?.data?.Participant?.Id,
+                        })
+                      }
+                    >
+                      <Icons.CloseCircle />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+              </Space>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_created_by"),
+            value: "CreatedBy",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "_"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:proofing_request_table_column_CancelledBy"),
+            value: "CancelledBy",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "_"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:proofing_request_table_column_CancelledDate"),
+            value: "CancelledDate",
+            dataType: "date",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.CancelledDate
+                  ? moment(cellData?.data?.CancelledDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_modified_by"),
+            value: "ModifiedBy",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "_"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_modified_date"),
+            value: "ModifiedDate",
+            dataType: "date",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.ModifiedDate
+                  ? moment(cellData?.data?.ModifiedDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+        ]}
+      />
+      {/* <ExtraContentContainer>
         <ExtraContent
           columns={columns}
           setColumns={setColumns}
@@ -191,7 +433,8 @@ function ProofingContent({
                     dispatch(
                       getProofingConfigDetails({ proofingType: 1 }) as any
                     );
-                  }}>
+                  }}
+                >
                   {t("common:btn_text_configuration")}
                 </Buttons.Button>
               ) : null}
@@ -213,7 +456,7 @@ function ProofingContent({
           currentPage={currentPage}
           onChange={handleTableChange}
         />
-      )}
+      )} */}
       <ProofingCamelsModal />
       <ProofingConfigurationModal />
       <PopConfirmModal

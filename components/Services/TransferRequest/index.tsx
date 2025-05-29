@@ -32,6 +32,11 @@ import TransferRequestConfigurationModal from "./TransferRequestConfigurationMod
 import _ from "lodash";
 import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
 import TransferRejectFormModal from "./TransferRejectFormModal";
+import DevExpressTable from "../../devExpressTable/Table";
+import { TableBlackText } from "../../Titles";
+import Tooltip from "../../CustomTooltip";
+import { Space } from "antd";
+import Icons from "../../Icons";
 
 function TransferRequestContent({
   currentPage,
@@ -121,8 +126,8 @@ function TransferRequestContent({
     // Pass any additional parameters required by your API
     dispatch(
       getTransferRequestList({
-        beginIndex: beginIndex,
-        endIndex: endIndex,
+        beginIndex: "",
+        endIndex: "",
         status: selectedTransferName,
       }) as any
     );
@@ -155,7 +160,240 @@ function TransferRequestContent({
           loading={transferRequestDashboardCountsFetchingStatus === "loading"}
         />
       ) : null}
-      <ExtraContentContainer>
+      <DevExpressTable
+        data={transferRequests}
+        loading={fetchingStatus === "loading"}
+        emptyTableMessage={t("common:no_transfer_requests")}
+        tableTitle={""}
+        tableSubTitle={false}
+        additionalButtons={
+          <Fragment>
+            <Buttons.Button
+              filled={false}
+              onClick={() => {
+                dispatch(formModalSevenToggler(true));
+                dispatch(getTransferRequestType({}) as any);
+              }}
+            >
+              {t("common:btn_text_manage_configuration")}
+            </Buttons.Button>
+          </Fragment>
+        }
+        columns={[
+          {
+            label: t(
+              "common:transfer_request_table_column_RequestReferenceNumber"
+            ),
+            value: "RequestReferenceNumber",
+          },
+          {
+            label: t("common:transfer_request_table_column_TransferTypeName"),
+            value: "TransferTypeName",
+          },
+          {
+            label: t("common:transfer_request_table_column_RequestTypeName"),
+            value: "RequestTypeName",
+          },
+          {
+            label: t("common:transfer_request_table_column_RequestDate"),
+            value: "CreatedDate",
+            dataType: "date",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.CreatedDate
+                  ? moment(cellData?.data?.CreatedDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:transfer_request_table_column_FromParticipant"),
+            value:
+              router?.locale === "ar"
+                ? "FromParticipant.ParticipantNameA"
+                : "FromParticipant.ParticipantNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.FromParticipant?.ParticipantNameE ||
+                  cellData?.data?.FromParticipant?.ParticipantNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t(
+              "common:transfer_request_table_column_FromParticipantNumber"
+            ),
+            value: "FromParticipant.DisplayParticipantNumber",
+          },
+          {
+            label: t("common:transfer_request_table_column_ToParticipant"),
+            value:
+              router?.locale === "ar"
+                ? "ToParticipant.ParticipantNameA"
+                : "ToParticipant.ParticipantNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.ToParticipant?.ParticipantNameE ||
+                  cellData?.data?.ToParticipant?.ParticipantNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t(
+              "common:transfer_request_table_column_ToParticipantNumber"
+            ),
+            value: "ToParticipant.DisplayParticipantNumber",
+          },
+          {
+            label: t("common:search_camels_table_column_camel_name"),
+            value:
+              router?.locale === "ar" ? "Camel.CamelNameA" : "Camel.CamelNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.Camel?.CamelNameE ||
+                  cellData?.data?.Camel?.CamelNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_microchip_number"),
+            value: "Camel.MicrochipNumber",
+          },
+          {
+            label: t("common:transfer_request_table_column_NewCamelName"),
+            value: "NewCamelName",
+          },
+          {
+            label: t("common:transfer_request_table_column_RequestStatusName"),
+            value: "RequestStatusName",
+          },
+          {
+            label: t("common:trophy_qualification_table_column_Docs"),
+            value: "Documents",
+            allowFiltering: false,
+            cellRender: (cellData: any) => (
+              <Space>
+                <Tooltip
+                  placement="top"
+                  title={t("common:table_tooltip_explore")}
+                >
+                  <Icons.ImportDark />
+                </Tooltip>
+              </Space>
+            ),
+          },
+          {
+            label: "",
+            value: "Action",
+            allowFiltering: false,
+            cellRender: (cellData: any) => (
+              <Space>
+                {useCreateEditDeleteAccess(
+                  _.trimStart("SupportServices/TransferRequest", "/"),
+                  "Edit"
+                ) &&
+                (cellData?.data?.RequestStatus === 1 ||
+                  cellData?.data?.RequestStatus === 2) ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_reject")}
+                  >
+                    <Buttons.Ghost
+                      onClick={() => {
+                        handleRejectClick(cellData?.data?.Id);
+                      }}
+                    >
+                      <Icons.Reject />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+                {useCreateEditDeleteAccess(
+                  _.trimStart("SupportServices/TransferRequest", "/"),
+                  "Edit"
+                ) && cellData?.data?.RequestStatus === 2 ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_verify")}
+                  >
+                    <Buttons.Ghost
+                      onClick={() => {
+                        handleVerificationClick(cellData?.data?.Id);
+                      }}
+                    >
+                      <Icons.Verify />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+                {useCreateEditDeleteAccess(
+                  _.trimStart("SupportServices/TransferRequest", "/"),
+                  "Edit"
+                ) && cellData?.data?.RequestStatus === 6 ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_reject")}
+                  >
+                    <Buttons.Ghost
+                      onClick={() => {
+                        handleRejectClick(cellData?.data?.Id);
+                      }}
+                    >
+                      <Icons.Reject />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+              </Space>
+            ),
+          },
+          {
+            label: t("common:transfer_request_table_column_Age"),
+            value: "Age",
+            visible: false,
+          },
+          {
+            label: t("common:transfer_request_table_column_ApprovedDate"),
+            value: "ApprovedDate",
+            dataType: "date",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.ApprovedDate
+                  ? moment(cellData?.data?.ApprovedDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:search_camels_table_column_gender"),
+            value: "Camel.GenderName",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:transfer_request_table_column_VerifiedDate"),
+            value: "VerifiedDate",
+            dataType: "date",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.VerifiedDate
+                  ? moment(cellData?.data?.VerifiedDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+        ]}
+      />
+      {/* <ExtraContentContainer>
         <ExtraContent
           columns={columns}
           setColumns={setColumns}
@@ -171,7 +409,8 @@ function TransferRequestContent({
                 onClick={() => {
                   dispatch(formModalSevenToggler(true));
                   dispatch(getTransferRequestType({}) as any);
-                }}>
+                }}
+              >
                 {t("common:btn_text_manage_configuration")}
               </Buttons.Button>
             </Fragment>
@@ -192,7 +431,7 @@ function TransferRequestContent({
           currentPage={currentPage}
           onChange={handleTableChange}
         />
-      )}
+      )} */}
       <TransferVerifyFormModal
         selectedTransferRequestId={selectedTransferRequestId}
       />

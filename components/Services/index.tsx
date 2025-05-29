@@ -110,8 +110,8 @@ function ServicesTabList() {
         setCurrentPageForTarsis(1);
         dispatch(
           getTarsisList({
-            beginIndex: 0,
-            endIndex: 9,
+            beginIndex: "",
+            endIndex: "",
             status: selectedTarsisStatusName,
           }) as any
         );
@@ -121,8 +121,8 @@ function ServicesTabList() {
       if (selectedProofingName) {
         dispatch(
           getProofingList({
-            beginIndex: 0,
-            endIndex: 9,
+            beginIndex: "",
+            endIndex: "",
             type: selectedProofingName,
           }) as any
         );
@@ -132,8 +132,8 @@ function ServicesTabList() {
       if (selectedTransferName) {
         dispatch(
           getTransferRequestList({
-            beginIndex: 0,
-            endIndex: 9,
+            beginIndex: "",
+            endIndex: "",
             status: selectedTransferName,
           }) as any
         );
@@ -143,8 +143,8 @@ function ServicesTabList() {
       if (selectedRenewalName) {
         dispatch(
           getRegistrationRenewalList({
-            beginIndex: 0,
-            endIndex: 9,
+            beginIndex: "",
+            endIndex: "",
             status: selectedRenewalName,
           }) as any
         );
@@ -174,7 +174,8 @@ function ServicesTabList() {
     <Card
       title={
         <CardTitle title={t("common:services_card_title")} subTitle={false} />
-      }>
+      }
+    >
       <Tab
         defaultActiveKey="1"
         onChange={onChange}
@@ -253,6 +254,13 @@ function ServicesTabList() {
           },
         ]}
       />
+      <style>
+        {`
+          .ant-card-body{
+          margin-top:-15px
+          }
+          `}
+      </style>
     </Card>
   );
 }

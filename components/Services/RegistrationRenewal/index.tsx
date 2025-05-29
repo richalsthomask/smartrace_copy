@@ -25,6 +25,14 @@ import PopConfirmModal from "../../PopConfirmModal";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import { formModalTenToggler } from "../../../store/slices/commonSlice";
 import RegistrationRenewalRejectFormModal from "./RegistrationRenewalRejectFormModal";
+import DevExpressTable from "../../devExpressTable/Table";
+import { TableBlackText } from "../../Titles";
+import { removeZeroAfterDecimal } from "../../../lib/utils";
+import Tooltip from "../../CustomTooltip";
+import Popconfirm from "../../CustomPopconfirm";
+import Buttons from "../../Buttons";
+import Icons from "../../Icons";
+import { Space } from "antd";
 
 function RegistrationRenewalContent({
   currentPage,
@@ -130,8 +138,8 @@ function RegistrationRenewalContent({
     // Pass any additional parameters required by your API
     dispatch(
       getRegistrationRenewalList({
-        beginIndex: beginIndex,
-        endIndex: endIndex,
+        beginIndex: "",
+        endIndex: "",
         status: selectedRenewalName,
       }) as any
     );
@@ -166,7 +174,172 @@ function RegistrationRenewalContent({
           }
         />
       ) : null}
-      <ExtraContentContainer>
+      <DevExpressTable
+        data={registrationRenewals}
+        loading={fetchingStatus === "loading"}
+        emptyTableMessage={t("common:no_renewal_requests")}
+        tableTitle={""}
+        tableSubTitle={false}
+        keyExpr="RenewalId"
+        columns={[
+          {
+            label: t("common:renewal_request_table_column_RenewalReference"),
+            value: "RenewalReference",
+          },
+          {
+            label: t("common:renewal_request_table_column_RequestedDate"),
+            value: "RequestedDate",
+            dataType: "date",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.RequestedDate
+                  ? moment(cellData?.data?.RequestedDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:renewal_request_table_column_Participant"),
+            value:
+              router?.locale === "ar"
+                ? "Participant.ParticipantNameA"
+                : "Participant.ParticipantNameE",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text ||
+                  cellData?.data?.Participant?.ParticipantNameE ||
+                  cellData?.data?.Participant?.ParticipantNameA ||
+                  "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:renewal_request_table_column_ParticipantNumber"),
+            value: "Participant.DisplayParticipantNumber",
+          },
+          {
+            label: t("common:renewal_request_table_column_Fees"),
+            value: "Fees",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {t("common:price_text_with_value", {
+                  price: removeZeroAfterDecimal(cellData?.data?.Fees),
+                })}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:renewal_request_table_column_PaymentStatusString"),
+            value: "PaymentStatusString",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:renewal_request_table_column_RenewalStatusString"),
+            value: "RenewalStatusString",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t(
+              "common:renewal_request_table_column_PaymentReferenceNumber"
+            ),
+            value: "PaymentReferenceNumber",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:renewal_request_table_column_VerifiedBy"),
+            value: "VerifiedBy",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:renewal_request_table_column_VerifiedDate"),
+            value: "VerifiedDate",
+            dataType: "date",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.VerifiedDate
+                  ? moment(cellData?.data?.VerifiedDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: t("common:renewal_request_table_column_Comments"),
+            value: "Comments",
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
+          },
+          {
+            label: "",
+            value: "action",
+            allowFiltering: false,
+            cellRender: (cellData: any) => (
+              <Space>
+                {useCreateEditDeleteAccess(
+                  _.trimStart("SupportServices/ManageRenewal", "/"),
+                  "Edit"
+                ) && cellData?.data?.RenewalStatus == 2 ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_verify")}
+                  >
+                    <Buttons.Ghost
+                      onClick={() => handleVerify(cellData?.data?.RenewalId)}
+                    >
+                      <Icons.CircleTick />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+                {useCreateEditDeleteAccess(
+                  _.trimStart("SupportServices/ManageRenewal", "/"),
+                  "Edit"
+                ) && cellData?.data?.RenewalStatus == 2 ? (
+                  <Tooltip
+                    placement="top"
+                    title={t("common:table_tooltip_reject")}
+                  >
+                    <Buttons.Ghost onClick={() => handleReject(cellData?.data)}>
+                      <Icons.Reject />
+                    </Buttons.Ghost>
+                  </Tooltip>
+                ) : null}
+              </Space>
+            ),
+          },
+          {
+            label: t("common:renewal_request_table_column_PaidDate"),
+            value: "PaidDate",
+            dataType: "date",
+            visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData?.data?.PaidDate
+                  ? moment(cellData?.data?.PaidDate).format("DD/MM/YYYY")
+                  : " - "}
+              </TableBlackText>
+            ),
+          },
+        ]}
+      />
+      {/* <ExtraContentContainer>
         <ExtraContent
           columns={columns}
           setColumns={setColumns}
@@ -189,7 +362,7 @@ function RegistrationRenewalContent({
           currentPage={currentPage}
           onChange={handleTableChange}
         />
-      )}
+      )} */}
       <RegistrationRenewalRejectFormModal recordToDelete={recordToDelete} />
       <PopConfirmModal
         open={confirmProofingRequestCancelModalVisible}
