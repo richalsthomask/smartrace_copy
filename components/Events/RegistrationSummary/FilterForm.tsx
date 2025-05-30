@@ -25,6 +25,7 @@ import {
 import moment from "moment";
 import dayjs from "dayjs";
 import { debounce } from "lodash";
+import { toast } from "react-toastify";
 
 function FilterForm({
   setSelectedRoundId,
@@ -168,6 +169,18 @@ function FilterForm({
         roundId: null,
       }}
       onSubmit={(data) => {
+        if (
+          !data?.eventId &&
+          !data?.participantId &&
+          !data.microchipNumber &&
+          !data?.raceId &&
+          !data?.roundId &&
+          !data?.raceDateFrom &&
+          !data?.raceDateTo
+        ) {
+          toast.error(t("validation_at_least_one_input_required"));
+          return;
+        }
         const payload = {
           eventId: data?.eventId || "",
           participantId: data?.participantId || "",

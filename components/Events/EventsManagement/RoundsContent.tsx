@@ -475,6 +475,7 @@ function RoundsContent({
             value: "IsHidden",
             dataType: "boolean",
             alignment: "center",
+            allowFiltering: false,
             cellRender: (cellData: any) =>
               useCreateEditDeleteAccess(
                 _.trimStart(router?.pathname, "/"),
@@ -496,6 +497,7 @@ function RoundsContent({
             value: "IsVoteAllowed",
             dataType: "boolean",
             alignment: "center",
+            allowFiltering: false,
             cellRender: (cellData: any) =>
               useCreateEditDeleteAccess(
                 _.trimStart(router?.pathname, "/"),

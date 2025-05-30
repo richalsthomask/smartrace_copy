@@ -228,6 +228,7 @@ function Gallery() {
           {
             label: t("common:news_table_column_IsActive"),
             value: "IsActiveLabel",
+            filterOperations: ["startsWith"],
             cellRender: (cellData: any) =>
               cellData?.data?.IsActive ? (
                 <Tooltip

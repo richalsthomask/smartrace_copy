@@ -122,9 +122,9 @@ function NewsManagement() {
       <DevExpressTable
         data={newsList?.map((val: { [x: string]: any; IsActive: boolean }) => ({
           ...val,
-          HasDuplicateLabel: val.HasDuplicate
-            ? t("common:statuses_text_yes")
-            : t("common:statuses_text_no"),
+          IsActiveLabel: val.IsActive
+            ? t("common:table_tooltip_active")
+            : t("common:table_tooltip_inactive"),
         }))}
         // keyExpr="EventId"
 
@@ -188,8 +188,8 @@ function NewsManagement() {
           },
           {
             label: t("common:news_table_column_IsActive"),
-            value: "IsActive",
-            dataType: "boolean",
+            value: "IsActiveLabel",
+            filterOperations: ["startsWith"],
             cellRender: (cellData: any) =>
               cellData?.data?.IsActive ? (
                 <Tooltip
@@ -238,6 +238,7 @@ function NewsManagement() {
           {
             label: "",
             value: "DeleteQualification",
+            allowFiltering: false,
             cellRender: (cellData: any) => (
               <Tooltip placement="top" title={t("common:table_tooltip_edit")}>
                 <Buttons.Ghost

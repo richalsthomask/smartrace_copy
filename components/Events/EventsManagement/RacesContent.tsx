@@ -459,6 +459,7 @@ function RacesContent({
             value: "IsHidden",
             dataType: "boolean",
             alignment: "center",
+            allowFiltering: false,
             cellRender: (cellData: any) =>
               useCreateEditDeleteAccess(
                 _.trimStart(router?.pathname, "/"),
