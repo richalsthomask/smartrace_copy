@@ -177,3 +177,12 @@ a {
 .centered-column .dx-data-cell {
   text-align: center;
 }
+
+#nprogress .bar {
+  background: #fac02c;
+}
+
+#nprogress .spinner-icon {
+  border-top-color: #fac02c;
+  border-left-color: #fac02c;
+}

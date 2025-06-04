@@ -14,7 +14,7 @@ function MainLayout({ children }: { children: React.ReactNode }) {
   const [renderMenuLayout, setRenderMenuLayout] = useState(<div></div>);
 
   useEffect(() => {
-        setRenderMenuLayout(
+    setRenderMenuLayout(
       menuLayout === "side_menu" ? (
         <SideMenuLayout children={children} />
       ) : (

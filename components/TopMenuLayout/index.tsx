@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Layout, Menu } from "antd";
-import React, { Fragment } from "react";
+import React, { Fragment, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
 import ProfileSection from "../ProfileSection";
@@ -27,7 +27,8 @@ function TopMenuLayout({ children }: { children: React.ReactNode }) {
             height: 76,
             display: "flex",
             alignItems: "center",
-          }}>
+          }}
+        >
           <div className="logo-vertical">
             <Image
               src={"/footer-logo 2.svg"}
@@ -56,8 +57,9 @@ export default TopMenuLayout;
 
 const TopMenu = () => {
   const router = useRouter();
-
   const { menus } = useMenu();
+  const menuRef = useRef<any>(null);
+  const [menuKey, setMenuKey] = useState(0);
 
   const handleMenuClick = (e: { key: Url }) => {
     if (router.pathname === e.key) {
@@ -67,9 +69,16 @@ const TopMenu = () => {
     }
   };
 
+  useEffect(() => {
+    const handleResize = () => setMenuKey((prev) => prev + 1);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   return (
-    <TopMenuStyled>
+    <TopMenuStyled ref={menuRef}>
       <Menu
+        key={menuKey}
         theme="light"
         mode="horizontal"
         defaultSelectedKeys={["Dashboard"]}

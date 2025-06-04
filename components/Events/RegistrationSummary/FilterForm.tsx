@@ -232,11 +232,7 @@ function FilterForm({
                     key={`participant-list-item-${
                       item?.ParticipantId + "-" + index
                     }`}
-                    value={
-                      item?.CountryOfRegistrationCode +
-                      "-" +
-                      item?.ParticipantNumber
-                    }
+                    value={item?.ParticipantId}
                   >
                     {item?.CountryOfRegistrationCode +
                       " - " +

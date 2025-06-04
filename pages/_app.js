@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import "nprogress/nprogress.css";
 import "../styles/globals.css";
 import "../styles/dx.fluent.custom-scheme.css";
 import App from "../components/App";
@@ -13,7 +14,6 @@ import PageLoader from "../components/PageLoader";
 // import "devextreme/dist/css/dx.light.css";
 import { setupDevExtreme } from "../lib/devextreme-config";
 import NProgress from "nprogress";
-import "nprogress/nprogress.css";
 
 NProgress.configure({ showSpinner: false });
 
