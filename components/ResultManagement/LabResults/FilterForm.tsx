@@ -231,7 +231,7 @@ function FilterForm({ pageSize }: { pageSize: any }) {
                 optionFilterProp="children"
                 onSearch={handleParticipantSearch}
                 onPopupScroll={handleParticipantPopupScroll}
-                onSearchClick={handleParticipantSearchClick}
+                // onSearchClick={handleParticipantSearchClick}
                 loading={participantListStatus === "loading"}
                 label={t("form:registration_summary_filter_label_participant")}
                 placeholder={t(
@@ -266,7 +266,7 @@ function FilterForm({ pageSize }: { pageSize: any }) {
                 optionFilterProp="children"
                 onSearch={handleCamelSearch}
                 onPopupScroll={handleCamelPopupScroll}
-                onSearchClick={handleCamelSearchClick}
+                // onSearchClick={handleCamelSearchClick}
                 loading={camelListStatus === "loading"}
                 label={t("form:registration_summary_filter_label_microchip")}
                 placeholder={t(

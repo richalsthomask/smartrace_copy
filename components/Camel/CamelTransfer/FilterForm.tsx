@@ -235,7 +235,7 @@ function FilterForm() {
                 optionFilterProp="children"
                 onSearch={handleParticipantSearch}
                 onPopupScroll={handleParticipantPopupScroll}
-                onSearchClick={handleParticipantSearchClick}
+                // onSearchClick={handleParticipantSearchClick}
                 onClear={() => dispatch(resetParticipantSearchList({}))}
                 loading={participantListStatus === "loading"}
                 label={t("common:camel_transfer_label_participant")}
@@ -270,7 +270,7 @@ function FilterForm() {
                 optionFilterProp="children"
                 onSearch={handleTrainerSearch}
                 onPopupScroll={handleTrainerPopupScroll}
-                onSearchClick={handleTrainerSearchClick}
+                // onSearchClick={handleTrainerSearchClick}
                 onClear={() => dispatch(resetTrainerSearchList({}))}
                 loading={trainerListStatus === "loading"}
                 label={t("common:camel_transfer_label_trainer")}

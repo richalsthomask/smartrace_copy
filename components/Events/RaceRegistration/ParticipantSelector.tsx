@@ -121,7 +121,7 @@ function ParticipantSelector({
                 optionFilterProp="children"
                 onSearch={handleParticipantSearch}
                 onPopupScroll={handleParticipantPopupScroll}
-                onSearchClick={handleParticipantSearchClick}
+                // onSearchClick={handleParticipantSearchClick}
                 loading={participantListStatus === "loading"}
                 onClear={() => {
                   setSelectedParticipantId(null);

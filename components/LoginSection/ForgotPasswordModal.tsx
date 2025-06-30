@@ -22,9 +22,12 @@ function ForgotPasswordModal() {
     useState<any>(null);
 
   const forgotPasswordSchema = Yup.object().shape({
-    emailId: Yup.string()
+    userEmail: Yup.string()
       .email(() => t("validation:login_email_valid"))
-      .required(() => t("validation:login_username_required")),
+      .required(() => t("validation:participant_Email_required")),
+    userName: Yup.string().required(() =>
+      t("validation:login_username_required")
+    ),
   });
 
   const submitForgotPassword = async (
@@ -34,7 +37,12 @@ function ForgotPasswordModal() {
     setShowUserNotExistError(false);
     setErrorMessageFromServer(null);
     try {
-      const response = await axiosInstance.post("Admin/forgotPassword", data);
+      const response = await axiosInstance.get(
+        "Admin/forgotPassword?userName=" +
+          data.userName +
+          "&userEmail=" +
+          data.userEmail
+      );
       if (
         response?.status === 200 &&
         response?.data?.isVersionOK &&
@@ -82,7 +90,8 @@ function ForgotPasswordModal() {
     >
       <Formik
         initialValues={{
-          emailId: "",
+          userName: "",
+          userEmail: "",
         }}
         validationSchema={forgotPasswordSchema}
         onSubmit={(data, { setErrors, setSubmitting }) => {
@@ -91,7 +100,9 @@ function ForgotPasswordModal() {
       >
         {({ submitForm, resetForm, isSubmitting, values }) => (
           <Form layout="vertical" autoComplete="off">
-            <p>{t("common:forgot_password_content")}</p>
+            <p style={{ marginBottom: "25px" }}>
+              {t("common:forgot_password_content")}
+            </p>
             {showUserNotExistError ? (
               <Alert
                 message={errorMessageFromServer}
@@ -101,11 +112,21 @@ function ForgotPasswordModal() {
                 style={{ width: "100%", marginBottom: "10px" }}
               />
             ) : null}
-            <Row gutter={[16, 8]}>
+            <Row gutter={[16, 0]}>
               <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
                 <FormField
                   component={Inputs.Input}
-                  name="emailId"
+                  name="userName"
+                  label={t("username")}
+                  placeholder={t("placeholder_username")}
+                  children={undefined}
+                  submitButton={undefined}
+                />
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
+                <FormField
+                  component={Inputs.Input}
+                  name="userEmail"
                   label={t("common:forgot_password_label_username")}
                   placeholder={t("common:forgot_password_placeholder_username")}
                   children={undefined}
@@ -113,8 +134,8 @@ function ForgotPasswordModal() {
                 />
               </Col>
             </Row>
-            <Divider />
-            <Row justify="end">
+            {/* <Divider /> */}
+            <Row justify="end" style={{ marginTop: "15px" }}>
               <Col>
                 <Space>
                   <Buttons.Button

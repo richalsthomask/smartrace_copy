@@ -209,7 +209,7 @@ function FilterForm() {
                 optionFilterProp="children"
                 onSearch={handleCamelSearch}
                 onPopupScroll={handleCamelPopupScroll}
-                onSearchClick={handleCamelSearchClick}
+                // onSearchClick={handleCamelSearchClick}
                 loading={camelListStatus === "loading"}
                 label={t("common:select_participant_and_camel_label_camel")}
                 placeholder={t(

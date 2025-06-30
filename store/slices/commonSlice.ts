@@ -561,8 +561,10 @@ const commonSlice = createSlice({
             if (isSearch) {
               state.camelsList = action?.payload?.data?.Camels || [];
             } else {
-              state.camelsList =
-                [...state.camelsList, ...action?.payload?.data?.Camels] || [];
+              state.camelsList = [
+                ...state.camelsList,
+                ...action?.payload?.data?.Camels,
+              ];
             }
           }
           state.message = action.payload.message;
@@ -585,11 +587,10 @@ const commonSlice = createSlice({
               state.participantsList =
                 action?.payload?.data?.Participants || [];
             } else {
-              state.participantsList =
-                [
-                  ...state.participantsList,
-                  ...action?.payload?.data?.Participants,
-                ] || [];
+              state.participantsList = [
+                ...state.participantsList,
+                ...action?.payload?.data?.Participants,
+              ];
             }
           }
           state.message = action.payload.message;
@@ -611,11 +612,10 @@ const commonSlice = createSlice({
             if (isSearch) {
               state.trainersList = action?.payload?.data?.Participants || [];
             } else {
-              state.trainersList =
-                [
-                  ...state.trainersList,
-                  ...action?.payload?.data?.Participants,
-                ] || [];
+              state.trainersList = [
+                ...state.trainersList,
+                ...action?.payload?.data?.Participants,
+              ];
             }
           }
           state.message = action.payload.message;

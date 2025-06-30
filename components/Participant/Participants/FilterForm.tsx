@@ -121,7 +121,7 @@ function FilterForm() {
                 optionFilterProp="children"
                 onSearch={handleParticipantSearch}
                 onPopupScroll={handleParticipantPopupScroll}
-                onSearchClick={handleParticipantSearchClick}
+                // onSearchClick={handleParticipantSearchClick}
                 onClear={() => {
                   dispatch(resetParticipantSearchList({}));
                   debouncedParticipantSearch("");

@@ -86,14 +86,15 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
 
   const debouncedCamelSearch = useCallback(
     debounce((value) => {
-      dispatch(
-        getCamelSearchList({
-          searchText: value,
-          beginIndex: 0, // Update with appropriate values
-          endIndex: ENDINDEX, // Update with appropriate values
-          isSearch: true,
-        }) as any
-      );
+      value &&
+        dispatch(
+          getCamelSearchList({
+            searchText: value,
+            beginIndex: 0, // Update with appropriate values
+            endIndex: ENDINDEX, // Update with appropriate values
+            isSearch: true,
+          }) as any
+        );
     }, 500), // .5 second debounce
     []
   );
@@ -136,14 +137,15 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
 
   const debouncedParticipantSearch = useCallback(
     debounce((value) => {
-      dispatch(
-        getParticipantSearchList({
-          searchText: value,
-          beginIndex: 0, // Update with appropriate values
-          endIndex: ENDINDEX, // Update with appropriate values
-          isSearch: true,
-        }) as any
-      );
+      value &&
+        dispatch(
+          getParticipantSearchList({
+            searchText: value,
+            beginIndex: 0, // Update with appropriate values
+            endIndex: ENDINDEX, // Update with appropriate values
+            isSearch: true,
+          }) as any
+        );
     }, 500), // .5 second debounce
     []
   );
@@ -183,14 +185,15 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
 
   const debouncedTrainerSearch = useCallback(
     debounce((value) => {
-      dispatch(
-        getTrainerSearchList({
-          searchText: value,
-          beginIndex: 0, // Update with appropriate values
-          endIndex: ENDINDEX, // Update with appropriate values
-          isSearch: true,
-        }) as any
-      );
+      value &&
+        dispatch(
+          getTrainerSearchList({
+            searchText: value,
+            beginIndex: 0, // Update with appropriate values
+            endIndex: ENDINDEX, // Update with appropriate values
+            isSearch: true,
+          }) as any
+        );
     }, 500), // .5 second debounce
     []
   );
@@ -401,7 +404,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                   optionFilterProp="children"
                   onSearch={handleParticipantSearch}
                   onPopupScroll={handleParticipantPopupScroll}
-                  onSearchClick={handleParticipantSearchClick}
+                  // onSearchClick={handleParticipantSearchClick}
                   loading={participantListStatus === "loading"}
                   label={t(
                     "common:select_participant_and_camel_label_participant"
@@ -440,7 +443,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                   optionFilterProp="children"
                   onSearch={handleCamelSearch}
                   onPopupScroll={handleCamelPopupScroll}
-                  onSearchClick={handleCamelSearchClick}
+                  // onSearchClick={handleCamelSearchClick}
                   loading={camelListStatus === "loading"}
                   label={t("common:select_participant_and_camel_label_camel")}
                   placeholder={t(
@@ -478,7 +481,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                     optionFilterProp="children"
                     onSearch={handleTrainerSearch}
                     onPopupScroll={handleTrainerPopupScroll}
-                    onSearchClick={handleTrainerSearchClick}
+                    // onSearchClick={handleTrainerSearchClick}
                     loading={trainerListStatus === "loading"}
                     label={t(
                       "common:select_participant_and_camel_label_trainer"

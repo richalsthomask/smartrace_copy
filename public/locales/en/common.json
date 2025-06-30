@@ -133,6 +133,8 @@
   "forgot_password_content": "Please provide your Email registered with Smart Race. Your credentials will send to the registered Email.",
   "forgot_password_label_username": "Email",
   "forgot_password_placeholder_username": "Enter email",
+  "username": "Username",
+  "placeholder_username": "Enter username",
   "forgot_password_success": "Your credentials will send to the registered Email.",
 
   "__comment_dashboard_page": "Dashboard Page",
@@ -1100,16 +1102,16 @@
   "tahjeen_hold_result_table_column_AgeCheckContact": "AgeCheck Contact",
   "tahjeen_hold_result_table_column_BreedCheckContact": "BreedCheck Contact",
 
-  "self_training_ApplicantContact_type" : "Enter Applicant Contact",
+  "self_training_ApplicantContact_type": "Enter Applicant Contact",
   "self_training_label_ApplicantName": "Applicant Name",
   "self_training_placeholder_ApplicantName": "Enter Applicant Name",
   "self_training_label_ApplicantContact": "Applicant Contact",
   "self_training_placeholder_ApplicantContact": "Enter Applicant Number",
-  "All":"All",
-  "validation_at_least_one_input_required":"At least one serach critera required",
-  "participant_required":"Participant is required",
-  "banned_date_from":"Banned Date From",
-  "banned_date_to":"Banned Date To",
-  "select_banned_date_from":"Select banned date from",
-  "select_banned_date_to":"Select banned date to"
+  "All": "All",
+  "validation_at_least_one_input_required": "At least one serach critera required",
+  "participant_required": "Participant is required",
+  "banned_date_from": "Banned Date From",
+  "banned_date_to": "Banned Date To",
+  "select_banned_date_from": "Select banned date from",
+  "select_banned_date_to": "Select banned date to"
 }

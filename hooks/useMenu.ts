@@ -22,17 +22,15 @@ const useMenu = () => {
       (
         result: { [x: string]: any[] },
         obj: {
-          Role: {
-            MenuURL: any;
-            RoleCategory: any;
-          };
+          MenuURL: any;
+          Modules: any;
         }
       ) => {
         // extract the key from the nested object
-        const key = obj.Role.RoleCategory;
+        const key = obj.Modules;
 
         // check if the menu url is not null
-        if (obj.Role.MenuURL) {
+        if (obj.MenuURL) {
           // check if the key already exists in the result
           if (result[key]) {
             // push the current object to the existing key's array
@@ -46,7 +44,7 @@ const useMenu = () => {
       },
       {}
     );
-console.log('aaaaaaaaaaaa',groupedData)
+    console.log("aaaaaaaaaaaa", groupedData);
     // log the grouped data
     let i = 1;
     _.forEach(groupedData, (value, index) => {
@@ -55,66 +53,63 @@ console.log('aaaaaaaaaaaa',groupedData)
           actualMenuData.push({
             // key: i.toString(),
             label:
-              router.locale === "ar"
-                ? value[0].Role.MenuTextA
-                : value[0].Role.MenuTextE,
-            key: "/" + value[0].Role.MenuURL,
+              router.locale === "ar" ? value[0].MenuTextA : value[0].MenuTextE,
+            key: "/" + value[0].MenuURL,
             icon:
-              value[0].Role.RoleCategory === "Dashboard"
+              value[0].Category === "Dashboard"
                 ? React.createElement(Icon.Element)
-                : value[0].Role.RoleCategory === "Audit Trial Reports"
+                : value[0].Category === "Audit Trial Reports"
                 ? React.createElement(Icon.Note)
-                : value[0].Role.RoleCategory === "Registration Reports"
+                : value[0].Category === "Registration Reports"
                 ? React.createElement(Icon.ClipboardText)
-                : value[0].Role.RoleCategory === "Operations Report"
+                : value[0].Category === "Operations Report"
                 ? React.createElement(Icon.Note)
                 : null,
           });
           i++;
         }
       } else {
-        if (value[0].Role.RoleCategory === "Services") {
+        if (value[0].Category === "Services") {
           if (value[0].View) {
             // Add a new menu in the position of "Services"
             actualMenuData.push({
               key: "/SupportServices",
               label:
                 router.locale === "ar"
-                  ? value[0].Role.MenuTextA
-                  : value[0].Role.MenuTextE,
+                  ? value[0].MenuTextA
+                  : value[0].MenuTextE,
               icon: React.createElement(Icon.ClipboardText),
             });
             i++;
           }
-        } else if (value[0].Role.RoleCategory !== "Services") {
+        } else if (value[0].Category !== "Services") {
           if (value[0].View) {
             actualMenuData.push({
               key: "sub-" + i.toString(),
               label:
                 router.locale === "ar"
-                  ? value[0].Role.MenuTextA
-                  : value[0].Role.MenuTextE,
+                  ? value[0].ModulesNameA
+                  : value[0].ModulesNameE,
               icon:
-                value[0].Role.RoleCategory === "Administrator"
+                value[0].Category === "Administrator"
                   ? React.createElement(Icon.Building)
-                  : value[0].Role.RoleCategory === "Camel Management"
+                  : value[0].Category === "Camel Management"
                   ? React.createElement(Icon.SignPost)
-                  : value[0].Role.RoleCategory === "Participants Management"
+                  : value[0].Category === "Participants Management"
                   ? React.createElement(Icon.TagUser)
-                  : value[0].Role.RoleCategory === "Races and Registration"
+                  : value[0].Category === "Races and Registration"
                   ? React.createElement(Icon.Flag)
-                  : value[0].Role.RoleCategory === "Result Management"
+                  : value[0].Category === "Result Management"
                   ? React.createElement(Icon.ClipboardText)
-                  : value[0].Role.RoleCategory === "Media"
+                  : value[0].Modules === 1017
+                  ? React.createElement(Icon.ClipboardText)
+                  : value[0].Category === "Media"
                   ? React.createElement(Icon.Gallery)
                   : null,
               children: _.map(value, (item, index) => ({
                 // key: (i + index).toString(),
-                label:
-                  router.locale === "ar"
-                    ? item.Role.MenuTextA
-                    : item.Role.MenuTextE,
-                key: "/" + item.Role.MenuURL,
+                label: router.locale === "ar" ? item.MenuTextA : item.MenuTextE,
+                key: "/" + item.MenuURL,
               })),
             });
             i += value.length;

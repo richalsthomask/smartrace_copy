@@ -107,7 +107,3 @@ Thumbs.db
 # vercel
 .vercel
 
-smart_race_build_*.zip
-
-# Next.js cache
-.next/

@@ -8,7 +8,7 @@ import Buttons from "../Buttons";
 import FormField from "../FormField";
 import axiosInstance from "../../apis";
 import { useRouter } from "next/router";
-import { Alert, Col, Form, Row } from "antd";
+import { Alert, Col, Form, Row, Space } from "antd";
 import { useTranslation } from "react-i18next";
 import React, { Fragment, useEffect, useState } from "react";
 import {
@@ -27,6 +27,11 @@ function LoginSection() {
   const router = useRouter();
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const { locales, locale: activeLocale, pathname, query, asPath } = router;
+
+  const otherLocales = locales?.filter(
+    (locale) => locale !== activeLocale && locale !== "default"
+  );
 
   const [isReady, setIsReady] = useState(false);
   const [showUserNotExistError, setShowUserNotExistError] = useState(false);
@@ -51,17 +56,18 @@ function LoginSection() {
       const response = await axiosInstance.get("Admin/authenticateUser", {
         params: data,
       });
+      console.log(response);
       if (
         response?.status === 200 &&
         response?.data?.isVersionOK &&
         !response?.data?.isInMaintenence &&
         response?.data?.data &&
-        response?.data?.data?.UserStatus === "Active"
+        response?.data?.data?.UserStatus === 100
       ) {
         if (typeof window !== "undefined") {
           const token = response?.data?.data?.Token;
-          const userRoles = response?.data?.data?.UserRoles;
-          const userDetails = response?.data?.data?.UserDetails;
+          const userRoles = response?.data?.data?.Roles;
+          const userDetails = response?.data?.data?.User;
           // Save data to sessionStorage
           sessionStorage.setItem("smart_race_admin_access_token", token);
           sessionStorage.setItem(
@@ -79,7 +85,7 @@ function LoginSection() {
         !response?.data?.success &&
         response?.data?.isVersionOK &&
         !response?.data?.isInMaintenence &&
-        response?.data?.data?.UserStatus === "User Not Exist"
+        response?.data?.data?.UserStatus === 200
       ) {
         setShowUserNotExistError(true);
       }
@@ -170,6 +176,38 @@ function LoginSection() {
                 >
                   <a>{t("form:login_btn_forgot_password")}</a>
                 </Buttons.Ghost>
+
+                {otherLocales?.map((locale) => {
+                  return (
+                    <Link
+                      replace
+                      as={asPath}
+                      legacyBehavior
+                      locale={locale}
+                      // prefetch={false}
+                      hrefLang={locale}
+                      href={locale === "en" ? "/login" : "/ar/login"}
+                    >
+                      {locale === "en" ? (
+                        <Space
+                          style={{ color: "#18280D", cursor: "pointer" }}
+                          key={"locale-" + locale}
+                        >
+                          <Icons.English />
+                          English
+                        </Space>
+                      ) : locale === "ar" ? (
+                        <Space
+                          style={{ color: "#18280D", cursor: "pointer" }}
+                          key={"locale-" + locale}
+                        >
+                          <Icons.Arabic />
+                          عربي
+                        </Space>
+                      ) : null}
+                    </Link>
+                  );
+                })}
               </ForgotPasswordContainer>
             </FormContainer>
           </RightBlock>

@@ -18,14 +18,15 @@ if (typeof window !== "undefined") {
 }
 
 const axiosInstance = axios.create({
-  baseURL:
-  process.env.NEXT_PUBLIC_API_URL?  `${process.env.NEXT_PUBLIC_API_URL}` :
-    "http://apptestdcrc.ae/uat.webapi/api/",
+  baseURL: process.env.NEXT_PUBLIC_API_URL
+    ? `${process.env.NEXT_PUBLIC_API_URL}`
+    : "http://apptestdcrc.ae/uat.webapi/api/",
   headers: {
     "Content-Type": "application/json",
     version: "1.0",
     culture: "en-GB",
     token: "",
+    clientId: "107",
   },
 });
 
@@ -69,7 +70,11 @@ axiosInstance.interceptors.response?.use(
   },
   async (error) => {
     if (
-      error?.response?.status === 401 &&
+      (error?.response?.status === 401 ||
+        error?.response?.status === 403 ||
+        error?.response?.data?.message?.ExceptionMessage?.includes(
+          "Token Expired"
+        )) &&
       !isAlreadyToastShownForUnauthorization
     ) {
       isAlreadyToastShownForUnauthorization = true;

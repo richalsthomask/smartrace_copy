@@ -1,7 +1,7 @@
 import styled, { css } from "styled-components";
 
 export const TopMenuStyled = styled.div`
-  max-width: 85% !important;
+  width: 85% !important;
   .ant-menu-horizontal {
     border: none !important;
   }

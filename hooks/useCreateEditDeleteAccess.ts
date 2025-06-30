@@ -10,8 +10,8 @@ const useCreateEditDeleteAccess = (page_url: any, access_type: any) => {
   }
   const result = _.find(
     roles,
-    (item) => _.get(item, "Role.MenuURL") === page_url
-  );
+    (item) => _.get(item, "MenuURL") === page_url
+  );console.log('useCreateEditDeleteAccess', result, page_url, access_type,roles)
   return result[access_type];
 };
 

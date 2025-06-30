@@ -99,7 +99,8 @@ function ProfileSection() {
             sessionStorage.removeItem("smart_race_admin_access_token");
             sessionStorage.removeItem("smart_race_admin_roles");
             sessionStorage.removeItem("smart_race_admin_details");
-            (window.location as any).href = "/login";
+            (window.location as any).href =
+              activeLocale === "en" ? "/login" : "/ar/login";
           }}
           style={{
             fontFamily: "Inter",
