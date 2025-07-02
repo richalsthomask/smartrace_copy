@@ -51,7 +51,7 @@ function FineListContent({
   );
 
   useEffect(() => {
-    setFetchDataNow(true);
+    // setFetchDataNow(true);
     if (typeof window !== "undefined") {
       const pageGoToDetails = sessionStorage.getItem("page_go_to_details");
       if (pageGoToDetails === "true") {
