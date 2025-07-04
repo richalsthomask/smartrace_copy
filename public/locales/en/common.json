@@ -1113,5 +1113,6 @@
   "banned_date_from": "Banned Date From",
   "banned_date_to": "Banned Date To",
   "select_banned_date_from": "Select banned date from",
-  "select_banned_date_to": "Select banned date to"
+  "select_banned_date_to": "Select banned date to",
+  "Import": "Import"
 }

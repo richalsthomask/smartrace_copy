@@ -26,11 +26,13 @@ import {
   getRegistrationRenewalList,
   getRenewalDashBoard,
 } from "../../store/slices/registrationRenewalSlice";
+import useMenu from "../../hooks/useMenu";
 
 function ServicesTabList() {
   const router = useRouter();
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const menu = useMenu();
 
   const [currentPageForTarsis, setCurrentPageForTarsis] = useState(1);
   const [pageSizeForTarsis, setPageSizeForTarsis] = useState(10);
@@ -104,70 +106,70 @@ function ServicesTabList() {
     registrationRenewalDashboardCountsFetchingStatus,
   ]);
 
-  useEffect(() => {
-    if (activeTabKey === 1) {
-      if (selectedTarsisStatusName) {
-        setCurrentPageForTarsis(1);
-        dispatch(
-          getTarsisList({
-            beginIndex: "",
-            endIndex: "",
-            status: selectedTarsisStatusName,
-          }) as any
-        );
-      }
-    } else if (activeTabKey === 2) {
-      setCurrentPageForProofing(1);
-      if (selectedProofingName) {
-        dispatch(
-          getProofingList({
-            beginIndex: "",
-            endIndex: "",
-            type: selectedProofingName,
-          }) as any
-        );
-      }
-    } else if (activeTabKey === 3) {
-      setCurrentPageForTransfer(1);
-      if (selectedTransferName) {
-        dispatch(
-          getTransferRequestList({
-            beginIndex: "",
-            endIndex: "",
-            status: selectedTransferName,
-          }) as any
-        );
-      }
-    } else if (activeTabKey === 4) {
-      setCurrentPageForRenewal(1);
-      if (selectedRenewalName) {
-        dispatch(
-          getRegistrationRenewalList({
-            beginIndex: "",
-            endIndex: "",
-            status: selectedRenewalName,
-          }) as any
-        );
-      }
-    }
-  }, [
-    dispatch,
-    activeTabKey,
-    selectedTarsisStatusName,
-    selectedProofingName,
-    selectedTransferName,
-    selectedRenewalName,
-  ]);
+  // useEffect(() => {
+  //   if (activeTabKey === 1) {
+  //     if (selectedTarsisStatusName) {
+  //       setCurrentPageForTarsis(1);
+  //       dispatch(
+  //         getTarsisList({
+  //           beginIndex: "",
+  //           endIndex: "",
+  //           status: selectedTarsisStatusName,
+  //         }) as any
+  //       );
+  //     }
+  //   } else if (activeTabKey === 2) {
+  //     setCurrentPageForProofing(1);
+  //     if (selectedProofingName) {
+  //       dispatch(
+  //         getProofingList({
+  //           beginIndex: "",
+  //           endIndex: "",
+  //           type: selectedProofingName,
+  //         }) as any
+  //       );
+  //     }
+  //   } else if (activeTabKey === 3) {
+  //     setCurrentPageForTransfer(1);
+  //     if (selectedTransferName) {
+  //       dispatch(
+  //         getTransferRequestList({
+  //           beginIndex: "",
+  //           endIndex: "",
+  //           status: selectedTransferName,
+  //         }) as any
+  //       );
+  //     }
+  //   } else if (activeTabKey === 4) {
+  //     setCurrentPageForRenewal(1);
+  //     if (selectedRenewalName) {
+  //       dispatch(
+  //         getRegistrationRenewalList({
+  //           beginIndex: "",
+  //           endIndex: "",
+  //           status: selectedRenewalName,
+  //         }) as any
+  //       );
+  //     }
+  //   }
+  // }, [
+  //   dispatch,
+  //   activeTabKey,
+  //   selectedTarsisStatusName,
+  //   selectedProofingName,
+  //   selectedTransferName,
+  //   selectedRenewalName,
+  // ]);
 
   useEffect(() => {
     if (activeTabKey === 1) {
-      dispatch(getTarsisDashBoard({}) as any);
+      // dispatch(getTarsisDashBoard({}) as any);
     } else if (activeTabKey === 2) {
-      dispatch(getProofingDashBoard({}) as any);
+      // dispatch(getProofingDashBoard({}) as any);
     } else if (activeTabKey === 3) {
-      dispatch(getTransferDashBoard({}) as any);
+      // dispatch(getTransferDashBoard({}) as any);
     } else if (activeTabKey === 4) {
-      dispatch(getRenewalDashBoard({}) as any);
+      // dispatch(getRenewalDashBoard({}) as any);
     }
   }, [dispatch, activeTabKey]);
   return (
@@ -182,6 +184,7 @@ function ServicesTabList() {
         items={[
           {
             key: 1,
+            permissionKey: "SupportServices/ManageTarsisAppointment",
             label: (
               <TabTitle active={activeTabKey == 1}>
                 {t("common:services_card_tab_title_tarsis")}
@@ -200,6 +203,7 @@ function ServicesTabList() {
           },
           {
             key: 2,
+            permissionKey: "SupportServices/ProofingMaster",
             label: (
               <TabTitle active={activeTabKey == 2}>
                 {t("common:services_card_tab_title_proofing")}
@@ -218,6 +222,7 @@ function ServicesTabList() {
           },
           {
             key: 3,
+            permissionKey: "SupportServices/TransferRequest",
             label: (
               <TabTitle active={activeTabKey == 3}>
                 {t("common:services_card_tab_title_transfer")}
@@ -235,7 +240,18 @@ function ServicesTabList() {
             ),
           },
           {
+            key: 5,
+            permissionKey: "SupportServices/ImportRequest",
+            label: (
+              <TabTitle active={activeTabKey == 5}>
+                {t("common:Import")}
+              </TabTitle>
+            ),
+            children: <div></div>,
+          },
+          {
             key: 4,
+            permissionKey: "SupportServices/ManageRenewal",
             label: (
               <TabTitle active={activeTabKey == 4}>
                 {t("common:services_card_tab_title_renewal")}
@@ -252,7 +268,14 @@ function ServicesTabList() {
               />
             ),
           },
-        ]}
+        ]?.filter((item) => {
+          return menu?.menus
+            ?.find((val: { key: string }) => val.key === "/SupportServices")
+            ?.subComponents?.find(
+              (subItem: { MenuURL: string }) =>
+                subItem.MenuURL === item.permissionKey
+            );
+        })}
       />
       <style>
         {`

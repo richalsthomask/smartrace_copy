@@ -44,7 +44,7 @@ const useMenu = () => {
       },
       {}
     );
-    console.log("aaaaaaaaaaaa", groupedData);
+
     // log the grouped data
     let i = 1;
     _.forEach(groupedData, (value, index) => {
@@ -79,6 +79,7 @@ const useMenu = () => {
                   ? value[0].MenuTextA
                   : value[0].MenuTextE,
               icon: React.createElement(Icon.ClipboardText),
+              subComponents: value,
             });
             i++;
           }

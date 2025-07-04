@@ -12,7 +12,7 @@ function UpdateLocationFormModal() {
   const { formModalThreeVisible } = useSelector((state: any) => state.common);
 
   useEffect(() => {
-    dispatch(getTarsisLocations({}) as any);
+    // dispatch(getTarsisLocations({}) as any);
   }, [dispatch]);
 
   return (

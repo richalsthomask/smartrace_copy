@@ -129,7 +129,7 @@ function ProofingContent({
 
   useEffect(() => {
     if (currentPage !== 1) {
-      fetchData();
+      // fetchData();
     }
   }, [currentPage, pageSize]);
 

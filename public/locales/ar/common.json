@@ -1099,5 +1099,6 @@
   "select_banned_date_from": "اختر تاريخ الحظر من",
   "select_banned_date_to": "حدد التاريخ المحظور ل",
   "username": "اسم",
-  "placeholder_username": "أدخل اسم المستخدم'"
+  "placeholder_username": "أدخل اسم المستخدم'",
+  "Import": "يستورد"
 }
