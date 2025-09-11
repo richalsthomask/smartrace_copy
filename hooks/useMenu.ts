@@ -106,7 +106,7 @@ const useMenu = () => {
                   ? React.createElement(Icon.ClipboardText)
                   : value[0].Category === "Media"
                   ? React.createElement(Icon.Gallery)
-                  : null,
+                  : React.createElement(Icon.ClipboardText),
               children: _.map(value, (item, index) => ({
                 // key: (i + index).toString(),
                 label: router.locale === "ar" ? item.MenuTextA : item.MenuTextE,

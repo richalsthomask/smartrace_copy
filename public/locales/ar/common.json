@@ -1088,7 +1088,7 @@
   "All": "الجميع",
   "validation_at_least_one_input_required": "مطلوب معيار بحث واحد على الأقل",
   "participant_required": "يجب أن يكون المشارك",
-
+  "trainer_required": "يجب أن يكون المدرب",
   "self_training_ApplicantContact_type": "أدخل بيانات الاتصال الخاصة بالمتقدم",
   "self_training_label_ApplicantName": "اسم مقدم الطلب",
   "self_training_placeholder_ApplicantName": "أدخل اسم مقدم الطلب",

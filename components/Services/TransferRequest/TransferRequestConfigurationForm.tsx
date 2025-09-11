@@ -23,10 +23,12 @@ import Buttons from "../../Buttons";
 import { formModalSevenToggler } from "../../../store/slices/commonSlice";
 import { removeZeroAfterDecimal } from "../../../lib/utils";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
+import { useRouter } from "next/router";
 
 function TransferRequestConfigurationForm() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const router = useRouter();
 
   const { transferRequestTypes, transferRequestTypeStatus } = useSelector(
     (state: any) => state.common
@@ -105,7 +107,9 @@ function TransferRequestConfigurationForm() {
                       }`}
                       value={item?.id}
                     >
-                      {item?.name}
+                      {router.locale === "en"
+                        ? item?.englishName
+                        : item?.arabicName}
                     </SelectOption.Option>
                   ))}
                 </FormField>

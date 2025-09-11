@@ -31,10 +31,12 @@ import {
   Space,
 } from "antd";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
+import { useRouter } from "next/router";
 
 function ProofingConfigurationForm() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const router = useRouter();
 
   const [initialValues, setInitialValues] = useState<any>({
     ProofingType: 1,
@@ -194,7 +196,10 @@ function ProofingConfigurationForm() {
                         );
                       }}
                       options={_.map(proofingType, (type, index) => ({
-                        label: type?.name,
+                        label:
+                          router.locale === "en"
+                            ? type?.englishName
+                            : type?.arabicName,
                         value: type?.id,
                       }))}
                     />

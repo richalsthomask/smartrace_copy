@@ -20,6 +20,7 @@ import {
   CreateTraisisParticipantTrainer,
   getParticipantTrainerList,
 } from "../../../store/slices/tarsisAppointmentSlice";
+import * as Yup from "yup";
 
 function ParticipantTrainerSelector() {
   const dispatch = useDispatch();
@@ -162,6 +163,10 @@ function ParticipantTrainerSelector() {
     }
   };
 
+  const validateSchema = Yup.object().shape({
+    ParticipantId: Yup.number().required(() => t("participant_required")),
+    TrainerId: Yup.number().required(() => t("trainer_required")),
+  });
   return (
     <Formik
       initialValues={{
@@ -171,7 +176,9 @@ function ParticipantTrainerSelector() {
       enableReinitialize
       onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
         saveData(data, setErrors, resetForm, setSubmitting);
-      }}>
+      }}
+      validationSchema={validateSchema}
+    >
       {({ submitForm, isSubmitting }) => (
         <Form layout="vertical">
           <Row gutter={[16, 8]}>
@@ -195,13 +202,16 @@ function ParticipantTrainerSelector() {
                 )}
                 placeholder={t(
                   "common:select_participant_and_camel_placeholder_participant"
-                )}>
+                )}
+                error="sss"
+              >
                 {participantsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-list-item-${
                       item?.ParticipantId + "-" + index
                     }`}
-                    value={item?.ParticipantId}>
+                    value={item?.ParticipantId}
+                  >
                     {item?.CountryOfRegistrationCode +
                       " - " +
                       item?.ParticipantNumber +
@@ -229,13 +239,15 @@ function ParticipantTrainerSelector() {
                 label={t("common:select_participant_and_camel_label_trainer")}
                 placeholder={t(
                   "common:select_participant_and_camel_placeholder_trainer"
-                )}>
+                )}
+              >
                 {trainersList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-list-item-${
                       item?.ParticipantId + "-" + index
                     }`}
-                    value={item?.ParticipantId}>
+                    value={item?.ParticipantId}
+                  >
                     {item?.CountryOfRegistrationCode +
                       " - " +
                       item?.ParticipantNumber +
@@ -257,7 +269,8 @@ function ParticipantTrainerSelector() {
                 alignItems: "center",
                 justifyContent: "flex-start",
                 marginTop: "5px",
-              }}>
+              }}
+            >
               <Space>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>
                   {t("common:btn_text_ok")}
@@ -266,7 +279,8 @@ function ParticipantTrainerSelector() {
                   filled={false}
                   onClick={() => {
                     dispatch(formModalNineToggler(false));
-                  }}>
+                  }}
+                >
                   {t("common:btn_text_close")}
                 </Buttons.Button>
               </Space>
