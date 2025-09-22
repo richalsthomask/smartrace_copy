@@ -226,7 +226,7 @@ function FilterForm() {
                     key={`fine-teams-list-item-${item?.id + "-" + index}`}
                     value={item?.id}
                   >
-                    {item?.name}
+                    {locale === "ar" ? item?.arabicName : item?.englishName}
                   </SelectOption.Option>
                 ))}
               </FormField>

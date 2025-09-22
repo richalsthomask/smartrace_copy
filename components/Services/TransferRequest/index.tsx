@@ -352,8 +352,13 @@ function TransferRequestContent({
           },
           {
             label: t("common:transfer_request_table_column_Age"),
-            value: "Age",
+            value: "AgeName",
             visible: false,
+            cellRender: (cellData: any) => (
+              <TableBlackText noWrap={false}>
+                {cellData.text || "-"}
+              </TableBlackText>
+            ),
           },
           {
             label: t("common:transfer_request_table_column_ApprovedDate"),

@@ -36,7 +36,8 @@ function FineManagement() {
             <Buttons.Button
               onClick={() => {
                 dispatch(formModalToggler(true));
-              }}>
+              }}
+            >
               {t("common:btn_text_new_fine")}
             </Buttons.Button>
           ) : null

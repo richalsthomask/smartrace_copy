@@ -217,7 +217,7 @@ function FilterForm() {
                     }`}
                     value={item?.id}
                   >
-                    {item?.name}
+                    {locale === "ar" ? item?.arabicName : item?.englishName}
                   </SelectOption.Option>
                 ))}
               </FormField>

@@ -17,8 +17,10 @@ import { getCamelSearchList } from "../../../store/slices/commonSlice";
 import { ENDINDEX } from "../../../lib/constants";
 import { debounce } from "lodash";
 import { toast } from "react-toastify";
+import { useRouter } from "next/router";
 
 function FilterForm() {
+  const { locale } = useRouter();
   const dispatch = useDispatch();
   const { t } = useTranslation();
 
@@ -191,7 +193,7 @@ function FilterForm() {
                     }`}
                     value={item?.id}
                   >
-                    {item?.name}
+                    {locale === "ar" ? item?.arabicName : item?.englishName}
                   </SelectOption.Option>
                 ))}
               </FormField>

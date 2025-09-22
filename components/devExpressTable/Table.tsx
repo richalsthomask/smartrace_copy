@@ -131,6 +131,7 @@ export default function DevExpressTable({
 
   return (
     <CustomCard
+      style={{ marginTop: "10px" }}
       title={<CardTitle title={tableTitle} subTitle={tableSubTitle} />}
       extra={
         enableButtons ? (

@@ -22,11 +22,11 @@ function TopMenuLayout({ children }: { children: React.ReactNode }) {
       <Layout className="layout">
         <Header
           style={{
-            padding: "0 30px",
             background: "#fff",
             height: 76,
             display: "flex",
             alignItems: "center",
+            width: "100vw",
           }}
         >
           <div className="logo-vertical">
@@ -39,7 +39,7 @@ function TopMenuLayout({ children }: { children: React.ReactNode }) {
             />
           </div>
           <TopMenu />
-          <RightBlock>
+          <RightBlock style={{ width: "180px" }}>
             {/* <NotificationIcon /> */}
             <ProfileSection />
           </RightBlock>
@@ -59,7 +59,7 @@ const TopMenu = () => {
   const router = useRouter();
   const { menus } = useMenu();
   const menuRef = useRef<any>(null);
-  const [menuKey, setMenuKey] = useState(0);
+  const [menuWidth, setMenuWidth] = useState(window.innerWidth - 400);
 
   const handleMenuClick = (e: { key: Url }) => {
     if (router.pathname === e.key) {
@@ -70,15 +70,16 @@ const TopMenu = () => {
   };
 
   useEffect(() => {
-    const handleResize = () => setMenuKey((prev) => prev + 1);
+    const handleResize = () => {
+      setMenuWidth(window.innerWidth - 400);
+    };
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   return (
-    <TopMenuStyled ref={menuRef}>
+    <TopMenuStyled ref={menuRef} style={{ width: menuWidth + "px" }}>
       <Menu
-        key={menuKey}
         theme="light"
         mode="horizontal"
         defaultSelectedKeys={["Dashboard"]}

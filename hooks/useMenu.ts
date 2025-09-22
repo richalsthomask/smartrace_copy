@@ -45,7 +45,6 @@ const useMenu = () => {
       {}
     );
 
-    // log the grouped data
     let i = 1;
     _.forEach(groupedData, (value, index) => {
       if (value?.length == 1) {

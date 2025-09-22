@@ -39,7 +39,8 @@ function BannedCamels() {
               onClick={() => {
                 dispatch(formModalToggler(true));
                 dispatch(resetCamel());
-              }}>
+              }}
+            >
               {t("common:btn_text_new_camel_ban")}
             </Buttons.Add>
           ) : null

@@ -41,10 +41,12 @@ import {
 import dayjs from "dayjs";
 import Image from "next/image";
 import { toast } from "react-toastify";
+import { useRouter } from "next/router";
 
 function SelectParticipantAndCamel({ type }: { type: string }) {
   const dispatch = useDispatch();
   const { t } = useTranslation();
+  const router = useRouter();
 
   const [searchText, setSearchText] = useState<string | null>(null);
 
@@ -545,7 +547,9 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                           }`}
                           value={item?.id}
                         >
-                          {item?.name}
+                          {router?.locale === "ar"
+                            ? item?.arabicName
+                            : item?.englishName}
                         </SelectOption.Option>
                       ))}
                     </FormField>

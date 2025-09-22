@@ -114,7 +114,7 @@ function FilterForm() {
     >
       {({ submitForm, resetForm, setFieldValue, values }) => (
         <Form layout="vertical" autoComplete="off">
-          <Row gutter={[16, 8]}>
+          <Row gutter={[16, 0]}>
             <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
               <FormField
                 showSearch

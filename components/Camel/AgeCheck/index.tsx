@@ -359,7 +359,8 @@ function AgeCheckContent() {
           },
           {
             label: t("common:age_breed_check_table_column_Owner"),
-            value: router?.locale === "ar" ? "ParticipantA" : "ParticipantE",
+            value:
+              router?.locale === "ar" ? "ParticipantNameA" : "ParticipantNameE",
           },
           {
             label: t("common:search_camels_table_column_trainer_number"),

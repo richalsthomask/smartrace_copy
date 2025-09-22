@@ -121,7 +121,7 @@ export const getTransferDocumentList = createAsyncThunk(
   async (params: any) => {
     try {
       const response = await axiosInstance.get(
-        "Services/getTransferDocumentList",
+        "Services/getTransferDocumentTypeList",
         {
           params,
         }

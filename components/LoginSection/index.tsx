@@ -22,6 +22,7 @@ import { useDispatch } from "react-redux";
 import { formModalToggler } from "../../store/slices/commonSlice";
 import ForgotPasswordModal from "./ForgotPasswordModal";
 import Table from "../devExpressTable/Table";
+import { toast } from "react-toastify";
 
 function LoginSection() {
   const router = useRouter();
@@ -88,6 +89,18 @@ function LoginSection() {
         response?.data?.data?.UserStatus === 200
       ) {
         setShowUserNotExistError(true);
+      } else {
+        if (response?.data?.message) {
+          toast.error(response?.data?.message, {
+            position: "top-right",
+            autoClose: 3000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+          });
+        }
       }
     } catch (error: any) {
       if (error?.code === 422) {

@@ -78,7 +78,8 @@ function CountContent({
             //     }) as any
             //   );
             // }
-          }}>
+          }}
+        >
           <Value>{item?.dataCount}</Value>
           <Label>
             {locale === "ar" ? item?.statusNameA : item?.statusNameE}
