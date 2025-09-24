@@ -148,7 +148,8 @@ function BannedParticipantForm() {
             }) as any
           );
           dispatch(getBanTransactionReason({}) as any);
-        }}>
+        }}
+      >
         {({ submitForm, resetForm, setFieldValue, values }) => (
           <Form layout="vertical" autoComplete="off">
             <Row gutter={[16, 8]}>
@@ -171,13 +172,15 @@ function BannedParticipantForm() {
                   )}
                   placeholder={t(
                     "common:select_participant_and_camel_placeholder_participant"
-                  )}>
+                  )}
+                >
                   {participantsList?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`participant-list-item-${
                         item?.ParticipantId + "-" + index
                       }`}
-                      value={item?.ParticipantId}>
+                      value={item?.ParticipantId}
+                    >
                       {item?.CountryOfRegistrationCode +
                         " - " +
                         item?.ParticipantNumber +
@@ -212,7 +215,8 @@ function BannedParticipantForm() {
               PeriodTo: dayjs(data?.PeriodTo).format("DD/MM/YYYY"),
             };
             saveData(payload, setErrors, resetForm, setSubmitting);
-          }}>
+          }}
+        >
           {({
             submitForm,
             resetForm,
@@ -282,14 +286,16 @@ function BannedParticipantForm() {
                     allowClear
                     loading={banTransactionReasonListStatus === "loading"}
                     label={t("form:banned_camel_label_BanReason")}
-                    placeholder={t("form:banned_camel_placeholder_BanReason")}>
+                    placeholder={t("form:banned_camel_placeholder_BanReason")}
+                  >
                     {banTransactionReasonList?.map((item: any, index: any) => (
                       <SelectOption.Option
                         key={`camel-gender-list-item-${
                           item?.id + "-" + item?.name + index
                         }`}
-                        value={item?.id}>
-                        {item?.name}
+                        value={item?.id}
+                      >
+                        {locale === "ar" ? item?.arabicName : item?.englishName}
                       </SelectOption.Option>
                     ))}
                   </FormField>
@@ -317,7 +323,8 @@ function BannedParticipantForm() {
                         dispatch(formModalToggler(false));
                         dispatch(resetParticipant());
                         dispatch(resetParticipantSearchList({}));
-                      }}>
+                      }}
+                    >
                       {t("common:button_text_cancel")}
                     </Buttons.Button>
                     <Buttons.Button onClick={submitForm} loading={isSubmitting}>

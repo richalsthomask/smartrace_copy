@@ -183,12 +183,13 @@ function CreateFineForm() {
       );
       dispatch(
         getFineList({
-          beginIndex: 0,
-          endIndex: 9,
+          beginIndex: "",
+          endIndex: "",
           ...filters,
-          teamId: 3,
+          // teamId: 3,
         }) as any
       );
+      dispatch(formModalToggler(false));
     } else {
       setErrors(resultAction?.payload);
     }
@@ -223,7 +224,8 @@ function CreateFineForm() {
           LabResultId: "",
         };
         saveData(payload, setErrors, resetForm, setSubmitting);
-      }}>
+      }}
+    >
       {({ submitForm, resetForm, setFieldValue, values, isSubmitting }) => (
         <Form layout="vertical">
           <Row gutter={[16, 8]}>
@@ -243,13 +245,15 @@ function CreateFineForm() {
                 onClear={() => dispatch(resetParticipantSearchList({}))}
                 loading={participantListStatus === "loading"}
                 label={t("common:create_fine_label_participant")}
-                placeholder={t("common:create_fine_placeholder_participant")}>
+                placeholder={t("common:create_fine_placeholder_participant")}
+              >
                 {participantsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-list-item-${
                       item?.ParticipantId + "-" + index
                     }`}
-                    value={item?.ParticipantId}>
+                    value={item?.ParticipantId}
+                  >
                     {item?.CountryOfRegistrationCode +
                       " - " +
                       item?.ParticipantNumber +
@@ -286,13 +290,15 @@ function CreateFineForm() {
                 onClear={() => dispatch(resetCamelSearchList({}))}
                 loading={camelListStatus === "loading"}
                 label={t("form:age_check_and_camel_label_camel")}
-                placeholder={t("form:age_check_and_camel_placeholder_camel")}>
+                placeholder={t("form:age_check_and_camel_placeholder_camel")}
+              >
                 {camelsList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-list-item-${
                       item?.CamelId + "-" + item?.MicrochipNumber + "-" + index
                     }`}
-                    value={item?.CamelId}>
+                    value={item?.CamelId}
+                  >
                     {item?.MicrochipNumber + " - " + item?.CamelName}
                   </SelectOption.Option>
                 ))}
@@ -308,14 +314,16 @@ function CreateFineForm() {
                 allowClear
                 loading={fineCategoryListStatus === "loading"}
                 label={t("form:fine_payment_label_Category")}
-                placeholder={t("form:fine_payment_placeholder_Category")}>
+                placeholder={t("form:fine_payment_placeholder_Category")}
+              >
                 {fineCategoryList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`fine-payment-category-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}>
-                    {item?.name}
+                    value={item?.id}
+                  >
+                    {locale === "ar" ? item?.arabicName : item?.englishName}
                   </SelectOption.Option>
                 ))}
               </FormField>
@@ -332,7 +340,8 @@ function CreateFineForm() {
                     } else {
                       setFieldValue("HoldResult", "False");
                     }
-                  }}>
+                  }}
+                >
                   {t("form:lab_test_update_label_HoldResult")}
                 </Checkbox>
               </StyledCheckbox>
@@ -343,7 +352,8 @@ function CreateFineForm() {
               <StyledCheckbox
                 style={{
                   margin: 0,
-                }}>
+                }}
+              >
                 <Checkbox
                   checked={values?.IscamelBanned === "True"}
                   onChange={(e) => {
@@ -352,7 +362,8 @@ function CreateFineForm() {
                     } else {
                       setFieldValue("IscamelBanned", "False");
                     }
-                  }}>
+                  }}
+                >
                   {t("form:lab_test_update_label_IscamelBanned")}
                 </Checkbox>
               </StyledCheckbox>
@@ -361,7 +372,8 @@ function CreateFineForm() {
               <StyledCheckbox
                 style={{
                   margin: 0,
-                }}>
+                }}
+              >
                 <Checkbox
                   checked={values?.IsOwnerBanned === "True"}
                   onChange={(e) => {
@@ -370,7 +382,8 @@ function CreateFineForm() {
                     } else {
                       setFieldValue("IsOwnerBanned", "False");
                     }
-                  }}>
+                  }}
+                >
                   {t("form:lab_test_update_label_IsOwnerBanned")}
                 </Checkbox>
               </StyledCheckbox>
@@ -413,14 +426,16 @@ function CreateFineForm() {
                 allowClear
                 loading={fineReasonListStatus === "loading"}
                 label={t("form:fine_payment_label_Reason")}
-                placeholder={t("form:fine_payment_placeholder_Reason")}>
+                placeholder={t("form:fine_payment_placeholder_Reason")}
+              >
                 {fineReasonList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`fine-payment-category-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}>
-                    {item?.name}
+                    value={item?.id}
+                  >
+                    {locale === "ar" ? item?.arabicName : item?.englishName}
                   </SelectOption.Option>
                 ))}
               </FormField>
@@ -471,7 +486,8 @@ function CreateFineForm() {
                   filled={false}
                   onClick={() => {
                     dispatch(formModalToggler(false));
-                  }}>
+                  }}
+                >
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>

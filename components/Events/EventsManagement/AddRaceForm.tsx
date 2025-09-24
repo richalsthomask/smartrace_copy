@@ -27,7 +27,7 @@ function AddRaceForm({
   selectedEvent: any;
   raceViewMode: any;
 }) {
-  const router = useRouter();
+  const { locale } = useRouter();
   const { t } = useTranslation();
   const dispatch = useDispatch();
 
@@ -195,7 +195,8 @@ function AddRaceForm({
         raceDetail
           ? updateData(payload, setErrors, resetForm, setSubmitting)
           : saveData(payload, setErrors, resetForm, setSubmitting);
-      }}>
+      }}
+    >
       {({ submitForm, isSubmitting, setFieldValue, values, errors }) => (
         <Form layout="vertical" autoComplete="off" disabled={raceViewMode}>
           <Row gutter={[16, 8]}>
@@ -250,14 +251,16 @@ function AddRaceForm({
                 optionFilterProp="children"
                 loading={camelAgeListStatus === "loading"}
                 label={t("form:races_label_Age")}
-                placeholder={t("form:races_placeholder_Age")}>
+                placeholder={t("form:races_placeholder_Age")}
+              >
                 {camelAgeList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-age-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}>
-                    {item?.name}
+                    value={item?.id}
+                  >
+                    {locale === "ar" ? item?.arabicName : item?.englishName}
                   </SelectOption.Option>
                 ))}
               </FormField>
@@ -271,14 +274,16 @@ function AddRaceForm({
                 optionFilterProp="children"
                 loading={raceTrackListStatus === "loading"}
                 label={t("form:races_label_TrackId")}
-                placeholder={t("form:races_placeholder_TrackId")}>
+                placeholder={t("form:races_placeholder_TrackId")}
+              >
                 {raceTrackList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`race-track-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}>
-                    {item?.name}
+                    value={item?.id}
+                  >
+                    {locale === "ar" ? item?.arabicName : item?.englishName}
                   </SelectOption.Option>
                 ))}
               </FormField>
@@ -292,14 +297,16 @@ function AddRaceForm({
                 optionFilterProp="children"
                 loading={raceCategoryListStatus === "loading"}
                 label={t("form:races_label_Category")}
-                placeholder={t("form:races_placeholder_Category")}>
+                placeholder={t("form:races_placeholder_Category")}
+              >
                 {raceCategoryList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`race-category-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}>
-                    {item?.name}
+                    value={item?.id}
+                  >
+                    {locale === "ar" ? item?.arabicName : item?.englishName}
                   </SelectOption.Option>
                 ))}
               </FormField>
@@ -335,14 +342,16 @@ function AddRaceForm({
                 optionFilterProp="children"
                 loading={raceTimingListStatus === "loading"}
                 label={t("form:races_label_Timing")}
-                placeholder={t("form:races_placeholder_Timing")}>
+                placeholder={t("form:races_placeholder_Timing")}
+              >
                 {raceTimingList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`race-timing-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}>
-                    {item?.name}
+                    value={item?.id}
+                  >
+                    {locale === "ar" ? item?.arabicName : item?.englishName}
                   </SelectOption.Option>
                 ))}
               </FormField>
@@ -403,7 +412,8 @@ function AddRaceForm({
                     filled={false}
                     onClick={() => {
                       dispatch(formModalTwoToggler(false));
-                    }}>
+                    }}
+                  >
                     {t("common:button_text_cancel")}
                   </Buttons.Button>
                   <Buttons.Button onClick={submitForm} loading={isSubmitting}>

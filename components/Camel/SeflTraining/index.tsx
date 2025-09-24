@@ -358,8 +358,8 @@ function SelfTraining() {
             pagination={paginationConfig}
           />
         )}
-        <SelfTrainingFormModal />
       </Card> */}
+      <SelfTrainingFormModal />
     </Fragment>
   );
 }

@@ -22,9 +22,11 @@ import {
 import Buttons from "../../Buttons";
 import { StyledCheckbox } from "../../Camel/AgeCheck/style";
 import * as Yup from "yup";
+import { useRouter } from "next/router";
 function RoundTemplateAddForm() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const { locale } = useRouter();
 
   const {
     camelCategoryList,
@@ -89,7 +91,8 @@ function RoundTemplateAddForm() {
           ...data,
         };
         saveData(payload, setErrors, resetForm, setSubmitting);
-      }}>
+      }}
+    >
       {({ submitForm, isSubmitting, setFieldValue, values, errors }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -115,16 +118,16 @@ function RoundTemplateAddForm() {
                 optionFilterProp="children"
                 loading={camelCategoryListStatus === "loading"}
                 label={t("form:round_template_edit_label_Category")}
-                placeholder={t(
-                  "form:round_template_edit_placeholder_Category"
-                )}>
+                placeholder={t("form:round_template_edit_placeholder_Category")}
+              >
                 {camelCategoryList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-category-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}>
-                    {item?.name}
+                    value={item?.id}
+                  >
+                    {locale === "ar" ? item?.arabicName : item?.englishName}
                   </SelectOption.Option>
                 ))}
               </FormField>
@@ -138,14 +141,16 @@ function RoundTemplateAddForm() {
                 optionFilterProp="children"
                 loading={camelGenderListStatus === "loading"}
                 label={t("form:round_template_edit_label_Gender")}
-                placeholder={t("form:round_template_edit_placeholder_Gender")}>
+                placeholder={t("form:round_template_edit_placeholder_Gender")}
+              >
                 {camelGenderList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-gender-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}>
-                    {item?.name}
+                    value={item?.id}
+                  >
+                    {locale === "ar" ? item?.arabicName : item?.englishName}
                   </SelectOption.Option>
                 ))}
               </FormField>
@@ -162,7 +167,8 @@ function RoundTemplateAddForm() {
                     } else {
                       setFieldValue("IsSelfTrained", 0);
                     }
-                  }}>
+                  }}
+                >
                   {t("form:round_template_edit_label_IsSelfTrained")}
                 </Checkbox>
               </StyledCheckbox>
@@ -177,7 +183,8 @@ function RoundTemplateAddForm() {
                     } else {
                       setFieldValue("IsLocalCamel", 0);
                     }
-                  }}>
+                  }}
+                >
                   {t("form:round_template_edit_label_IsLocalCamel")}
                 </Checkbox>
               </StyledCheckbox>
@@ -192,7 +199,8 @@ function RoundTemplateAddForm() {
                     } else {
                       setFieldValue("IsPublicOnly", 0);
                     }
-                  }}>
+                  }}
+                >
                   {t("form:round_template_edit_label_IsPublicOnly")}
                 </Checkbox>
               </StyledCheckbox>
@@ -221,7 +229,8 @@ function RoundTemplateAddForm() {
                   filled={false}
                   onClick={() => {
                     dispatch(formModalToggler(false));
-                  }}>
+                  }}
+                >
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>

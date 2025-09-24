@@ -291,7 +291,7 @@ function BreedCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                         }`}
                         value={item?.id}
                       >
-                        {item?.name}
+                        {locale === "ar" ? item?.arabicName : item?.englishName}
                       </SelectOption.Option>
                     ))}
                   </FormField>
@@ -421,7 +421,7 @@ function BreedCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                         }`}
                         value={item?.id}
                       >
-                        {item?.name}
+                        {locale === "ar" ? item?.arabicName : item?.englishName}
                       </SelectOption.Option>
                     ))}
                   </FormField>
@@ -446,7 +446,9 @@ function BreedCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                           }`}
                           value={item?.id}
                         >
-                          {item?.name}
+                          {locale === "ar"
+                            ? item?.arabicName
+                            : item?.englishName}
                         </SelectOption.Option>
                       ))}
                     </FormField>
@@ -471,7 +473,9 @@ function BreedCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                           }`}
                           value={item?.id}
                         >
-                          {item?.name}
+                          {locale === "ar"
+                            ? item?.arabicName
+                            : item?.englishName}
                         </SelectOption.Option>
                       ))}
                     </FormField>

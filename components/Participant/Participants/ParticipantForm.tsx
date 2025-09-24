@@ -24,6 +24,7 @@ function ParticipantForm() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const router = useRouter();
+  const locale = router.locale;
 
   const { participant, participantFetchingStatus } = useSelector(
     (state: any) => state.participant
@@ -176,7 +177,8 @@ function ParticipantForm() {
         participant
           ? updateData(payload, setErrors, resetForm, setSubmitting)
           : saveData(payload, setErrors, resetForm, setSubmitting);
-      }}>
+      }}
+    >
       {({ isSubmitting, errors, submitForm, values, setFieldValue }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -207,14 +209,16 @@ function ParticipantForm() {
                 label={t("form:participant_label_CountryOfRegistration")}
                 placeholder={t(
                   "form:participant_placeholder_CountryOfRegistration"
-                )}>
+                )}
+              >
                 {countryList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`country-list-item-${
                       item?.id + "-" + item?.countryName + index
                     }`}
-                    value={item?.id}>
-                    {item?.countryName}
+                    value={item?.id}
+                  >
+                    {locale === "ar" ? item?.arabicName : item?.englishName}
                   </SelectOption.Option>
                 ))}
               </FormField>
@@ -251,14 +255,16 @@ function ParticipantForm() {
                 optionFilterProp="children"
                 loading={participantTypeListStatus === "loading"}
                 label={t("form:participant_label_ParticipantType")}
-                placeholder={t("form:participant_placeholder_ParticipantType")}>
+                placeholder={t("form:participant_placeholder_ParticipantType")}
+              >
                 {participantTypeList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-type-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}>
-                    {item?.name}
+                    value={item?.id}
+                  >
+                    {locale === "ar" ? item?.arabicName : item?.englishName}
                   </SelectOption.Option>
                 ))}
               </FormField>
@@ -272,14 +278,16 @@ function ParticipantForm() {
                 optionFilterProp="children"
                 loading={locationTypeListStatus === "loading"}
                 label={t("form:participant_label_LocationType")}
-                placeholder={t("form:participant_placeholder_LocationType")}>
+                placeholder={t("form:participant_placeholder_LocationType")}
+              >
                 {locationTypeList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`location-type-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}>
-                    {item?.name}
+                    value={item?.id}
+                  >
+                    {locale === "ar" ? item?.arabicName : item?.englishName}
                   </SelectOption.Option>
                 ))}
               </FormField>
@@ -307,14 +315,16 @@ function ParticipantForm() {
                 allowClear
                 loading={countryListStatus === "loading"}
                 label={t("form:participant_label_Nation")}
-                placeholder={t("form:participant_placeholder_Nation")}>
+                placeholder={t("form:participant_placeholder_Nation")}
+              >
                 {countryList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`country-list-item-${
                       item?.id + "-" + item?.countryName + index
                     }`}
-                    value={item?.id}>
-                    {item?.countryName}
+                    value={item?.id}
+                  >
+                    {locale === "ar" ? item?.arabicName : item?.englishName}
                   </SelectOption.Option>
                 ))}
               </FormField>
@@ -364,14 +374,16 @@ function ParticipantForm() {
                 optionFilterProp="children"
                 loading={countryListStatus === "loading"}
                 label={t("form:participant_label_IdIssuedCountry")}
-                placeholder={t("form:participant_placeholder_IdIssuedCountry")}>
+                placeholder={t("form:participant_placeholder_IdIssuedCountry")}
+              >
                 {countryList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`country-list-item-${
                       item?.id + "-" + item?.countryName + index
                     }`}
-                    value={item?.id}>
-                    {item?.countryName}
+                    value={item?.id}
+                  >
+                    {locale === "ar" ? item?.arabicName : item?.englishName}
                   </SelectOption.Option>
                 ))}
               </FormField>
@@ -435,14 +447,16 @@ function ParticipantForm() {
                 label={t("form:participant_label_ParticipantStatus")}
                 placeholder={t(
                   "form:participant_placeholder_ParticipantStatus"
-                )}>
+                )}
+              >
                 {participantStatusList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`participant-status-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}>
-                    {item?.name}
+                    value={item?.id}
+                  >
+                    {locale === "ar" ? item?.arabicName : item?.englishName}
                   </SelectOption.Option>
                 ))}
               </FormField>
@@ -458,14 +472,16 @@ function ParticipantForm() {
                 label={t("form:participant_label_RegistrationPlace")}
                 placeholder={t(
                   "form:participant_placeholder_RegistrationPlace"
-                )}>
+                )}
+              >
                 {locationTypeList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`location-type-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}>
-                    {item?.name}
+                    value={item?.id}
+                  >
+                    {locale === "ar" ? item?.arabicName : item?.englishName}
                   </SelectOption.Option>
                 ))}
               </FormField>
@@ -481,7 +497,8 @@ function ParticipantForm() {
                   } else {
                     setFieldValue("IsTaligUser", false);
                   }
-                }}>
+                }}
+              >
                 {t("form:participant_label_IsTaligUser")}
               </Checkbox>
             </Col>
@@ -505,7 +522,8 @@ function ParticipantForm() {
                   filled={false}
                   onClick={() => {
                     router.back();
-                  }}>
+                  }}
+                >
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>

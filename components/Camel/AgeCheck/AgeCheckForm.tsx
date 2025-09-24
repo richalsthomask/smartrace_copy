@@ -139,7 +139,7 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
     }, 500), // .5 second debounce
     []
   );
-// console.log("camel", camel)
+  // console.log("camel", camel)
   const saveData = async (
     data: any,
     setErrors: (arg0: any) => void,
@@ -292,7 +292,7 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                         }`}
                         value={item?.id}
                       >
-                        {item?.name}
+                        {locale === "ar" ? item?.arabicName : item?.englishName}
                       </SelectOption.Option>
                     ))}
                   </FormField>
@@ -416,12 +416,12 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                     label={t("form:age_check_label_DecisionType")}
                     placeholder={t("form:age_check_placeholder_DecisionType")}
                   >
-                    <SelectOption.Option
-                        key={`age-check-decision-mode-type-list-item-0-d-select}`}
-                        value=""
-                      >
-                        {t("form:age_check_placeholder_DecisionType_select")}
-                    </SelectOption.Option>
+                    {/* <SelectOption.Option
+                      key={`age-check-decision-mode-type-list-item-0-d-select}`}
+                      value=""
+                    >
+                      {t("form:age_check_placeholder_DecisionType_select")}
+                    </SelectOption.Option> */}
                     {decisionModes?.map((item: any, index: any) => (
                       <SelectOption.Option
                         key={`age-check-decision-mode-type-list-item-${
@@ -429,7 +429,7 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                         }`}
                         value={item?.id}
                       >
-                        {item?.name}
+                        {locale === "ar" ? item?.arabicName : item?.englishName}
                       </SelectOption.Option>
                     ))}
                   </FormField>
@@ -454,7 +454,9 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                           }`}
                           value={item?.id}
                         >
-                          {item?.name}
+                          {locale === "ar"
+                            ? item?.arabicName
+                            : item?.englishName}
                         </SelectOption.Option>
                       ))}
                     </FormField>
@@ -479,7 +481,9 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                           }`}
                           value={item?.id}
                         >
-                          {item?.name}
+                          {locale === "ar"
+                            ? item?.arabicName
+                            : item?.englishName}
                         </SelectOption.Option>
                       ))}
                     </FormField>

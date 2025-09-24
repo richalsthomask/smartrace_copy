@@ -28,7 +28,7 @@ import {
 import { FormLoader } from "../../Loaders";
 
 function AddEventForm({ setCurrentPage }: { setCurrentPage: any }) {
-  const router = useRouter();
+  const { locale } = useRouter();
   const { t } = useTranslation();
   const dispatch = useDispatch();
 
@@ -165,7 +165,8 @@ function AddEventForm({ setCurrentPage }: { setCurrentPage: any }) {
         eventDetail
           ? updateData(payload, setErrors, resetForm, setSubmitting)
           : saveData(payload, setErrors, resetForm, setSubmitting);
-      }}>
+      }}
+    >
       {({ submitForm, isSubmitting, setFieldValue, values, errors }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -222,14 +223,16 @@ function AddEventForm({ setCurrentPage }: { setCurrentPage: any }) {
                 allowClear
                 loading={eventTypesStatus === "loading"}
                 label={t("form:events_label_EventType")}
-                placeholder={t("form:events_placeholder_EventType")}>
+                placeholder={t("form:events_placeholder_EventType")}
+              >
                 {eventTypes?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`add-event-event-type-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}>
-                    {item?.name}
+                    value={item?.id}
+                  >
+                    {locale === "ar" ? item?.arabicName : item?.englishName}
                   </SelectOption.Option>
                 ))}
               </FormField>
@@ -245,14 +248,16 @@ function AddEventForm({ setCurrentPage }: { setCurrentPage: any }) {
                 allowClear
                 loading={eventStatusesStatus === "loading"}
                 label={t("form:events_label_EventStatus")}
-                placeholder={t("form:events_placeholder_EventStatus")}>
+                placeholder={t("form:events_placeholder_EventStatus")}
+              >
                 {eventStatuses?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`add-event-event-status-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}>
-                    {item?.name}
+                    value={item?.id}
+                  >
+                    {locale === "ar" ? item?.arabicName : item?.englishName}
                   </SelectOption.Option>
                 ))}
               </FormField>
@@ -269,7 +274,8 @@ function AddEventForm({ setCurrentPage }: { setCurrentPage: any }) {
                     } else {
                       setFieldValue("IsMultiRegistration", "0");
                     }
-                  }}>
+                  }}
+                >
                   {t("form:events_label_IsMultiRegistration")}
                 </Checkbox>
               </StyledCheckbox>
@@ -299,7 +305,8 @@ function AddEventForm({ setCurrentPage }: { setCurrentPage: any }) {
                     } else {
                       setFieldValue("TransferVerificationRequired", "0");
                     }
-                  }}>
+                  }}
+                >
                   {t("form:events_label_TransferVerificationRequired")}
                 </Checkbox>
               </StyledCheckbox>
@@ -314,7 +321,8 @@ function AddEventForm({ setCurrentPage }: { setCurrentPage: any }) {
                     } else {
                       setFieldValue("LocalRegistrationOnly", "0");
                     }
-                  }}>
+                  }}
+                >
                   {t("form:events_label_LocalRegistrationOnly")}
                 </Checkbox>
               </StyledCheckbox>
@@ -328,7 +336,8 @@ function AddEventForm({ setCurrentPage }: { setCurrentPage: any }) {
                   filled={false}
                   onClick={() => {
                     dispatch(formModalToggler(false));
-                  }}>
+                  }}
+                >
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>

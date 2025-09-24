@@ -148,7 +148,8 @@ function BannedCamelForm() {
             }) as any
           );
           dispatch(getBanTransactionReason({}) as any);
-        }}>
+        }}
+      >
         {({ submitForm, resetForm, setFieldValue, values }) => (
           <Form layout="vertical" autoComplete="off">
             <Row gutter={[16, 8]}>
@@ -167,7 +168,8 @@ function BannedCamelForm() {
                   onSearchClick={handleCamelSearchClick}
                   loading={camelListStatus === "loading"}
                   label={t("form:age_check_and_camel_label_camel")}
-                  placeholder={t("form:age_check_and_camel_placeholder_camel")}>
+                  placeholder={t("form:age_check_and_camel_placeholder_camel")}
+                >
                   {camelsList?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`camel-list-item-${
@@ -177,7 +179,8 @@ function BannedCamelForm() {
                         "-" +
                         index
                       }`}
-                      value={item?.CamelId}>
+                      value={item?.CamelId}
+                    >
                       {item?.MicrochipNumber + " - " + item?.CamelName}
                     </SelectOption.Option>
                   ))}
@@ -208,7 +211,8 @@ function BannedCamelForm() {
               PeriodTo: dayjs(data?.PeriodTo).format("YYYY-MM-DD"),
             };
             saveData(payload, setErrors, resetForm, setSubmitting);
-          }}>
+          }}
+        >
           {({
             submitForm,
             resetForm,
@@ -317,14 +321,16 @@ function BannedCamelForm() {
                     allowClear
                     loading={banTransactionReasonListStatus === "loading"}
                     label={t("form:banned_camel_label_BanReason")}
-                    placeholder={t("form:banned_camel_placeholder_BanReason")}>
+                    placeholder={t("form:banned_camel_placeholder_BanReason")}
+                  >
                     {banTransactionReasonList?.map((item: any, index: any) => (
                       <SelectOption.Option
                         key={`camel-gender-list-item-${
                           item?.id + "-" + item?.name + index
                         }`}
-                        value={item?.id}>
-                        {item?.name}
+                        value={item?.id}
+                      >
+                        {locale === "ar" ? item?.arabicName : item?.englishName}
                       </SelectOption.Option>
                     ))}
                   </FormField>
@@ -352,7 +358,8 @@ function BannedCamelForm() {
                         dispatch(formModalToggler(false));
                         dispatch(resetCamel());
                         dispatch(resetCamelSearchList({}));
-                      }}>
+                      }}
+                    >
                       {t("common:button_text_cancel")}
                     </Buttons.Button>
                     <Buttons.Button onClick={submitForm} loading={isSubmitting}>

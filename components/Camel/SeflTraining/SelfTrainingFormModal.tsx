@@ -10,6 +10,7 @@ function SelfTrainingFormModal() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { formModalVisible } = useSelector((state: any) => state.common);
+
   return (
     <Modal
       title={t("common:self_training_modal_title_add_self_train_camel")}
