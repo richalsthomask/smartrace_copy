@@ -10,7 +10,6 @@ import { Provider } from "react-redux";
 import RouteGuard from "../components/RouteGuard";
 import ErrorBoundary from "../components/ErrorBoundary";
 import Router, { useRouter } from "next/router";
-import PageLoader from "../components/PageLoader";
 // import "devextreme/dist/css/dx.light.css";
 import { setupDevExtreme } from "../lib/devextreme-config";
 import NProgress from "nprogress";

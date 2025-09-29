@@ -351,7 +351,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
               participantId: data?.participantId || "",
               microchipNumber: data?.microchipNumber || "",
               applicationNumber: data?.applicationNumber || "",
-              status: data?.status || "",
+              // status: data?.status || "",
               beginIndex: "",
               endIndex: "",
               checkType: 1,
@@ -360,7 +360,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
               setAgeBreedCheckFilters({
                 participantId: data?.participantId || "",
                 microchipNumber: data?.microchipNumber || "",
-                status: data?.status || "",
+                // status: data?.status || "",
                 checkType: 1,
                 applicationNumber: data?.applicationNumber || "",
               })
@@ -526,7 +526,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                       submitButton={undefined}
                     />
                   </Col>
-                  <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
+                  {/* <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
                     <FormField
                       showSearch
                       name="status"
@@ -553,7 +553,7 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
                         </SelectOption.Option>
                       ))}
                     </FormField>
-                  </Col>
+                  </Col> */}
                 </Fragment>
               ) : null}
               {type === "bannedcamel" ? (

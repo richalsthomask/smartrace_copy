@@ -645,7 +645,7 @@ function AgeCheckContent() {
             label: t(
               "common:age_breed_check_table_column_CountryOfregistrationName"
             ),
-            value: "CountryOfregistrationName",
+            value: "ParticipantCountryOfregistrationName",
             visible: false,
             cellRender: (cellData: any) => (
               <TableBlackText noWrap={false}>
@@ -655,7 +655,7 @@ function AgeCheckContent() {
           },
           {
             label: t("common:age_breed_check_table_column_NationalityName"),
-            value: "NationalityName",
+            value: "ParticipantNationalityName",
             visible: false,
             cellRender: (cellData: any) => (
               <TableBlackText noWrap={false}>
