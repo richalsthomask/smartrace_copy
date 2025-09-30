@@ -18,6 +18,7 @@ import { ENDINDEX } from "../../../lib/constants";
 import { debounce } from "lodash";
 import { toast } from "react-toastify";
 import { useRouter } from "next/router";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
 
 function FilterForm() {
   const { locale } = useRouter();
@@ -113,7 +114,12 @@ function FilterForm() {
           !data.ageId &&
           !data.microchipNumber
         ) {
-          toast.error(t("common:validation_at_least_one_input_required"));
+          dispatch(
+            createNotification({
+              message: t("common:validation_at_least_one_input_required"),
+              type: "error",
+            })
+          );
           return;
         }
         const payload = {

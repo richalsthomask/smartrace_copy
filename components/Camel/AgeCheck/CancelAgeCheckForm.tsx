@@ -14,8 +14,10 @@ import { useRouter } from "next/router";
 
 function CancelAgeCheckForm({
   selectedAgeBreedCheckId,
+  setFetchDataNow,
 }: {
   selectedAgeBreedCheckId: any;
+  setFetchDataNow: any;
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -35,6 +37,7 @@ function CancelAgeCheckForm({
     resetForm: () => void,
     setSubmitting: (arg0: boolean) => void
   ) => {
+    setFetchDataNow(false);
     const resultAction = await dispatch(cancelAgeBreedCheck(data) as any);
     setSubmitting(false);
     if (cancelAgeBreedCheck.fulfilled.match(resultAction)) {
@@ -47,6 +50,7 @@ function CancelAgeCheckForm({
           type: "success",
         })
       );
+      setFetchDataNow(true);
       dispatch(formModalToggler(false));
     } else {
       setErrors(resultAction?.payload);

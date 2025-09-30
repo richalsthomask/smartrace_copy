@@ -45,7 +45,7 @@ import AgeCheckFormModal from "./AgeCheckFormModal";
 import useCreateEditDeleteAccess from "../../../hooks/useCreateEditDeleteAccess";
 import AgeBreedCheckDashboardCountContent from "../AgeBreedCheckDashboardCountContent";
 import SendPendingAgeCheckMessageFormModal from "./SendPendingAgeCheckMessageFormModal";
-import { Space } from "antd";
+import { Button, Modal, Space } from "antd";
 import ContentHeader from "../../ContentHeader";
 import { TableBlackText, TableYellowText } from "../../Titles";
 import DevExpressTable from "../../devExpressTable/Table";
@@ -53,6 +53,7 @@ import { No, Yes } from "../../Statuses";
 import Tooltip from "../../CustomTooltip";
 import Icons from "../../Icons";
 import Popconfirm from "../../CustomPopconfirm";
+import CustomModal from "../../CustomModal";
 
 function AgeCheckContent() {
   const router = useRouter();
@@ -600,7 +601,28 @@ function AgeCheckContent() {
                           cancelText={t("common:popup_confirm_cancel_text")}
                           loading={false}
                         >
+                          {/* <button
+                          onClick={() => {
+                            Modal.confirm({
+                              title: t("common:popup_confirm_alert_text"),
+                              content: t(
+                                "common:age_breed_check_unhold_confirm_text",
+                                {
+                                  type: "age",
+                                }
+                              ),
+                              okText: t("common:popup_confirm_ok_text"),
+                              cancelText: t("common:popup_confirm_cancel_text"),
+                              onOk: () =>
+                                holdUnHoldAgeBreedCheckRequest(
+                                  cellData?.data?.Id,
+                                  "False"
+                                ),
+                            });
+                          }}
+                        > */}
                           <Icons.UnHold />
+                          {/* </button> */}
                         </Popconfirm>
                       </Tooltip>
                     ) : (
@@ -760,6 +782,7 @@ function AgeCheckContent() {
       </Card> */}
       <CancelAgeCheckFormModal
         selectedAgeBreedCheckId={selectedAgeBreedCheckId}
+        setFetchDataNow={setFetchDataNow}
       />
       <BlockUnblockAgeCheckFormModal
         selectedAgeBreedCheckId={selectedAgeBreedCheckId}

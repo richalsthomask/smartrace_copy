@@ -26,6 +26,7 @@ import moment from "moment";
 import dayjs from "dayjs";
 import { debounce } from "lodash";
 import { toast } from "react-toastify";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
 
 function FilterForm({
   setSelectedRoundId,
@@ -178,7 +179,12 @@ function FilterForm({
           !data?.raceDateFrom &&
           !data?.raceDateTo
         ) {
-          toast.error(t("validation_at_least_one_input_required"));
+          dispatch(
+            createNotification({
+              message: t("validation_at_least_one_input_required"),
+              type: "error",
+            })
+          );
           return;
         }
         const payload = {

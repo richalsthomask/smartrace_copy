@@ -138,18 +138,18 @@ function FilterForm() {
   return (
     <Formik
       initialValues={{
-        referenceNumber:
-          !_.isEmpty(filters) && filters?.referenceNumber
-            ? filters?.referenceNumber
-            : "",
+        // referenceNumber:
+        //   !_.isEmpty(filters) && filters?.referenceNumber
+        //     ? filters?.referenceNumber
+        //     : "",
         participantId:
           !_.isEmpty(filters) && filters?.participantId
             ? filters?.participantId
             : null,
-        microchipNumber:
-          !_.isEmpty(filters) && filters?.microchipNumber
-            ? filters?.microchipNumber
-            : null,
+        // microchipNumber:
+        //   !_.isEmpty(filters) && filters?.microchipNumber
+        //     ? filters?.microchipNumber
+        //     : null,
         periodFrom:
           !_.isEmpty(filters) && filters?.periodFrom
             ? dayjs(filters?.periodFrom)
@@ -164,8 +164,8 @@ function FilterForm() {
       onSubmit={(data) => {
         const payload = {
           participantId: data?.participantId || "",
-          referenceNumber: data?.referenceNumber || "",
-          microchipNumber: data?.microchipNumber || "",
+          // referenceNumber: data?.referenceNumber || "",
+          // microchipNumber: data?.microchipNumber || "",
           teamId: data?.teamId || "",
           periodFrom: data?.periodFrom
             ? dayjs(data?.periodFrom).format("YYYY-MM-DD")
@@ -266,7 +266,7 @@ function FilterForm() {
                 ))}
               </FormField>
             </Col>{" "}
-            <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
+            {/* <Col xs={24} sm={24} md={24} lg={24} xl={4} xxl={4}>
               <FormField
                 showSearch
                 isSearchable
@@ -312,7 +312,7 @@ function FilterForm() {
                 children={undefined}
                 submitButton={undefined}
               />
-            </Col>
+            </Col> */}
             <Col
               xs={24}
               sm={24}

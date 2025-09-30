@@ -85,7 +85,10 @@ function ProofingCamelsList() {
         initialValues={{
           camelId: null,
         }}
-        onSubmit={(data) => {}}>
+        onSubmit={(data, { setSubmitting }) => {
+          setSubmitting(false);
+        }}
+      >
         {({ submitForm, resetForm, setFieldValue, values, isSubmitting }) => (
           <Form>
             <Row gutter={[16, 8]}>
@@ -106,7 +109,8 @@ function ProofingCamelsList() {
                   label={t("common:select_participant_and_camel_label_camel")}
                   placeholder={t(
                     "common:select_participant_and_camel_placeholder_camel"
-                  )}>
+                  )}
+                >
                   {camelsList?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`camel-list-item-${
@@ -116,7 +120,8 @@ function ProofingCamelsList() {
                         "-" +
                         index
                       }`}
-                      value={item?.CamelId}>
+                      value={item?.CamelId}
+                    >
                       {item?.MicrochipNumber + " - " + item?.CamelName}
                     </SelectOption.Option>
                   ))}
@@ -130,7 +135,8 @@ function ProofingCamelsList() {
                     filled={false}
                     onClick={() => {
                       dispatch(formModalFourToggler(false));
-                    }}>
+                    }}
+                  >
                     {t("common:button_text_cancel")}
                   </Buttons.Button>
                   <Buttons.Button onClick={submitForm} loading={isSubmitting}>

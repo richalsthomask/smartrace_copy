@@ -287,7 +287,7 @@ function AgeCheckEditForm() {
                       }`}
                       value={item?.id}
                     >
-                      {item?.name}
+                      {locale === "ar" ? item?.arabicName : item?.englishName}
                     </SelectOption.Option>
                   ))}
                 </FormField>
@@ -359,7 +359,7 @@ function AgeCheckEditForm() {
                       }`}
                       value={item?.id}
                     >
-                      {item?.name}
+                      {locale === "ar" ? item?.arabicName : item?.englishName}
                     </SelectOption.Option>
                   ))}
                 </FormField>
@@ -411,7 +411,7 @@ function AgeCheckEditForm() {
                       }`}
                       value={item?.id}
                     >
-                      {item?.name}
+                      {locale === "ar" ? item?.arabicName : item?.englishName}
                     </SelectOption.Option>
                   ))}
                 </FormField>
@@ -452,7 +452,7 @@ function AgeCheckEditForm() {
                       }`}
                       value={item?.id}
                     >
-                      {item?.name}
+                      {locale === "ar" ? item?.arabicName : item?.englishName}
                     </SelectOption.Option>
                   ))}
                 </FormField>

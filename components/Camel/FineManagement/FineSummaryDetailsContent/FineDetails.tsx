@@ -142,7 +142,8 @@ function FineDetails() {
             title={t("common:lab_test_fine_details_card_title")}
             subTitle={false}
           />
-        }>
+        }
+      >
         <FormContainer>
           {fineSummaryDetailsStatus === "loading" ? (
             <FormLoaderTwo />
@@ -251,7 +252,8 @@ function FineDetails() {
                     ? updateData(payload, setErrors, resetForm, setSubmitting)
                     : saveData(payload, setErrors, resetForm, setSubmitting);
                 }
-              }}>
+              }}
+            >
               {({ submitForm, values, isSubmitting, setFieldValue }) => (
                 <Form layout="vertical" autoComplete="off">
                   <Row gutter={[16, 8]}>
@@ -267,14 +269,18 @@ function FineDetails() {
                         label={t("form:fine_payment_label_Category")}
                         placeholder={t(
                           "form:fine_payment_placeholder_Category"
-                        )}>
+                        )}
+                      >
                         {fineCategoryList?.map((item: any, index: any) => (
                           <SelectOption.Option
                             key={`fine-payment-category-list-item-${
                               item?.id + "-" + item?.name + index
                             }`}
-                            value={item?.id}>
-                            {item?.name}
+                            value={item?.id}
+                          >
+                            {locale === "ar"
+                              ? item?.arabicName
+                              : item?.englishName}
                           </SelectOption.Option>
                         ))}
                       </FormField>
@@ -328,12 +334,13 @@ function FineDetails() {
                       <DetailItem>
                         <DetailLabel>
                           {t("form:lab_test_update_label_HoldResult")}
-                        {/* </DetailLabel>
+                          {/* </DetailLabel>
                         <DetailValue> */}
                           <StyledCheckbox
                             style={{
                               margin: 0,
-                            }}>
+                            }}
+                          >
                             <Checkbox
                               checked={values?.HoldResult === "True"}
                               onChange={(e) => {
@@ -342,7 +349,8 @@ function FineDetails() {
                                 } else {
                                   setFieldValue("HoldResult", "False");
                                 }
-                              }}></Checkbox>
+                              }}
+                            ></Checkbox>
                           </StyledCheckbox>
                         </DetailLabel>
                       </DetailItem>
@@ -353,12 +361,13 @@ function FineDetails() {
                       <DetailItem>
                         <DetailLabel>
                           {t("form:lab_test_update_label_IscamelBanned")}
-                        {/* </DetailLabel>
+                          {/* </DetailLabel>
                         <DetailValue> */}
                           <StyledCheckbox
                             style={{
                               margin: 0,
-                            }}>
+                            }}
+                          >
                             <Checkbox
                               checked={values?.IscamelBanned === "True"}
                               onChange={(e) => {
@@ -367,7 +376,8 @@ function FineDetails() {
                                 } else {
                                   setFieldValue("IscamelBanned", "False");
                                 }
-                              }}></Checkbox>
+                              }}
+                            ></Checkbox>
                           </StyledCheckbox>
                         </DetailLabel>
                       </DetailItem>
@@ -376,12 +386,13 @@ function FineDetails() {
                       <DetailItem>
                         <DetailLabel>
                           {t("form:lab_test_update_label_IsOwnerBanned")}
-                        {/* </DetailLabel>
+                          {/* </DetailLabel>
                         <DetailValue> */}
                           <StyledCheckbox
                             style={{
                               margin: 0,
-                            }}>
+                            }}
+                          >
                             <Checkbox
                               checked={values?.IsOwnerBanned === "True"}
                               onChange={(e) => {
@@ -390,7 +401,8 @@ function FineDetails() {
                                 } else {
                                   setFieldValue("IsOwnerBanned", "False");
                                 }
-                              }}></Checkbox>
+                              }}
+                            ></Checkbox>
                           </StyledCheckbox>
                         </DetailLabel>
                       </DetailItem>
@@ -466,14 +478,18 @@ function FineDetails() {
                         allowClear
                         loading={fineReasonListStatus === "loading"}
                         label={t("form:fine_payment_label_Reason")}
-                        placeholder={t("form:fine_payment_placeholder_Reason")}>
+                        placeholder={t("form:fine_payment_placeholder_Reason")}
+                      >
                         {fineReasonList?.map((item: any, index: any) => (
                           <SelectOption.Option
                             key={`fine-payment-category-list-item-${
                               item?.id + "-" + item?.name + index
                             }`}
-                            value={item?.id}>
-                            {item?.name}
+                            value={item?.id}
+                          >
+                            {locale === "ar"
+                              ? item?.arabicName
+                              : item?.englishName}
                           </SelectOption.Option>
                         ))}
                       </FormField>
@@ -501,7 +517,8 @@ function FineDetails() {
                           filled={false}
                           onClick={() => {
                             back();
-                          }}>
+                          }}
+                        >
                           {t("common:button_text_cancel")}
                         </Buttons.Button>
                         {useCreateEditDeleteAccess(
@@ -512,7 +529,8 @@ function FineDetails() {
                             onClick={() => {
                               reload();
                             }}
-                            filled={false}>
+                            filled={false}
+                          >
                             {t("common:button_text_refresh")}
                           </Buttons.Button>
                         ) : null}
@@ -522,7 +540,8 @@ function FineDetails() {
                         ) && fineSummaryDetails?.Team == 3 ? (
                           <Buttons.Button
                             onClick={submitForm}
-                            loading={isSubmitting}>
+                            loading={isSubmitting}
+                          >
                             {t("common:button_text_save")}
                           </Buttons.Button>
                         ) : null}
@@ -544,7 +563,8 @@ function FineDetails() {
         }}
         width={600}
         destroyOnClose={true}
-        maskClosable={false}>
+        maskClosable={false}
+      >
         {localizedStringByCodeStatus === "loading" ? (
           <Skeleton paragraph active />
         ) : (
@@ -555,18 +575,21 @@ function FineDetails() {
               flexDirection: "column",
               justifyContent: "space-between",
               height: "100%",
-            }}>
+            }}
+          >
             <div
               style={{
                 marginBottom: "30px",
                 alignSelf: "flex-start",
-              }}>
+              }}
+            >
               <span
                 style={{
                   fontSize: "12px",
                   fontWeight: "400",
                   color: "#8F8F8F",
-                }}>
+                }}
+              >
                 {localizedStringByCode}
               </span>
             </div>
@@ -576,13 +599,15 @@ function FineDetails() {
                 justifyContent: "flex-end",
                 alignSelf: "flex-end",
                 marginTop: "auto",
-              }}>
+              }}
+            >
               <Space>
                 <Buttons.Button
                   filled={false}
                   onClick={() => {
                     setHoldResultCheckedModalVisible(false);
-                  }}>
+                  }}
+                >
                   {t("common:statuses_text_no")}
                 </Buttons.Button>
                 <Buttons.Button
@@ -601,7 +626,8 @@ function FineDetails() {
                           formikRef?.current?.resetForm,
                           formikRef?.current?.setSubmitting
                         );
-                  }}>
+                  }}
+                >
                   {t("common:statuses_text_yes")}
                 </Buttons.Button>
               </Space>

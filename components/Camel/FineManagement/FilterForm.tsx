@@ -139,11 +139,11 @@ function FilterForm() {
   return (
     <Formik
       initialValues={{
-        referenceNumber: "",
-        microchipNumber:
-          !_.isEmpty(camelFilters) && camelFilters?.microchipNumber
-            ? camelFilters?.microchipNumber
-            : null,
+        // referenceNumber: "",
+        // microchipNumber:
+        //   !_.isEmpty(camelFilters) && camelFilters?.microchipNumber
+        //     ? camelFilters?.microchipNumber
+        //     : null,
         participantId:
           !_.isEmpty(camelFilters) && camelFilters?.participantId
             ? camelFilters?.participantId
@@ -165,8 +165,8 @@ function FilterForm() {
       onSubmit={(data) => {
         const payload = {
           participantId: data?.participantId || "",
-          microchipNumber: data?.microchipNumber || "",
-          referenceNumber: data?.referenceNumber || "",
+          // microchipNumber: data?.microchipNumber || "",
+          // referenceNumber: data?.referenceNumber || "",
           teamId: data?.teamId || "",
           periodFrom: data?.periodFrom
             ? dayjs(data?.periodFrom).format("YYYY-MM-DD")
@@ -270,7 +270,7 @@ function FilterForm() {
                 ))}
               </FormField>
             </Col>
-            <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
+            {/* <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
               <FormField
                 showSearch
                 isSearchable
@@ -316,7 +316,7 @@ function FilterForm() {
                 children={undefined}
                 submitButton={undefined}
               />
-            </Col>
+            </Col> */}
             <Col
               xs={24}
               sm={24}

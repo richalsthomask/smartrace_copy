@@ -126,7 +126,7 @@ function AddEventForm({ setCurrentPage }: { setCurrentPage: any }) {
       initialValues={{
         EventsNameA: eventDetail ? eventDetail?.EventsNameA : "",
         EventsNameE: eventDetail ? eventDetail?.EventsNameE : "",
-        AccountCode: eventDetail ? eventDetail?.AccountCode : "",
+        AccountCode: eventDetail ? eventDetail?.AccountCode : null,
         IsMultiRegistration: eventDetail
           ? eventDetail?.IsMultiRegistration
             ? "1"

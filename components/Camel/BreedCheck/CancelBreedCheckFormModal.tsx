@@ -8,8 +8,10 @@ import { useRouter } from "next/router";
 
 function CancelBreedCheckFormModal({
   selectedAgeBreedCheckId,
+  setFetchDataNow,
 }: {
   selectedAgeBreedCheckId: any;
+  setFetchDataNow: any;
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -31,7 +33,10 @@ function CancelBreedCheckFormModal({
       destroyOnClose={true}
       maskClosable={false}
     >
-      <CancelBreedCheckForm selectedAgeBreedCheckId={selectedAgeBreedCheckId} />
+      <CancelBreedCheckForm
+        selectedAgeBreedCheckId={selectedAgeBreedCheckId}
+        setFetchDataNow={setFetchDataNow}
+      />
     </Modal>
   );
 }

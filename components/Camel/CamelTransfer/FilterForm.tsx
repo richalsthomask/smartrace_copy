@@ -145,15 +145,15 @@ function FilterForm() {
         periodTo: dayjs(),
         transferType: null,
         microchipNumber: "",
-        fromOwnerId: null,
-        toOwnerId: null,
+        // fromOwnerId: null,
+        // toOwnerId: null,
       }}
       onSubmit={(data) => {
         const payload = {
           transferType: data?.transferType || "",
           microchipNumber: data?.microchipNumber || "",
-          fromOwnerId: data?.fromOwnerId || "",
-          toOwnerId: data?.toOwnerId || "",
+          // fromOwnerId: data?.fromOwnerId || "",
+          // toOwnerId: data?.toOwnerId || "",
           periodFrom: data?.periodFrom
             ? dayjs(data?.periodFrom).format("YYYY-MM-DD")
             : "",
@@ -222,7 +222,7 @@ function FilterForm() {
                 ))}
               </FormField>
             </Col>
-            <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
+            {/* <Col xs={24} sm={24} md={12} lg={8} xl={4} xxl={4}>
               <FormField
                 showSearch
                 isSearchable
@@ -291,7 +291,7 @@ function FilterForm() {
                   </SelectOption.Option>
                 ))}
               </FormField>
-            </Col>
+            </Col> */}
             <Col
               xs={24}
               sm={24}

@@ -39,12 +39,13 @@ axiosInstance.interceptors.request.use(
       isAlreadyToastShownForNoInternet = true;
       toast.warning("No active connection. Please check your internet.", {
         position: "top-right",
-        autoClose: 5000,
-        hideProgressBar: false,
+        autoClose: false,
+        hideProgressBar: true,
         closeOnClick: true,
         pauseOnHover: true,
         draggable: true,
         progress: undefined,
+        theme: "colored",
       });
     }
     if (typeof window !== "undefined") {
@@ -96,12 +97,13 @@ axiosInstance.interceptors.response?.use(
       }
       toast.error("Authentication Failed! Redirecting to sign in page.", {
         position: "top-right",
-        autoClose: 3000,
-        hideProgressBar: false,
+        autoClose: false,
+        hideProgressBar: true,
         closeOnClick: true,
         pauseOnHover: true,
         draggable: true,
         progress: undefined,
+        theme: "colored",
       });
 
       return Promise.reject(error?.response?.data);
@@ -116,12 +118,13 @@ axiosInstance.interceptors.response?.use(
       }, 5000);
       toast.error(error?.response?.data?.Message, {
         position: "top-right",
-        autoClose: 3000,
-        hideProgressBar: false,
+        autoClose: false,
+        hideProgressBar: true,
         closeOnClick: true,
         pauseOnHover: true,
         draggable: true,
         progress: undefined,
+        theme: "colored",
       });
     } else if (error?.response?.status === 422 && error?.response?.data) {
       try {
@@ -144,12 +147,13 @@ axiosInstance.interceptors.response?.use(
       }, 5000);
       toast.error(error?.response?.data?.Message, {
         position: "top-right",
-        autoClose: 3000,
-        hideProgressBar: false,
+        autoClose: false,
+        hideProgressBar: true,
         closeOnClick: true,
         pauseOnHover: true,
         draggable: true,
         progress: undefined,
+        theme: "colored",
       });
       return Promise.reject(error?.response?.data);
     } else if (error?.response?.status === 400) {
@@ -164,12 +168,13 @@ axiosInstance.interceptors.response?.use(
       }
       toast.error(error?.response?.data?.Message, {
         position: "top-right",
-        autoClose: 3000,
-        hideProgressBar: false,
+        autoClose: false,
+        hideProgressBar: true,
         closeOnClick: true,
         pauseOnHover: true,
         draggable: true,
         progress: undefined,
+        theme: "colored",
       });
       return Promise.reject(error?.response?.data);
     } else {

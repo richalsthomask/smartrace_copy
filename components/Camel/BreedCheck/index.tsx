@@ -763,6 +763,7 @@ function BreedCheck() {
       </Card> */}
       <CancelBreedCheckFormModal
         selectedAgeBreedCheckId={selectedAgeBreedCheckId}
+        setFetchDataNow={setFetchDataNow}
       />
       <BlockUnblockBreedCheckFormModal
         selectedAgeBreedCheckId={selectedAgeBreedCheckId}

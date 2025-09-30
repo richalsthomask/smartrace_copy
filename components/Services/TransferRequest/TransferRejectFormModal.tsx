@@ -11,8 +11,10 @@ import TransferRejectForm from "./TransferRejectForm";
 
 function TransferRejectFormModal({
   selectedTransferRequestId,
+  fetchData,
 }: {
   selectedTransferRequestId: any;
+  fetchData: any;
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -28,9 +30,11 @@ function TransferRejectFormModal({
       }}
       width={600}
       destroyOnClose={true}
-      maskClosable={false}>
+      maskClosable={false}
+    >
       <TransferRejectForm
         selectedTransferRequestId={selectedTransferRequestId}
+        fetchData={fetchData}
       />
     </Modal>
   );

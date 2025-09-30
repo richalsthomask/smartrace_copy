@@ -442,6 +442,7 @@ function TransferRequestContent({
       />
       <TransferRejectFormModal
         selectedTransferRequestId={selectedTransferRequestId}
+        fetchData={fetchData}
       />
       <TransferRequestConfigurationModal />
     </Fragment>

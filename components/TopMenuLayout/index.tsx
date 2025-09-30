@@ -10,6 +10,7 @@ import useMenu from "../../hooks/useMenu";
 import { getOpenKeys } from "../../lib/utils";
 import { Url } from "next/dist/shared/lib/router/router";
 import Icons from "../Icons";
+import Link from "next/link";
 
 const { Header, Content, Footer } = Layout;
 
@@ -85,8 +86,27 @@ const TopMenu = () => {
         defaultSelectedKeys={["Dashboard"]}
         selectedKeys={[router.pathname]}
         className="custom-topbar-menu"
-        items={menus}
-        onClick={handleMenuClick}
+        items={menus?.map(
+          (val: {
+            key: string;
+            label: string;
+            children: { key: string; label: string }[];
+          }) => ({
+            ...val,
+            label: val.children ? (
+              val.label
+            ) : (
+              <Link href={val.key}>{val.label}</Link>
+            ),
+            children: val.children
+              ? val.children.map((child) => ({
+                  ...child,
+                  label: <Link href={child.key}>{child.label}</Link>,
+                }))
+              : undefined,
+          })
+        )}
+        // onClick={handleMenuClick}
         overflowedIndicator={<Icons.AppsMore />}
         // defaultOpenKeys={getOpenKeys(router.pathname)}
       />

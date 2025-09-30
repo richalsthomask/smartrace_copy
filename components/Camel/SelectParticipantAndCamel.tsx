@@ -42,6 +42,7 @@ import dayjs from "dayjs";
 import Image from "next/image";
 import { toast } from "react-toastify";
 import { useRouter } from "next/router";
+import { createNotification } from "../../store/slices/toastNotificationSlice";
 
 function SelectParticipantAndCamel({ type }: { type: string }) {
   const dispatch = useDispatch();
@@ -258,15 +259,13 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
             !data.periodFrom &&
             !data.periodTo
           ) {
-            toast.error(t("common:validation_at_least_one_input_required"), {
-              position: "top-right",
-              autoClose: 3000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-            });
+            dispatch(
+              createNotification({
+                message: t("common:validation_at_least_one_input_required"),
+                type: "error",
+              })
+            );
+
             return;
           }
           const payload = {
@@ -288,15 +287,19 @@ function SelectParticipantAndCamel({ type }: { type: string }) {
           } else if (type === "selfTrains") {
             const payload = {
               participantId: data?.participantId || "",
-              microchipNumber: data?.microchipNumber || "",
+              camelId:
+                camelsList?.find(
+                  (val: { MicrochipNumber: string }) =>
+                    val.MicrochipNumber == data?.microchipNumber
+                )?.CamelId || "",
               beginIndex: "",
               endIndex: "",
             };
             dispatch(getSelfTrainList(payload) as any);
             dispatch(
               setSelfTrainFilters({
-                participantId: data?.participantId || "",
-                microchipNumber: data?.microchipNumber || "",
+                participantId: payload?.participantId || "",
+                camelId: payload?.camelId || "",
               })
             );
           } else if (type === "qualification") {

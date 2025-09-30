@@ -35,6 +35,7 @@ function TahjeenHoldResults() {
           setCurrentPage={setCurrentPage}
           pageSize={pageSize}
           setPageSize={setPageSize}
+          fetchData={fetchData}
         />
       </Col>
     </Row>

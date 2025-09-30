@@ -378,15 +378,15 @@ function ManageTarsisAppointment({
               </TableBlackText>
             ),
           },
-          {
-            label: t("common:tarsis_appointment_table_column_AdjustedAmount"),
-            value: "AdjustedAmount",
-            cellRender: (cellData: any) => (
-              <TableBlackText noWrap={false}>
-                {cellData.text || "0.00"}
-              </TableBlackText>
-            ),
-          },
+          // {
+          //   label: t("common:tarsis_appointment_table_column_AdjustedAmount"),
+          //   value: "AdjustedAmount",
+          //   cellRender: (cellData: any) => (
+          //     <TableBlackText noWrap={false}>
+          //       {cellData.text || "0.00"}
+          //     </TableBlackText>
+          //   ),
+          // },
           {
             label: t(
               "common:tarsis_appointment_table_column_SourceApplicationString"

@@ -152,10 +152,12 @@ function ParticipantForm() {
             ? participant?.Nation
             : null
           : null,
-        RegistrationDate: participant
+        RegistrationDate: participant?.RegistrationDate
           ? dayjs(participant?.RegistrationDate)
           : null,
-        ExpiryDate: participant ? dayjs(participant?.ExpiryDate) : null,
+        ExpiryDate: participant?.ExpiryDate
+          ? dayjs(participant?.ExpiryDate)
+          : null,
         Remarks: participant ? participant?.Remarks : "",
         IsTaligUser: participant ? participant?.IsTaligUser : false,
         TaligNeckNumber: participant ? participant?.TaligNeckNumber : "",

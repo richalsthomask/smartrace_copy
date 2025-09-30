@@ -213,6 +213,7 @@ function BannedParticipantForm() {
               ParticipantId: participant?.Id,
               PeriodFrom: dayjs(data?.PeriodFrom).format("DD/MM/YYYY"),
               PeriodTo: dayjs(data?.PeriodTo).format("DD/MM/YYYY"),
+              BanTransactionType: 1,
             };
             saveData(payload, setErrors, resetForm, setSubmitting);
           }}

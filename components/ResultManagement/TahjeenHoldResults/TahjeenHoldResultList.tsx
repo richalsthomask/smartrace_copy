@@ -37,11 +37,13 @@ function TahjeenHoldResultList({
   setCurrentPage,
   pageSize,
   setPageSize,
+  fetchData,
 }: {
   currentPage: number;
   setCurrentPage: any;
   pageSize: number;
   setPageSize: any;
+  fetchData: any;
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -59,6 +61,7 @@ function TahjeenHoldResultList({
       claimTahjeenHoldResult({ RaceResultId: id }) as any
     );
     if (claimTahjeenHoldResult.fulfilled.match(resultAction)) {
+      fetchData();
       dispatch(
         createNotification({
           message: t("common:tahjeen_hold_result_claim_success"),
@@ -72,6 +75,7 @@ function TahjeenHoldResultList({
       validateTahjeenHoldResult({ RaceResultId: id }) as any
     );
     if (validateTahjeenHoldResult.fulfilled.match(resultAction)) {
+      fetchData();
       dispatch(
         createNotification({
           message: t("common:tahjeen_hold_result_validate_success"),
@@ -482,6 +486,7 @@ function TahjeenHoldResultList({
       </Card> */}
       <CancelTahjeenHoldResultFormModal
         cancelTahjeenHoldResult={cancelTahjeenHoldResult}
+        fetchData={fetchData}
       />
     </Fragment>
   );

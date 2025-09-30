@@ -10,11 +10,14 @@ import Buttons from "../../Buttons";
 import { formModalToggler } from "../../../store/slices/commonSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import { colors } from "../../../lib/constants";
+import { cancelTahjeenHoldResult } from "../../../store/slices/tahjeenHoldResultSlice";
 
 function CancelTahjeenHoldResultForm({
-  cancelTahjeenHoldResult,
+  cancelTahjeenHoldResultState,
+  fetchData,
 }: {
-  cancelTahjeenHoldResult: any;
+  cancelTahjeenHoldResultState: any;
+  fetchData: any;
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -42,6 +45,7 @@ function CancelTahjeenHoldResultForm({
         })
       );
       dispatch(formModalToggler(false));
+      fetchData();
     } else {
       setErrors(resultAction?.payload);
     }
@@ -51,12 +55,13 @@ function CancelTahjeenHoldResultForm({
     <Formik
       initialValues={{
         Comment: "Cancelled due to Tahjeen failed",
-        RaceResultId: cancelTahjeenHoldResult,
+        RaceResultId: cancelTahjeenHoldResultState,
       }}
       //   validationSchema={ageBreedCheckCancelSchema}
       onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
         saveData(data, setErrors, resetForm, setSubmitting);
-      }}>
+      }}
+    >
       {({ submitForm, isSubmitting }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -67,7 +72,8 @@ function CancelTahjeenHoldResultForm({
                   fontSize: "16px",
                   fontWeight: "bold",
                   color: colors.GREYOFDARKNESS,
-                }}>
+                }}
+              >
                 {t("common:tahjeen_hold_result_cancel_confirm_text")}
               </p>
             </Col>
@@ -92,7 +98,8 @@ function CancelTahjeenHoldResultForm({
                   filled={false}
                   onClick={() => {
                     dispatch(formModalToggler(false));
-                  }}>
+                  }}
+                >
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>

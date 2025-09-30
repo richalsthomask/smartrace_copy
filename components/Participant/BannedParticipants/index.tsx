@@ -163,7 +163,7 @@ function BannedParticipants() {
             label: t("common:participant_table_column_ParticipantNumber"),
             value: "DisplayParticipantNumber",
             cellRender: (cellData: any) => (
-              <TableYellowText>{cellData.text}</TableYellowText>
+              <TableYellowText>{cellData?.text}</TableYellowText>
             ),
           },
           {
@@ -386,7 +386,7 @@ function BannedParticipants() {
         )}
       </Card> */}
       <BannedParticipantFormModal />
-      <BannedParticipantEditFormModal />
+      <BannedParticipantEditFormModal fetchData={fetchData} />
     </Fragment>
   );
 }

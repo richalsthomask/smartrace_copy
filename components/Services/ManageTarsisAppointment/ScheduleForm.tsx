@@ -163,6 +163,7 @@ function ScheduleForm({
       onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
         const payload = {
           ...data,
+          LocationId: data.LocationId ? Number(data.LocationId) : null,
           ScheduleDate: dayjs(data?.ScheduleDate).format("YYYY-MM-DD"),
           StartTime: dayjs(data?.StartTime).format("HH:mm:ss"),
           EndTime: dayjs(data?.EndTime).format("HH:mm:ss"),
@@ -171,7 +172,8 @@ function ScheduleForm({
         tarsisSchedule
           ? updateData(payload, setErrors, resetForm, setSubmitting)
           : saveData(payload, setErrors, resetForm, setSubmitting);
-      }}>
+      }}
+    >
       {({
         submitForm,
         resetForm,
@@ -191,13 +193,15 @@ function ScheduleForm({
                 optionFilterProp="children"
                 label={t("form:tarsis_schedule_label_LocationId")}
                 loading={tarsisLocationListFetchingStatus === "loading"}
-                placeholder={t("form:tarsis_schedule_placeholder_LocationId")}>
+                placeholder={t("form:tarsis_schedule_placeholder_LocationId")}
+              >
                 {tarsisLocationList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`tarsis-location-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}>
+                    value={item?.id}
+                  >
                     {item?.name}
                   </SelectOption.Option>
                 ))}
@@ -279,8 +283,9 @@ function ScheduleForm({
                           age?.id,
                         ]);
                       }
-                    }}>
-                    {age?.name}
+                    }}
+                  >
+                    {locale === "ar" ? age?.arabicName : age?.englishName}
                   </Buttons.Button>
                 ))}
               </ScheduleFormCamelAgeButtonContainer>
@@ -295,7 +300,8 @@ function ScheduleForm({
                   onClick={() => {
                     dispatch(formModalTwoToggler(false));
                     dispatch(resetTarsisSchedule());
-                  }}>
+                  }}
+                >
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>

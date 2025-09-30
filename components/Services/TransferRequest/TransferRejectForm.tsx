@@ -20,8 +20,10 @@ import { colors } from "../../../lib/constants";
 
 function TransferRejectForm({
   selectedTransferRequestId,
+  fetchData,
 }: {
   selectedTransferRequestId: any;
+  fetchData: any;
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -59,6 +61,7 @@ function TransferRejectForm({
         })
       );
       dispatch(formModalElevenToggler(false));
+      fetchData();
     } else {
       setErrors(resultAction?.payload);
     }
@@ -79,7 +82,8 @@ function TransferRejectForm({
           resetForm,
           setSubmitting
         );
-      }}>
+      }}
+    >
       {({ submitForm, isSubmitting }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -89,7 +93,8 @@ function TransferRejectForm({
                   margin: 0,
                   fontSize: "14px",
                   color: colors.BLACK,
-                }}>
+                }}
+              >
                 {localizedStringByCode ||
                   t("common:transfer_request_reject_confirm_text")}
               </p>
@@ -108,13 +113,15 @@ function TransferRejectForm({
                 )}
                 placeholder={t(
                   "form:transfer_request_verification_placeholder_VerifyRejectRasonId"
-                )}>
+                )}
+              >
                 {verifyRejectReasonList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`events-for-race-list-item-${
                       item?.ReasonId + "-" + item?.ReasonDescription + index
                     }`}
-                    value={item?.ReasonId}>
+                    value={item?.ReasonId}
+                  >
                     {item?.ReasonDescription}
                   </SelectOption.Option>
                 ))}
@@ -141,7 +148,8 @@ function TransferRejectForm({
                   filled={false}
                   onClick={() => {
                     dispatch(formModalElevenToggler(false));
-                  }}>
+                  }}
+                >
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>

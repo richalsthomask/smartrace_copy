@@ -159,6 +159,10 @@ a {
   border: 1px solid #a7d590;
 }
 
+.Toastify__toast-body {
+  font-weight: 400 !important; /* normal weight */
+}
+
 .loading-screen {
   position: absolute;
   top: 0;

@@ -66,7 +66,7 @@ export const createBanParticipant = createAsyncThunk(
   async (data: any, { dispatch, rejectWithValue }) => {
     try {
       const response = await axiosInstance.post(
-        "Participants/createBanParticipant",
+        "Participants/createBanTransaction",
         data
       );
       if (response?.data?.success) {

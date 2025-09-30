@@ -37,8 +37,7 @@ function EditAgeCheck() {
     ageBreedCheckDetails,
     ageBreedCheckDetailsFetchingStatus,
     ageBreedCheckInProgressResults,
-    ageBreedCheckAppointmentEnabled
-
+    ageBreedCheckAppointmentEnabled,
   } = useSelector((state) => state.ageBreedCheck);
 
   useEffect(() => {
@@ -108,7 +107,8 @@ function EditAgeCheck() {
             filled={false}
             onClick={() => {
               router.back();
-            }}>
+            }}
+          >
             {t("common:button_text_back")}
           </Buttons.Button>
         }

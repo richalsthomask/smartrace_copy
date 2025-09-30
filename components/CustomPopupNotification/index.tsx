@@ -36,6 +36,7 @@ function CustomPopNotification() {
           draggable: true,
           progress: undefined,
           transition: slide,
+          theme: "colored",
         });
         dispatch(updateNotification(notification.id));
       });

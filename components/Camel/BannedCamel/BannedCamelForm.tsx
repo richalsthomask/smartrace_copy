@@ -206,6 +206,7 @@ function BannedCamelForm() {
           onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
             const payload = {
               ...data,
+              BanTransactionType: 2,
               CamelId: camel?.Id,
               PeriodFrom: dayjs(data?.PeriodFrom).format("YYYY-MM-DD"),
               PeriodTo: dayjs(data?.PeriodTo).format("YYYY-MM-DD"),

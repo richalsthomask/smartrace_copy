@@ -177,7 +177,8 @@ function BannedCamelEditForm() {
                 PeriodTo: dayjs(data?.PeriodTo).format("YYYY-MM-DD"),
               };
               updateData(payload, setErrors, resetForm, setSubmitting);
-            }}>
+            }}
+          >
             {({
               submitForm,
               resetForm,
@@ -214,7 +215,8 @@ function BannedCamelEditForm() {
                       )}
                       placeholder={t(
                         "common:select_participant_and_camel_placeholder_camel"
-                      )}>
+                      )}
+                    >
                       {camelsList?.map((item: any, index: any) => (
                         <SelectOption.Option
                           key={`camel-list-item-${
@@ -224,7 +226,8 @@ function BannedCamelEditForm() {
                             "-" +
                             index
                           }`}
-                          value={item?.CamelId}>
+                          value={item?.CamelId}
+                        >
                           {item?.MicrochipNumber + " - " + item?.CamelName}
                         </SelectOption.Option>
                       ))}
@@ -331,17 +334,19 @@ function BannedCamelEditForm() {
                       allowClear
                       loading={banTransactionReasonListStatus === "loading"}
                       label={t("form:banned_camel_label_BanReason")}
-                      placeholder={t(
-                        "form:banned_camel_placeholder_BanReason"
-                      )}>
+                      placeholder={t("form:banned_camel_placeholder_BanReason")}
+                    >
                       {banTransactionReasonList?.map(
                         (item: any, index: any) => (
                           <SelectOption.Option
                             key={`camel-gender-list-item-${
                               item?.id + "-" + item?.name + index
                             }`}
-                            value={item?.id}>
-                            {item?.name}
+                            value={item?.id}
+                          >
+                            {locale === "ar"
+                              ? item?.arabicName
+                              : item?.englishName}
                           </SelectOption.Option>
                         )
                       )}
@@ -370,12 +375,14 @@ function BannedCamelEditForm() {
                           dispatch(formModalTwoToggler(false));
                           dispatch(resetCamel());
                           dispatch(resetCamelSearchList({}));
-                        }}>
+                        }}
+                      >
                         {t("common:button_text_cancel")}
                       </Buttons.Button>
                       <Buttons.Button
                         onClick={submitForm}
-                        loading={isSubmitting}>
+                        loading={isSubmitting}
+                      >
                         {t("common:button_text_save")}
                       </Buttons.Button>
                     </Space>

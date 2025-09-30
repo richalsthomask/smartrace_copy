@@ -8,8 +8,10 @@ import CancelTahjeenHoldResultForm from "./CancelTahjeenHoldResultForm";
 
 function CancelTahjeenHoldResultFormModal({
   cancelTahjeenHoldResult,
+  fetchData,
 }: {
   cancelTahjeenHoldResult: any;
+  fetchData: any;
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -25,9 +27,11 @@ function CancelTahjeenHoldResultFormModal({
       }}
       width={900}
       destroyOnClose={true}
-      maskClosable={false}>
+      maskClosable={false}
+    >
       <CancelTahjeenHoldResultForm
-        cancelTahjeenHoldResult={cancelTahjeenHoldResult}
+        cancelTahjeenHoldResultState={cancelTahjeenHoldResult}
+        fetchData={fetchData}
       />
     </Modal>
   );

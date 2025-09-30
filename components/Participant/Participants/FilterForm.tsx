@@ -18,6 +18,7 @@ import {
 import { debounce } from "lodash";
 import { toast } from "react-toastify";
 import * as Yup from "yup";
+import { createNotification } from "../../../store/slices/toastNotificationSlice";
 
 function FilterForm() {
   const dispatch = useDispatch();
@@ -89,7 +90,12 @@ function FilterForm() {
       }}
       onSubmit={(data) => {
         if (!data?.participantId) {
-          toast.error(t("participant_required"));
+          dispatch(
+            createNotification({
+              message: t("participant_required"),
+              type: "error",
+            })
+          );
           return;
         }
         const payload = {

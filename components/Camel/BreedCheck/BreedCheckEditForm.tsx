@@ -43,7 +43,11 @@ function BreedCheckEditForm() {
     ageBreedCheckStatusList,
   } = useSelector((state: any) => state.common);
 
-  const { ageBreedCheckDetails, ageBreedCheckDetailsFetchingStatus, ageBreedCheckClosed } = useSelector((state: any) => state.ageBreedCheck);
+  const {
+    ageBreedCheckDetails,
+    ageBreedCheckDetailsFetchingStatus,
+    ageBreedCheckClosed,
+  } = useSelector((state: any) => state.ageBreedCheck);
 
   const ageCheckSchema = Yup.object().shape({
     TrackId: Yup.string().required(() =>
@@ -89,7 +93,8 @@ function BreedCheckEditForm() {
             fontSize: "26px",
             fontWeight: 400,
             margin: 0,
-          }}>
+          }}
+        >
           {t("common:breed_check_details_title", {
             applicationNo: ageBreedCheckDetails?.ApplicationNo,
           })}
@@ -125,7 +130,8 @@ function BreedCheckEditForm() {
           };
           delete payload?.InitialDecisionBreedCheck;
           updateData(payload, setErrors, resetForm, setSubmitting);
-        }}>
+        }}
+      >
         {({
           submitForm,
           resetForm,
@@ -252,7 +258,8 @@ function BreedCheckEditForm() {
                       } else {
                         setFieldValue("IsBlocked", "False");
                       }
-                    }}>
+                    }}
+                  >
                     {t("form:age_check_label_IsBlocked")}
                   </Checkbox>
                 </StyledCheckbox>
@@ -269,14 +276,16 @@ function BreedCheckEditForm() {
                   allowClear
                   loading={raceTrackListStatus === "loading"}
                   label={t("form:age_check_label_TrackId")}
-                  placeholder={t("form:age_check_placeholder_TrackId")}>
+                  placeholder={t("form:age_check_placeholder_TrackId")}
+                >
                   {raceTrackList?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`race-track-list-item-${
                         item?.id + "-" + item?.name + index
                       }`}
-                      value={item?.id}>
-                      {item?.name}
+                      value={item?.id}
+                    >
+                      {locale === "ar" ? item?.arabicName : item?.englishName}
                     </SelectOption.Option>
                   ))}
                 </FormField>
@@ -292,7 +301,8 @@ function BreedCheckEditForm() {
                       } else {
                         setFieldValue("HoldResult", "False");
                       }
-                    }}>
+                    }}
+                  >
                     {t("form:age_check_label_HoldResult")}
                   </Checkbox>
                 </StyledCheckbox>
@@ -337,14 +347,16 @@ function BreedCheckEditForm() {
                   label={t("form:age_check_label_InitialDecisionAgeCheck")}
                   placeholder={t(
                     "form:age_check_placeholder_InitialDecisionAgeCheck"
-                  )}>
+                  )}
+                >
                   {breedCheckDecisionTypes?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`age-check-decision-type-list-item-${
                         item?.id + "-" + item?.name + index
                       }`}
-                      value={item?.id}>
-                      {item?.name}
+                      value={item?.id}
+                    >
+                      {locale === "ar" ? item?.arabicName : item?.englishName}
                     </SelectOption.Option>
                   ))}
                 </FormField>
@@ -387,14 +399,16 @@ function BreedCheckEditForm() {
                   label={t("form:age_check_label_FinalDecisionAgeCheck")}
                   placeholder={t(
                     "form:age_check_placeholder_FinalDecisionAgeCheck"
-                  )}>
+                  )}
+                >
                   {breedCheckDecisionTypes?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`age-check-decision-type-list-item-${
                         item?.id + "-" + item?.name + index
                       }`}
-                      value={item?.id}>
-                      {item?.name}
+                      value={item?.id}
+                    >
+                      {locale === "ar" ? item?.arabicName : item?.englishName}
                     </SelectOption.Option>
                   ))}
                 </FormField>
@@ -426,14 +440,16 @@ function BreedCheckEditForm() {
                     ageBreedCheckClosed
                     // ageBreedCheckDetails?.Status == 3 ||
                     // ageBreedCheckDetails?.Status == 4
-                  }>
+                  }
+                >
                   {ageBreedCheckStatusList?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`age-breed-check-status-list-item-${
                         item?.id + "-" + item?.name + index
                       }`}
-                      value={item?.id}>
-                      {item?.name}
+                      value={item?.id}
+                    >
+                      {locale === "ar" ? item?.arabicName : item?.englishName}
                     </SelectOption.Option>
                   ))}
                 </FormField>
@@ -448,7 +464,8 @@ function BreedCheckEditForm() {
                       filled={false}
                       onClick={() => {
                         back();
-                      }}>
+                      }}
+                    >
                       {t("common:button_text_cancel")}
                     </Buttons.Button>
                     {ageBreedCheckDetails?.Status == 3 ||
@@ -456,7 +473,8 @@ function BreedCheckEditForm() {
                       <Buttons.Button
                         disabled={ageBreedCheckClosed}
                         onClick={submitForm}
-                        loading={isSubmitting}>
+                        loading={isSubmitting}
+                      >
                         {t("common:button_text_save")}
                       </Buttons.Button>
                     )}

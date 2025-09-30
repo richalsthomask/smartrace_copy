@@ -23,11 +23,13 @@ import {
 } from "../../../store/slices/eventsSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import * as Yup from "yup";
+import { useRouter } from "next/router";
 function RoundTemplateEditForm({
   selectedTemplateId,
 }: {
   selectedTemplateId: any;
 }) {
+  const { locale } = useRouter();
   const { t } = useTranslation();
   const dispatch = useDispatch();
 
@@ -126,7 +128,8 @@ function RoundTemplateEditForm({
           Id: templateDetails?.Id,
         };
         updateData(payload, setErrors, resetForm, setSubmitting);
-      }}>
+      }}
+    >
       {({ submitForm, isSubmitting, setFieldValue, values, errors }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -176,16 +179,16 @@ function RoundTemplateEditForm({
                 optionFilterProp="children"
                 loading={camelCategoryListStatus === "loading"}
                 label={t("form:round_template_edit_label_Category")}
-                placeholder={t(
-                  "form:round_template_edit_placeholder_Category"
-                )}>
+                placeholder={t("form:round_template_edit_placeholder_Category")}
+              >
                 {camelCategoryList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-category-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}>
-                    {item?.name}
+                    value={item?.id}
+                  >
+                    {locale === "ar" ? item?.arabicName : item?.englishName}
                   </SelectOption.Option>
                 ))}
               </FormField>
@@ -200,14 +203,16 @@ function RoundTemplateEditForm({
                 optionFilterProp="children"
                 loading={camelGenderListStatus === "loading"}
                 label={t("form:round_template_edit_label_Gender")}
-                placeholder={t("form:round_template_edit_placeholder_Gender")}>
+                placeholder={t("form:round_template_edit_placeholder_Gender")}
+              >
                 {camelGenderList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-gender-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}>
-                    {item?.name}
+                    value={item?.id}
+                  >
+                    {locale === "ar" ? item?.arabicName : item?.englishName}
                   </SelectOption.Option>
                 ))}
               </FormField>
@@ -224,7 +229,8 @@ function RoundTemplateEditForm({
                     } else {
                       setFieldValue("IsSelfTrained", 0);
                     }
-                  }}>
+                  }}
+                >
                   {t("form:round_template_edit_label_IsSelfTrained")}
                 </Checkbox>
               </StyledCheckbox>
@@ -239,7 +245,8 @@ function RoundTemplateEditForm({
                     } else {
                       setFieldValue("IsLocalCamel", 0);
                     }
-                  }}>
+                  }}
+                >
                   {t("form:round_template_edit_label_IsLocalCamel")}
                 </Checkbox>
               </StyledCheckbox>
@@ -254,7 +261,8 @@ function RoundTemplateEditForm({
                     } else {
                       setFieldValue("IsPublicOnly", 0);
                     }
-                  }}>
+                  }}
+                >
                   {t("form:round_template_edit_label_IsPublicOnly")}
                 </Checkbox>
               </StyledCheckbox>
@@ -268,7 +276,8 @@ function RoundTemplateEditForm({
                   filled={false}
                   onClick={() => {
                     dispatch(formModalTwoToggler(false));
-                  }}>
+                  }}
+                >
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>
