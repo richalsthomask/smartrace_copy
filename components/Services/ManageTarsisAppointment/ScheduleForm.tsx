@@ -35,6 +35,16 @@ function ScheduleForm({
   const tarsisScheduleSchema = Yup.object().shape({
     ScheduleDate: Yup.string()
       .required(() => t("validation:tarsis_schedule_ScheduleDate_required"))
+      .test(
+        "is-future-date",
+        () => t("common:past_dates_not_allowed"),
+        function (value) {
+          if (!value) return false;
+          const selectedDate = dayjs(value);
+          const today = dayjs().startOf("day");
+          return selectedDate.isAfter(today) || selectedDate.isSame(today);
+        }
+      )
       .nullable(),
     LocationId: Yup.string().required(() =>
       t("validation:tarsis_schedule_LocationId_required")

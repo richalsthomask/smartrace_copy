@@ -484,6 +484,7 @@
   "no_tarsis_appointments": "لم يتم العثور على مواعيد الترصيص",
   "tarsis_manage_schedule_new_schedule_created_successfully": "تم إضافة موعد بنجاح!",
   "tarsis_manage_schedule_modal_title_new_schedule": "إضافة موعد جديد",
+  "tarsis_manage_schedule_modal_title_update_schedule": "تحديث الجدول الزمني",
   "tarsis_update_location_modal_title_update_location": "تحديث الموقع",
   "tarsis_manage_schedule_table_column_AllowedLocationString": "الميدان",
   "tarsis_update_location_updated_successfully": "تم تحديث موقع الترصيص بنجاح",
@@ -1100,5 +1101,7 @@
   "select_banned_date_to": "حدد التاريخ المحظور ل",
   "username": "اسم",
   "placeholder_username": "أدخل اسم المستخدم'",
-  "Import": "يستورد"
+  "Import": "يستورد",
+  "no_participant_tarsis_locations": "لم يتم العثور على مواقع المشاركين في Tarsees",
+  "past_dates_not_allowed": "التواريخ الماضية غير مسموح بها"
 }

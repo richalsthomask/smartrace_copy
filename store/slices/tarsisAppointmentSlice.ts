@@ -745,7 +745,7 @@ const tarsisAppointmentSlice = createSlice({
           state.participantTarsisLocationsFetchingStatus = "succeeded";
           if (action.payload) {
             state.participantTarsisLocations =
-              action.payload.data.TarsisLocations || [];
+              action.payload.data.ResultData || [];
             state.TotalRecords = action.payload.data.TotalRecord || 10;
             state.message = action.payload.message;
           }

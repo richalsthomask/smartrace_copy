@@ -187,7 +187,8 @@ function UpdateLocationForm() {
               participantId: data?.participantId,
             }) as any
           );
-        }}>
+        }}
+      >
         {({
           submitForm,
           resetForm,
@@ -218,13 +219,15 @@ function UpdateLocationForm() {
                   )}
                   placeholder={t(
                     "common:select_participant_and_camel_placeholder_participant"
-                  )}>
+                  )}
+                >
                   {participantsList?.map((item: any, index: any) => (
                     <SelectOption.Option
                       key={`participant-list-item-${
                         item?.ParticipantId + "-" + index
                       }`}
-                      value={item?.ParticipantId}>
+                      value={item?.ParticipantId}
+                    >
                       {item?.CountryOfRegistrationCode +
                         " - " +
                         item?.ParticipantNumber +
@@ -254,7 +257,8 @@ function UpdateLocationForm() {
                             age?.id,
                           ]);
                         }
-                      }}>
+                      }}
+                    >
                       {age?.name}
                     </Buttons.Button>
                   ))}
@@ -268,7 +272,8 @@ function UpdateLocationForm() {
                     filled={false}
                     onClick={() => {
                       dispatch(formModalThreeToggler(false));
-                    }}>
+                    }}
+                  >
                     {t("common:button_text_cancel")}
                   </Buttons.Button>
                   <Buttons.Button
@@ -287,7 +292,8 @@ function UpdateLocationForm() {
                         setSubmitting
                       );
                     }}
-                    loading={isSubmitting}>
+                    loading={isSubmitting}
+                  >
                     {t("common:button_text_save")}
                   </Buttons.Button>
                 </Space>

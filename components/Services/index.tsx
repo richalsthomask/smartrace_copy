@@ -163,7 +163,7 @@ function ServicesTabList() {
 
   useEffect(() => {
     if (activeTabKey === 1) {
-      dispatch(getTarsisDashBoard({}) as any);
+      // dispatch(getTarsisDashBoard({}) as any);
     } else if (activeTabKey === 2) {
       dispatch(getProofingDashBoard({}) as any);
     } else if (activeTabKey === 3) {

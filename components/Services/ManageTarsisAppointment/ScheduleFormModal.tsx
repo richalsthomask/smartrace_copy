@@ -20,6 +20,9 @@ function ScheduleFormModal({
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { formModalTwoVisible } = useSelector((state: any) => state.common);
+  const { tarsisSchedule } = useSelector(
+    (state: any) => state.tarsisAppointment
+  );
 
   useEffect(() => {
     dispatch(getTarsisLocations({}) as any);
@@ -28,7 +31,11 @@ function ScheduleFormModal({
 
   return (
     <Modal
-      title={t("common:tarsis_manage_schedule_modal_title_new_schedule")}
+      title={
+        tarsisSchedule
+          ? t("common:tarsis_manage_schedule_modal_title_update_schedule")
+          : t("common:tarsis_manage_schedule_modal_title_new_schedule")
+      }
       footer={false}
       open={formModalTwoVisible}
       onCancel={() => {

@@ -502,6 +502,7 @@
   "no_tarsis_appointments": "No Tarsees Appointments Found",
   "tarsis_manage_schedule_new_schedule_created_successfully": "New Schedule Created Successfully",
   "tarsis_manage_schedule_modal_title_new_schedule": "New Schedule",
+  "tarsis_manage_schedule_modal_title_update_schedule": "Update Schedule",
   "tarsis_update_location_modal_title_update_location": "Update Location",
   "tarsis_manage_schedule_table_column_AllowedLocationString": "Tracks",
   "tarsis_update_location_updated_successfully": "Tarsis Location Updated Successfully",
@@ -1115,5 +1116,7 @@
   "banned_date_to": "Banned Date To",
   "select_banned_date_from": "Select banned date from",
   "select_banned_date_to": "Select banned date to",
-  "Import": "Import"
+  "Import": "Import",
+  "no_participant_tarsis_locations": "No Participant Tarsees Locations Found",
+  "past_dates_not_allowed": "Past dates are not allowed"
 }

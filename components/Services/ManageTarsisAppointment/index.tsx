@@ -481,7 +481,7 @@ function ManageTarsisAppointment({
             allowFiltering: false,
             cellRender: (cellData: any) => (
               <Fragment>
-                {useCreateEditDeleteAccess(
+                {/* {useCreateEditDeleteAccess(
                   _.trimStart("SupportServices/ManageTarsisAppointment", "/"),
                   "Edit"
                 ) &&
@@ -501,7 +501,7 @@ function ManageTarsisAppointment({
                       <Icons.SkippedAppointment />
                     </Buttons.Ghost>
                   </Tooltip>
-                ) : null}
+                ) : null} */}
                 {useCreateEditDeleteAccess(
                   _.trimStart("SupportServices/ManageTarsisAppointment", "/"),
                   "Edit"
