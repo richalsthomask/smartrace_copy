@@ -69,7 +69,7 @@
   "age_check_FinalDecisionAgeCheck_required": "نوع القرار مطلوب",
   "age_check_ContactNo_required": "الاتصال غير مطلوب",
   "age_check_ContactNo_type": "يجب أن يكون رقم الاتصال رقماً",
-  "age_check_decision_mode_required": "نوع القرار مطلوب",
+  "age_check_decision_mode_required": "وضع القرار مطلوب",
 
   "__comment_event": "الفعالية",
   "events_EventsNameA_required": "اسم الفعالية عربي مطلوب",
@@ -163,6 +163,7 @@
   "participant_RegistrationPlace_required": "مكان التسجيل مطلوب",
 
   "__comment_document_upload": "Document Upload",
+  "document_upload_Doc_required": "الوثيقة مطلوبة",
   "document_upload_DocType_required": "نوع الوثيقة مطلوب",
   "document_upload_DocumentName_required": "اسم الوثيقة مطلوب",
 
@@ -181,6 +182,7 @@
 
   "__comment_news_management": "News Management",
   "news_management_NewsTitle_required": "عنوان الخبر مطلوب",
-  "news_management_NewsDescription_required": "وصف الخبر مطلوب"
+  "news_management_NewsDescription_required": "وصف الخبر مطلوب",
 
+  "transfer_request_reject_completed_successfully": "رفض السبب المطلوب"
 }

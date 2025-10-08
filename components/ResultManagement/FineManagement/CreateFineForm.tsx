@@ -30,6 +30,7 @@ import { createFine, getFineList } from "../../../store/slices/fineSlice";
 import { createNotification } from "../../../store/slices/toastNotificationSlice";
 import { StyledCheckbox } from "../../Camel/AgeCheck/style";
 import { debounce } from "lodash";
+import * as Yup from "yup";
 
 function CreateFineForm() {
   const dispatch = useDispatch();
@@ -54,6 +55,21 @@ function CreateFineForm() {
     fineReasonList,
     fineReasonListStatus,
   } = useSelector((state: any) => state.common);
+
+  const createFineSchema = Yup.object().shape({
+    participantId: Yup.string().required(() =>
+      t("validation:search_camel_ParticipantId_required")
+    ),
+    Category: Yup.string().required(() =>
+      t("validation:fine_summary_Category_required")
+    ),
+    FineAmount: Yup.number()
+      .required(() => t("validation:races_FineAmount_required"))
+      .typeError(() => t("validation:races_FineAmount_type")),
+    Reason: Yup.string().required(() =>
+      t("validation:fine_summary_Reason_required")
+    ),
+  });
 
   const handleParticipantPopupScroll = async (
     e: React.UIEvent<HTMLDivElement>
@@ -198,12 +214,19 @@ function CreateFineForm() {
         ParticipantId: null,
       }}
       enableReinitialize
+      validationSchema={createFineSchema}
       onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
         const payload = {
           ...data,
-          AppointmentDate: dayjs(data.AppointmentDate).format("YYYY-MM-DD"),
-          BanPeriodFrom: dayjs(data.BanPeriodFrom).format("YYYY-MM-DD"),
-          BanPeriodTo: dayjs(data.BanPeriodTo).format("YYYY-MM-DD"),
+          AppointmentDate: data.AppointmentDate
+            ? dayjs(data.AppointmentDate).format("YYYY-MM-DD")
+            : null,
+          BanPeriodFrom: data.BanPeriodFrom
+            ? dayjs(data.BanPeriodFrom).format("YYYY-MM-DD")
+            : null,
+          BanPeriodTo: data.BanPeriodTo
+            ? dayjs(data.BanPeriodTo).format("YYYY-MM-DD")
+            : null,
           LabResultId: "",
         };
         saveData(payload, setErrors, resetForm, setSubmitting);
@@ -218,7 +241,7 @@ function CreateFineForm() {
                 isSearchable
                 allowClear
                 name="participantId"
-                validateStatus={false}
+                // validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
@@ -277,7 +300,7 @@ function CreateFineForm() {
               <FormField
                 showSearch
                 name="Category"
-                validateStatus={false}
+                // validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"
@@ -302,7 +325,7 @@ function CreateFineForm() {
               <FormField
                 showSearch
                 name="Reason"
-                validateStatus={false}
+                // validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"

@@ -21,6 +21,7 @@ import {
   getVerifyRejectReason,
 } from "../../../store/slices/transferRequestSlice";
 import {
+  documentViewerToggler,
   formModalElevenToggler,
   formModalSevenToggler,
   formModalSixToggler,
@@ -37,6 +38,7 @@ import { TableBlackText } from "../../Titles";
 import Tooltip from "../../CustomTooltip";
 import { Space } from "antd";
 import Icons from "../../Icons";
+import DocumentViewer from "../../DocumentViewer";
 
 function TransferRequestContent({
   currentPage,
@@ -136,6 +138,11 @@ function TransferRequestContent({
   const handleTableChange = (pagination: any, filters: any, sorter: any) => {
     setCurrentPage(pagination.current);
     setPageSize(pagination.pageSize);
+  };
+
+  const handleDocumentViewerClick = (id: any) => {
+    setSelectedTransferRequestId(id);
+    dispatch(documentViewerToggler(true));
   };
 
   const paginationConfig = {
@@ -283,7 +290,13 @@ function TransferRequestContent({
                   placement="top"
                   title={t("common:table_tooltip_explore")}
                 >
-                  <Icons.ImportDark />
+                  <Buttons.Ghost
+                    onClick={() =>
+                      handleDocumentViewerClick(cellData?.data?.Id)
+                    }
+                  >
+                    <Icons.ImportDark />
+                  </Buttons.Ghost>
                 </Tooltip>
               </Space>
             ),
@@ -445,6 +458,7 @@ function TransferRequestContent({
         fetchData={fetchData}
       />
       <TransferRequestConfigurationModal />
+      <DocumentViewer keyValue={selectedTransferRequestId} docSource="CTR" />
     </Fragment>
   );
 }

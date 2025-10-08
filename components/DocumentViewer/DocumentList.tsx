@@ -10,6 +10,7 @@ import { ITEMS_PER_PAGE } from "../../lib/constants";
 import {
   deleteDocument,
   getDocumentList,
+  getDocumentSource,
 } from "../../store/slices/documentSlice";
 import { createNotification } from "../../store/slices/toastNotificationSlice";
 import axiosInstance from "../../apis";
@@ -56,6 +57,7 @@ function DocumentList({
   }, [currentPage, pageSize]);
 
   const fetchData = () => {
+    // dispatch(getDocumentSource({}) as any);
     // Calculate the beginIndex and endIndex based on the current page and pageSize
     const beginIndex = (currentPage - 1) * pageSize;
     const endIndex = currentPage * pageSize - 1;
@@ -87,10 +89,12 @@ function DocumentList({
     setDocumentDownloadError(null);
     setDocumentDownloadingLoader(true);
     setDownloadingDocumentId(record?.Id);
+
     try {
       const response = await axiosInstance.post("Document/downloadDocument", {
         Id: record?.Id,
       });
+
       if (
         response?.status === 200 &&
         response?.data?.success &&
@@ -98,37 +102,45 @@ function DocumentList({
         !response?.data?.isInMaintenence &&
         response?.data?.data
       ) {
-        const base64Str = response?.data?.data || "";
+        const base64Str = response?.data?.data?.Base64StringContent || "";
         const decodedData = atob(base64Str);
         const byteNumbers = new Array(decodedData.length);
         for (let i = 0; i < decodedData.length; i++) {
           byteNumbers[i] = decodedData.charCodeAt(i);
         }
         const byteArray = new Uint8Array(byteNumbers);
-        const blob = new Blob([byteArray], {
-          type: `application/${record?.FileExtension}`,
-        });
 
+        const extension = record?.FileExtension?.replace(".", "").toLowerCase();
+        const mimeTypeMap: Record<string, string> = {
+          png: "image/png",
+          jpg: "image/jpeg",
+          jpeg: "image/jpeg",
+          gif: "image/gif",
+          pdf: "application/pdf",
+          doc: "application/msword",
+          docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          xls: "application/vnd.ms-excel",
+          xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          txt: "text/plain",
+        };
+        const mimeType = mimeTypeMap[extension] || "application/octet-stream";
+
+        const blob = new Blob([byteArray], { type: mimeType });
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `${record?.DocumentName}.${record?.FileExtension}`;
+        a.download = `${record?.DocumentName}${record?.FileExtension}`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         window.URL.revokeObjectURL(url);
+
         setDocumentDownloadingLoader(false);
-      } else if (
-        response?.status === 200 &&
-        !response?.data?.success &&
-        response?.data?.isVersionOK &&
-        !response?.data?.isInMaintenence &&
-        !response?.data?.data
-      ) {
+      } else {
         setDocumentDownloadingLoader(false);
         setDocumentDownloadError(response?.data?.message);
       }
-    } catch (error: any) {
+    } catch (error) {
       setDocumentDownloadError(t(`common:document_download_error`));
     }
   };

@@ -42,6 +42,9 @@ function BannedParticipantEditForm({ fetchData }: { fetchData: () => void }) {
   );
 
   const bannedCamelSchema = Yup.object().shape({
+    BanReason: Yup.string().required(() =>
+      t("validation:banned_camel_BanReason_required")
+    ),
     PeriodFrom: Yup.string().required(() =>
       t("validation:banned_camel_PeriodFrom_required")
     ),
@@ -188,7 +191,7 @@ function BannedParticipantEditForm({ fetchData }: { fetchData: () => void }) {
                   <FormField
                     showSearch
                     name="BanReason"
-                    validateStatus={false}
+                    // validateStatus={false}
                     submitButton={undefined}
                     component={Inputs.Select}
                     optionFilterProp="children"

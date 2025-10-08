@@ -26,6 +26,7 @@ import {
   getCamelListForRegistration,
   quickRegisterRace,
   registerRace,
+  resetCamelListForRegistration,
 } from "../../../store/slices/raceRegistrationSlice";
 import _, { debounce } from "lodash";
 import * as Yup from "yup";
@@ -49,6 +50,9 @@ function QuickRegistrationForm({ selectedRoundId }: { selectedRoundId: any }) {
     // CamelName: Yup.string().required(() =>
     //   t("validation:quick_registration_CamelName_required")
     // ),
+    participantId: Yup.string().required(() =>
+      t("validation:search_camel_ParticipantId_required")
+    ),
     CamelId: Yup.string().required(() =>
       t("validation:quick_registration_CamelId_required")
     ),
@@ -160,8 +164,16 @@ function QuickRegistrationForm({ selectedRoundId }: { selectedRoundId: any }) {
           RoundId: selectedRoundId,
         };
         saveData(payload, setErrors, resetForm, setSubmitting);
-      }}>
-      {({ submitForm, resetForm, setFieldValue, isSubmitting, values }) => (
+      }}
+    >
+      {({
+        submitForm,
+        resetForm,
+        setFieldValue,
+        isSubmitting,
+        values,
+        errors,
+      }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
             <Col xs={24} sm={24} md={24} lg={24} xl={24} xxl={24}>
@@ -172,34 +184,40 @@ function QuickRegistrationForm({ selectedRoundId }: { selectedRoundId: any }) {
                     isSearchable
                     allowClear
                     name="participantId"
-                    validateStatus={false}
+                    // validateStatus={false}
                     submitButton={undefined}
                     component={Inputs.Select}
                     optionFilterProp="children"
                     onSearch={handleParticipantSearch}
                     onPopupScroll={handleParticipantPopupScroll}
                     onSearchClick={handleParticipantSearchClick}
-                    onClear={() => dispatch(resetParticipantSearchList({}))}
+                    onClear={() => {
+                      dispatch(resetCamelListForRegistration());
+                      setFieldValue("CamelId", null);
+                    }}
                     loading={participantListStatus === "loading"}
-                    onSelect={(value: any) =>
+                    onSelect={(value: any) => {
+                      setFieldValue("CamelId", null);
                       dispatch(
                         getCamelListForRegistration({
                           participantId: value,
                           roundId: selectedRoundId,
                           asTrainer: values?.IsTrainer ? "True" : "False",
                         }) as any
-                      )
-                    }
+                      );
+                    }}
                     label={t("form:race_quick_registration_label_participant")}
                     placeholder={t(
                       "form:race_quick_registration_placeholder_participant"
-                    )}>
+                    )}
+                  >
                     {participantsList?.map((item: any, index: any) => (
                       <SelectOption.Option
                         key={`participant-list-item-${
                           item?.ParticipantId + "-" + index
                         }`}
-                        value={item?.ParticipantId}>
+                        value={item?.ParticipantId}
+                      >
                         {item?.CountryOfRegistrationCode +
                           " - " +
                           item?.ParticipantNumber +
@@ -216,11 +234,13 @@ function QuickRegistrationForm({ selectedRoundId }: { selectedRoundId: any }) {
                     alignItems: "center",
                     justifyContent: "flex-start",
                     marginTop: "10px",
-                  }}>
+                  }}
+                >
                   <StyledCheckbox
                     style={{
                       marginTop: "10px",
-                    }}>
+                    }}
+                  >
                     <Checkbox
                       checked={values?.IsTrainer}
                       onChange={(e) => {
@@ -229,7 +249,8 @@ function QuickRegistrationForm({ selectedRoundId }: { selectedRoundId: any }) {
                         } else {
                           setFieldValue("IsTrainer", false);
                         }
-                      }}>
+                      }}
+                    >
                       {t(
                         "common:new_race_registration_is_trainer_label_IsTrainer"
                       )}
@@ -249,13 +270,15 @@ function QuickRegistrationForm({ selectedRoundId }: { selectedRoundId: any }) {
                 label={t("form:race_quick_registration_label_camelId")}
                 placeholder={t(
                   "form:race_quick_registration_placeholder_camelId"
-                )}>
+                )}
+              >
                 {camelListForRegistration?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`camel-gender-list-item-${
                       item?.Camel?.Id + "-" + item?.CamelDisplayName + index
                     }`}
-                    value={item?.Camel?.Id}>
+                    value={item?.Camel?.Id}
+                  >
                     {item?.Camel?.CamelDisplayName}
                   </SelectOption.Option>
                 ))}
@@ -303,7 +326,8 @@ function QuickRegistrationForm({ selectedRoundId }: { selectedRoundId: any }) {
                   onClick={() => {
                     dispatch(formModalToggler(false));
                     dispatch(resetParticipantSearchList({}));
-                  }}>
+                  }}
+                >
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>

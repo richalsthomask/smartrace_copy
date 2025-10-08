@@ -60,6 +60,12 @@ function CreateFineForm() {
   } = useSelector((state: any) => state.common);
 
   const fineSummarySchema = Yup.object().shape({
+    ParticipantId: Yup.string().required(() =>
+      t("validation:search_camel_ParticipantId_required")
+    ),
+    CamelId: Yup.number().required(() =>
+      t("validation:trophy_qualification_CamelId_required")
+    ),
     Category: Yup.string().required(() =>
       t("validation:fine_summary_Category_required")
     ),
@@ -235,7 +241,7 @@ function CreateFineForm() {
                 isSearchable
                 allowClear
                 name="ParticipantId"
-                validateStatus={false}
+                // validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"

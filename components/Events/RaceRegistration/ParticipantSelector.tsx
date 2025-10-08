@@ -191,8 +191,8 @@ function ParticipantSelector({
               sm={24}
               md={6}
               lg={6}
-              xl={4}
-              xxl={4}
+              xl={12}
+              xxl={12}
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -206,8 +206,8 @@ function ParticipantSelector({
                   alignItems: "center",
                 }}
               >
-                <p>{t("common:new_race_registration_label_reg_country")}</p>
-                <p>
+                <p>{t("common:new_race_registration_label_reg_country")} </p>
+                <p style={{ marginLeft: "5px" }}>
                   {
                     _.find(
                       participantsList,

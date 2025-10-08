@@ -25,6 +25,7 @@ function FinePaymentForm() {
   const router = useRouter();
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const locale = router?.locale;
 
   const [paidAmountExceededModalVisible, setPaidAmountExceededModalVisible] =
     useState(false);
@@ -55,9 +56,11 @@ function FinePaymentForm() {
     PayType: Yup.string().required(() =>
       t("validation:fine_payment_PayType_required")
     ),
-    MobileNumber: Yup.number()
+    MobileNumber: Yup.string()
       .nullable()
-      .typeError(() => t("validation:fine_payment_MobileNumber_type")),
+      .matches(/^[0-9+\-\s()]*$/, () =>
+        t("validation:fine_payment_MobileNumber_type")
+      ),
     PaidAmount: Yup.number()
       .required(() => t("validation:fine_payment_PaidAmount_required"))
       .typeError(() => t("validation:fine_payment_PaidAmount_type")),
@@ -129,7 +132,8 @@ function FinePaymentForm() {
         } else {
           saveData(payload, setErrors, resetForm, setSubmitting);
         }
-      }}>
+      }}
+    >
       {({ submitForm, isSubmitting }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -143,14 +147,16 @@ function FinePaymentForm() {
                 allowClear
                 loading={finePaymentCategoryListStatus === "loading"}
                 label={t("form:fine_payment_label_PayCategory")}
-                placeholder={t("form:fine_payment_placeholder_PayCategory")}>
+                placeholder={t("form:fine_payment_placeholder_PayCategory")}
+              >
                 {finePaymentCategoryList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`fine-payment-category-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}>
-                    {item?.name}
+                    value={item?.id}
+                  >
+                    {locale === "ar" ? item?.arabicName : item?.englishName}
                   </SelectOption.Option>
                 ))}
               </FormField>
@@ -165,14 +171,16 @@ function FinePaymentForm() {
                 allowClear
                 loading={finePaymentTypeListStatus === "loading"}
                 label={t("form:fine_payment_label_PayType")}
-                placeholder={t("form:fine_payment_placeholder_PayType")}>
+                placeholder={t("form:fine_payment_placeholder_PayType")}
+              >
                 {finePaymentTypeList?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`fine-payment-type-list-item-${
                       item?.id + "-" + item?.name + index
                     }`}
-                    value={item?.id}>
-                    {item?.name}
+                    value={item?.id}
+                  >
+                    {locale === "ar" ? item?.arabicName : item?.englishName}
                   </SelectOption.Option>
                 ))}
               </FormField>
@@ -250,7 +258,8 @@ function FinePaymentForm() {
                   filled={false}
                   onClick={() => {
                     dispatch(formModalTwoToggler(false));
-                  }}>
+                  }}
+                >
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>

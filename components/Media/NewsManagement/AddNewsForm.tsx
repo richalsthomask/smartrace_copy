@@ -32,7 +32,7 @@ function AddNewsForm() {
   }, [dispatch]);
 
   useEffect(() => {
-    if (selectedNews) {
+    if (selectedNews?.EventId) {
       dispatch(
         getRaceListByEvent({ eventId: selectedNews?.EventId || "" }) as any
       );
@@ -137,7 +137,8 @@ function AddNewsForm() {
           : saveData(payload, setErrors, resetForm, setSubmitting);
       }}
       enableReinitialize={selectedNews}
-      validationSchema={validationSchema}>
+      validationSchema={validationSchema}
+    >
       {({ submitForm, resetForm, setFieldValue, values, isSubmitting }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -157,13 +158,15 @@ function AddNewsForm() {
                 onSelect={(value: any) => {
                   dispatch(getRaceListByEvent({ eventId: value }) as any);
                   setFieldValue("RaceId", null);
-                }}>
+                }}
+              >
                 {eventListForRace?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`events-for-race-list-item-${
                       item?.Id + "-" + item?.EventsNameA + index
                     }`}
-                    value={item?.Id}>
+                    value={item?.Id}
+                  >
                     {locale === "ar" ? item?.EventsNameA : item?.EventsNameE}
                   </SelectOption.Option>
                 ))}
@@ -181,13 +184,15 @@ function AddNewsForm() {
                 label={t("form:registration_summary_filter_label_Race")}
                 placeholder={t(
                   "form:registration_summary_filter_placeholder_Race"
-                )}>
+                )}
+              >
                 {raceListByEvent?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`races-for-race-result-list-item-${
                       item?.Id + "-" + item?.RaceNameA + index
                     }`}
-                    value={item?.Id}>
+                    value={item?.Id}
+                  >
                     {item?.RaceDisplayName}
                   </SelectOption.Option>
                 ))}
@@ -227,7 +232,8 @@ function AddNewsForm() {
                   filled={false}
                   onClick={() => {
                     dispatch(formModalToggler(false));
-                  }}>
+                  }}
+                >
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>

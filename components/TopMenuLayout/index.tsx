@@ -27,7 +27,8 @@ function TopMenuLayout({ children }: { children: React.ReactNode }) {
             height: 76,
             display: "flex",
             alignItems: "center",
-            width: "100vw",
+            width: "100%",
+            minWidth: "600px",
           }}
         >
           <div className="logo-vertical">

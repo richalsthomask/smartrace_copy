@@ -95,7 +95,7 @@
   "age_check_FinalDecisionAgeCheck_required": "Decision type required",
   "age_check_ContactNo_required": "Contact no required",
   "age_check_ContactNo_type": "Contact no must be number",
-  "age_check_decision_mode_required": "Decision type required",
+  "age_check_decision_mode_required": "Decision mode required",
 
   "__comment_event": "Event",
   "events_EventsNameA_required": "Events Name Arabic Required",
@@ -162,6 +162,7 @@
   "fine_payment_MobileNumber_type": "Mobile number must be a number",
 
   "__comment_document_upload": "Document Upload",
+  "document_upload_Doc_required": "Document is required",
   "document_upload_DocType_required": "Document type required",
   "document_upload_DocumentName_required": "Document name required",
 
@@ -181,7 +182,7 @@
 
   "__comment_news_management": "News Management",
   "news_management_NewsTitle_required": "News title required",
-  "news_management_NewsDescription_required": "News description required"
+  "news_management_NewsDescription_required": "News description required",
 
-
+  "transfer_request_VerifyRejectRasonId_required": "Reject reason required"
 }

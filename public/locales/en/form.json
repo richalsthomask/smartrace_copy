@@ -76,7 +76,6 @@
   "search_camel_label_TrainerBanned": "Trainer Banned",
 
   "__comment_self_training": "Self Training",
-  
 
   "__comment_qualification": "Qualification",
   "qualification_label_EventId": "Event",
@@ -207,7 +206,9 @@
   "age_check_label_TrackId": "Track",
   "age_check_placeholder_TrackId": "Select track",
   "age_check_label_DecisionType": "Decision Type",
+  "age_check_label_DecisionMode": "Decision Mode",
   "age_check_placeholder_DecisionType": "Select decision type",
+  "age_check_placeholder_DecisionMode": "Select decision mode",
   "age_check_label_AppointmentRequired": "Appointment Required",
   "age_check_label_IsBlocked": "Is Blocked",
   "age_check_label_HoldResult": "Hold Result",
@@ -291,7 +292,7 @@
   "__comment_round": "Round",
   "rounds_label_RoundNameA": "Round Name (Arabic)",
   "rounds_label_RoundNameE": "Round Name (English)",
-  "rounds_label_SerailNumber": "Serail Number",
+  "rounds_label_SerailNumber": "Serial Number",
   "rounds_label_Category": "Camel Category",
   "rounds_label_Gender": "Gender",
   "rounds_label_IsSelfTrained": "Is Self Trained",
@@ -486,6 +487,4 @@
   "__comment_tahjeen_hold_result": "Tahjeen holder result",
   "tahjeen_hold_result_cancel_label_Comment": "Comments",
   "tahjeen_hold_result_cancel_placeholder_Comment": "Enter comments"
-
-
 }

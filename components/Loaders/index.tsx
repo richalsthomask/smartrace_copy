@@ -14,7 +14,7 @@ export const FormLoader = () => (
   <Row
     gutter={[16, 16]}
     style={{
-      width: "98%",
+      width: "100%",
       marginLeft: "1%",
       marginRight: "1%",
       marginTop: "1%",

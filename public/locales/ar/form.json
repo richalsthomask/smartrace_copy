@@ -76,7 +76,7 @@
   "search_camel_label_TrainerBanned": "حظر المضمر",
 
   "__comment_self_training": "الإنتاج",
-  
+
   "__comment_qualification": "التاأهيل",
   "qualification_label_EventId": "الفعالية",
   "qualification_placeholder_EventId": "الختر الفعالية",
@@ -207,7 +207,9 @@
   "age_check_label_TrackId": "الميدان",
   "age_check_placeholder_TrackId": "ادخل الميدان",
   "age_check_label_DecisionType": "نوع القرار",
+  "age_check_label_DecisionMode": "وضع القرار",
   "age_check_placeholder_DecisionType": "اختر نوع القرار",
+  "age_check_placeholder_DecisionMode": "حدد وضع القرار",
   "age_check_label_AppointmentRequired": "طلب تحديد موعد",
   "age_check_label_IsBlocked": "حظر المطية",
   "age_check_label_HoldResult": "إيقاف الجوائز",
@@ -483,6 +485,4 @@
   "__comment_tahjeen_hold_result": "Tahjeen holder result",
   "tahjeen_hold_result_cancel_label_Comment": "التعليقات",
   "tahjeen_hold_result_cancel_placeholder_Comment": "أدخل التعليقات"
-
-
 }

@@ -411,8 +411,8 @@ function BreedCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                     optionFilterProp="children"
                     // allowClear
                     loading={breedCheckDecisionTypeStatus === "loading"}
-                    label={t("form:age_check_label_DecisionType")}
-                    placeholder={t("form:age_check_placeholder_DecisionType")}
+                    label={t("form:age_check_label_DecisionMode")}
+                    placeholder={t("form:age_check_placeholder_DecisionMode")}
                   >
                     {decisionModes?.map((item: any, index: any) => (
                       <SelectOption.Option

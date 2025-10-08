@@ -103,9 +103,9 @@ function SearchCamelForm() {
     MicrochipNumber: Yup.string()
       .typeError(() => t("validation:search_camel_MicrochipNumber_type"))
       .nullable(),
-    // ParticipantId: Yup.string().required(() =>
-    //   t("validation:search_camel_ParticipantId_required")
-    // ),
+    ParticipantId: Yup.string().required(() =>
+      t("validation:search_camel_ParticipantId_required")
+    ),
     // TrainerId: Yup.string().required(() =>
     //   t("validation:search_camel_TrainerId_required")
     // ),

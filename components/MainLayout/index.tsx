@@ -36,7 +36,7 @@ function MainLayout({ children }: { children: React.ReactNode }) {
   }, [router]);
 
   return (
-    <Layout style={{ minHeight: "100vh" }}>
+    <Layout style={{ minHeight: "100vh", minWidth: "600px" }}>
       <CustomPopNotification />
       <TopMenuLayout children={children} />
       {/* {renderMenuLayout} */}

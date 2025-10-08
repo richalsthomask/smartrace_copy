@@ -115,9 +115,10 @@ function RoundTemplateSelecter({
           {useCreateEditDeleteAccess(
             _.trimStart(router.pathname, "/"),
             "Delete"
-          ) ? (
+          ) && selectedTemplateId ? (
             <Buttons.Button
               filled={false}
+              disabled={!selectedTemplateId}
               onClick={() => {
                 if (selectedTemplateId) handleTemplateDelete();
               }}

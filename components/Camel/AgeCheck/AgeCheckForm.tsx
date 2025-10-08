@@ -413,8 +413,8 @@ function AgeCheckForm({ setCurrentPage }: { setCurrentPage: any }) {
                     optionFilterProp="children"
                     // allowClear
                     loading={ageCheckDecisionTypeStatus === "loading"}
-                    label={t("form:age_check_label_DecisionType")}
-                    placeholder={t("form:age_check_placeholder_DecisionType")}
+                    label={t("form:age_check_label_DecisionMode")}
+                    placeholder={t("form:age_check_placeholder_DecisionMode")}
                   >
                     {/* <SelectOption.Option
                       key={`age-check-decision-mode-type-list-item-0-d-select}`}

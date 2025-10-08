@@ -35,9 +35,9 @@ function TransferRejectForm({
   );
 
   const transferVerificationSchema = Yup.object().shape({
-    Remarks: Yup.string()
-      .required(() => t("validation:transfer_request_Remarks_required"))
-      .nullable(),
+    VerifyRejectRasonId: Yup.number().required(() =>
+      t("validation:transfer_request_VerifyRejectRasonId_required")
+    ),
   });
 
   const saveData = async (
@@ -103,7 +103,7 @@ function TransferRejectForm({
               <FormField
                 showSearch
                 name="VerifyRejectRasonId"
-                validateStatus={false}
+                // validateStatus={false}
                 submitButton={undefined}
                 component={Inputs.Select}
                 optionFilterProp="children"

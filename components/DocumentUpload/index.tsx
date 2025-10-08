@@ -22,6 +22,7 @@ import {
 } from "./style";
 import Icons from "../Icons";
 import _ from "lodash";
+import { useRouter } from "next/router";
 
 function DocumentUpload({
   keyValue,
@@ -32,6 +33,7 @@ function DocumentUpload({
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const { locale } = useRouter();
 
   const [file, setFile] = useState<any>();
   const [imagePreview, setImagePreview] = useState<any>("");
@@ -39,16 +41,16 @@ function DocumentUpload({
   const [name, setName] = useState<string>();
   const [size, setSize] = useState<string>();
 
-  useEffect(() => {
-    dispatch(getDocumentType({}) as any);
-  }, [dispatch]);
-
   const { documentUploadFormVisible } = useSelector(
     (state: any) => state.common
   );
   const { documentTypeList, documentTypeListStatus } = useSelector(
     (state: any) => state.document
   );
+
+  useEffect(() => {
+    if (documentUploadFormVisible) dispatch(getDocumentType({}) as any);
+  }, [dispatch, documentUploadFormVisible]);
 
   const finePaymentSchema = Yup.object().shape({
     DocumentName: Yup.string()
@@ -171,10 +173,20 @@ function DocumentUpload({
         }}
         validationSchema={finePaymentSchema}
         onSubmit={(data, { setErrors, resetForm, setSubmitting }) => {
+          if (!base64) {
+            dispatch(
+              createNotification({
+                message: t("validation:document_upload_Doc_required"),
+                type: "error",
+              })
+            );
+            setSubmitting(false);
+            return;
+          }
           const payload = {
             ...data,
-            Id: "",
-            FileByteStream: base64,
+            Id: 0,
+            Base64StringContent: base64,
             fileSize: size,
             FileExtension:
               "." + name?.slice(((name?.lastIndexOf(".") - 1) >>> 0) + 2),
@@ -199,12 +211,13 @@ function DocumentUpload({
                   label={t("form:document_upload_label_DocType")}
                   placeholder={t("form:document_upload_placeholder_DocType")}
                 >
+                  {console.log(documentTypeList, docSource)}
                   {_.filter(documentTypeList, (item) =>
                     docSource === "AGC" ||
                     docSource === "BRC" ||
                     docSource === "CTQ" ||
                     docSource === "LBT"
-                      ? item.name === "Other"
+                      ? item.code === "Other"
                       : item
                   )?.map((item: any, index: any) => (
                     <SelectOption.Option
@@ -213,7 +226,7 @@ function DocumentUpload({
                       }`}
                       value={item?.id}
                     >
-                      {item?.name}
+                      {locale === "ar" ? item?.arabicName : item?.englishName}
                     </SelectOption.Option>
                   ))}
                 </FormField>

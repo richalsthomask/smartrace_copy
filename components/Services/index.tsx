@@ -129,7 +129,7 @@ function ServicesTabList() {
           }) as any
         );
       }
-    } else if (activeTabKey === 3) {
+    } else if (activeTabKey === 3 || activeTabKey === 5) {
       setCurrentPageForTransfer(1);
       if (selectedTransferName) {
         dispatch(
@@ -163,10 +163,10 @@ function ServicesTabList() {
 
   useEffect(() => {
     if (activeTabKey === 1) {
-      // dispatch(getTarsisDashBoard({}) as any);
+      dispatch(getTarsisDashBoard({}) as any);
     } else if (activeTabKey === 2) {
       dispatch(getProofingDashBoard({}) as any);
-    } else if (activeTabKey === 3) {
+    } else if (activeTabKey === 3 || activeTabKey === 5) {
       dispatch(getTransferDashBoard({}) as any);
     } else if (activeTabKey === 4) {
       dispatch(getRenewalDashBoard({}) as any);
@@ -247,7 +247,16 @@ function ServicesTabList() {
                 {t("common:Import")}
               </TabTitle>
             ),
-            children: <div></div>,
+            children: (
+              <TransferRequestContent
+                currentPage={currentPageForTransfer}
+                setCurrentPage={setCurrentPageForTransfer}
+                pageSize={pageSizeForTransfer}
+                setPageSize={setPageSizeForTransfer}
+                selectedTransferName={selectedTransferName}
+                setSelectedTransferName={setSelectedTransferName}
+              />
+            ),
           },
           {
             key: 4,

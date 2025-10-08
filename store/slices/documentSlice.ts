@@ -7,6 +7,8 @@ import _ from "lodash";
 export interface DocumentState {
   documentTypeList: any[];
   documentTypeListStatus: string;
+  documentSourceList: any[];
+  documentSourceListStatus: string;
   documentList: any[];
   documentListStatus: string;
   TotalRecords: number;
@@ -17,6 +19,8 @@ export interface DocumentState {
 const initialState: DocumentState = {
   documentTypeList: [],
   documentTypeListStatus: "idle",
+  documentSourceList: [],
+  documentSourceListStatus: "idle",
   documentList: [],
   documentListStatus: "idle",
   TotalRecords: 1,
@@ -28,6 +32,16 @@ export const getDocumentList = createAsyncThunk(
   "document/getDocumentList",
   async (params: any) => {
     const response = await axiosInstance.get("Document/getDocumentList", {
+      params,
+    });
+    return response?.data;
+  }
+);
+
+export const getDocumentSource = createAsyncThunk(
+  "document/getDocumentSource",
+  async (params: any) => {
+    const response = await axiosInstance.get("Document/getDocumentSource", {
       params,
     });
     return response?.data;
@@ -127,6 +141,23 @@ const documentSlice = createSlice({
       )
       .addCase(getDocumentList.rejected, (state) => {
         state.documentListStatus = "failed";
+      })
+      .addCase(getDocumentSource.pending, (state) => {
+        state.documentSourceListStatus = "loading";
+        state.message = null;
+      })
+      .addCase(
+        getDocumentSource.fulfilled,
+        (state, action: PayloadAction<any, any, any>) => {
+          state.documentSourceListStatus = "succeeded";
+          if (action.payload.data) {
+            state.documentSourceList = action?.payload?.data || [];
+          }
+          state.message = action.payload.message;
+        }
+      )
+      .addCase(getDocumentSource.rejected, (state) => {
+        state.documentSourceListStatus = "failed";
       })
       .addCase(getDocumentType.pending, (state) => {
         state.documentTypeListStatus = "loading";

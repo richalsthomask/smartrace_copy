@@ -71,12 +71,21 @@ function AddRaceForm({
       .typeError(() => t("validation:races_FineAmount_type")),
     NumberOfWinners: Yup.number()
       .nullable()
+      .transform((value, originalValue) =>
+        originalValue === "" ? null : value
+      )
       .typeError(() => t("validation:races_NumberOfWinners_type")),
     NeckNumberStart: Yup.number()
       .nullable()
+      .transform((value, originalValue) =>
+        originalValue === "" ? null : value
+      )
       .typeError(() => t("validation:races_NeckNumberStart_type")),
     MinimumRequiredRegistartion: Yup.number()
       .nullable()
+      .transform((value, originalValue) =>
+        originalValue === "" ? null : value
+      )
       .typeError(() => t("validation:races_MinimumRequiredRegistartion_type")),
     TrackId: Yup.string().required(() =>
       t("validation:races_TrackId_required")
@@ -165,7 +174,7 @@ function AddRaceForm({
         NeckNumberStart: raceDetail ? raceDetail?.NeckNumberStart : "",
         MinimumRequiredRegistartion: raceDetail
           ? raceDetail?.MinimumRequiredRegistartion
-          : "",
+          : 0,
         FineAmount: raceDetail ? raceDetail?.FineAmount : "",
         Distance: raceDetail ? raceDetail?.Distance : "",
       }}

@@ -104,7 +104,8 @@ function PaymentDetails() {
               <Buttons.Button
                 onClick={() => {
                   dispatch(formModalTwoToggler(true));
-                }}>
+                }}
+              >
                 {t("common:btn_text_new_fine_payment")}
               </Buttons.Button>
             ) : null}
@@ -112,7 +113,8 @@ function PaymentDetails() {
               {t("common:btn_text_generate_payment_link")}
             </Buttons.Button>
           </Space>
-        }>
+        }
+      >
         {fineSummaryDetailsStatus === "loading" ? (
           <TableLoader />
         ) : fineSummaryDetails?.PaymentDetails?.length < 1 ? (

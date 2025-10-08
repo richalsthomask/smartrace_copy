@@ -61,22 +61,23 @@ function AddVideoForm() {
     VideoDecsription: Yup.string().required(() =>
       t("validation:trophy_qualification_VideoDecsription_required")
     ),
-    RaceId: Yup.number().test({
-      name: "required",
-      test: function (value) {
-        const eventId = this.resolve(Yup.ref("EventId")) as number | null;
-        return eventId !== null ? value !== undefined : true;
-      },
-      message: () => t("validation:trophy_qualification_RaceId_required"),
-    }),
-    RoundId: Yup.number().test({
-      name: "required",
-      test: function (value) {
-        const raceId = this.resolve(Yup.ref("RaceId")) as number | null;
-        return raceId !== null ? value !== undefined : true;
-      },
-      message: () => t("validation:trophy_qualification_RoundId_required"),
-    }),
+    RaceId: Yup.number()
+      .typeError(() => t("validation:trophy_qualification_RaceId_required"))
+      .required(() => t("validation:trophy_qualification_RaceId_required"))
+      .test(
+        "non-null",
+        () => t("validation:trophy_qualification_RaceId_required"),
+        (value) => value !== null && value !== undefined
+      ),
+
+    RoundId: Yup.number()
+      .typeError(() => t("validation:trophy_qualification_RoundId_required"))
+      .required(() => t("validation:trophy_qualification_RoundId_required"))
+      .test(
+        "non-null",
+        () => t("validation:trophy_qualification_RoundId_required"),
+        (value) => value !== null && value !== undefined
+      ),
   });
 
   const saveData = async (
@@ -176,7 +177,8 @@ function AddVideoForm() {
           ? updateData(payload, setErrors, resetForm, setSubmitting)
           : saveData(payload, setErrors, resetForm, setSubmitting);
       }}
-      enableReinitialize={selectedVideo}>
+      enableReinitialize={selectedVideo}
+    >
       {({ submitForm, resetForm, setFieldValue, values, isSubmitting }) => (
         <Form layout="vertical" autoComplete="off">
           <Row gutter={[16, 8]}>
@@ -195,13 +197,15 @@ function AddVideoForm() {
                 onSelect={(value: any) => {
                   dispatch(getRaceListByEvent({ eventId: value }) as any);
                   setFieldValue("RaceId", null);
-                }}>
+                }}
+              >
                 {eventListForRace?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`events-for-race-list-item-${
                       item?.Id + "-" + item?.EventsNameA + index
                     }`}
-                    value={item?.Id}>
+                    value={item?.Id}
+                  >
                     {locale === "ar" ? item?.EventsNameA : item?.EventsNameE}
                   </SelectOption.Option>
                 ))}
@@ -222,13 +226,15 @@ function AddVideoForm() {
                 onSelect={(value: any) => {
                   dispatch(getRoundListByRace({ raceId: value }) as any);
                   setFieldValue("RoundId", null);
-                }}>
+                }}
+              >
                 {raceListByEvent?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`races-for-race-result-list-item-${
                       item?.Id + "-" + item?.RaceNameA + index
                     }`}
-                    value={item?.Id}>
+                    value={item?.Id}
+                  >
                     {item?.RaceDisplayName}
                   </SelectOption.Option>
                 ))}
@@ -245,13 +251,15 @@ function AddVideoForm() {
                 label={t("form:registration_summary_filter_label_Round")}
                 placeholder={t(
                   "form:registration_summary_filter_placeholder_Round"
-                )}>
+                )}
+              >
                 {roundListByRace?.map((item: any, index: any) => (
                   <SelectOption.Option
                     key={`rounds-for-race-list-item-${
                       item?.Id + "-" + item?.RoundNameA + index
                     }`}
-                    value={item?.IdLong}>
+                    value={item?.IdLong}
+                  >
                     {locale === "ar" ? item?.RoundNameA : item?.RoundNameE}
                   </SelectOption.Option>
                 ))}
@@ -322,7 +330,8 @@ function AddVideoForm() {
                   onClick={() => {
                     dispatch(formModalToggler(false));
                     dispatch(setSelectedVideo(null));
-                  }}>
+                  }}
+                >
                   {t("common:button_text_cancel")}
                 </Buttons.Button>
                 <Buttons.Button onClick={submitForm} loading={isSubmitting}>
