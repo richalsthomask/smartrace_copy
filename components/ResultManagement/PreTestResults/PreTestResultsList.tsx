@@ -89,20 +89,20 @@ function PreTestResultsList({
   useEffect(() => {
     setFetchDataNow(true);
     if (typeof window !== "undefined") {
-      const pageGoToDetails = sessionStorage.getItem("page_go_to_details");
+      const pageGoToDetails = localStorage.getItem("page_go_to_details");
       if (pageGoToDetails === "true") {
-        const tempFilter = sessionStorage.getItem("pre_test_result_filter");
-        const tempParticipantList = sessionStorage.getItem(
+        const tempFilter = localStorage.getItem("pre_test_result_filter");
+        const tempParticipantList = localStorage.getItem(
           "participants_filtered_list"
         );
-        const tempCamelList = sessionStorage.getItem("camels_filtered_list");
-        const tempEventListForRace = sessionStorage.getItem(
+        const tempCamelList = localStorage.getItem("camels_filtered_list");
+        const tempEventListForRace = localStorage.getItem(
           "events_list_for_race_filtered_list"
         );
-        const tempRaceListByEvent = sessionStorage.getItem(
+        const tempRaceListByEvent = localStorage.getItem(
           "race_list_by_event_filtered_list"
         );
-        const tempRoundListByRace = sessionStorage.getItem(
+        const tempRoundListByRace = localStorage.getItem(
           "round_list_by_race_filtered_list"
         );
         if (typeof tempParticipantList === "string") {
@@ -130,31 +130,28 @@ function PreTestResultsList({
           dispatch(setFilters(fil));
         }
 
-        sessionStorage.removeItem("page_go_to_details");
+        localStorage.removeItem("page_go_to_details");
       }
     }
   }, []);
 
   useEffect(() => {
     if (!_.isEmpty(filters)) {
-      sessionStorage.setItem("pre_test_result_filter", JSON.stringify(filters));
-      sessionStorage.setItem(
+      localStorage.setItem("pre_test_result_filter", JSON.stringify(filters));
+      localStorage.setItem(
         "participants_filtered_list",
         JSON.stringify(participantsList)
       );
-      sessionStorage.setItem(
-        "camels_filtered_list",
-        JSON.stringify(camelsList)
-      );
-      sessionStorage.setItem(
+      localStorage.setItem("camels_filtered_list", JSON.stringify(camelsList));
+      localStorage.setItem(
         "events_list_for_race_filtered_list",
         JSON.stringify(eventListForRace)
       );
-      sessionStorage.setItem(
+      localStorage.setItem(
         "race_list_by_event_filtered_list",
         JSON.stringify(raceListByEvent)
       );
-      sessionStorage.setItem(
+      localStorage.setItem(
         "round_list_by_race_filtered_list",
         JSON.stringify(roundListByRace)
       );
@@ -170,7 +167,7 @@ function PreTestResultsList({
   ]);
 
   const handleTestNoClick = (PreTestResultId: any) => {
-    sessionStorage.setItem("page_go_to_details", "true");
+    localStorage.setItem("page_go_to_details", "true");
     router.push({
       pathname: "/ResultManagement/PreTestResults/[PreTestResultId]",
       query: { PreTestResultId: PreTestResultId },

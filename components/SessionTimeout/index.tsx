@@ -22,9 +22,9 @@ const SessionTimeout = ({
     timeoutId = setTimeout(() => {
       setSessionExpired(true);
       // Add logic to clear session-related variables
-      sessionStorage.removeItem("smart_race_admin_access_token");
-      sessionStorage.removeItem("smart_race_admin_roles");
-      sessionStorage.removeItem("smart_race_admin_details");
+      localStorage.removeItem("smart_race_admin_access_token");
+      localStorage.removeItem("smart_race_admin_roles");
+      localStorage.removeItem("smart_race_admin_details");
     }, timeoutInMinutes * 60 * 1000);
   };
 

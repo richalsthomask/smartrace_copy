@@ -79,13 +79,13 @@ function AgeCheckContent() {
     setFetchDataNow(true);
     dispatch(getAgeBreedCheckDashBoard({ checkType: 1 }) as any);
     if (typeof window !== "undefined") {
-      const pageGoToDetails = sessionStorage.getItem("page_go_to_details");
+      const pageGoToDetails = localStorage.getItem("page_go_to_details");
       if (pageGoToDetails === "true") {
-        const tempFilter = sessionStorage.getItem("age_breed_check_filter");
-        const tempParticipantList = sessionStorage.getItem(
+        const tempFilter = localStorage.getItem("age_breed_check_filter");
+        const tempParticipantList = localStorage.getItem(
           "participants_filtered_list"
         );
-        const tempCamelList = sessionStorage.getItem("camels_filtered_list");
+        const tempCamelList = localStorage.getItem("camels_filtered_list");
         if (typeof tempFilter === "string") {
           const fil = JSON.parse(tempFilter);
           dispatch(setFilters(fil));
@@ -106,7 +106,7 @@ function AgeCheckContent() {
         if (!_.isEmpty(filters)) {
           dispatch(getAgeBreedCheckCamels(payload) as any);
         }
-        sessionStorage.removeItem("page_go_to_details");
+        localStorage.removeItem("page_go_to_details");
       }
     }
   }, []);
@@ -127,15 +127,12 @@ function AgeCheckContent() {
 
   useEffect(() => {
     if (!_.isEmpty(filters)) {
-      sessionStorage.setItem("age_breed_check_filter", JSON.stringify(filters));
-      sessionStorage.setItem(
+      localStorage.setItem("age_breed_check_filter", JSON.stringify(filters));
+      localStorage.setItem(
         "participants_filtered_list",
         JSON.stringify(participantsList)
       );
-      sessionStorage.setItem(
-        "camels_filtered_list",
-        JSON.stringify(camelsList)
-      );
+      localStorage.setItem("camels_filtered_list", JSON.stringify(camelsList));
     }
   }, [filters, participantsList, camelsList, ageBreedCheckCamels]);
 
@@ -161,7 +158,7 @@ function AgeCheckContent() {
   };
 
   const handleApplicationNoClick = (AgeCheckId: any) => {
-    sessionStorage.setItem("page_go_to_details", "true");
+    localStorage.setItem("page_go_to_details", "true");
     router.push({
       pathname: "/Camel/AgeCheck/[AgeCheckId]",
       query: { AgeCheckId: AgeCheckId },

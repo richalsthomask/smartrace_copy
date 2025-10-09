@@ -31,9 +31,9 @@ function ProfileSection() {
         <Menu.Item
           onClick={() => {
             if (menuLayout === "side_menu") {
-              sessionStorage.setItem("smart_race_web_menu_layout", "top_menu");
+              localStorage.setItem("smart_race_web_menu_layout", "top_menu");
             } else {
-              sessionStorage.setItem("smart_race_web_menu_layout", "side_menu");
+              localStorage.setItem("smart_race_web_menu_layout", "side_menu");
             }
             router.reload();
           }}
@@ -96,9 +96,9 @@ function ProfileSection() {
       label: (
         <Menu.Item
           onClick={() => {
-            sessionStorage.removeItem("smart_race_admin_access_token");
-            sessionStorage.removeItem("smart_race_admin_roles");
-            sessionStorage.removeItem("smart_race_admin_details");
+            localStorage.removeItem("smart_race_admin_access_token");
+            localStorage.removeItem("smart_race_admin_roles");
+            localStorage.removeItem("smart_race_admin_details");
             (window.location as any).href =
               activeLocale === "en" ? "/login" : "/ar/login";
           }}

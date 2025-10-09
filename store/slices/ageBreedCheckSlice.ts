@@ -6,7 +6,7 @@ import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 let adminDetails: any;
 if (typeof window !== "undefined") {
   try {
-    adminDetails = window.sessionStorage.getItem("smart_race_admin_details");
+    adminDetails = window.localStorage.getItem("smart_race_admin_details");
     if (typeof adminDetails === "string") {
       adminDetails = JSON.parse(adminDetails);
     }
@@ -556,9 +556,7 @@ const ageBreedCheckSlice = createSlice({
               action.payload.data.InProgressResult || [];
             state.message = action.payload.message;
             state.ageBreedCheckClosed =
-              action.payload.data.
-              AgeBreedCheckClosed
-               || null;
+              action.payload.data.AgeBreedCheckClosed || null;
             state.ageBreedCheckAppointmentEnabled =
               action.payload.data.AppointmentEnabled || null;
           }

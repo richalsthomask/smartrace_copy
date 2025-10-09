@@ -7,7 +7,7 @@ import { logError } from "./errorLogSlice";
 let adminDetails: any;
 if (typeof window !== "undefined") {
   try {
-    adminDetails = window.sessionStorage.getItem("smart_race_admin_details");
+    adminDetails = window.localStorage.getItem("smart_race_admin_details");
     if (typeof adminDetails === "string") {
       adminDetails = JSON.parse(adminDetails);
     }

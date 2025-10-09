@@ -3,7 +3,7 @@ import _ from "lodash";
 const useEditAccess = (page_url: any) => {
   let roles: any | null = null;
   if (typeof window !== "undefined") {
-    let userRoles = sessionStorage.getItem("smart_race_admin_roles");
+    let userRoles = localStorage.getItem("smart_race_admin_roles");
     if (typeof userRoles === "string") {
       roles = JSON.parse(userRoles);
     }

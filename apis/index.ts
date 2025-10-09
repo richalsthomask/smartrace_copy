@@ -8,7 +8,7 @@ let accessToken: string | null = null;
 let adminDetails: any;
 if (typeof window !== "undefined") {
   try {
-    adminDetails = window.sessionStorage.getItem("smart_race_admin_details");
+    adminDetails = window.localStorage.getItem("smart_race_admin_details");
     if (typeof adminDetails === "string") {
       adminDetails = JSON.parse(adminDetails);
     }
@@ -49,7 +49,7 @@ axiosInstance.interceptors.request.use(
       });
     }
     if (typeof window !== "undefined") {
-      accessToken = window.sessionStorage.getItem(
+      accessToken = window.localStorage.getItem(
         "smart_race_admin_access_token"
       );
       // accessToken = "35346dgfgdfgdrt64567rtgyyh";
@@ -81,9 +81,9 @@ axiosInstance.interceptors.response?.use(
       isAlreadyToastShownForUnauthorization = true;
       setTimeout(() => {
         if (typeof window !== "undefined") {
-          sessionStorage.removeItem("smart_race_admin_access_token");
-          sessionStorage.removeItem("smart_race_admin_roles");
-          sessionStorage.removeItem("smart_race_admin_details");
+          localStorage.removeItem("smart_race_admin_access_token");
+          localStorage.removeItem("smart_race_admin_roles");
+          localStorage.removeItem("smart_race_admin_details");
           Router.replace("/login");
         }
       }, 5000);

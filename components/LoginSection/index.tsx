@@ -70,13 +70,13 @@ function LoginSection() {
           const token = response?.data?.data?.Token;
           const userRoles = response?.data?.data?.Roles;
           const userDetails = response?.data?.data?.User;
-          // Save data to sessionStorage
-          sessionStorage.setItem("smart_race_admin_access_token", token);
-          sessionStorage.setItem(
+          // Save data to localStorage
+          localStorage.setItem("smart_race_admin_access_token", token);
+          localStorage.setItem(
             "smart_race_admin_roles",
             JSON.stringify(userRoles)
           );
-          sessionStorage.setItem(
+          localStorage.setItem(
             "smart_race_admin_details",
             JSON.stringify(userDetails)
           );
